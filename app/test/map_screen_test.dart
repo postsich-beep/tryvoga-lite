@@ -4,6 +4,7 @@ import 'package:chutky/location/locator.dart';
 import 'package:chutky/state/settings_controller.dart';
 import 'package:chutky/ui/location_dot.dart';
 import 'package:chutky/ui/logo.dart';
+import 'package:chutky/ui/map_palette.dart';
 import 'package:chutky/ui/map_screen.dart';
 import 'package:chutky/ui/oblast_map.dart';
 import 'package:chutky/ui/texts.dart';
@@ -134,6 +135,69 @@ void main() {
     await tester.pump();
 
     expect(api.mapCalls, 2);
+  });
+
+  group('тривога в окремій громаді', () {
+    Map<String, dynamic> hromadaArea(String uid, String oblastUid, String? level) {
+      return {
+        'uid': uid,
+        'title': 'Громада $uid',
+        'type': 'hromada',
+        'oblast_uid': oblastUid,
+        'raion': null,
+        'alert_level': level,
+        'alert_types': ['air_raid'],
+        'started_at': '2026-11-24T16:53:38Z',
+      };
+    }
+
+    List<Polygon> polygonsOf(WidgetTester tester, Color color) {
+      final layer = tester.widget<PolygonLayer>(
+        find.byWidgetPredicate((widget) => widget is PolygonLayer),
+      );
+      return [
+        for (final polygon in layer.polygons)
+          if (polygon.color == color) polygon,
+      ];
+    }
+
+    testWidgets('громаду видно на карті країни її власною фігурою', (tester) async {
+      final json = mapJson();
+      // Бориславська громада Львівської області: червоний рівень лише в ній.
+      json['areas'] = [...json['areas'] as List<Object?>, hromadaArea('867', '27', 'red')];
+      await show(tester, FakeApi(map: MapStatus.fromJson(json)));
+
+      final red = polygonsOf(tester, MapPalette.light.red);
+      expect(red, hasLength(1));
+      expect(red.single.points.first, const LatLng(48, 24));
+      // Район довкола неї лишається спокійним.
+      expect(polygonsOf(tester, MapPalette.light.calm), isNotEmpty);
+    });
+
+    testWidgets('громада не знижує рівень свого району', (tester) async {
+      final json = mapJson();
+      // У районі червоний рівень, у громаді цього району — жовтий.
+      json['areas'] = [
+        ...json['areas'] as List<Object?>,
+        {...hromadaArea('90', '27', 'red'), 'type': 'raion'},
+        hromadaArea('833', '27', 'yellow'),
+      ];
+      await show(tester, FakeApi(map: MapStatus.fromJson(json)));
+
+      // Район і громада в ньому — обоє червоні; жовтим лишається лише Вишгородський район.
+      expect(polygonsOf(tester, MapPalette.light.red), hasLength(2));
+      expect(polygonsOf(tester, MapPalette.light.yellow), hasLength(1));
+    });
+
+    testWidgets('громаду, якої немає на карті області, карта країни просто не малює', (
+      tester,
+    ) async {
+      final json = mapJson();
+      json['areas'] = [...json['areas'] as List<Object?>, hromadaArea('9001', '27', 'red')];
+      await show(tester, FakeApi(map: MapStatus.fromJson(json)));
+
+      expect(polygonsOf(tester, MapPalette.light.red), isEmpty);
+    });
   });
 
   group('кнопка «Де я»', () {

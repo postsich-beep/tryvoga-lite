@@ -68,6 +68,10 @@ class _MapScreenState extends State<MapScreen> with WidgetsBindingObserver {
   LatLng? _myPoint;
   bool _locating = false;
 
+  /// Карти областей, де тривога є в окремих громадах: щоб намалювати саме ці громади.
+  final Map<String, OblastGeo> _oblastGeos = {};
+  final Set<String> _oblastGeosAsked = {};
+
   @override
   void initState() {
     super.initState();
@@ -77,6 +81,7 @@ class _MapScreenState extends State<MapScreen> with WidgetsBindingObserver {
       clock: widget.clock,
     );
     WidgetsBinding.instance.addObserver(this);
+    _live.addListener(_loadHromadaShapes);
     _live.start();
     widget.updates?.check();
     _geo = widget.geo;
@@ -107,9 +112,37 @@ class _MapScreenState extends State<MapScreen> with WidgetsBindingObserver {
     }
   }
 
+  /// Тривогу в окремій громаді чи місті карта країни показує фігурою цієї громади.
+  /// Фігури лежать у файлах областей; завантажуються лише ті області, де вони потрібні.
+  void _loadHromadaShapes() {
+    final status = _live.value;
+    if (status == null) {
+      return;
+    }
+    for (final area in status.areas) {
+      final local = area.type == 'hromada' || area.type == 'city';
+      // Місто-область (Київ) малюється цілою фігурою, окремої громади в нього немає.
+      if (!local || area.uid == area.oblastUid || !_oblastGeosAsked.add(area.oblastUid)) {
+        continue;
+      }
+      final oblastUid = area.oblastUid;
+      widget.oblastGeoLoader(oblastUid).then(
+        (geo) {
+          if (mounted) {
+            setState(() => _oblastGeos[oblastUid] = geo);
+          }
+        },
+        onError: (Object _) {
+          // Карти області немає: тривогу в громаді видно на екрані області.
+        },
+      );
+    }
+  }
+
   @override
   void dispose() {
     WidgetsBinding.instance.removeObserver(this);
+    _live.removeListener(_loadHromadaShapes);
     _live.dispose();
     _mapController.dispose();
     super.dispose();
@@ -247,6 +280,7 @@ class _MapScreenState extends State<MapScreen> with WidgetsBindingObserver {
                               controller: _mapController,
                               onOblastTap: _openRegion,
                               myPoint: _myPoint,
+                              oblastGeos: _oblastGeos,
                             ),
                     ),
                     Positioned(
@@ -488,6 +522,7 @@ class _UkraineMap extends StatelessWidget {
     required this.controller,
     required this.onOblastTap,
     this.myPoint,
+    this.oblastGeos = const {},
   });
 
   final GeoData geo;
@@ -498,6 +533,51 @@ class _UkraineMap extends StatelessWidget {
 
   /// Де телефон, якщо користувач натискав «Де я».
   final LatLng? myPoint;
+
+  /// Завантажені карти областей: з них беруться фігури громад із тривогою.
+  final Map<String, OblastGeo> oblastGeos;
+
+  /// Громади й міста з власною тривогою та їхній колір. Громада бере найвищий
+  /// рівень: свій, свого району чи області, тому не «знижує» колір довкола себе.
+  List<(Hromada, _Paint)> _alertedHromadas() {
+    final status = this.status;
+    if (status == null) {
+      return const [];
+    }
+    final result = <(Hromada, _Paint)>[];
+    for (final area in status.areas) {
+      final hromada = oblastGeos[area.oblastUid]?.hromadaByUid(area.uid);
+      if (hromada == null) {
+        continue;
+      }
+      var paint = _levelPaint(area);
+      final raionUid = hromada.raionUid;
+      for (final wider in [
+        if (raionUid != null) status.area(raionUid),
+        status.area(area.oblastUid),
+      ]) {
+        if (wider != null && _levelPaint(wider).index > paint.index) {
+          paint = _levelPaint(wider);
+        }
+      }
+      result.add((hromada, paint));
+    }
+    return result;
+  }
+
+  /// Тривога без зазначеного рівня показується червоним.
+  static _Paint _levelPaint(MapArea area) {
+    return area.alertLevel == 'yellow' ? _Paint.yellow : _Paint.red;
+  }
+
+  Color _color(MapPalette palette, _Paint paint) {
+    return switch (paint) {
+      _Paint.noData => palette.noData,
+      _Paint.calm => palette.calm,
+      _Paint.yellow => palette.yellow,
+      _Paint.red => palette.red,
+    };
+  }
 
   /// Стан фігури. Без даних фігура лишається без кольору: це не «тривог немає».
   _Paint _paint(GeoShape shape) {
@@ -515,8 +595,7 @@ class _UkraineMap extends StatelessWidget {
     if (area == null) {
       return _Paint.calm;
     }
-    // Тривога без зазначеного рівня показується червоним.
-    return area.alertLevel == 'yellow' ? _Paint.yellow : _Paint.red;
+    return _levelPaint(area);
   }
 
   /// Чи є в регіоні тривога. Для області досить тривоги в будь-якій її частині.
@@ -528,14 +607,7 @@ class _UkraineMap extends StatelessWidget {
     return _paint(shape).index >= _Paint.yellow.index;
   }
 
-  Color _fill(MapPalette palette, GeoShape shape) {
-    return switch (_paint(shape)) {
-      _Paint.noData => palette.noData,
-      _Paint.calm => palette.calm,
-      _Paint.yellow => palette.yellow,
-      _Paint.red => palette.red,
-    };
-  }
+  Color _fill(MapPalette palette, GeoShape shape) => _color(palette, _paint(shape));
 
   @override
   Widget build(BuildContext context) {
@@ -546,6 +618,16 @@ class _UkraineMap extends StatelessWidget {
           Polygon(
             points: ring,
             color: _fill(palette, raion),
+            borderColor: palette.raionBorder,
+            borderStrokeWidth: 0.6,
+          ),
+      // Громади й міста з власною тривогою — поверх районів.
+      for (final (hromada, paint) in _alertedHromadas())
+        for (final part in hromada.parts)
+          Polygon(
+            points: part.outer,
+            holePointsList: part.holes,
+            color: _color(palette, paint),
             borderColor: palette.raionBorder,
             borderStrokeWidth: 0.6,
           ),

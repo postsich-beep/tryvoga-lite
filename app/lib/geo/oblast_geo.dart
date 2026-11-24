@@ -26,6 +26,9 @@ class OblastRaion {
   String get shortTitle => title.replaceFirst(' район', '');
 }
 
+/// Суцільна частина громади: зовнішній контур і вирізи в ньому.
+typedef HromadaPart = ({List<LatLng> outer, List<List<LatLng>> holes});
+
 /// Громада на карті області.
 class Hromada {
   const Hromada({
@@ -33,6 +36,7 @@ class Hromada {
     required this.raionUid,
     required this.title,
     required this.rings,
+    this.holes = const {},
   });
 
   /// Ідентифікатор громади на сервері. null, якщо пари в джерелі тривог не знайшлося:
@@ -46,6 +50,23 @@ class Hromada {
   /// Усі контури громади, зовнішні й внутрішні. Фігура зафарбовується за правилом
   /// парності: громада всередині іншої громади лишається видимою.
   final List<List<LatLng>> rings;
+
+  /// Номери внутрішніх контурів у [rings]. Внутрішній контур іде одразу за своїм
+  /// зовнішнім: це місце, де всередині громади лежить інша громада.
+  final Set<int> holes;
+
+  /// Частини громади для карти країни: кожен зовнішній контур зі своїми вирізами.
+  List<HromadaPart> get parts {
+    final parts = <HromadaPart>[];
+    for (var i = 0; i < rings.length; i++) {
+      if (holes.contains(i) && parts.isNotEmpty) {
+        parts.last.holes.add(rings[i]);
+      } else {
+        parts.add((outer: rings[i], holes: <List<LatLng>>[]));
+      }
+    }
+    return parts;
+  }
 
   /// Чи лежить точка в громаді. Те саме правило парності: точка у внутрішньому
   /// контурі належить іншій громаді.
@@ -125,6 +146,16 @@ class OblastGeo {
   final List<OblastRaion> raions;
   final List<Hromada> hromadas;
 
+  /// Громада за ідентифікатором джерела тривог або null, якщо такої на карті немає.
+  Hromada? hromadaByUid(String uid) {
+    for (final hromada in hromadas) {
+      if (hromada.uid == uid) {
+        return hromada;
+      }
+    }
+    return null;
+  }
+
   /// Громада, у яку потрапляє точка, або null, якщо точка поза областю.
   Hromada? hromadaAt(LatLng point) {
     for (final hromada in hromadas) {
@@ -203,11 +234,23 @@ class OblastGeo {
         raion >= raions.length) {
       throw const FormatException('hromadas: неочікуваний формат громади');
     }
+    final rings = _rings(value['rings']);
+    final holes = <int>{};
+    if (value['holes'] != null) {
+      for (final item in _list(value['holes'], 'holes')) {
+        // Перший контур завжди зовнішній.
+        if (item is! int || item <= 0 || item >= rings.length) {
+          throw const FormatException('holes: неочікуваний номер контуру');
+        }
+        holes.add(item);
+      }
+    }
     return Hromada(
       uid: uid as String?,
       raionUid: raions[raion].uid,
       title: title,
-      rings: _rings(value['rings']),
+      rings: rings,
+      holes: holes,
     );
   }
 }

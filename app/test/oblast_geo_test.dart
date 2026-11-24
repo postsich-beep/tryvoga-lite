@@ -46,6 +46,7 @@ void main() {
           [22.0, 48.0, 26.0, 48.0, 26.0, 50.0, 22.0, 50.0, 22.0, 48.0],
           [23.0, 48.5, 25.0, 48.5, 25.0, 49.5, 23.0, 49.5, 23.0, 48.5],
         ],
+        'holes': [1],
       },
       {
         'uid': '2',
@@ -60,6 +61,23 @@ void main() {
 
     expect(geo.hromadaAt(const LatLng(49, 24))?.title, 'Місто всередині');
     expect(geo.hromadaAt(const LatLng(48.2, 22.5))?.title, 'Довколишня громада');
+
+    // Для карти країни довколишня громада — одна частина з вирізом.
+    final around = geo.hromadaByUid('1')!;
+    expect(around.parts, hasLength(1));
+    expect(around.parts.single.outer, hasLength(5));
+    expect(around.parts.single.holes, hasLength(1));
+    expect(geo.hromadaByUid('2')!.parts.single.holes, isEmpty);
+    expect(geo.hromadaByUid('немає'), isNull);
+  });
+
+  test('номер внутрішнього контуру має вказувати на контур після першого', () {
+    for (final wrong in [0, 1, -1, 'текст']) {
+      final json = oblastGeoJson();
+      ((json['hromadas'] as List).first as Map<String, dynamic>)['holes'] = [wrong];
+
+      expect(() => OblastGeo.fromJson(json), throwsFormatException, reason: '$wrong');
+    }
   });
 
   test('неочікуваний формат — помилка, а не порожня карта', () {
@@ -107,12 +125,19 @@ void main() {
       final uids = <String>[];
       var total = 0;
       var unknown = 0;
+      var withHoles = 0;
       for (final file in files) {
         final geo = read(file);
         expect(geo.raions, isNotEmpty);
         for (final hromada in geo.hromadas) {
           total++;
           expect(hromada.rings, isNotEmpty, reason: hromada.title);
+          if (hromada.holes.isNotEmpty) {
+            withHoles++;
+            // Кожен контур належить рівно одній частині: або зовнішній, або виріз.
+            final counted = hromada.parts.fold(0, (sum, part) => sum + 1 + part.holes.length);
+            expect(counted, hromada.rings.length, reason: hromada.title);
+          }
           final uid = hromada.uid;
           if (uid == null) {
             unknown++;
@@ -123,6 +148,7 @@ void main() {
       }
 
       expect(total, 1469);
+      expect(withHoles, 74);
       expect(uids.toSet(), hasLength(uids.length));
       // Без пари в джерелі тривог: 11 громад у районах Луганщини, яких джерело
       // не має, і дві однойменні громади Сумського району.

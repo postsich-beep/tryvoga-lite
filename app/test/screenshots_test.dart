@@ -80,6 +80,13 @@ void main() {
     await expectLater(find.byKey(key), matchesGoldenFile('screenshots/$name.png'));
   }
 
+  // Справжня карта області з ресурсів застосунку.
+  Future<OblastGeo> realOblastGeo(String uid) {
+    return SynchronousFuture(
+      OblastGeo.fromJson(jsonDecode(File(OblastGeo.assetPath(uid)).readAsStringSync())),
+    );
+  }
+
   Future<void> shoot(
     WidgetTester tester, {
     required String name,
@@ -98,10 +105,7 @@ void main() {
         regionUid: '27',
         clock: () => testNow,
         openLink: (_) async {},
-        // Справжня карта області з ресурсів застосунку.
-        oblastGeoLoader: (uid) => SynchronousFuture(
-          OblastGeo.fromJson(jsonDecode(File(OblastGeo.assetPath(uid)).readAsStringSync())),
-        ),
+        oblastGeoLoader: realOblastGeo,
       ),
     );
   }
@@ -126,6 +130,7 @@ void main() {
         openLink: (_) async {},
         // Кнопка «Де я» видима; сама геолокація на знімку не потрібна.
         locator: FakeLocator(const LocateResult.failed(LocateFailure.denied)),
+        oblastGeoLoader: realOblastGeo,
       ),
     );
   }
