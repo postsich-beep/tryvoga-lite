@@ -1,39 +1,23 @@
 #!/usr/bin/env bash
-# Завантажує з OpenStreetMap межі областей (admin_level=4) і районів (admin_level=6)
+# Вибирає з даних OpenStreetMap межі областей (admin_level=4) і районів (admin_level=6)
 # України та грубо спрощує їх. Результат: coarse.geojson у поточній теці.
 # Дані © учасники OpenStreetMap, ліцензія ODbL.
 set -euo pipefail
 
-QUERY='[out:json][timeout:900][maxsize:2000000000];
-area["ISO3166-1"="UA"]["admin_level"="2"]->.ua;
-relation(area.ua)["boundary"="administrative"]["admin_level"~"^(4|6)$"];
-out geom;'
-
-# Сервери Overpass відхиляють запити без зрозумілого підпису клієнта.
+# Сервери Overpass для такого запиту надто повільні, тому береться готовий
+# знімок України від Geofabrik і з нього вибираються адміністративні межі.
 AGENT="chutky-geo-build/0.1 (+https://github.com/postsich-beep/tryvoga-lite)"
+EXTRACT="https://download.geofabrik.de/europe/ukraine-latest.osm.pbf"
 
-ok=""
-for attempt in 1 2; do
-  for endpoint in \
-    https://overpass-api.de/api/interpreter \
-    https://overpass.private.coffee/api/interpreter \
-    https://overpass.kumi.systems/api/interpreter; do
-    echo "Запит до $endpoint (спроба $attempt)"
-    if curl -sS --fail -m 1200 -A "$AGENT" -o raw.json \
-      --data-urlencode "data=$QUERY" "$endpoint" \
-      && python3 -c 'import json,sys; d=json.load(open("raw.json")); sys.exit(0 if len(d.get("elements", [])) > 100 else 1)'; then
-      ok="yes"
-      break 2
-    fi
-    echo "Не вдалося: $(head -c 300 raw.json 2>/dev/null | tr '\n' ' ')"
-    sleep 15
-  done
-done
-[ -n "$ok" ] || { echo "Жоден сервер Overpass не відповів"; exit 1; }
-ls -l raw.json
+command -v osmium > /dev/null || { sudo apt-get update -qq; sudo apt-get install -y -qq osmium-tool; }
 
-NODE_OPTIONS=--max-old-space-size=12288 npx -y osmtogeojson raw.json > full.geojson
-ls -l full.geojson
+curl -sS --fail -L -m 2400 -A "$AGENT" -o ukraine.osm.pbf "$EXTRACT"
+ls -l ukraine.osm.pbf
+
+osmium tags-filter ukraine.osm.pbf r/admin_level=4,6 -o admin.osm.pbf --overwrite
+osmium export admin.osm.pbf --geometry-types=polygon --add-unique-id=type_id \
+  -f geojson -o full.geojson --overwrite
+ls -l admin.osm.pbf full.geojson
 
 python3 - <<'PY'
 import json
@@ -46,6 +30,8 @@ for feature in data["features"]:
     if geometry.get("type") not in ("Polygon", "MultiPolygon"):
         continue
     if props.get("admin_level") not in ("4", "6"):
+        continue
+    if props.get("boundary") != "administrative":
         continue
     kept.append(
         {
