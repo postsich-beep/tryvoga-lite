@@ -1,0 +1,44 @@
+name: app-scaffold
+
+# Одноразове створення каркаса Flutter-проєкту командою flutter create.
+# Результат потрапляє в гілку scaffold/app; після перенесення в main цей файл видаляється.
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  scaffold:
+    name: Каркас застосунку
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: subosito/flutter-action@v2
+        with:
+          channel: stable
+      - name: Створити проєкт
+        run: |
+          set -eux
+          flutter --version
+          cp app/README.md "$RUNNER_TEMP/app-readme.md"
+          cd app
+          flutter create \
+            --org io.github.postsichbeep \
+            --project-name chutky \
+            --platforms android,ios \
+            --description "Чутки: монітор повітряних тривог" \
+            .
+          cp "$RUNNER_TEMP/app-readme.md" README.md
+          flutter pub add http shared_preferences url_launcher flutter_map latlong2
+          flutter pub get
+          flutter analyze || true
+      - name: Зберегти в гілку scaffold/app
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git checkout -b scaffold/app
+          git add -A app
+          git commit -m "Каркас Flutter-проєкту (flutter create)"
+          git push --force origin scaffold/app
