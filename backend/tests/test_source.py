@@ -5,7 +5,7 @@ from collections.abc import Callable
 
 import httpx2
 import pytest
-from conftest import LAST_MODIFIED, raw_alert
+from conftest import CHANGED_AT, LAST_MODIFIED, raw_alert
 
 from tryvoga_backend.source import (
     AlertsInUaSource,
@@ -24,17 +24,17 @@ def make_source(handler: Callable[[httpx2.Request], httpx2.Response]) -> AlertsI
     return AlertsInUaSource(TOKEN, BASE_URL, client=client)
 
 
-def fetch(source: AlertsInUaSource, if_modified_since: str | None = None):
+def fetch(source: AlertsInUaSource, version: str | None = None):
     async def run():
         try:
-            return await source.fetch(if_modified_since)
+            return await source.fetch(version)
         finally:
             await source.aclose()
 
     return asyncio.run(run())
 
 
-def test_successful_fetch_returns_alerts_and_last_modified() -> None:
+def test_successful_fetch_returns_alerts_and_version() -> None:
     seen: list[httpx2.Request] = []
 
     def handler(request: httpx2.Request) -> httpx2.Response:
@@ -49,13 +49,28 @@ def test_successful_fetch_returns_alerts_and_last_modified() -> None:
 
     assert result.not_modified is False
     assert [a.location_title for a in result.alerts] == ["Львівський район"]
-    assert result.last_modified == LAST_MODIFIED
+    assert result.version == LAST_MODIFIED
+    assert result.changed_at == CHANGED_AT
     assert result.disclaimer == "Застереження джерела"
 
     (request,) = seen
     assert str(request.url) == "https://api.alerts.in.ua/v1/alerts/active.json"
     assert request.headers["Authorization"] == f"Bearer {TOKEN}"
     assert "If-Modified-Since" not in request.headers
+
+
+def test_unparsable_last_modified_is_tolerated() -> None:
+    source = make_source(
+        lambda request: httpx2.Response(
+            200, json={"alerts": [raw_alert()]}, headers={"Last-Modified": "not-a-date"}
+        )
+    )
+
+    result = fetch(source)
+
+    assert result.version == "not-a-date"
+    assert result.changed_at is None
+    assert len(result.alerts) == 1
 
 
 def test_token_never_appears_in_url() -> None:
@@ -80,7 +95,7 @@ def test_conditional_request_and_not_modified() -> None:
     result = fetch(make_source(handler), LAST_MODIFIED)
 
     assert result.not_modified is True
-    assert result.last_modified == LAST_MODIFIED
+    assert result.version == LAST_MODIFIED
     assert seen[0].headers["If-Modified-Since"] == LAST_MODIFIED
 
 

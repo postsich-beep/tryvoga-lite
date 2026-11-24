@@ -3,10 +3,10 @@ from __future__ import annotations
 from datetime import UTC, datetime
 
 import pytest
-from conftest import LAST_MODIFIED, FakeClock, alerts, oblast_alert, raw_alert
+from conftest import CHANGED_AT, LAST_MODIFIED, FakeClock, alerts, oblast_alert, raw_alert
 
 from tryvoga_backend.regions import KYIV_CITY, LVIV_OBLAST
-from tryvoga_backend.store import AlertStore, NoData, UnknownRegion
+from tryvoga_backend.store import AlertStore, NoData, RegionNotCovered, UnknownRegion
 
 
 def make_store(**overrides: object) -> AlertStore:
@@ -23,7 +23,11 @@ def make_store(**overrides: object) -> AlertStore:
 def filled(clock: FakeClock, *items: dict) -> AlertStore:
     store = make_store()
     store.replace(
-        alerts(*items), now=clock(), last_modified=LAST_MODIFIED, disclaimer="Застереження"
+        alerts(*items),
+        now=clock(),
+        version=LAST_MODIFIED,
+        changed_at=CHANGED_AT,
+        disclaimer="Застереження",
     )
     return store
 
@@ -170,7 +174,7 @@ def test_confirm_refreshes_data_and_clears_error(clock: FakeClock) -> None:
     assert status.source.checked_at == clock()
     assert status.status == "partial"
     assert store.health(clock()).last_error is None
-    assert store.last_modified == LAST_MODIFIED
+    assert store.version == LAST_MODIFIED
 
 
 def test_error_does_not_erase_previous_data(clock: FakeClock) -> None:
@@ -190,7 +194,7 @@ def test_no_data_before_first_fetch(clock: FakeClock) -> None:
 
     assert exc.value.code == "no_data"
     assert store.health(clock()).status == "no_data"
-    assert store.last_modified is None
+    assert store.version is None
 
 
 def test_confirm_without_data_changes_nothing(clock: FakeClock) -> None:
@@ -218,11 +222,32 @@ def test_unknown_region(clock: FakeClock) -> None:
         store.region_status("999", clock())
 
 
-def test_unparsable_last_modified_is_tolerated(clock: FakeClock) -> None:
+def test_version_is_kept_without_change_time(clock: FakeClock) -> None:
     store = make_store()
-    store.replace(alerts(raw_alert()), now=clock(), last_modified="не дата", disclaimer=None)
+    store.replace(alerts(raw_alert()), now=clock(), version="639311389861183228")
 
     status = store.region_status(LVIV_OBLAST, clock())
 
     assert status.source.changed_at is None
-    assert store.last_modified == "не дата"
+    assert store.version == "639311389861183228"
+
+
+def test_region_missing_in_source_is_not_reported_as_quiet(clock: FakeClock) -> None:
+    store = make_store()
+    store.replace(alerts(raw_alert()), now=clock(), uncovered=frozenset({"30"}))
+
+    with pytest.raises(RegionNotCovered):
+        store.region_status("30", clock())
+
+    assert store.region_status(LVIV_OBLAST, clock()).status == "partial"
+
+
+def test_confirm_keeps_list_of_missing_regions(clock: FakeClock) -> None:
+    store = make_store()
+    store.replace(alerts(), now=clock(), uncovered=frozenset({"30"}))
+    clock.advance(10)
+
+    store.confirm(clock())
+
+    with pytest.raises(RegionNotCovered):
+        store.region_status("30", clock())

@@ -3,7 +3,7 @@ from __future__ import annotations
 import asyncio
 
 import pytest
-from conftest import LAST_MODIFIED, FakeClock, ScriptedSource, alerts, raw_alert
+from conftest import CHANGED_AT, LAST_MODIFIED, FakeClock, ScriptedSource, alerts, raw_alert
 
 from tryvoga_backend.config import Settings
 from tryvoga_backend.poller import Poller
@@ -15,16 +15,17 @@ from tryvoga_backend.source import (
     SourceRateLimited,
     SourceUnavailable,
 )
-from tryvoga_backend.store import AlertStore
+from tryvoga_backend.store import AlertStore, RegionNotCovered
 
 SETTINGS = Settings(poll_interval=10.0, max_backoff=120.0, auth_retry=300.0)
 FRESH = FetchResult(
     not_modified=False,
     alerts=alerts(raw_alert()),
-    last_modified=LAST_MODIFIED,
+    version=LAST_MODIFIED,
+    changed_at=CHANGED_AT,
     disclaimer=None,
 )
-NOT_MODIFIED = FetchResult(not_modified=True, last_modified=LAST_MODIFIED)
+NOT_MODIFIED = FetchResult(not_modified=True, version=LAST_MODIFIED)
 
 
 def make(
@@ -50,7 +51,7 @@ def test_success_stores_data_and_keeps_normal_interval(clock: FakeClock) -> None
     assert poll(poller) == 10.0
 
     assert store.region_status(LVIV_OBLAST, clock()).status == "partial"
-    assert store.last_modified == LAST_MODIFIED
+    assert store.version == LAST_MODIFIED
     assert source.requests == [None]
 
 
@@ -129,3 +130,24 @@ def test_run_survives_unexpected_errors(clock: FakeClock) -> None:
 
     assert delays == [20.0, 10.0]
     assert store.region_status(LVIV_OBLAST, clock()).status == "partial"
+
+
+def test_source_facts_about_regions_reach_the_store(clock: FakeClock) -> None:
+    districts = {LVIV_OBLAST: frozenset({"777"})}
+    fresh = FetchResult(
+        not_modified=False,
+        alerts=alerts(raw_alert()),
+        version="42",
+        uncovered=frozenset({"30"}),
+        districts=districts,
+    )
+    poller, store, source = make(clock, fresh, FetchResult(not_modified=True, version="42"))
+
+    poll(poller)
+    poll(poller)
+
+    # Тривога в єдиному районі області означає тривогу в усій області.
+    assert store.region_status(LVIV_OBLAST, clock()).status == "active"
+    with pytest.raises(RegionNotCovered):
+        store.region_status("30", clock())
+    assert source.requests == [None, "42"]

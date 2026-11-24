@@ -22,7 +22,7 @@ class Poller:
     """Опитує джерело й оновлює сховище.
 
     Після помилок пауза подвоюється до межі, а після відмови в доступі стає довгою:
-    умови API попереджають, що за систематичне перевищення лімітів токен блокують.
+    за систематичне перевищення лімітів джерела блокують токен або IP-адресу.
     """
 
     def __init__(
@@ -49,10 +49,10 @@ class Poller:
     async def poll_once(self) -> float:
         """Один запит до джерела. Повертає паузу до наступного запиту в секундах."""
         try:
-            result = await self._source.fetch(self._store.last_modified)
+            result = await self._source.fetch(self._store.version)
         except (SourceAuthError, SourceForbidden) as exc:
             self._store.record_error(exc.kind, self._clock())
-            log.error("Джерело відмовило в доступі (%s): перевірте токен і хостинг", exc)
+            log.error("Джерело відмовило в доступі (%s): перевірте ключ доступу й хостинг", exc)
             return max(self._settings.auth_retry, self._settings.poll_interval)
         except SourceError as exc:
             self._store.record_error(exc.kind, self._clock())
@@ -67,8 +67,11 @@ class Poller:
             self._store.replace(
                 result.alerts,
                 now=now,
-                last_modified=result.last_modified,
+                version=result.version,
+                changed_at=result.changed_at,
                 disclaimer=result.disclaimer,
+                uncovered=result.uncovered,
+                districts=result.districts,
             )
         self._failures = 0
         return self._settings.poll_interval

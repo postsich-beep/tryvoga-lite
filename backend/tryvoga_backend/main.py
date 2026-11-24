@@ -1,4 +1,4 @@
-"""HTTP-інтерфейс сервера Тривога Lite."""
+"""HTTP-інтерфейс сервера застосунку «Чутки»."""
 
 from __future__ import annotations
 
@@ -17,26 +17,16 @@ from .config import Settings
 from .models import Health, RegionChannels, RegionRef, RegionStatus
 from .poller import Poller, utcnow
 from .regions import OBLASTS
-from .source import AlertsInUaSource, AlertSource
-from .store import AlertStore, NoData, UnknownRegion
+from .selection import build_source
+from .source import AlertSource
+from .store import AlertStore, NoData, RegionNotCovered, UnknownRegion
 
 log = logging.getLogger("tryvoga")
 
 DESCRIPTION = (
-    "Неофіційний сервер застосунку «Тривога Lite». Не є каналом оповіщення "
+    "Неофіційний сервер застосунку «Чутки». Не є каналом оповіщення "
     "і не замінює сирени та офіційний застосунок «Повітряна тривога»."
 )
-
-
-def _build_source(settings: Settings) -> AlertSource | None:
-    if settings.alerts_token:
-        return AlertsInUaSource(
-            settings.alerts_token,
-            settings.alerts_base_url,
-            timeout=settings.request_timeout,
-        )
-    log.error("ALERTS_IN_UA_TOKEN не задано: сервер працює, але статусу тривог не віддає")
-    return None
 
 
 def create_app(
@@ -48,7 +38,9 @@ def create_app(
 ) -> FastAPI:
     """Створює застосунок. Параметри, крім settings, потрібні тестам."""
     settings = settings or Settings.from_env()
-    active_source = source if source is not None else _build_source(settings)
+    active_source = source if source is not None else build_source(settings)
+    if active_source is not None:
+        log.info("Джерело даних про тривоги: %s", active_source.name)
 
     store = AlertStore(
         source_name=active_source.name if active_source else None,
@@ -74,7 +66,7 @@ def create_app(
                 await active_source.aclose()
 
     app = FastAPI(
-        title="Тривога Lite",
+        title="Чутки",
         version=__version__,
         description=DESCRIPTION,
         lifespan=lifespan,
@@ -97,6 +89,14 @@ def create_app(
             raise HTTPException(
                 status_code=404,
                 detail={"code": "unknown_region", "message": "Невідомий регіон."},
+            ) from None
+        except RegionNotCovered:
+            raise HTTPException(
+                status_code=404,
+                detail={
+                    "code": "region_not_covered",
+                    "message": "Джерело не має даних про цей регіон.",
+                },
             ) from None
         except NoData as exc:
             raise HTTPException(

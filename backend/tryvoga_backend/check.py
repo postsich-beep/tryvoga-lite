@@ -1,9 +1,9 @@
-"""Одноразова перевірка живого API alerts.in.ua.
+"""Одноразова перевірка живого джерела даних.
 
 Запуск: ``python -m tryvoga_backend.check [uid]`` (без аргументу — Львівська область).
 
-Робить один запит, друкує статус регіону й завершується. Токен береться зі змінної
-оточення ALERTS_IN_UA_TOKEN і ніде не друкується.
+Джерело вибирається так само, як у сервері: за змінними оточення. Команда один раз
+отримує дані, друкує статус регіону й завершується. Ключі доступу ніде не друкуються.
 """
 
 from __future__ import annotations
@@ -17,15 +17,15 @@ from zoneinfo import ZoneInfo, ZoneInfoNotFoundError
 from .config import Settings
 from .poller import utcnow
 from .regions import LVIV_OBLAST, OBLASTS
+from .selection import build_source, missing_credential
 from .source import (
-    AlertsInUaSource,
     AlertSource,
     SourceAuthError,
     SourceError,
     SourceForbidden,
     SourceRateLimited,
 )
-from .store import AlertStore
+from .store import AlertStore, RegionNotCovered
 
 EXIT_OK = 0
 EXIT_NO_TOKEN = 2
@@ -34,6 +34,7 @@ EXIT_FORBIDDEN = 4
 EXIT_RATE_LIMITED = 5
 EXIT_UNAVAILABLE = 6
 EXIT_UNKNOWN_REGION = 7
+EXIT_NOT_COVERED = 8
 
 STATUS_TEXT = {
     "none": "тривог немає",
@@ -70,19 +71,19 @@ async def run_check(
         return EXIT_UNKNOWN_REGION
 
     if source is None:
-        if not settings.alerts_token:
-            out("ALERTS_IN_UA_TOKEN не задано. Додайте токен у секрети репозиторію.")
+        missing = missing_credential(settings)
+        if missing is not None:
+            out(f"{missing} не задано. Додайте значення в секрети репозиторію.")
             return EXIT_NO_TOKEN
-        source = AlertsInUaSource(
-            settings.alerts_token,
-            settings.alerts_base_url,
-            timeout=settings.request_timeout,
-        )
+        source = build_source(settings)
+        if source is None:
+            out("Джерело даних не налаштоване.")
+            return EXIT_NO_TOKEN
 
     try:
         result = await source.fetch(None)
     except SourceAuthError:
-        out("Токен не прийнято (HTTP 401). Перевірте, чи його скопійовано повністю.")
+        out("Ключ доступу не прийнято (HTTP 401). Перевірте, чи його скопійовано повністю.")
         return EXIT_AUTH
     except SourceForbidden:
         out(
@@ -109,19 +110,28 @@ async def run_check(
     store.replace(
         result.alerts,
         now=now,
-        last_modified=result.last_modified,
+        version=result.version,
+        changed_at=result.changed_at,
         disclaimer=result.disclaimer,
+        uncovered=result.uncovered,
+        districts=result.districts,
     )
-    status = store.region_status(uid, now)
+    out(f"З'єднання з джерелом «{source.name}»: успішно")
+    out(f"Чинних тривог в Україні: {len(result.alerts)}")
+    try:
+        status = store.region_status(uid, now)
+    except RegionNotCovered:
+        out(f"{title}: джерело не має даних про цей регіон")
+        return EXIT_NOT_COVERED
     zone = _kyiv_zone()
 
-    out(f"З'єднання з {source.name}: успішно")
-    out(f"Чинних тривог в Україні: {len(result.alerts)}")
     level = f", рівень {status.alert_level}" if status.alert_level else ""
     out(f"{title}: {STATUS_TEXT[status.status]}{level}")
     for alert in status.alerts:
         place = alert.location_title or "локацію не вказано"
-        out(f"  - {place}: {alert.alert_type}, з {_format_time(alert.started_at, zone)}")
+        alert_level = f" ({alert.alert_level})" if alert.alert_level else ""
+        started = _format_time(alert.started_at, zone)
+        out(f"  - {place}: {alert.alert_type}{alert_level}, з {started}")
     for threat in status.summary.threats:
         threat_level = f" ({threat.level})" if threat.level else ""
         out(f"  загроза: {threat.label}{threat_level}")

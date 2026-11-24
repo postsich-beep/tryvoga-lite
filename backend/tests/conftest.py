@@ -2,7 +2,9 @@
 
 from __future__ import annotations
 
+import json
 from datetime import UTC, datetime, timedelta
+from pathlib import Path
 from typing import Any
 
 import pytest
@@ -11,6 +13,13 @@ from tryvoga_backend.models import Alert, parse_alerts
 from tryvoga_backend.source import FetchResult, SourceError
 
 LAST_MODIFIED = "Tue, 24 Nov 2026 15:30:00 GMT"
+CHANGED_AT = datetime(2026, 11, 24, 15, 30, tzinfo=UTC)
+FIXTURES = Path(__file__).parent / "fixtures"
+
+
+def load_fixture(name: str) -> Any:
+    """Справжня відповідь джерела з теки tests/fixtures."""
+    return json.loads((FIXTURES / name).read_text(encoding="utf-8"))
 
 
 def raw_alert(**overrides: Any) -> dict[str, Any]:
@@ -80,8 +89,8 @@ class ScriptedSource:
         self.requests: list[str | None] = []
         self.closed = False
 
-    async def fetch(self, if_modified_since: str | None) -> FetchResult:
-        self.requests.append(if_modified_since)
+    async def fetch(self, version: str | None) -> FetchResult:
+        self.requests.append(version)
         if not self._steps:
             raise SourceError("сценарій вичерпано")
         step = self._steps.pop(0) if len(self._steps) > 1 else self._steps[0]

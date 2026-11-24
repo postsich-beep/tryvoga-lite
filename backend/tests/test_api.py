@@ -2,7 +2,15 @@ from __future__ import annotations
 
 import time
 
-from conftest import LAST_MODIFIED, FakeClock, ScriptedSource, alerts, oblast_alert, raw_alert
+from conftest import (
+    CHANGED_AT,
+    LAST_MODIFIED,
+    FakeClock,
+    ScriptedSource,
+    alerts,
+    oblast_alert,
+    raw_alert,
+)
 from fastapi.testclient import TestClient
 
 from tryvoga_backend.config import Settings
@@ -16,7 +24,11 @@ def app_with_data(clock: FakeClock, *items: dict):
     source = ScriptedSource(FetchResult(not_modified=True))
     app = create_app(SETTINGS, source=source, start_poller=False, clock=clock)
     app.state.store.replace(
-        alerts(*items), now=clock(), last_modified=LAST_MODIFIED, disclaimer="Застереження"
+        alerts(*items),
+        now=clock(),
+        version=LAST_MODIFIED,
+        changed_at=CHANGED_AT,
+        disclaimer="Застереження",
     )
     return app
 
@@ -114,8 +126,22 @@ def test_unknown_region_is_404(clock: FakeClock) -> None:
     assert response.json()["detail"]["code"] == "unknown_region"
 
 
-def test_server_without_token_reports_not_configured(clock: FakeClock) -> None:
-    app = create_app(SETTINGS, clock=clock)
+def test_region_missing_in_source_is_404_not_all_clear(clock: FakeClock) -> None:
+    source = ScriptedSource(FetchResult(not_modified=True))
+    app = create_app(SETTINGS, source=source, start_poller=False, clock=clock)
+    app.state.store.replace(alerts(raw_alert()), now=clock(), uncovered=frozenset({"30"}))
+
+    with TestClient(app) as client:
+        response = client.get("/v1/regions/30")
+        channels = client.get("/v1/regions/30/channels")
+
+    assert response.status_code == 404
+    assert response.json()["detail"]["code"] == "region_not_covered"
+    assert channels.status_code == 200
+
+
+def test_chosen_source_without_token_reports_not_configured(clock: FakeClock) -> None:
+    app = create_app(Settings(source="alerts_in_ua"), clock=clock)
 
     with TestClient(app) as client:
         response = client.get("/v1/regions/27")
@@ -135,7 +161,8 @@ def test_poller_starts_with_app_and_closes_source(clock: FakeClock) -> None:
     fresh = FetchResult(
         not_modified=False,
         alerts=alerts(oblast_alert(alert_level="red")),
-        last_modified=LAST_MODIFIED,
+        version=LAST_MODIFIED,
+        changed_at=CHANGED_AT,
     )
     source = ScriptedSource(fresh)
     app = create_app(SETTINGS, source=source, clock=clock)

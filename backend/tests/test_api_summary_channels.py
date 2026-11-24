@@ -1,6 +1,6 @@
 from __future__ import annotations
 
-from conftest import LAST_MODIFIED, FakeClock, ScriptedSource, alerts, raw_alert
+from conftest import CHANGED_AT, LAST_MODIFIED, FakeClock, ScriptedSource, alerts, raw_alert
 from fastapi.testclient import TestClient
 
 from tryvoga_backend.config import Settings
@@ -14,7 +14,7 @@ def app_with_data(clock: FakeClock, *items: dict):
     source = ScriptedSource(FetchResult(not_modified=True))
     app = create_app(SETTINGS, source=source, start_poller=False, clock=clock)
     app.state.store.replace(
-        alerts(*items), now=clock(), last_modified=LAST_MODIFIED, disclaimer=None
+        alerts(*items), now=clock(), version=LAST_MODIFIED, changed_at=CHANGED_AT, disclaimer=None
     )
     return app
 

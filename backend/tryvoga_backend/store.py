@@ -2,9 +2,10 @@
 
 from __future__ import annotations
 
-from dataclasses import dataclass
-from datetime import UTC, datetime
-from email.utils import parsedate_to_datetime
+import dataclasses
+from collections.abc import Mapping
+from dataclasses import dataclass, field
+from datetime import datetime
 
 from .models import (
     Alert,
@@ -34,27 +35,24 @@ class UnknownRegion(KeyError):
     """Запитано ідентифікатор, якого немає в переліку областей."""
 
 
+class RegionNotCovered(Exception):
+    """Регіон є в переліку, але чинне джерело не має про нього даних.
+
+    Відповісти «тривог немає» тут не можна: сервер цього не знає.
+    """
+
+
 @dataclass(frozen=True)
 class Snapshot:
     alerts: tuple[Alert, ...]
-    #: Коли джерело востаннє підтвердило ці дані (відповідь 200 або 304).
+    #: Коли джерело востаннє підтвердило ці дані.
     checked_at: datetime
-    #: Сире значення Last-Modified для наступного запиту.
-    last_modified: str | None
+    #: Позначка версії від джерела для наступного запиту.
+    version: str | None
     changed_at: datetime | None
     disclaimer: str | None
-
-
-def _parse_http_date(value: str | None) -> datetime | None:
-    if not value:
-        return None
-    try:
-        parsed = parsedate_to_datetime(value)
-    except (TypeError, ValueError):
-        return None
-    if parsed.tzinfo is None:
-        parsed = parsed.replace(tzinfo=UTC)
-    return parsed.astimezone(UTC)
+    uncovered: frozenset[str] = frozenset()
+    districts: Mapping[str, frozenset[str]] = field(default_factory=dict)
 
 
 def _alert_out(alert: Alert) -> AlertOut:
@@ -78,6 +76,25 @@ def _alert_out(alert: Alert) -> AlertOut:
             for t in visible_threats(alert)
         ],
     )
+
+
+def _earliest(alerts: list[Alert]) -> datetime | None:
+    started = [a.started_at for a in alerts if a.started_at is not None]
+    return min(started) if started else None
+
+
+def _covered_since(alerts: list[Alert]) -> datetime | None:
+    """Відколи тривога є в кожному районі: момент, коли приєднався останній район."""
+    first: dict[str | None, datetime] = {}
+    for alert in alerts:
+        if alert.started_at is None:
+            continue
+        known = first.get(alert.location_uid)
+        if known is None or alert.started_at < known:
+            first[alert.location_uid] = alert.started_at
+    if {a.location_uid for a in alerts} - set(first):
+        return None
+    return max(first.values()) if first else None
 
 
 class AlertStore:
@@ -105,23 +122,28 @@ class AlertStore:
     # --- запис ---------------------------------------------------------------------
 
     @property
-    def last_modified(self) -> str | None:
-        return self._snapshot.last_modified if self._snapshot else None
+    def version(self) -> str | None:
+        return self._snapshot.version if self._snapshot else None
 
     def replace(
         self,
         alerts: tuple[Alert, ...],
         *,
         now: datetime,
-        last_modified: str | None,
-        disclaimer: str | None,
+        version: str | None = None,
+        changed_at: datetime | None = None,
+        disclaimer: str | None = None,
+        uncovered: frozenset[str] = frozenset(),
+        districts: Mapping[str, frozenset[str]] | None = None,
     ) -> None:
         self._snapshot = Snapshot(
             alerts=alerts,
             checked_at=now,
-            last_modified=last_modified,
-            changed_at=_parse_http_date(last_modified),
+            version=version,
+            changed_at=changed_at,
             disclaimer=disclaimer,
+            uncovered=uncovered,
+            districts=districts or {},
         )
         self._last_error = None
 
@@ -130,13 +152,7 @@ class AlertStore:
         if self._snapshot is None:
             return
         snap = self._snapshot
-        self._snapshot = Snapshot(
-            alerts=snap.alerts,
-            checked_at=now,
-            last_modified=snap.last_modified,
-            changed_at=snap.changed_at,
-            disclaimer=snap.disclaimer,
-        )
+        self._snapshot = dataclasses.replace(snap, checked_at=now)
         self._last_error = None
 
     def record_error(self, kind: str, now: datetime) -> None:
@@ -154,7 +170,7 @@ class AlertStore:
         if title is None:
             raise UnknownRegion(uid)
         if self.source_name is None:
-            raise NoData("not_configured", "Джерело даних не налаштоване: немає токена.")
+            raise NoData("not_configured", "Джерело даних не налаштоване.")
 
         snap = self._snapshot
         age = self._age(now)
@@ -162,26 +178,35 @@ class AlertStore:
             raise NoData("no_data", "Сервер ще не отримав даних від джерела.")
         if age > self._max_age:
             raise NoData("too_old", "Дані надто старі: джерело давно не відповідає.")
+        if uid in snap.uncovered:
+            raise RegionNotCovered(uid)
 
         in_region = [a for a in snap.alerts if a.belongs_to(uid, title)]
         whole = [a for a in in_region if a.covers_whole(uid)]
+        districts = snap.districts.get(uid, frozenset())
+        by_district = [a for a in in_region if a.location_uid in districts]
 
         status: RegionState
+        started_at: datetime | None
         if whole:
             status, defining = "active", whole
+            started_at = _earliest(whole)
+        elif districts and {a.location_uid for a in by_district} == districts:
+            # Окремої тривоги на всю область немає, але тривога є в кожному районі.
+            status, defining = "active", by_district
+            started_at = _covered_since(by_district)
         elif in_region:
             status, defining = "partial", in_region
+            started_at = _earliest(in_region)
         else:
-            status, defining = "none", []
-
-        started = [a.started_at for a in defining if a.started_at is not None]
+            status, defining, started_at = "none", [], None
 
         return RegionStatus(
             region=RegionRef(uid=uid, title=title),
             status=status,
             alert_level=highest_level(a.alert_level for a in defining),
             alert_types=sorted({a.alert_type for a in in_region}),
-            started_at=min(started) if started else None,
+            started_at=started_at,
             summary=summarize(in_region),
             alerts=[_alert_out(a) for a in in_region],
             source=SourceInfo(

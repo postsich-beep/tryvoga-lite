@@ -3,7 +3,15 @@ from __future__ import annotations
 import asyncio
 
 import pytest
-from conftest import LAST_MODIFIED, FakeClock, ScriptedSource, alerts, oblast_alert, raw_alert
+from conftest import (
+    CHANGED_AT,
+    LAST_MODIFIED,
+    FakeClock,
+    ScriptedSource,
+    alerts,
+    oblast_alert,
+    raw_alert,
+)
 
 from tryvoga_backend import check
 from tryvoga_backend.config import Settings
@@ -20,7 +28,9 @@ SETTINGS = Settings(alerts_token=TOKEN)
 
 
 def fresh(*items: dict) -> FetchResult:
-    return FetchResult(not_modified=False, alerts=alerts(*items), last_modified=LAST_MODIFIED)
+    return FetchResult(
+        not_modified=False, alerts=alerts(*items), version=LAST_MODIFIED, changed_at=CHANGED_AT
+    )
 
 
 def run(
@@ -41,10 +51,10 @@ def test_reports_region_status(clock: FakeClock) -> None:
     code, output = run(clock, source)
 
     assert code == check.EXIT_OK
-    assert "З'єднання з alerts.in.ua: успішно" in output
+    assert "З'єднання з джерелом «alerts.in.ua»: успішно" in output
     assert "Чинних тривог в Україні: 2" in output
     assert "Львівська область: тривога в частині регіону, рівень yellow" in output
-    assert "Львівський район: air_raid" in output
+    assert "Львівський район: air_raid (yellow), з 24.11.2026 17:00" in output
     assert "загроза: Безпілотники (yellow)" in output
     assert "Харківська" not in output
     assert source.closed is True
@@ -76,7 +86,7 @@ def test_whole_region_alert(clock: FakeClock) -> None:
 @pytest.mark.parametrize(
     ("error", "code", "text"),
     [
-        (SourceAuthError("HTTP 401"), check.EXIT_AUTH, "Токен не прийнято"),
+        (SourceAuthError("HTTP 401"), check.EXIT_AUTH, "Ключ доступу не прийнято"),
         (SourceForbidden("HTTP 403"), check.EXIT_FORBIDDEN, "Доступ заборонено"),
         (SourceRateLimited("HTTP 429"), check.EXIT_RATE_LIMITED, "ліміт запитів"),
         (SourceUnavailable("HTTP 500"), check.EXIT_UNAVAILABLE, "Джерело недоступне"),
@@ -94,11 +104,24 @@ def test_failures_have_distinct_exit_codes(
     assert source.closed is True
 
 
-def test_missing_token(clock: FakeClock) -> None:
-    code, output = run(clock, None, settings=Settings(alerts_token=None))
+@pytest.mark.parametrize(
+    ("source_name", "variable"),
+    [("alerts_in_ua", "ALERTS_IN_UA_TOKEN"), ("ukrainealarm", "UKRAINE_ALARM_API_KEY")],
+)
+def test_chosen_source_without_key(clock: FakeClock, source_name: str, variable: str) -> None:
+    code, output = run(clock, None, settings=Settings(source=source_name))
 
     assert code == check.EXIT_NO_TOKEN
-    assert "ALERTS_IN_UA_TOKEN не задано" in output
+    assert f"{variable} не задано" in output
+
+
+def test_region_missing_in_source(clock: FakeClock) -> None:
+    result = FetchResult(not_modified=False, alerts=alerts(), uncovered=frozenset({"30"}))
+
+    code, output = run(clock, ScriptedSource(result), uid="30")
+
+    assert code == check.EXIT_NOT_COVERED
+    assert "м. Севастополь: джерело не має даних про цей регіон" in output
 
 
 def test_unknown_region(clock: FakeClock) -> None:

@@ -8,7 +8,7 @@ from typing import Annotated, Any, Literal
 from pydantic import BaseModel, BeforeValidator, ConfigDict, field_validator
 
 
-def _lenient_datetime(value: Any) -> datetime | None:
+def lenient_datetime(value: Any) -> datetime | None:
     """Повертає час у UTC або None, якщо значення не вдалося розібрати."""
     if value is None or value == "":
         return None
@@ -26,7 +26,7 @@ def _lenient_datetime(value: Any) -> datetime | None:
     return parsed.astimezone(UTC)
 
 
-def _optional_str(value: Any) -> str | None:
+def optional_str(value: Any) -> str | None:
     """Ідентифікатори приходять то числом, то рядком: зводимо до рядка."""
     if value is None or isinstance(value, bool):
         return None
@@ -35,11 +35,11 @@ def _optional_str(value: Any) -> str | None:
 
 
 def _str_or_unknown(value: Any) -> str:
-    return _optional_str(value) or "unknown"
+    return optional_str(value) or "unknown"
 
 
-LenientDatetime = Annotated[datetime | None, BeforeValidator(_lenient_datetime)]
-OptionalStr = Annotated[str | None, BeforeValidator(_optional_str)]
+LenientDatetime = Annotated[datetime | None, BeforeValidator(lenient_datetime)]
+OptionalStr = Annotated[str | None, BeforeValidator(optional_str)]
 KnownStr = Annotated[str, BeforeValidator(_str_or_unknown)]
 
 
@@ -185,10 +185,13 @@ RegionState = Literal["none", "partial", "active"]
 
 class RegionStatus(BaseModel):
     region: RegionRef
-    #: none — тривог немає; partial — тривога в частині області; active — в усій області.
+    #: none — тривог немає; partial — тривога в частині області; active — в усій області
+    #: (є тривога на всю область або тривога в кожному її районі).
     status: RegionState
     alert_level: str | None
     alert_types: list[str]
+    #: Відколи триває цей статус: для partial — початок найдавнішої чинної тривоги,
+    #: для active — момент, відколи тривога охоплює всю область.
     started_at: datetime | None
     summary: RegionSummary
     alerts: list[AlertOut]

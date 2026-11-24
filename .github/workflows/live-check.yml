@@ -1,22 +1,28 @@
 name: live-check
 
-# Ручна перевірка живого API alerts.in.ua: один запит із токеном із секретів репозиторію.
-# Токен не друкується й не потрапляє в код. Запуск: Actions → live-check → Run workflow.
+# Ручна перевірка живого джерела: сервер один раз отримує дані й друкує статус регіону.
+# Джерело вибирається так само, як у сервері. Без секретів це дзеркало офіційного API,
+# із секретом ALERTS_IN_UA_TOKEN — alerts.in.ua, із UKRAINE_ALARM_API_KEY — офіційний API.
+# Ключі не друкуються й не потрапляють у код. Запуск: Actions → live-check → Run workflow.
 
 on:
   workflow_dispatch:
     inputs:
       region:
-        description: "Регіон: 27 — Львівська область, 31 — м. Київ"
+        description: "Регіон: 27 — Львівська область, 31 — м. Київ, 14 — Київська область"
         required: false
         default: "27"
+      source:
+        description: "Джерело: порожньо — автоматично; siren_mirror, alerts_in_ua, ukrainealarm"
+        required: false
+        default: ""
 
 permissions:
   contents: read
 
 jobs:
   check:
-    name: Перевірка живого API
+    name: Перевірка живого джерела
     runs-on: ubuntu-latest
     defaults:
       run:
@@ -28,8 +34,10 @@ jobs:
           python-version: "3.13"
       - name: Встановити сервер
         run: pip install -e .
-      - name: Запит до alerts.in.ua
+      - name: Запит до джерела
         env:
           ALERTS_IN_UA_TOKEN: ${{ secrets.ALERTS_IN_UA_TOKEN }}
+          UKRAINE_ALARM_API_KEY: ${{ secrets.UKRAINE_ALARM_API_KEY }}
+          ALERTS_SOURCE: ${{ inputs.source }}
           REGION: ${{ inputs.region }}
         run: python -m tryvoga_backend.check "$REGION"
