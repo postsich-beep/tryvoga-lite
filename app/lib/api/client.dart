@@ -42,6 +42,9 @@ abstract interface class RegionApi {
   Future<RegionStatus> fetchRegion(String uid);
 
   Future<List<Channel>> fetchChannels(String uid);
+
+  /// Міста області з їхніми каналами й сайтами. Старий сервер відповідає помилкою.
+  Future<RegionPlaces> fetchPlaces(String uid);
 }
 
 /// Клієнт сервера «Відбій». Застосунок звертається лише до нього:
@@ -76,6 +79,12 @@ class ApiClient implements RegionApi {
   Future<List<Channel>> fetchChannels(String uid) async {
     final data = await _get('/v1/regions/$uid/channels');
     return _parse(() => Channel.listFromJson(data));
+  }
+
+  @override
+  Future<RegionPlaces> fetchPlaces(String uid) async {
+    final data = await _get('/v1/regions/$uid/places');
+    return _parse(() => RegionPlaces.fromJson(data));
   }
 
   void close() => _http.close();

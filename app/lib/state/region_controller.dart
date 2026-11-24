@@ -34,6 +34,8 @@ class RegionController extends ChangeNotifier {
   ApiException? _error;
   List<Channel> _channels = const [];
   bool _channelsLoaded = false;
+  RegionPlaces? _places;
+  bool _placesLoaded = false;
   bool _refreshing = false;
   bool _active = false;
   bool _disposed = false;
@@ -57,7 +59,11 @@ class RegionController extends ChangeNotifier {
     return shown.source.stale || _error != null || _age! > staleAfter;
   }
 
-  List<Channel> get channels => _channels;
+  /// Канали регіону: з бази місць, а якщо сервер її не має — зі старого переліку.
+  List<Channel> get channels => _places?.regionChannels ?? _channels;
+
+  /// База міст області або null, якщо сервер її ще не віддав.
+  RegionPlaces? get places => _places;
 
   Duration? get _age {
     final receivedAt = _receivedAt;
@@ -95,7 +101,10 @@ class RegionController extends ChangeNotifier {
     } on ApiException catch (error) {
       _error = error;
     }
-    if (!_channelsLoaded) {
+    if (!_placesLoaded) {
+      await _loadPlaces();
+    }
+    if (_places == null && !_channelsLoaded) {
       await _loadChannels();
     }
     _refreshing = false;
@@ -114,6 +123,19 @@ class RegionController extends ChangeNotifier {
       _channelsLoaded = true;
     } on ApiException {
       // Перелік каналів не залежить від статусу: спробуємо наступного разу.
+    }
+  }
+
+  Future<void> _loadPlaces() async {
+    try {
+      _places = await api.fetchPlaces(regionUid);
+      _placesLoaded = true;
+    } on ApiException catch (error) {
+      // Без зв'язку спробуємо наступного разу. Інша помилка означає, що сервер
+      // бази місць не має: лишається перелік каналів регіону, повторних запитів немає.
+      if (error.kind != ApiErrorKind.offline) {
+        _placesLoaded = true;
+      }
     }
   }
 

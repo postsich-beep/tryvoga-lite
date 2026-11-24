@@ -79,6 +79,14 @@ DateTime? _timeOrNull(Map<String, dynamic> json, String key) {
   return parsed.toUtc();
 }
 
+int? _intOrNull(Map<String, dynamic> json, String key) {
+  final value = json[key];
+  if (value == null || value is int) {
+    return value as int?;
+  }
+  throw FormatException('$key: очікувалося ціле число або null');
+}
+
 DateTime _time(Map<String, dynamic> json, String key) {
   final parsed = _timeOrNull(json, key);
   if (parsed == null) {
@@ -263,6 +271,12 @@ class Channel {
     required this.national,
     required this.url,
     required this.previewUrl,
+    this.official = false,
+    this.category,
+    this.subscribers,
+    this.mediaId,
+    this.language,
+    this.score,
   });
 
   factory Channel.fromJson(Map<String, dynamic> json) {
@@ -273,6 +287,12 @@ class Channel {
       national: _string(json, 'scope') == 'national',
       url: _string(json, 'url'),
       previewUrl: _string(json, 'preview_url'),
+      official: _string(json, 'kind') == 'official',
+      category: _stringOrNull(json, 'category'),
+      subscribers: _intOrNull(json, 'subscribers'),
+      mediaId: _stringOrNull(json, 'media_id'),
+      language: _stringOrNull(json, 'language'),
+      score: _intOrNull(json, 'score'),
     );
   }
 
@@ -294,6 +314,139 @@ class Channel {
 
   /// Сторінка вебперегляду Telegram: її застосунок показує у вікні стрічки.
   final String previewUrl;
+
+  /// Канал органу влади або служби. Решта — неофіційні канали та медіа.
+  final bool official;
+
+  /// news, monitoring, city_life, official або media. Є лише в базі місць.
+  final String? category;
+  final int? subscribers;
+
+  /// Ідентифікатор у Реєстрі суб'єктів у сфері медіа Нацради, якщо канал його вказує.
+  final String? mediaId;
+
+  /// Мова дописів за останньою перевіркою: uk, ru або mixed.
+  final String? language;
+
+  /// Рейтинг 0–100 з бази місць.
+  final int? score;
+}
+
+List<Channel> _channels(Object? value, String what) {
+  return [for (final item in _list(value, what)) Channel.fromJson(_map(item, what))];
+}
+
+/// Сайт органу влади чи медіа. Відкривається в браузері.
+class PlaceLink {
+  const PlaceLink({required this.title, required this.kind, required this.url});
+
+  factory PlaceLink.fromJson(Map<String, dynamic> json) {
+    return PlaceLink(
+      title: _string(json, 'title'),
+      kind: _string(json, 'kind'),
+      url: _string(json, 'url'),
+    );
+  }
+
+  final String title;
+
+  /// council_site, authority_site, media_site, public_broadcaster або emergency_service.
+  final String kind;
+  final String url;
+}
+
+List<PlaceLink> _links(Object? value, String what) {
+  return [for (final item in _list(value, what)) PlaceLink.fromJson(_map(item, what))];
+}
+
+/// Місто (громада) або район Києва зі своїми каналами й сайтами.
+class Place {
+  const Place({
+    required this.id,
+    required this.name,
+    required this.kind,
+    required this.raion,
+    required this.hromadaUid,
+    required this.occupied,
+    required this.channels,
+    required this.links,
+  });
+
+  factory Place.fromJson(Map<String, dynamic> json) {
+    return Place(
+      id: _string(json, 'id'),
+      name: _string(json, 'name'),
+      kind: _string(json, 'kind'),
+      raion: _stringOrNull(json, 'raion'),
+      hromadaUid: _stringOrNull(json, 'hromada_uid'),
+      occupied: _bool(json, 'occupied'),
+      channels: _channels(json['channels'], 'channels'),
+      links: _links(json['links'], 'links'),
+    );
+  }
+
+  final String id;
+  final String name;
+
+  /// oblast_center, city або district.
+  final String kind;
+  final String? raion;
+
+  /// Громада міста в джерелі тривог. Без неї статус міста — це статус району й області.
+  final String? hromadaUid;
+  final bool occupied;
+
+  /// Спершу офіційні канали, далі неофіційні за рейтингом.
+  final List<Channel> channels;
+  final List<PlaceLink> links;
+
+  bool get isOblastCenter => kind == 'oblast_center';
+}
+
+/// База джерел області: канали всієї області, її міста й загальнонаціональні канали.
+class RegionPlaces {
+  const RegionPlaces({
+    required this.uid,
+    required this.title,
+    required this.checkedAt,
+    required this.oblastChannels,
+    required this.oblastLinks,
+    required this.places,
+    required this.national,
+    required this.note,
+  });
+
+  factory RegionPlaces.fromJson(Object? data) {
+    final json = _map(data, 'відповідь');
+    final region = _map(json['region'], 'region');
+    final oblast = _map(json['oblast'], 'oblast');
+    return RegionPlaces(
+      uid: _string(region, 'uid'),
+      title: _string(region, 'title'),
+      checkedAt: _stringOrNull(json, 'checked_at'),
+      oblastChannels: _channels(oblast['channels'], 'oblast.channels'),
+      oblastLinks: _links(oblast['links'], 'oblast.links'),
+      places: [
+        for (final item in _list(json['places'], 'places')) Place.fromJson(_map(item, 'places')),
+      ],
+      national: _channels(json['national'], 'national'),
+      note: _string(json, 'note'),
+    );
+  }
+
+  final String uid;
+  final String title;
+
+  /// Дата останньої автоматичної перевірки каналів, рядок РРРР-ММ-ДД.
+  final String? checkedAt;
+  final List<Channel> oblastChannels;
+  final List<PlaceLink> oblastLinks;
+  final List<Place> places;
+  final List<Channel> national;
+  final String note;
+
+  /// Канали для картки області: спершу обласні, далі загальнонаціональні.
+  List<Channel> get regionChannels => [...oblastChannels, ...national];
 }
 
 /// Стан області на карті України.

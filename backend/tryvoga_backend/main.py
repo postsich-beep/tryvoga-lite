@@ -14,7 +14,8 @@ from fastapi import FastAPI, HTTPException, Response
 from . import __version__
 from .channels import channels_for
 from .config import Settings
-from .models import Health, MapStatus, RegionChannels, RegionRef, RegionStatus
+from .models import Health, MapStatus, RegionChannels, RegionPlaces, RegionRef, RegionStatus
+from .places import places_for
 from .poller import Poller, utcnow
 from .regions import OBLASTS
 from .selection import build_source
@@ -128,6 +129,8 @@ def create_app(
     @app.get(
         "/v1/regions/{uid}/channels",
         response_model=RegionChannels,
+        # Поля бази місць у старому переліку порожні: відповідь лишається такою, як була.
+        response_model_exclude_none=True,
         summary="Telegram-канали регіону для показу через вебперегляд Telegram",
     )
     def region_channels(uid: str, response: Response) -> RegionChannels:
@@ -140,6 +143,22 @@ def create_app(
         # Перелік змінюється лише разом із кодом сервера, тому його можна кешувати.
         response.headers["Cache-Control"] = "public, max-age=3600"
         return RegionChannels(region=RegionRef(uid=uid, title=title), channels=channels_for(uid))
+
+    @app.get(
+        "/v1/regions/{uid}/places",
+        response_model=RegionPlaces,
+        summary="Міста області з їхніми Telegram-каналами й офіційними джерелами",
+    )
+    def region_places(uid: str, response: Response) -> RegionPlaces:
+        places = places_for(uid)
+        if places is None:
+            raise HTTPException(
+                status_code=404,
+                detail={"code": "unknown_region", "message": "Невідомий регіон."},
+            )
+        # База змінюється лише разом із кодом сервера, тому її можна кешувати.
+        response.headers["Cache-Control"] = "public, max-age=3600"
+        return places
 
     return app
 

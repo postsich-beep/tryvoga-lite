@@ -237,7 +237,8 @@ class MapStatus(BaseModel):
 
 
 ChannelKind = Literal["official", "unofficial"]
-ChannelScope = Literal["region", "national"]
+ChannelScope = Literal["region", "national", "place"]
+ChannelCategory = Literal["news", "monitoring", "city_life", "official", "media"]
 
 
 class ChannelOut(BaseModel):
@@ -252,11 +253,68 @@ class ChannelOut(BaseModel):
     default_enabled: bool
     url: str
     preview_url: str
+    #: Дані з бази місць (docs/places.md). У старому переліку їх немає.
+    category: ChannelCategory | None = None
+    subscribers: int | None = None
+    #: Ідентифікатор у Реєстрі суб'єктів у сфері медіа Нацради, якщо канал його вказує.
+    media_id: str | None = None
+    #: Мова дописів за останньою перевіркою: uk, ru або mixed.
+    language: str | None = None
+    #: Рейтинг 0–100 за формулою з docs/places.md; за ним сортуються канали.
+    score: int | None = None
 
 
 class RegionChannels(BaseModel):
     region: RegionRef
     channels: list[ChannelOut]
+
+
+LinkKind = Literal[
+    "council_site", "authority_site", "media_site", "public_broadcaster", "emergency_service"
+]
+
+
+class LinkOut(BaseModel):
+    """Сайт офіційного органу чи зареєстрованого медіа. Відкривається в браузері."""
+
+    title: str
+    kind: LinkKind
+    url: str
+
+
+PlaceKind = Literal["oblast_center", "city", "district"]
+
+
+class PlaceOut(BaseModel):
+    """Місто (громада) або район Києва зі своїми каналами й офіційними джерелами."""
+
+    id: str
+    name: str
+    kind: PlaceKind
+    raion: str | None
+    #: Громада в дереві джерела тривог: за нею застосунок показує статус саме цього міста.
+    hromada_uid: str | None = None
+    occupied: bool
+    #: Спершу офіційні канали, далі неофіційні за рейтингом.
+    channels: list[ChannelOut]
+    links: list[LinkOut]
+
+
+class PlaceGroup(BaseModel):
+    channels: list[ChannelOut]
+    links: list[LinkOut]
+
+
+class RegionPlaces(BaseModel):
+    """База джерел області: область загалом, її міста й загальнонаціональні канали."""
+
+    region: RegionRef
+    #: Коли канали бази востаннє перевірено автоматично.
+    checked_at: str | None
+    oblast: PlaceGroup
+    places: list[PlaceOut]
+    national: list[ChannelOut]
+    note: str
 
 
 class ErrorInfo(BaseModel):

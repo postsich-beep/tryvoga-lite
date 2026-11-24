@@ -317,11 +317,22 @@ GeoData testGeo() {
 
 /// Сервер у тестах: віддає заготовлений статус або помилку.
 class FakeApi implements RegionApi {
-  FakeApi({this.status, this.error, this.channels = const [], this.map, this.mapError});
+  FakeApi({
+    this.status,
+    this.error,
+    this.channels = const [],
+    this.places,
+    this.map,
+    this.mapError,
+  });
 
   RegionStatus? status;
   ApiException? error;
   List<Channel> channels;
+
+  /// База міст. null — сервер старий і бази не має.
+  RegionPlaces? places;
+  int placesCalls = 0;
   MapStatus? map;
   ApiException? mapError;
   int regionCalls = 0;
@@ -351,4 +362,99 @@ class FakeApi implements RegionApi {
 
   @override
   Future<List<Channel>> fetchChannels(String uid) async => channels;
+
+  @override
+  Future<RegionPlaces> fetchPlaces(String uid) async {
+    placesCalls++;
+    final places = this.places;
+    if (places == null) {
+      throw const ApiException(ApiErrorKind.server);
+    }
+    return places;
+  }
+}
+
+Map<String, dynamic> channelJson(
+  String id, {
+  String kind = 'unofficial',
+  String scope = 'place',
+  String category = 'news',
+  int? subscribers,
+  String? title,
+}) {
+  return {
+    'id': id,
+    'title': title ?? 'Канал $id',
+    'description': '',
+    'kind': kind,
+    'scope': scope,
+    'default_enabled': true,
+    'url': 'https://t.me/$id',
+    'preview_url': 'https://t.me/s/$id',
+    'category': category,
+    'subscribers': subscribers,
+    'media_id': null,
+    'language': 'uk',
+    'score': 50,
+  };
+}
+
+/// Відповідь сервера з базою міст Львівщини: обласний центр і два міста.
+Map<String, dynamic> placesJson() {
+  return {
+    'region': {'uid': '27', 'title': 'Львівська область'},
+    'checked_at': '2026-11-25',
+    'oblast': {
+      'channels': [
+        channelJson('lvivskaODA', kind: 'official', scope: 'region', category: 'official',
+            title: 'Львівська ОВА'),
+        channelJson('lvivych_news', scope: 'region', subscribers: 464000, title: 'Львівич'),
+      ],
+      'links': [
+        {'title': 'Суспільне Львів', 'kind': 'public_broadcaster', 'url': 'https://suspilne.media/lviv/'},
+      ],
+    },
+    'places': [
+      {
+        'id': 'lviv',
+        'name': 'Львів',
+        'kind': 'oblast_center',
+        'raion': 'Львівський район',
+        'hromada_uid': '836',
+        'occupied': false,
+        'channels': [
+          channelJson('lviv_city', kind: 'official', category: 'official', title: 'Львівська міська рада'),
+          channelJson('lvivtp', subscribers: 243000, title: 'Типовий Львів'),
+        ],
+        'links': [
+          {'title': 'Львівська міська рада', 'kind': 'council_site', 'url': 'https://city-adm.lviv.ua/'},
+        ],
+      },
+      {
+        'id': 'boryslav',
+        'name': 'Борислав',
+        'kind': 'city',
+        'raion': 'Дрогобицький район',
+        'hromada_uid': '867',
+        'occupied': false,
+        'channels': [channelJson('boryslav_news', subscribers: 12000, title: 'Борислав новини')],
+        'links': <Object>[],
+      },
+      {
+        'id': 'skhidnytsia',
+        'name': 'Східниця',
+        'kind': 'city',
+        'raion': 'Дрогобицький район',
+        'hromada_uid': null,
+        'occupied': false,
+        'channels': <Object>[],
+        'links': <Object>[],
+      },
+    ],
+    'national': [
+      channelJson('vanek_nikolaev', scope: 'national', category: 'monitoring',
+          subscribers: 2560000, title: 'Николаевский Ванёк'),
+    ],
+    'note': 'Неофіційні канали — це те, що «кажуть».',
+  };
 }

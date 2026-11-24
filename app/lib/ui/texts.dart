@@ -155,3 +155,44 @@ String sinceLine(DateTime startedAt, DateTime now) {
     ),
   };
 }
+
+/// «243 тис. підписників», «2,56 млн підписників».
+String subscribersLabel(int count) {
+  final String number;
+  if (count >= 1000000) {
+    number = '${(count / 1000000).toStringAsFixed(2).replaceFirst(RegExp(r'\.?0+$'), '').replaceAll('.', ',')} млн';
+  } else if (count >= 1000) {
+    number = '${(count / 1000).round()} тис.';
+  } else {
+    number = '$count';
+  }
+  return '$number ${_plural(count >= 1000 ? 5 : count, 'підписник', 'підписники', 'підписників')}';
+}
+
+/// «1 канал», «3 канали», «12 каналів».
+String channelCountLabel(int count) {
+  return '$count ${_plural(count, 'канал', 'канали', 'каналів')}';
+}
+
+String _plural(int count, String one, String few, String many) {
+  final tens = count % 100;
+  final units = count % 10;
+  if (units == 1 && tens != 11) {
+    return one;
+  }
+  if (units >= 2 && units <= 4 && (tens < 12 || tens > 14)) {
+    return few;
+  }
+  return many;
+}
+
+/// Підпис сайту в переліку джерел міста.
+String linkKindLabel(String kind) {
+  return switch (kind) {
+    'council_site' => 'Сайт міської ради',
+    'authority_site' => 'Сайт органу влади',
+    'public_broadcaster' => 'Суспільне',
+    'emergency_service' => 'Служба',
+    _ => 'Сайт медіа',
+  };
+}

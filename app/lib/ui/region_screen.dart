@@ -6,11 +6,13 @@ import 'package:url_launcher/url_launcher.dart';
 import '../api/client.dart';
 import '../api/models.dart';
 import '../geo/oblast_geo.dart';
+import '../state/place_status.dart';
 import '../state/region_controller.dart';
 import '../state/settings_controller.dart';
 import 'channel_feed.dart';
 import 'map_palette.dart';
 import 'oblast_map.dart';
+import 'place_screen.dart';
 import 'texts.dart';
 import 'theme.dart';
 
@@ -150,9 +152,18 @@ class _RegionScreenState extends State<RegionScreen> with WidgetsBindingObserver
       main = const [_Loading()];
     }
 
+    final places = _controller.places;
     return [
       ...main,
       gap,
+      if (places != null && places.places.isNotEmpty) ...[
+        PlacesCard(
+          places: places,
+          status: status,
+          onOpen: (place) => _openPlace(places, place),
+        ),
+        gap,
+      ],
       if (_controller.channels.isNotEmpty) ...[
         _ChannelsCard(
           channels: _controller.channels,
@@ -163,6 +174,185 @@ class _RegionScreenState extends State<RegionScreen> with WidgetsBindingObserver
       ],
       _Footer(status: status, openLink: widget.openLink),
     ];
+  }
+
+  void _openPlace(RegionPlaces places, Place place) {
+    Navigator.of(context).push(
+      MaterialPageRoute<void>(
+        builder: (context) => PlaceScreen(
+          controller: _controller,
+          places: places,
+          place: place,
+          settings: widget.settings,
+          openLink: widget.openLink,
+          feedBuilder: widget.feedBuilder,
+          clock: widget.clock,
+        ),
+      ),
+    );
+  }
+}
+
+/// Скільки міст показувати в картці області до кнопки «Усі міста».
+const placesCardLimit = 6;
+
+/// Міста області: обласний центр і кілька міст, решта — у переліку з пошуком.
+/// Крапка біля міста — тривога в його громаді, районі чи всій області.
+class PlacesCard extends StatelessWidget {
+  const PlacesCard({super.key, required this.places, required this.status, required this.onOpen});
+
+  final RegionPlaces places;
+  final RegionStatus? status;
+  final ValueChanged<Place> onOpen;
+
+  void _showAll(BuildContext context) {
+    showModalBottomSheet<void>(
+      context: context,
+      isScrollControlled: true,
+      useSafeArea: true,
+      showDragHandle: true,
+      builder: (sheetContext) => FractionallySizedBox(
+        heightFactor: 0.85,
+        child: PlacePicker(
+          places: places.places,
+          status: status,
+          onOpen: (place) {
+            Navigator.of(sheetContext).pop();
+            onOpen(place);
+          },
+        ),
+      ),
+    );
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final all = places.places;
+    final shown = all.take(placesCardLimit).toList();
+    return Card(
+      child: Padding(
+        padding: const EdgeInsets.fromLTRB(16, 16, 16, 8),
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            const _CardTitle('Міста'),
+            for (final place in shown) PlaceTile(place: place, status: status, onOpen: onOpen),
+            if (all.length > shown.length)
+              TextButton(
+                onPressed: () => _showAll(context),
+                child: Text('Усі міста · ${all.length}'),
+              ),
+          ],
+        ),
+      ),
+    );
+  }
+}
+
+/// Рядок міста в переліку.
+class PlaceTile extends StatelessWidget {
+  const PlaceTile({super.key, required this.place, required this.status, required this.onOpen});
+
+  final Place place;
+  final RegionStatus? status;
+  final ValueChanged<Place> onOpen;
+
+  @override
+  Widget build(BuildContext context) {
+    final status = this.status;
+    final result = status == null ? null : placeStatus(status, place);
+    final palette = MapPalette.of(context);
+    final count = place.channels.length;
+    final subtitle = [
+      if (place.isOblastCenter) 'обласний центр',
+      if (place.occupied) 'тимчасово окуповане',
+      count == 0 ? 'канали області' : channelCountLabel(count),
+    ].join(' · ');
+    return ListTile(
+      contentPadding: EdgeInsets.zero,
+      dense: true,
+      leading: SizedBox(
+        width: 12,
+        child: Center(
+          child: result != null && result.alert
+              ? Semantics(
+                  label: 'тривога',
+                  child: Container(
+                    width: 10,
+                    height: 10,
+                    decoration: BoxDecoration(
+                      color: result.level == 'yellow' ? palette.yellow : palette.red,
+                      shape: BoxShape.circle,
+                    ),
+                  ),
+                )
+              : null,
+        ),
+      ),
+      minLeadingWidth: 12,
+      title: Text(place.name),
+      subtitle: Text(subtitle),
+      trailing: const Icon(Icons.chevron_right),
+      onTap: () => onOpen(place),
+    );
+  }
+}
+
+/// Усі міста області з пошуком за назвою чи районом.
+class PlacePicker extends StatefulWidget {
+  const PlacePicker({super.key, required this.places, required this.status, required this.onOpen});
+
+  final List<Place> places;
+  final RegionStatus? status;
+  final ValueChanged<Place> onOpen;
+
+  @override
+  State<PlacePicker> createState() => _PlacePickerState();
+}
+
+class _PlacePickerState extends State<PlacePicker> {
+  String _query = '';
+
+  static String _norm(String value) =>
+      value.toLowerCase().replaceAll(RegExp('[’ʼ\']'), '').trim();
+
+  @override
+  Widget build(BuildContext context) {
+    final query = _norm(_query);
+    final found = [
+      for (final place in widget.places)
+        if (query.isEmpty ||
+            _norm(place.name).contains(query) ||
+            _norm(place.raion ?? '').contains(query))
+          place,
+    ];
+    return Padding(
+      padding: const EdgeInsets.symmetric(horizontal: 16),
+      child: Column(
+        children: [
+          TextField(
+            autofocus: false,
+            decoration: const InputDecoration(
+              prefixIcon: Icon(Icons.search),
+              hintText: 'Місто або район',
+              border: OutlineInputBorder(),
+            ),
+            onChanged: (value) => setState(() => _query = value),
+          ),
+          const SizedBox(height: 8),
+          Expanded(
+            child: found.isEmpty
+                ? const Center(child: Text('Нічого не знайдено'))
+                : ListView(
+                    children: [
+                      for (final place in found)
+                        PlaceTile(place: place, status: widget.status, onOpen: widget.onOpen),
+                    ],
+                  ),
+          ),
+        ],
+      ),
+    );
   }
 }
 
@@ -754,7 +944,7 @@ class _ChannelsCard extends StatelessWidget {
                 contentPadding: EdgeInsets.zero,
                 dense: true,
                 title: Text(channel.title),
-                subtitle: Text(channel.description),
+                subtitle: Text(channelSubtitle(channel)),
                 trailing: const Icon(Icons.chevron_right),
                 onTap: () => onOpen(channel),
               ),
