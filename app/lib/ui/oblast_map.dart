@@ -1,6 +1,7 @@
 import 'dart:math' as math;
 
-import 'package:latlong2/latlong.dart';
+// У latlong2 є власний клас Path: потрібна лише точка, а Path тут — контур для малювання.
+import 'package:latlong2/latlong.dart' show LatLng;
 import 'package:material_ui/material_ui.dart';
 
 import '../api/models.dart';
