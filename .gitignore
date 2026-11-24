@@ -1,0 +1,45 @@
+# Секрети: токени й ключі ніколи не потрапляють у репозиторій
+.env
+.env.*
+!.env.example
+*.jks
+*.keystore
+key.properties
+*.p8
+*.p12
+*.mobileprovision
+service-account*.json
+
+# Flutter / Dart
+.dart_tool/
+.flutter-plugins
+.flutter-plugins-dependencies
+.packages
+.pub-cache/
+.pub/
+build/
+app/android/.gradle/
+app/android/local.properties
+app/android/app/google-services.json
+app/ios/Pods/
+app/ios/.symlinks/
+app/ios/Flutter/Flutter.framework
+app/ios/Flutter/Flutter.podspec
+app/ios/Runner/GoogleService-Info.plist
+*.iml
+
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+*.egg-info/
+
+# IDE та ОС
+.idea/
+.vscode/
+.DS_Store
+Thumbs.db
