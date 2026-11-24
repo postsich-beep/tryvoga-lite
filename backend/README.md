@@ -181,6 +181,37 @@ alerts.in.ua дозволяє 8–10 запитів на хвилину з од�
 | 503 | `no_data` | Сервер ще не отримав жодної відповіді від джерела |
 | 503 | `too_old` | Джерело не відповідає довше ніж `MAX_AGE_SECONDS` |
 
+### `GET /v1/map`
+
+Дані для карти України одним запитом: стан кожної області та локації з чинною тривогою.
+
+```json
+{
+  "oblasts": [
+    { "uid": "27", "title": "Львівська область", "covered": true,
+      "status": "none", "alert_level": null, "started_at": null },
+    { "uid": "30", "title": "м. Севастополь", "covered": false,
+      "status": null, "alert_level": null, "started_at": null }
+  ],
+  "areas": [
+    { "uid": "74", "title": "Вишгородський район", "type": "raion", "oblast_uid": "14",
+      "raion": "Вишгородський район", "alert_level": "yellow",
+      "alert_types": ["air_raid"], "started_at": "2026-11-24T16:53:38.871019Z" }
+  ],
+  "source": { "name": "…", "url": "…", "checked_at": "…", "changed_at": null, "stale": false },
+  "disclaimer": null
+}
+```
+
+| Поле | Значення |
+| --- | --- |
+| `oblasts` | Усі області з переліку сервера. `status` і `alert_level` — ті самі, що в `GET /v1/regions/{uid}` |
+| `oblasts[].covered` | `false`, якщо джерело не має даних про регіон: тоді `status` дорівнює `null`, і карта показує «невідомо», а не «тривог немає» |
+| `areas` | Локації з чинною тривогою, по одному запису на локацію: область, місто, район або громада |
+| `areas[].alert_level` | Найвищий рівень серед тривог цієї локації |
+
+Помилки `503` ті самі, що в статусі регіону.
+
 ### `GET /v1/regions/{uid}/channels`
 
 Telegram-канали регіону, а за ними загальнонаціональні. Офіційні йдуть першими.

@@ -387,6 +387,15 @@ class _UkraineMap extends StatelessWidget {
     return area.alertLevel == 'yellow' ? _Paint.yellow : _Paint.red;
   }
 
+  /// Чи є в регіоні тривога. Для області досить тривоги в будь-якій її частині.
+  bool _alerted(GeoShape shape) {
+    if (shape.uid == shape.oblastUid) {
+      final coverage = status?.oblast(shape.oblastUid)?.coverage;
+      return coverage == Coverage.partial || coverage == Coverage.active;
+    }
+    return _paint(shape).index >= _Paint.yellow.index;
+  }
+
   Color _fill(MapPalette palette, GeoShape shape) {
     return switch (_paint(shape)) {
       _Paint.noData => palette.noData,
@@ -442,7 +451,7 @@ class _UkraineMap extends StatelessWidget {
         _Labels(
           geo: geo,
           fill: (shape) => _fill(palette, shape),
-          alerted: (shape) => _paint(shape).index >= _Paint.yellow.index,
+          alerted: _alerted,
         ),
       ],
     );
