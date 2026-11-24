@@ -13,7 +13,7 @@ def ids(region_uid: str) -> list[str]:
 
 
 def test_lviv_gets_its_channels_first_then_national() -> None:
-    assert ids(LVIV_OBLAST) == ["lvivych_news", "lvivtp", *NATIONAL]
+    assert ids(LVIV_OBLAST) == ["Lv1256", "lvivych_news", "lvivtp", *NATIONAL]
 
 
 def test_kyiv_city_and_kyiv_oblast_share_channels() -> None:

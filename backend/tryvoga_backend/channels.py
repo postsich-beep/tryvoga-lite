@@ -37,6 +37,12 @@ class Channel:
 CHANNELS: tuple[Channel, ...] = (
     # --- Львівська область ---
     Channel(
+        handle="Lv1256",
+        title="Так люблю той Львів",
+        description="Канал про Львів",
+        regions=(LVIV_OBLAST,),
+    ),
+    Channel(
         handle="lvivych_news",
         title="Львівич | Новини",
         description="Новини Львова й області",

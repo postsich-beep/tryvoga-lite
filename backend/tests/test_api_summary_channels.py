@@ -87,14 +87,14 @@ def test_channels_for_lviv(clock: FakeClock) -> None:
     body = response.json()
     assert body["region"] == {"uid": "27", "title": "Львівська область"}
     assert body["channels"][0] == {
-        "id": "lvivych_news",
-        "title": "Львівич | Новини",
-        "description": "Новини Львова й області",
+        "id": "Lv1256",
+        "title": "Так люблю той Львів",
+        "description": "Канал про Львів",
         "kind": "unofficial",
         "scope": "region",
         "default_enabled": True,
-        "url": "https://t.me/lvivych_news",
-        "preview_url": "https://t.me/s/lvivych_news",
+        "url": "https://t.me/Lv1256",
+        "preview_url": "https://t.me/s/Lv1256",
     }
     assert "vanek_nikolaev" in [c["id"] for c in body["channels"]]
     assert all(c["kind"] == "unofficial" for c in body["channels"])
