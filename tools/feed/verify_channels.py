@@ -36,6 +36,8 @@ TEXTS = re.compile(r'<div class="tgme_widget_message_text[^"]*"[^>]*>(.*?)</div>
 TAG = re.compile(r"<[^>]+>")
 UK = re.compile(r"[іїєґІЇЄҐ]")
 RU = re.compile(r"[ыэъёЫЭЪЁ]")
+# Ідентифікатор у Реєстрі суб'єктів у сфері медіа Нацради, напр. «R40-06805».
+MEDIA_ID = re.compile(r"\bR\d{2}-\d{4,6}\b")
 
 
 def parse_count(raw: str) -> int | None:
@@ -77,7 +79,10 @@ def check(handle: str) -> dict:
     meta = {key: html.unescape(value) for key, value in OG.findall(body)}
     title = meta.get("title", "")
     result["title"] = title
-    result["description"] = meta.get("description", "")[:200]
+    description = meta.get("description", "")
+    result["description"] = description[:200]
+    media_id = MEDIA_ID.search(description)
+    result["media_id"] = media_id.group(0) if media_id else None
 
     subscribers = None
     for value, kind in COUNTER.findall(body):
