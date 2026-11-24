@@ -8,10 +8,12 @@ on:
     branches: [main]
     paths:
       - "app/**"
+      - "!app/**/*.md"
       - ".github/workflows/app.yml"
   pull_request:
     paths:
       - "app/**"
+      - "!app/**/*.md"
       - ".github/workflows/app.yml"
   workflow_dispatch:
     inputs:
@@ -78,7 +80,8 @@ jobs:
           BUILD_NUMBER: ${{ github.run_number }}
         run: |
           set -eu
-          args=(--release --build-number="$BUILD_NUMBER")
+          # Телефони на Android мають процесори ARM; збірка для x86 лише збільшує файл.
+          args=(--release --build-number="$BUILD_NUMBER" --target-platform android-arm,android-arm64)
           if [ -n "${API_BASE_URL:-}" ]; then
             args+=(--dart-define=API_BASE_URL="$API_BASE_URL")
           fi
