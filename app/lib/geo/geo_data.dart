@@ -30,6 +30,25 @@ class GeoShape {
   /// Область без районів на карті (місто, Крим): зафарбовується цілою.
   final bool solid;
 
+  /// Площа прямокутника навколо фігури, у квадратних градусах: для порядку підписів.
+  late final double extent = _extent();
+
+  double _extent() {
+    var west = 180.0;
+    var east = -180.0;
+    var south = 90.0;
+    var north = -90.0;
+    for (final ring in rings) {
+      for (final point in ring) {
+        west = point.longitude < west ? point.longitude : west;
+        east = point.longitude > east ? point.longitude : east;
+        south = point.latitude < south ? point.latitude : south;
+        north = point.latitude > north ? point.latitude : north;
+      }
+    }
+    return (east - west) * (north - south);
+  }
+
   /// Коротка назва для підпису: без слів «область» і «район».
   String get shortTitle {
     return switch (title) {

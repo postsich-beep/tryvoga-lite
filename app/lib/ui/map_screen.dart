@@ -7,6 +7,7 @@ import '../api/models.dart';
 import '../geo/geo_data.dart';
 import '../state/live_data.dart';
 import '../state/settings_controller.dart';
+import 'map_labels.dart';
 import 'region_screen.dart';
 import 'texts.dart';
 
@@ -366,27 +367,33 @@ class _UkraineMap extends StatelessWidget {
   final MapStatus? status;
   final ValueChanged<String> onOblastTap;
 
-  /// Колір фігури. Без даних фігура лишається без кольору: це не «тривог немає».
-  Color _fill(MapPalette palette, GeoShape shape) {
+  /// Стан фігури. Без даних фігура лишається без кольору: це не «тривог немає».
+  _Paint _paint(GeoShape shape) {
     final status = this.status;
     if (status == null) {
-      return palette.noData;
+      return _Paint.noData;
     }
     final oblast = status.oblast(shape.oblastUid);
     if (oblast == null || oblast.coverage == null) {
-      return palette.noData;
+      return _Paint.noData;
     }
     final uid = shape.uid;
-    final own = uid == null ? null : status.area(uid);
-    if (own != null) {
-      return palette.alert(own.alertLevel);
-    }
     // Тривога на всю область поширюється на кожен її район.
-    final whole = status.area(shape.oblastUid);
-    if (whole != null) {
-      return palette.alert(whole.alertLevel);
+    final area = (uid == null ? null : status.area(uid)) ?? status.area(shape.oblastUid);
+    if (area == null) {
+      return _Paint.calm;
     }
-    return palette.calm;
+    // Тривога без зазначеного рівня показується червоним.
+    return area.alertLevel == 'yellow' ? _Paint.yellow : _Paint.red;
+  }
+
+  Color _fill(MapPalette palette, GeoShape shape) {
+    return switch (_paint(shape)) {
+      _Paint.noData => palette.noData,
+      _Paint.calm => palette.calm,
+      _Paint.yellow => palette.yellow,
+      _Paint.red => palette.red,
+    };
   }
 
   @override
@@ -432,18 +439,24 @@ class _UkraineMap extends StatelessWidget {
       ),
       children: [
         PolygonLayer(polygons: polygons),
-        _Labels(geo: geo, fill: (shape) => _fill(palette, shape)),
+        _Labels(
+          geo: geo,
+          fill: (shape) => _fill(palette, shape),
+          alerted: (shape) => _paint(shape).index >= _Paint.yellow.index,
+        ),
       ],
     );
   }
 }
 
-/// Підписи: області видно завжди, райони — після наближення.
+/// Підписи: спершу області, після наближення — райони. Підписи, яким за цього
+/// масштабу бракує місця, ховаються; регіони з тривогою підписуються першими.
 class _Labels extends StatelessWidget {
-  const _Labels({required this.geo, required this.fill});
+  const _Labels({required this.geo, required this.fill, required this.alerted});
 
   final GeoData geo;
   final Color Function(GeoShape shape) fill;
+  final bool Function(GeoShape shape) alerted;
 
   static const _raionZoom = 7.2;
 
@@ -452,42 +465,62 @@ class _Labels extends StatelessWidget {
     final zoom = MapCamera.of(context).zoom;
     final onSurface = Theme.of(context).colorScheme.onSurface;
     final showRaions = zoom >= _raionZoom;
+    final fontSize = showRaions ? 10.0 : 9.0;
+    final shapes = showRaions
+        ? [...geo.raions, ...geo.oblasts.where((oblast) => oblast.solid)]
+        : geo.oblasts;
 
-    Marker label(GeoShape shape, {required double size, required FontWeight weight}) {
-      final background = fill(shape);
-      // На зафарбованій фігурі колір тексту добирається до фону.
-      final color = background.a < 0.5
-          ? onSurface
-          : (background.computeLuminance() > 0.45 ? Colors.black87 : Colors.white);
-      return Marker(
-        point: shape.label,
-        width: 110,
-        height: 18,
-        child: IgnorePointer(
-          child: Text(
-            shape.shortTitle,
-            textAlign: TextAlign.center,
-            maxLines: 1,
-            overflow: TextOverflow.visible,
-            softWrap: false,
-            style: TextStyle(fontSize: size, fontWeight: weight, color: color, height: 1.1),
+    final labels = placeLabels<GeoShape>(
+      [
+        for (final shape in shapes)
+          MapLabel(
+            value: shape,
+            text: shape.shortTitle,
+            point: shape.label,
+            priority: (alerted(shape) ? 1000 : 0) + shape.extent,
           ),
-        ),
-      );
-    }
+      ],
+      zoom: zoom,
+      fontSize: fontSize,
+    );
 
     return MarkerLayer(
       markers: [
-        if (showRaions)
-          for (final raion in geo.raions)
-            label(raion, size: 10, weight: FontWeight.w400),
-        if (!showRaions)
-          for (final oblast in geo.oblasts)
-            label(oblast, size: zoom < 5.6 ? 8 : 10, weight: FontWeight.w500),
+        for (final label in labels)
+          Marker(
+            point: label.point,
+            width: labelSize(label.text, fontSize).width + 8,
+            height: labelSize(label.text, fontSize).height + 2,
+            child: IgnorePointer(
+              child: Text(
+                label.text,
+                textAlign: TextAlign.center,
+                maxLines: 1,
+                softWrap: false,
+                overflow: TextOverflow.visible,
+                style: TextStyle(
+                  fontSize: fontSize,
+                  fontWeight: showRaions ? FontWeight.w400 : FontWeight.w500,
+                  height: 1.1,
+                  color: _textColor(fill(label.value), onSurface),
+                ),
+              ),
+            ),
+          ),
       ],
     );
   }
+
+  /// На зафарбованій фігурі колір тексту добирається до фону.
+  static Color _textColor(Color background, Color fallback) {
+    if (background.a < 0.5) {
+      return fallback;
+    }
+    return background.computeLuminance() > 0.45 ? Colors.black87 : Colors.white;
+  }
 }
+
+enum _Paint { noData, calm, yellow, red }
 
 /// Позначення кольорів, джерела даних і повне застереження.
 class _InfoSheet extends StatelessWidget {
