@@ -98,6 +98,9 @@ void main() {
     expect(fillOf(tester, 'Бориславська міська громада'), palette.calm);
     expect(find.text('Львівський'), findsOneWidget);
     expect(find.text('Дрогобицький'), findsOneWidget);
+    // Поруч із картою — назва локації з тривогою, без подробиць.
+    expect(find.text('Львівський район'), findsOneWidget);
+    expect(find.textContaining('Повітряна тривога · жовтий рівень'), findsNothing);
     expect(find.textContaining('Не позначено на карті'), findsNothing);
   });
 
@@ -108,7 +111,8 @@ void main() {
     await tester.pumpAndSettle();
 
     expect(find.text('Де саме'), findsOneWidget);
-    expect(find.text('Львівський район'), findsOneWidget);
+    // Назва є біля карти й у переліку; подробиці — лише в переліку.
+    expect(find.text('Львівський район'), findsNWidgets(2));
     expect(find.textContaining('Повітряна тривога · жовтий рівень'), findsOneWidget);
   });
 
@@ -122,6 +126,26 @@ void main() {
     expect(fillOf(tester, 'Бориславська міська громада'), palette.red);
     expect(fillOf(tester, 'Східницька селищна громада'), palette.calm);
     expect(fillOf(tester, 'Бібрська міська громада'), palette.calm);
+    expect(find.text('Бориславська громада'), findsOneWidget);
+  });
+
+  testWidgets('біля карти вміщається кілька назв, решта — у переліку', (tester) async {
+    final json = partialJson()
+      ..['alerts'] = [
+        for (var i = 1; i <= 12; i++)
+          alertJson(uid: '${9000 + i}', title: 'Громада $i', type: 'hromada'),
+      ];
+    await show(tester, FakeApi(status: RegionStatus.fromJson(json)));
+
+    expect(find.text('Громада 1'), findsOneWidget);
+    expect(find.text('Громада 7'), findsOneWidget);
+    expect(find.text('Громада 8'), findsNothing);
+    expect(find.text('ще 5'), findsOneWidget);
+
+    await tester.tap(find.byTooltip('Перелік локацій'));
+    await tester.pumpAndSettle();
+
+    expect(find.text('Громада 12'), findsOneWidget);
   });
 
   testWidgets('локацію, якої немає на карті, названо під картою', (tester) async {

@@ -9,6 +9,7 @@ import '../geo/oblast_geo.dart';
 import '../state/region_controller.dart';
 import '../state/settings_controller.dart';
 import 'channel_feed.dart';
+import 'map_palette.dart';
 import 'oblast_map.dart';
 import 'texts.dart';
 import 'theme.dart';
@@ -453,27 +454,54 @@ class _OblastMapCard extends StatelessWidget {
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
-              Stack(
-                children: [
-                  Semantics(
+              LayoutBuilder(
+                builder: (context, constraints) {
+                  final full = constraints.maxWidth;
+                  final size = OblastMap.sizeFor(geo, full);
+                  // Назви вміщаються поруч із картою, якщо область вузька.
+                  final beside = hasAlerts && full - size.width >= _LocationNames.minWidth;
+                  final map = Semantics(
                     image: true,
                     label: hasAlerts
                         ? 'Карта області. Тривога: ${alerts.map(_title).join(', ')}'
                         : 'Карта області',
-                    child: OblastMap(geo: geo, alerts: onMap),
-                  ),
-                  if (hasAlerts)
-                    Positioned(
-                      top: 0,
-                      right: 0,
-                      child: IconButton(
-                        tooltip: 'Перелік локацій',
-                        visualDensity: VisualDensity.compact,
-                        icon: const Icon(Icons.format_list_bulleted, size: 20),
-                        onPressed: () => _showList(context),
-                      ),
+                    child: SizedBox(
+                      width: beside ? size.width : full,
+                      height: size.height,
+                      child: OblastMap(geo: geo, alerts: onMap),
                     ),
-                ],
+                  );
+                  return Stack(
+                    children: [
+                      if (beside)
+                        Row(
+                          crossAxisAlignment: CrossAxisAlignment.start,
+                          children: [
+                            map,
+                            Expanded(
+                              child: SizedBox(
+                                height: size.height,
+                                child: _LocationNames(alerts: alerts),
+                              ),
+                            ),
+                          ],
+                        )
+                      else
+                        map,
+                      if (hasAlerts)
+                        Positioned(
+                          top: 0,
+                          right: 0,
+                          child: IconButton(
+                            tooltip: 'Перелік локацій',
+                            visualDensity: VisualDensity.compact,
+                            icon: const Icon(Icons.format_list_bulleted, size: 20),
+                            onPressed: () => _showList(context),
+                          ),
+                        ),
+                    ],
+                  );
+                },
               ),
               // Локації, для яких на карті немає фігури, названо словами.
               if (onMap.offMap.isNotEmpty)
@@ -488,6 +516,85 @@ class _OblastMapCard extends StatelessWidget {
           ),
         ),
       ),
+    );
+  }
+}
+
+/// Назви локацій із тривогою поруч із картою області: кілька перших, решта — у переліку.
+class _LocationNames extends StatelessWidget {
+  const _LocationNames({required this.alerts});
+
+  final List<AlertItem> alerts;
+
+  /// Найменша ширина, за якої назви ще читаються.
+  static const minWidth = 112.0;
+  static const _lineHeight = 20.0;
+
+  /// Місце під кнопкою переліку у верхньому куті картки.
+  static const _top = 36.0;
+
+  @override
+  Widget build(BuildContext context) {
+    final theme = Theme.of(context);
+    final palette = MapPalette.of(context);
+    final style = theme.textTheme.bodySmall;
+    final muted = style?.copyWith(color: theme.colorScheme.onSurfaceVariant);
+
+    // Одна локація — один рядок, з найвищим рівнем серед її тривог.
+    final levels = <String, bool>{};
+    for (final alert in alerts) {
+      final title = shortLocation(alert.locationTitle ?? 'Локацію не вказано');
+      final yellow = alert.alertLevel == 'yellow';
+      levels[title] = (levels[title] ?? true) && yellow;
+    }
+    final titles = levels.keys.toList();
+
+    return LayoutBuilder(
+      builder: (context, constraints) {
+        final lines = ((constraints.maxHeight - _top) / _lineHeight).floor();
+        final shown = titles.length <= lines ? titles.length : lines - 1;
+        return Padding(
+          padding: const EdgeInsets.only(left: 8, top: _top),
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              for (final title in titles.take(shown))
+                SizedBox(
+                  height: _lineHeight,
+                  child: Row(
+                    children: [
+                      Container(
+                        width: 8,
+                        height: 8,
+                        margin: const EdgeInsets.only(right: 6),
+                        decoration: BoxDecoration(
+                          color: levels[title]! ? palette.yellow : palette.red,
+                          shape: BoxShape.circle,
+                        ),
+                      ),
+                      Expanded(
+                        child: Text(
+                          title,
+                          maxLines: 1,
+                          overflow: TextOverflow.ellipsis,
+                          style: style,
+                        ),
+                      ),
+                    ],
+                  ),
+                ),
+              if (shown < titles.length)
+                SizedBox(
+                  height: _lineHeight,
+                  child: Align(
+                    alignment: Alignment.centerLeft,
+                    child: Text('ще ${titles.length - shown}', style: muted),
+                  ),
+                ),
+            ],
+          ),
+        );
+      },
     );
   }
 }

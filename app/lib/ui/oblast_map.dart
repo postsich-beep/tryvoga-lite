@@ -103,6 +103,16 @@ class OblastMap extends StatelessWidget {
   final double maxHeight;
 
   static const _fontSize = 10.0;
+  static const _padding = 6.0;
+
+  /// Розмір карти для місця завширшки [maxWidth]: область займає його повністю
+  /// або стає вужчою, якщо впирається у висоту. Тоді поруч лишається місце для назв.
+  static Size sizeFor(OblastGeo geo, double maxWidth, {double maxHeight = 200}) {
+    final aspect = OblastProjection.aspect(geo);
+    final height = (maxWidth / aspect).clamp(110.0, maxHeight);
+    final width = math.min(maxWidth, (height - 2 * _padding) * aspect + 2 * _padding);
+    return Size(width, height);
+  }
 
   @override
   Widget build(BuildContext context) {
@@ -110,9 +120,9 @@ class OblastMap extends StatelessWidget {
     return LayoutBuilder(
       builder: (context, constraints) {
         final width = constraints.maxWidth;
-        final height = (width / OblastProjection.aspect(geo)).clamp(110.0, maxHeight);
+        final height = sizeFor(geo, width, maxHeight: maxHeight).height;
         final size = Size(width, height);
-        final projection = OblastProjection.fit(geo, size);
+        final projection = OblastProjection.fit(geo, size, padding: _padding);
         final bounds = Offset.zero & size;
 
         final labels = placeLabels<OblastRaion>(
