@@ -14,7 +14,7 @@ from fastapi import FastAPI, HTTPException, Response
 from . import __version__
 from .channels import channels_for
 from .config import Settings
-from .models import Health, RegionChannels, RegionRef, RegionStatus
+from .models import Health, MapStatus, RegionChannels, RegionRef, RegionStatus
 from .poller import Poller, utcnow
 from .regions import OBLASTS
 from .selection import build_source
@@ -76,6 +76,23 @@ def create_app(
     @app.get("/health", response_model=Health, summary="Стан сервера і свіжість даних")
     def health() -> Health:
         return store.health(clock())
+
+    @app.get(
+        "/v1/map",
+        response_model=MapStatus,
+        summary="Стан усіх областей і локації з тривогою: дані для карти України",
+    )
+    def ukraine_map(response: Response) -> MapStatus:
+        try:
+            status = store.map_status(clock())
+        except NoData as exc:
+            raise HTTPException(
+                status_code=503,
+                detail={"code": exc.code, "message": exc.message},
+                headers={"Retry-After": str(int(settings.poll_interval))},
+            ) from None
+        response.headers["Cache-Control"] = "no-store"
+        return status
 
     @app.get(
         "/v1/regions/{uid}",

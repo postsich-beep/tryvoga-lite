@@ -4,29 +4,30 @@
 # Дані © учасники OpenStreetMap, ліцензія ODbL.
 set -euo pipefail
 
-QUERY='[out:json][timeout:900];
+QUERY='[out:json][timeout:900][maxsize:2000000000];
 area["ISO3166-1"="UA"]["admin_level"="2"]->.ua;
-(
-  relation(area.ua)["boundary"="administrative"]["admin_level"="4"];
-  relation(area.ua)["boundary"="administrative"]["admin_level"="6"];
-);
-out body;
->;
-out skel qt;'
+relation(area.ua)["boundary"="administrative"]["admin_level"~"^(4|6)$"];
+out geom;'
+
+# Сервери Overpass відхиляють запити без зрозумілого підпису клієнта.
+AGENT="chutky-geo-build/0.1 (+https://github.com/postsich-beep/tryvoga-lite)"
 
 ok=""
-for endpoint in \
-  https://overpass-api.de/api/interpreter \
-  https://overpass.private.coffee/api/interpreter \
-  https://overpass.kumi.systems/api/interpreter; do
-  echo "Запит до $endpoint"
-  if curl -sS --fail -m 1200 -o raw.json --data-urlencode "data=$QUERY" "$endpoint" \
-    && python3 -c 'import json,sys; d=json.load(open("raw.json")); sys.exit(0 if len(d.get("elements", [])) > 1000 else 1)'; then
-    ok="yes"
-    break
-  fi
-  echo "Не вдалося, наступна адреса"
-  sleep 10
+for attempt in 1 2; do
+  for endpoint in \
+    https://overpass-api.de/api/interpreter \
+    https://overpass.private.coffee/api/interpreter \
+    https://overpass.kumi.systems/api/interpreter; do
+    echo "Запит до $endpoint (спроба $attempt)"
+    if curl -sS --fail -m 1200 -A "$AGENT" -o raw.json \
+      --data-urlencode "data=$QUERY" "$endpoint" \
+      && python3 -c 'import json,sys; d=json.load(open("raw.json")); sys.exit(0 if len(d.get("elements", [])) > 100 else 1)'; then
+      ok="yes"
+      break 2
+    fi
+    echo "Не вдалося: $(head -c 300 raw.json 2>/dev/null | tr '\n' ' ')"
+    sleep 15
+  done
 done
 [ -n "$ok" ] || { echo "Жоден сервер Overpass не відповів"; exit 1; }
 ls -l raw.json

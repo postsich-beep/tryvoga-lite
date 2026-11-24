@@ -199,6 +199,43 @@ class RegionStatus(BaseModel):
     disclaimer: str | None
 
 
+class MapOblast(BaseModel):
+    """Стан області для карти України."""
+
+    uid: str
+    title: str
+    #: False, якщо джерело не має даних про регіон: його статус невідомий.
+    covered: bool
+    #: Охоплення, як у статусі регіону. null, якщо даних про регіон немає.
+    status: RegionState | None
+    alert_level: str | None
+    started_at: datetime | None
+
+
+class MapArea(BaseModel):
+    """Локація з чинною тривогою: область, місто, район або громада."""
+
+    uid: str
+    title: str | None
+    #: oblast, city, raion або hromada.
+    type: str
+    oblast_uid: str
+    raion: str | None
+    #: Найвищий рівень серед тривог цієї локації.
+    alert_level: str | None
+    alert_types: list[str]
+    started_at: datetime | None
+
+
+class MapStatus(BaseModel):
+    """Стан усіх областей і перелік локацій із тривогою: дані для карти."""
+
+    oblasts: list[MapOblast]
+    areas: list[MapArea]
+    source: SourceInfo
+    disclaimer: str | None
+
+
 ChannelKind = Literal["official", "unofficial"]
 ChannelScope = Literal["region", "national"]
 

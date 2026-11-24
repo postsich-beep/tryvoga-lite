@@ -12,6 +12,9 @@ from .models import (
     AlertOut,
     ErrorInfo,
     Health,
+    MapArea,
+    MapOblast,
+    MapStatus,
     RegionRef,
     RegionState,
     RegionStatus,
@@ -97,6 +100,46 @@ def _covered_since(alerts: list[Alert]) -> datetime | None:
     return max(first.values()) if first else None
 
 
+_OBLAST_BY_TITLE = {title: uid for uid, title in OBLASTS.items()}
+
+
+def _oblast_uid(alert: Alert) -> str | None:
+    """Область тривоги за переліком сервера або None, якщо її не вдалося визначити."""
+    if alert.location_oblast_uid in OBLASTS:
+        return alert.location_oblast_uid
+    if alert.location_uid in OBLASTS:
+        return alert.location_uid
+    if alert.location_oblast_uid is None and alert.location_oblast is not None:
+        return _OBLAST_BY_TITLE.get(alert.location_oblast)
+    return None
+
+
+@dataclass(frozen=True)
+class _RegionView:
+    status: RegionState
+    #: Тривоги, що визначають статус і його рівень.
+    defining: list[Alert]
+    #: Усі тривоги в межах регіону.
+    in_region: list[Alert]
+    started_at: datetime | None
+
+
+def _region_view(snap: Snapshot, uid: str, title: str) -> _RegionView:
+    in_region = [a for a in snap.alerts if a.belongs_to(uid, title)]
+    whole = [a for a in in_region if a.covers_whole(uid)]
+    districts = snap.districts.get(uid, frozenset())
+    by_district = [a for a in in_region if a.location_uid in districts]
+
+    if whole:
+        return _RegionView("active", whole, in_region, _earliest(whole))
+    if districts and {a.location_uid for a in by_district} == districts:
+        # Окремої тривоги на всю область немає, але тривога є в кожному районі.
+        return _RegionView("active", by_district, in_region, _covered_since(by_district))
+    if in_region:
+        return _RegionView("partial", in_region, in_region, _earliest(in_region))
+    return _RegionView("none", [], in_region, None)
+
+
 class AlertStore:
     """Зберігає останній знімок і відповідає на запитання про регіон.
 
@@ -165,57 +208,106 @@ class AlertStore:
             return None
         return (now - self._snapshot.checked_at).total_seconds()
 
-    def region_status(self, uid: str, now: datetime) -> RegionStatus:
-        title = OBLASTS.get(uid)
-        if title is None:
-            raise UnknownRegion(uid)
+    def _fresh_snapshot(self, now: datetime) -> tuple[Snapshot, float]:
+        """Знімок і його вік. Якщо придатних даних немає — NoData."""
         if self.source_name is None:
             raise NoData("not_configured", "Джерело даних не налаштоване.")
-
         snap = self._snapshot
         age = self._age(now)
         if snap is None or age is None:
             raise NoData("no_data", "Сервер ще не отримав даних від джерела.")
         if age > self._max_age:
             raise NoData("too_old", "Дані надто старі: джерело давно не відповідає.")
+        return snap, age
+
+    def _source_info(self, snap: Snapshot, age: float) -> SourceInfo:
+        return SourceInfo(
+            name=self.source_name or "",
+            url=self.source_url or "",
+            checked_at=snap.checked_at,
+            changed_at=snap.changed_at,
+            stale=age > self._stale_after,
+        )
+
+    def region_status(self, uid: str, now: datetime) -> RegionStatus:
+        title = OBLASTS.get(uid)
+        if title is None:
+            raise UnknownRegion(uid)
+        snap, age = self._fresh_snapshot(now)
         if uid in snap.uncovered:
             raise RegionNotCovered(uid)
 
-        in_region = [a for a in snap.alerts if a.belongs_to(uid, title)]
-        whole = [a for a in in_region if a.covers_whole(uid)]
-        districts = snap.districts.get(uid, frozenset())
-        by_district = [a for a in in_region if a.location_uid in districts]
-
-        status: RegionState
-        started_at: datetime | None
-        if whole:
-            status, defining = "active", whole
-            started_at = _earliest(whole)
-        elif districts and {a.location_uid for a in by_district} == districts:
-            # Окремої тривоги на всю область немає, але тривога є в кожному районі.
-            status, defining = "active", by_district
-            started_at = _covered_since(by_district)
-        elif in_region:
-            status, defining = "partial", in_region
-            started_at = _earliest(in_region)
-        else:
-            status, defining, started_at = "none", [], None
-
+        view = _region_view(snap, uid, title)
         return RegionStatus(
             region=RegionRef(uid=uid, title=title),
-            status=status,
-            alert_level=highest_level(a.alert_level for a in defining),
-            alert_types=sorted({a.alert_type for a in in_region}),
-            started_at=started_at,
-            summary=summarize(in_region),
-            alerts=[_alert_out(a) for a in in_region],
-            source=SourceInfo(
-                name=self.source_name,
-                url=self.source_url or "",
-                checked_at=snap.checked_at,
-                changed_at=snap.changed_at,
-                stale=age > self._stale_after,
-            ),
+            status=view.status,
+            alert_level=highest_level(a.alert_level for a in view.defining),
+            alert_types=sorted({a.alert_type for a in view.in_region}),
+            started_at=view.started_at,
+            summary=summarize(view.in_region),
+            alerts=[_alert_out(a) for a in view.in_region],
+            source=self._source_info(snap, age),
+            disclaimer=snap.disclaimer,
+        )
+
+    def map_status(self, now: datetime) -> MapStatus:
+        """Стан усіх областей і локації з тривогою: дані для карти України."""
+        snap, age = self._fresh_snapshot(now)
+
+        oblasts: list[MapOblast] = []
+        for uid, title in OBLASTS.items():
+            if uid in snap.uncovered:
+                # Про регіон немає даних: «тривог немає» тут було б вигадкою.
+                oblasts.append(
+                    MapOblast(
+                        uid=uid,
+                        title=title,
+                        covered=False,
+                        status=None,
+                        alert_level=None,
+                        started_at=None,
+                    )
+                )
+                continue
+            view = _region_view(snap, uid, title)
+            oblasts.append(
+                MapOblast(
+                    uid=uid,
+                    title=title,
+                    covered=True,
+                    status=view.status,
+                    alert_level=highest_level(a.alert_level for a in view.defining),
+                    started_at=view.started_at,
+                )
+            )
+
+        by_location: dict[str, list[Alert]] = {}
+        oblast_of: dict[str, str] = {}
+        for alert in snap.alerts:
+            oblast_uid = _oblast_uid(alert)
+            if alert.location_uid is None or oblast_uid is None:
+                continue
+            by_location.setdefault(alert.location_uid, []).append(alert)
+            oblast_of[alert.location_uid] = oblast_uid
+
+        areas = [
+            MapArea(
+                uid=uid,
+                title=items[0].location_title,
+                type=items[0].location_type,
+                oblast_uid=oblast_of[uid],
+                raion=items[0].location_raion,
+                alert_level=highest_level(a.alert_level for a in items),
+                alert_types=sorted({a.alert_type for a in items}),
+                started_at=_earliest(items),
+            )
+            for uid, items in by_location.items()
+        ]
+
+        return MapStatus(
+            oblasts=oblasts,
+            areas=areas,
+            source=self._source_info(snap, age),
             disclaimer=snap.disclaimer,
         )
 
