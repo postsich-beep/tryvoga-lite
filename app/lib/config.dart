@@ -8,8 +8,8 @@ abstract final class AppConfig {
     defaultValue: defaultApiBaseUrl,
   );
 
-  /// Порожньо, доки сервер не розгорнуто: docs/hosting.md.
-  static const String defaultApiBaseUrl = '';
+  /// Сервер на Render, розгорнутий 24 листопада 2026 року: docs/hosting.md.
+  static const String defaultApiBaseUrl = 'https://chutky.onrender.com';
 
   /// Як часто застосунок запитує статус, поки його відкрито.
   static const Duration pollInterval = Duration(seconds: 15);
