@@ -1,0 +1,40 @@
+name: source-snapshot
+
+# Ручний знімок відповідей джерела у форматі офіційного API «Повітряна тривога» v3.
+# Потрібен, щоб оновити дерево регіонів у тестах і подивитися на справжній формат даних.
+# Три запити, без токена. Результат лежить в артефакті запуску 7 днів.
+
+on:
+  workflow_dispatch:
+    inputs:
+      base_url:
+        description: "Адреса API (за замовчуванням дзеркало siren.pp.ua)"
+        required: false
+        default: "https://siren.pp.ua/api/v3"
+
+permissions:
+  contents: read
+
+jobs:
+  snapshot:
+    name: Знімок відповідей джерела
+    runs-on: ubuntu-latest
+    steps:
+      - name: Завантажити відповіді
+        env:
+          BASE_URL: ${{ inputs.base_url }}
+        run: |
+          set -u
+          mkdir snapshot
+          for name in alerts/status regions alerts; do
+            file="snapshot/$(echo "$name" | tr '/' '_').json"
+            code=$(curl -sS -m 30 -H 'Accept: application/json' -o "$file" -w '%{http_code}' "$BASE_URL/$name" || true)
+            echo "$name -> HTTP $code, $(wc -c < "$file" 2>/dev/null || echo 0) байтів"
+            sleep 3
+          done
+          date -u +%Y-%m-%dT%H:%M:%SZ > snapshot/fetched_at.txt
+      - uses: actions/upload-artifact@v7
+        with:
+          name: source-snapshot
+          path: snapshot/
+          retention-days: 7
