@@ -43,7 +43,12 @@ void main() {
     expect(c.isStale, isFalse);
     expect(c.receivedAt, testNow);
     expect(c.channels, hasLength(2));
-    expect(notified, 1);
+    // Спершу статус, не чекаючи переліку міст і каналів, потім — канали.
+    expect(notified, 2);
+
+    await c.refresh();
+    // Далі перелік уже є: одне сповіщення на оновлення.
+    expect(notified, 3);
   });
 
   test('помилка не стирає попередній статус, але позначає його застарілим', () async {
