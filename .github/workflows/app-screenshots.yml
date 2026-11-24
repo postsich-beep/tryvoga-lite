@@ -1,0 +1,59 @@
+name: app-screenshots
+
+# Ручний запуск: знімки екранів застосунку зі справжніми шрифтами, без телефона.
+# Результат: артефакт screenshots і копія в журналі (base64) для середовищ без доступу
+# до сховища артефактів.
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  screenshots:
+    name: Знімки екранів
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: app
+    steps:
+      - uses: actions/checkout@v7
+      - uses: subosito/flutter-action@v2
+        with:
+          flutter-version: "3.50.1"
+          channel: stable
+          cache: true
+      - name: Залежності
+        run: flutter pub get
+      - name: Знайти шрифти
+        run: |
+          set -u
+          flutter test test/texts_test.dart > /dev/null
+          mkdir -p "$RUNNER_TEMP/fonts"
+          for name in Roboto-Regular.ttf Roboto-Medium.ttf Roboto-Bold.ttf MaterialIcons-Regular.otf; do
+            src=$(find "$FLUTTER_ROOT/bin/cache" "$HOME/.pub-cache" "$PUB_CACHE" -name "$name" 2>/dev/null | head -n 1)
+            if [ -n "$src" ]; then
+              cp "$src" "$RUNNER_TEMP/fonts/"
+              echo "знайдено: $src"
+            else
+              echo "немає: $name"
+            fi
+          done
+          ls -l "$RUNNER_TEMP/fonts"
+      - name: Зробити знімки
+        env:
+          CHUTKY_FONTS_DIR: ${{ runner.temp }}/fonts
+        run: flutter test --update-goldens test/screenshots_test.dart
+      - uses: actions/upload-artifact@v7
+        with:
+          name: screenshots
+          path: app/test/screenshots/
+          retention-days: 14
+      - name: Копія в журналі
+        run: |
+          for file in test/screenshots/*.png; do
+            echo "=====BEGIN $(basename "$file")====="
+            base64 -w 120 "$file"
+            echo "=====END $(basename "$file")====="
+          done
