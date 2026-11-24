@@ -1,6 +1,7 @@
 #!/usr/bin/env bash
 # Вибирає з даних OpenStreetMap межі областей (admin_level=4) і районів (admin_level=6)
-# України та грубо спрощує їх. Результат: coarse.geojson у поточній теці.
+# України, а також громад (admin_level=7), і грубо спрощує їх.
+# Результат: coarse.geojson і hromadas.geojson у поточній теці.
 # Дані © учасники OpenStreetMap, ліцензія ODbL.
 set -euo pipefail
 
@@ -14,7 +15,7 @@ command -v osmium > /dev/null || { sudo apt-get update -qq; sudo apt-get install
 curl -sS --fail -L -m 2400 -A "$AGENT" -o ukraine.osm.pbf "$EXTRACT"
 ls -l ukraine.osm.pbf
 
-osmium tags-filter ukraine.osm.pbf r/admin_level=4,6 -o admin.osm.pbf --overwrite
+osmium tags-filter ukraine.osm.pbf r/admin_level=4,6,7 -o admin.osm.pbf --overwrite
 osmium export admin.osm.pbf --geometry-types=polygon --add-unique-id=type_id \
   -f geojson -o full.geojson --overwrite
 ls -l admin.osm.pbf full.geojson
@@ -29,7 +30,7 @@ for feature in data["features"]:
     geometry = feature.get("geometry") or {}
     if geometry.get("type") not in ("Polygon", "MultiPolygon"):
         continue
-    if props.get("admin_level") not in ("4", "6"):
+    if props.get("admin_level") not in ("4", "6", "7"):
         continue
     if props.get("boundary") != "administrative":
         continue
@@ -49,8 +50,20 @@ for feature in data["features"]:
     )
 print("областей:", sum(f["properties"]["admin_level"] == "4" for f in kept))
 print("районів:", sum(f["properties"]["admin_level"] == "6" for f in kept))
-json.dump({"type": "FeatureCollection", "features": kept}, open("filtered.geojson", "w", encoding="utf-8"), ensure_ascii=False)
+print("громад:", sum(f["properties"]["admin_level"] == "7" for f in kept))
+
+
+def save(name, levels):
+    features = [f for f in kept if f["properties"]["admin_level"] in levels]
+    with open(name, "w", encoding="utf-8") as out:
+        json.dump({"type": "FeatureCollection", "features": features}, out, ensure_ascii=False)
+
+
+# Області й райони — для карти країни; громади — для карт областей.
+save("filtered.geojson", ("4", "6"))
+save("filtered_hromadas.geojson", ("7",))
 PY
 
 npx -y mapshaper filtered.geojson -simplify dp interval=120 keep-shapes -o precision=0.0001 format=geojson coarse.geojson
-ls -l coarse.geojson
+npx -y mapshaper filtered_hromadas.geojson -simplify dp interval=250 keep-shapes -o precision=0.001 format=geojson hromadas.geojson
+ls -l coarse.geojson hromadas.geojson

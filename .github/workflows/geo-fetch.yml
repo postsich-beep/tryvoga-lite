@@ -24,10 +24,14 @@ jobs:
       - uses: actions/upload-artifact@v7
         with:
           name: geo-coarse
-          path: ${{ runner.temp }}/geo/coarse.geojson
+          path: |
+            ${{ runner.temp }}/geo/coarse.geojson
+            ${{ runner.temp }}/geo/hromadas.geojson
           retention-days: 14
       - name: Копія в журналі
         run: |
-          echo "=====BEGIN coarse.geojson.gz====="
-          gzip -9 -c "$RUNNER_TEMP/geo/coarse.geojson" | base64 -w 160
-          echo "=====END coarse.geojson.gz====="
+          for name in coarse hromadas; do
+            echo "=====BEGIN $name.geojson.gz====="
+            gzip -9 -c "$RUNNER_TEMP/geo/$name.geojson" | base64 -w 160
+            echo "=====END $name.geojson.gz====="
+          done
