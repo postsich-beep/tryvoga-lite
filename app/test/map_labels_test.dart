@@ -29,6 +29,52 @@ void main() {
     expect(closer.dx, closeTo(kyiv.dx * 2, 0.001));
   });
 
+  test('обернена проєкція повертає ту саму точку', () {
+    const kyiv = LatLng(50.45, 30.52);
+
+    final back = worldPoint(worldPixel(kyiv, 5.3), 5.3);
+
+    expect(back.latitude, closeTo(kyiv.latitude, 1e-9));
+    expect(back.longitude, closeTo(kyiv.longitude, 1e-9));
+  });
+
+  test('карта вписується в екран і не відтягується вбік', () {
+    const size = Size(393, 700);
+    final fit = MapFit.of(west: 22.14, south: 44.18, east: 40.23, north: 52.38, size: size);
+
+    // Центр карти — середина країни.
+    expect(fit.center.longitude, closeTo((22.14 + 40.23) / 2, 1e-6));
+    expect(fit.center.latitude, inInclusiveRange(48.0, 48.8));
+
+    // Країна займає всю ширину екрана за винятком полів.
+    final left = worldPixel(const LatLng(48, 22.14), fit.zoom);
+    final right = worldPixel(const LatLng(48, 40.23), fit.zoom);
+    expect(right.dx - left.dx, closeTo(393 - 24, 0.001));
+
+    // Межі прокручування трохи більші за екран, тож за цього масштабу карту
+    // майже неможливо зрушити.
+    final southWest = worldPixel(fit.southWest, fit.zoom);
+    final northEast = worldPixel(fit.northEast, fit.zoom);
+    expect(northEast.dx - southWest.dx, closeTo(393 * 1.04, 0.001));
+    expect(southWest.dy - northEast.dy, closeTo(700 * 1.04, 0.001));
+    expect(fit.southWest.latitude, lessThan(44.18));
+    expect(fit.northEast.latitude, greaterThan(52.38));
+  });
+
+  test('на широкому екрані карту обмежує висота', () {
+    final fit = MapFit.of(
+      west: 22.14,
+      south: 44.18,
+      east: 40.23,
+      north: 52.38,
+      size: const Size(1200, 400),
+    );
+
+    final top = worldPixel(const LatLng(52.38, 30), fit.zoom);
+    final bottom = worldPixel(const LatLng(44.18, 30), fit.zoom);
+    expect(bottom.dy - top.dy, closeTo(400 - 24, 0.001));
+  });
+
   test('із двох підписів, що накладаються, лишається важливіший', () {
     final labels = [
       const MapLabel(value: 'a', text: 'Тернопільська', point: LatLng(49.5, 25.6), priority: 1),

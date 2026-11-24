@@ -1,6 +1,7 @@
 import 'package:chutky/api/client.dart';
 import 'package:chutky/api/models.dart';
 import 'package:chutky/state/settings_controller.dart';
+import 'package:chutky/ui/logo.dart';
 import 'package:chutky/ui/map_screen.dart';
 import 'package:chutky/ui/texts.dart';
 import 'package:chutky/ui/theme.dart';
@@ -31,6 +32,7 @@ void main() {
           geo: testGeo(),
           clock: () => testNow,
           openLink: (url) async => opened.add(url),
+          feedBuilder: (channel) => Text('стрічка ${channel.id}'),
         ),
       ),
     );
@@ -105,6 +107,16 @@ void main() {
 
     await tester.tap(find.textContaining('Статус тривог:'));
     expect(opened, ['https://siren.pp.ua']);
+  });
+
+  testWidgets('у заголовку є знак застосунку, а на карті — кнопка «вся карта»', (tester) async {
+    await show(tester, FakeApi(map: MapStatus.fromJson(mapJson())));
+
+    expect(find.byType(ChutkyMark), findsOneWidget);
+    await tester.tap(find.byTooltip('Показати всю карту'));
+    await tester.pump();
+
+    expect(find.byType(FlutterMap), findsOneWidget);
   });
 
   testWidgets('кнопка оновлення запитує дані знову', (tester) async {

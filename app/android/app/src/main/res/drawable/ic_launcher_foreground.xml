@@ -1,0 +1,44 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Створено tools/logo/make_logo.py. Не редагувати вручну. -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="108dp"
+    android:height="108dp"
+    android:viewportWidth="108"
+    android:viewportHeight="108">
+    <group
+        android:pivotX="54"
+        android:pivotY="54"
+        android:scaleX="0.68"
+        android:scaleY="0.68"
+        android:translateX="-0.68"
+        android:translateY="-0.34">
+        <path
+            android:fillColor="#00000000"
+            android:pathData="M46 50 C46 35 55 27 65 27 C76 27 83 36 83 47 C83 59 73 62 71 72 C69.5 79.5 64 84 57.5 82.5 C53 81.4 50.5 78 50 74"
+            android:strokeColor="#FFFFFF"
+            android:strokeLineCap="round"
+            android:strokeLineJoin="round"
+            android:strokeWidth="6.5" />
+        <path
+            android:fillColor="#00000000"
+            android:pathData="M55.5 51 C55.5 43.5 60 39 65.5 39 C70.5 39 73.5 43 73.5 47.5"
+            android:strokeColor="#FFFFFF"
+            android:strokeLineCap="round"
+            android:strokeLineJoin="round"
+            android:strokeWidth="6.5" />
+        <path
+            android:fillColor="#00000000"
+            android:pathData="M36 42 A14 14 0 0 0 36 62"
+            android:strokeColor="#FFCB52"
+            android:strokeLineCap="round"
+            android:strokeLineJoin="round"
+            android:strokeWidth="6.5" />
+        <path
+            android:fillColor="#00000000"
+            android:pathData="M27 34 A25 25 0 0 0 27 70"
+            android:strokeColor="#FFCB52"
+            android:strokeLineCap="round"
+            android:strokeLineJoin="round"
+            android:strokeWidth="6.5" />
+    </group>
+</vector>

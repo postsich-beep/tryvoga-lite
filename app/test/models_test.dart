@@ -76,6 +76,7 @@ void main() {
     expect(channels.first.official, isTrue);
     expect(channels.first.national, isFalse);
     expect(channels.first.url, 'https://t.me/dczloda');
+    expect(channels.first.previewUrl, 'https://t.me/s/dczloda');
     expect(channels.last.official, isFalse);
   });
 }

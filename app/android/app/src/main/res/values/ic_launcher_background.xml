@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Створено tools/logo/make_logo.py. Не редагувати вручну. -->
+<resources>
+    <color name="ic_launcher_background">#234A6E</color>
+</resources>

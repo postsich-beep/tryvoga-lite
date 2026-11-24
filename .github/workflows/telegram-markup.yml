@@ -2,7 +2,8 @@ name: telegram-markup
 
 # Ручна перевірка розмітки вебперегляду Telegram (t.me/s/<канал>): застосунок показує
 # цю сторінку у вбудованому вікні й ховає зайве за назвами класів. Перевірка друкує
-# лише назви класів і їхню кількість, вміст дописів не зберігається.
+# назви класів, їхню кількість і знімок стрічки в тому вигляді, у якому її показує
+# застосунок. Дописи ніде не зберігаються.
 
 on:
   workflow_dispatch:
@@ -20,6 +21,7 @@ jobs:
     name: Розмітка вебперегляду
     runs-on: ubuntu-latest
     steps:
+      - uses: actions/checkout@v7
       - name: Класи сторінки
         env:
           CHANNEL: ${{ inputs.channel }}
@@ -29,3 +31,13 @@ jobs:
           grep -o 'class="[^"]*"' page.html | tr ' ' '\n' | sed 's/class="//; s/"//' | grep -E '^(tgme|tme|js-)' | sort | uniq -c | sort -rn | head -n 70
           echo "--- структура верхнього рівня"
           grep -o '<\(section\|main\|header\|footer\|div\) class="tgme[^"]*"' page.html | sort | uniq -c | sort -rn | head -n 30
+      - name: Знімок стрічки, як у застосунку
+        env:
+          CHANNEL: ${{ inputs.channel }}
+        run: |
+          npm install --no-save --silent playwright
+          npx playwright install --with-deps chromium > /dev/null
+          node tools/feed/preview.js "$CHANNEL" "$RUNNER_TEMP/feed.png"
+          echo "=====BEGIN feed.png====="
+          base64 -w 160 "$RUNNER_TEMP/feed.png"
+          echo "=====END feed.png====="

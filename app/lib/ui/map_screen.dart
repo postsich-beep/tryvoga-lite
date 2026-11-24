@@ -7,34 +7,53 @@ import '../api/models.dart';
 import '../geo/geo_data.dart';
 import '../state/live_data.dart';
 import '../state/settings_controller.dart';
+import 'channel_feed.dart';
+import 'logo.dart';
 import 'map_labels.dart';
 import 'region_screen.dart';
 import 'texts.dart';
 
-/// Кольори карти. Рівні тривоги мають однакове значення в обох темах.
+/// Кольори карти: спокійний теплий фон, тонкі світлі межі без чорних контурів.
+/// Рівні тривоги мають однакове значення в обох темах.
 class MapPalette {
   const MapPalette({
+    required this.background,
     required this.calm,
     required this.yellow,
     required this.red,
     required this.noData,
     required this.raionBorder,
     required this.oblastBorder,
+    required this.label,
   });
 
   factory MapPalette.of(BuildContext context) {
-    final scheme = Theme.of(context).colorScheme;
-    final dark = scheme.brightness == Brightness.dark;
-    return MapPalette(
-      calm: dark ? const Color(0xFF2B3138) : const Color(0xFFE3E7EC),
-      yellow: dark ? const Color(0xFFC49A1C) : const Color(0xFFFFD34E),
-      red: dark ? const Color(0xFFB5443D) : const Color(0xFFE8685E),
-      noData: dark ? const Color(0xFF1B1F24) : const Color(0xFFF4F5F7),
-      raionBorder: scheme.outlineVariant,
-      oblastBorder: scheme.outline,
-    );
+    final dark = Theme.of(context).brightness == Brightness.dark;
+    return dark
+        ? const MapPalette(
+            background: Color(0xFF14171B),
+            calm: Color(0xFF2C3036),
+            yellow: Color(0xFFD9A62B),
+            red: Color(0xFFC0514A),
+            noData: Color(0xFF1B1F24),
+            raionBorder: Color(0xFF3B4048),
+            oblastBorder: Color(0xFF596069),
+            label: Color(0xFFB8BEC7),
+          )
+        : const MapPalette(
+            background: Color(0xFFECEEF2),
+            calm: Color(0xFFEFE6D8),
+            yellow: Color(0xFFFFCB52),
+            red: Color(0xFFE9756C),
+            noData: Color(0xFFF7F7F9),
+            raionBorder: Color(0xFFDCCFBA),
+            oblastBorder: Color(0xFFC2B299),
+            label: Color(0xFF6E6558),
+          );
   }
 
+  /// Фон екрана під картою.
+  final Color background;
   final Color calm;
   final Color yellow;
   final Color red;
@@ -44,8 +63,8 @@ class MapPalette {
   final Color raionBorder;
   final Color oblastBorder;
 
-  /// Колір за рівнем. Тривога без зазначеного рівня показується червоним.
-  Color alert(String? level) => level == 'yellow' ? yellow : red;
+  /// Колір підпису на спокійному фоні.
+  final Color label;
 }
 
 /// Перший екран: карта України з тривогами по областях і районах.
@@ -57,6 +76,7 @@ class MapScreen extends StatefulWidget {
     this.geo,
     this.clock,
     this.openLink = openExternally,
+    this.feedBuilder = defaultFeedBuilder,
   });
 
   final RegionApi api;
@@ -68,6 +88,7 @@ class MapScreen extends StatefulWidget {
   /// Годинник для тестів.
   final DateTime Function()? clock;
   final LinkOpener openLink;
+  final FeedBuilder feedBuilder;
 
   @override
   State<MapScreen> createState() => _MapScreenState();
@@ -75,6 +96,7 @@ class MapScreen extends StatefulWidget {
 
 class _MapScreenState extends State<MapScreen> with WidgetsBindingObserver {
   late final LiveData<MapStatus> _live;
+  final _mapController = MapController();
   GeoData? _geo;
   bool _regionOpen = false;
 
@@ -119,6 +141,7 @@ class _MapScreenState extends State<MapScreen> with WidgetsBindingObserver {
   void dispose() {
     WidgetsBinding.instance.removeObserver(this);
     _live.dispose();
+    _mapController.dispose();
     super.dispose();
   }
 
@@ -134,6 +157,7 @@ class _MapScreenState extends State<MapScreen> with WidgetsBindingObserver {
           regionUid: oblastUid,
           clock: widget.clock,
           openLink: widget.openLink,
+          feedBuilder: widget.feedBuilder,
         ),
       ),
     );
@@ -158,6 +182,7 @@ class _MapScreenState extends State<MapScreen> with WidgetsBindingObserver {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
+      backgroundColor: MapPalette.of(context).background,
       body: SafeArea(
         child: ListenableBuilder(
           listenable: _live,
@@ -180,7 +205,12 @@ class _MapScreenState extends State<MapScreen> with WidgetsBindingObserver {
                       if (geo == null)
                         const Center(child: CircularProgressIndicator())
                       else
-                        _UkraineMap(geo: geo, status: status, onOblastTap: _openRegion),
+                        _UkraineMap(
+                          geo: geo,
+                          status: status,
+                          controller: _mapController,
+                          onOblastTap: _openRegion,
+                        ),
                       Positioned(
                         right: 8,
                         bottom: 8,
@@ -266,6 +296,8 @@ class _Header extends StatelessWidget {
         children: [
           Row(
             children: [
+              const ChutkyMark(size: 40),
+              const SizedBox(width: 12),
               Expanded(
                 child: Column(
                   crossAxisAlignment: CrossAxisAlignment.start,
@@ -361,10 +393,16 @@ class _Notice extends StatelessWidget {
 
 /// Карта: райони зафарбовано за рівнем тривоги, межі областей — зверху.
 class _UkraineMap extends StatelessWidget {
-  const _UkraineMap({required this.geo, required this.status, required this.onOblastTap});
+  const _UkraineMap({
+    required this.geo,
+    required this.status,
+    required this.controller,
+    required this.onOblastTap,
+  });
 
   final GeoData geo;
   final MapStatus? status;
+  final MapController controller;
   final ValueChanged<String> onOblastTap;
 
   /// Стан фігури. Без даних фігура лишається без кольору: це не «тривог немає».
@@ -415,7 +453,7 @@ class _UkraineMap extends StatelessWidget {
             points: ring,
             color: _fill(palette, raion),
             borderColor: palette.raionBorder,
-            borderStrokeWidth: 0.5,
+            borderStrokeWidth: 0.6,
           ),
       for (final oblast in geo.oblasts)
         for (final ring in oblast.rings)
@@ -423,37 +461,68 @@ class _UkraineMap extends StatelessWidget {
             points: ring,
             color: oblast.solid ? _fill(palette, oblast) : null,
             borderColor: palette.oblastBorder,
-            borderStrokeWidth: 1.2,
+            borderStrokeWidth: 1,
           ),
     ];
 
-    return FlutterMap(
-      options: MapOptions(
-        initialCameraFit: CameraFit.bounds(
-          bounds: LatLngBounds(LatLng(geo.south, geo.west), LatLng(geo.north, geo.east)),
-          padding: const EdgeInsets.all(12),
-        ),
-        minZoom: 4,
-        maxZoom: 10,
-        backgroundColor: Colors.transparent,
-        interactionOptions: const InteractionOptions(
-          flags: InteractiveFlag.all & ~InteractiveFlag.rotate,
-        ),
-        onTap: (_, point) {
-          final oblastUid = geo.oblastAt(point);
-          if (oblastUid != null) {
-            onOblastTap(oblastUid);
-          }
-        },
-      ),
-      children: [
-        PolygonLayer(polygons: polygons),
-        _Labels(
-          geo: geo,
-          fill: (shape) => _fill(palette, shape),
-          alerted: _alerted,
-        ),
-      ],
+    return LayoutBuilder(
+      builder: (context, constraints) {
+        final fit = MapFit.of(
+          west: geo.west,
+          south: geo.south,
+          east: geo.east,
+          north: geo.north,
+          size: constraints.biggest,
+        );
+        return Stack(
+          children: [
+            FlutterMap(
+              mapController: controller,
+              options: MapOptions(
+                initialCenter: fit.center,
+                initialZoom: fit.zoom,
+                // Країна завжди вміщається на екрані й не відтягується вбік.
+                minZoom: fit.zoom,
+                maxZoom: 10,
+                cameraConstraint: CameraConstraint.contain(
+                  bounds: LatLngBounds(fit.southWest, fit.northEast),
+                ),
+                backgroundColor: Colors.transparent,
+                interactionOptions: const InteractionOptions(
+                  flags: InteractiveFlag.all & ~InteractiveFlag.rotate,
+                ),
+                onTap: (_, point) {
+                  final oblastUid = geo.oblastAt(point);
+                  if (oblastUid != null) {
+                    onOblastTap(oblastUid);
+                  }
+                },
+              ),
+              children: [
+                // Межі вже спрощено під час збирання файла карти, зі спільними
+                // ділянками сусідніх фігур. Додаткове спрощення на екрані розводить
+                // сусідів і лишає щілини, тому його вимкнено.
+                PolygonLayer(polygons: polygons, simplificationTolerance: 0),
+                _Labels(
+                  geo: geo,
+                  palette: palette,
+                  fill: (shape) => _fill(palette, shape),
+                  alerted: _alerted,
+                ),
+              ],
+            ),
+            Positioned(
+              left: 8,
+              bottom: 8,
+              child: IconButton(
+                tooltip: 'Показати всю карту',
+                icon: const Icon(Icons.zoom_out_map),
+                onPressed: () => controller.move(fit.center, fit.zoom),
+              ),
+            ),
+          ],
+        );
+      },
     );
   }
 }
@@ -461,9 +530,15 @@ class _UkraineMap extends StatelessWidget {
 /// Підписи: спершу області, після наближення — райони. Підписи, яким за цього
 /// масштабу бракує місця, ховаються; регіони з тривогою підписуються першими.
 class _Labels extends StatelessWidget {
-  const _Labels({required this.geo, required this.fill, required this.alerted});
+  const _Labels({
+    required this.geo,
+    required this.palette,
+    required this.fill,
+    required this.alerted,
+  });
 
   final GeoData geo;
+  final MapPalette palette;
   final Color Function(GeoShape shape) fill;
   final bool Function(GeoShape shape) alerted;
 
@@ -472,7 +547,6 @@ class _Labels extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final zoom = MapCamera.of(context).zoom;
-    final onSurface = Theme.of(context).colorScheme.onSurface;
     final showRaions = zoom >= _raionZoom;
     final fontSize = showRaions ? 10.0 : 9.0;
     final shapes = showRaions
@@ -511,7 +585,7 @@ class _Labels extends StatelessWidget {
                   fontSize: fontSize,
                   fontWeight: showRaions ? FontWeight.w400 : FontWeight.w500,
                   height: 1.1,
-                  color: _textColor(fill(label.value), onSurface),
+                  color: _textColor(fill(label.value)),
                 ),
               ),
             ),
@@ -520,12 +594,15 @@ class _Labels extends StatelessWidget {
     );
   }
 
-  /// На зафарбованій фігурі колір тексту добирається до фону.
-  static Color _textColor(Color background, Color fallback) {
-    if (background.a < 0.5) {
-      return fallback;
+  /// На фігурі з тривогою колір тексту добирається до фону.
+  Color _textColor(Color background) {
+    if (background == palette.red) {
+      return Colors.white;
     }
-    return background.computeLuminance() > 0.45 ? Colors.black87 : Colors.white;
+    if (background == palette.yellow) {
+      return const Color(0xFF4A3900);
+    }
+    return palette.label;
   }
 }
 

@@ -36,6 +36,7 @@ void main() {
           regionUid: '27',
           clock: () => testNow,
           openLink: (url) async => opened.add(url),
+          feedBuilder: (channel) => Text('стрічка ${channel.id}'),
         ),
       ),
     );
@@ -120,7 +121,7 @@ void main() {
     expect(find.textContaining('Неофіційний канал.'), findsOneWidget);
   });
 
-  testWidgets('канал і джерело відкриваються за посиланням', (tester) async {
+  testWidgets('канал відкривається у вікні всередині застосунку', (tester) async {
     final api = FakeApi(
       status: RegionStatus.fromJson(quietJson()),
       channels: Channel.listFromJson(channelsJson()),
@@ -128,10 +129,43 @@ void main() {
     await show(tester, api);
 
     await tester.tap(find.text('Оповіщення ЦЗ'));
+    await tester.pumpAndSettle();
+
+    expect(find.text('стрічка dczloda'), findsOneWidget);
+    expect(find.text('Офіційний канал · останні 5 дописів'), findsOneWidget);
+    expect(find.textContaining('а не статус тривоги. Дописи показано'), findsOneWidget);
+    // Назовні застосунок не переходить.
+    expect(opened, isEmpty);
+
+    await tester.tap(find.byTooltip('Закрити'));
+    await tester.pumpAndSettle();
+
+    expect(find.text('стрічка dczloda'), findsNothing);
+    expect(find.text('Що пишуть канали'), findsOneWidget);
+  });
+
+  testWidgets('неофіційний канал у вікні позначено як неофіційний', (tester) async {
+    await settings.setShowUnofficialChannels(true);
+    final api = FakeApi(
+      status: RegionStatus.fromJson(quietJson()),
+      channels: Channel.listFromJson(channelsJson()),
+    );
+    await show(tester, api);
+
+    await tester.tap(find.text('Типовий Львів'));
+    await tester.pumpAndSettle();
+
+    expect(find.text('стрічка lvivtp'), findsOneWidget);
+    expect(find.text('Неофіційний канал · останні 5 дописів'), findsOneWidget);
+  });
+
+  testWidgets('джерело статусу відкривається за посиланням', (tester) async {
+    await show(tester, FakeApi(status: RegionStatus.fromJson(quietJson())));
+
     await tester.tap(find.textContaining('Джерело статусу'));
     await tester.pump();
 
-    expect(opened, ['https://t.me/dczloda', 'https://siren.pp.ua']);
+    expect(opened, ['https://siren.pp.ua']);
   });
 
   testWidgets('перемикач теми зберігає вибір', (tester) async {

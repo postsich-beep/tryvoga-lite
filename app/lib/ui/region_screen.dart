@@ -5,6 +5,7 @@ import '../api/client.dart';
 import '../api/models.dart';
 import '../state/region_controller.dart';
 import '../state/settings_controller.dart';
+import 'channel_feed.dart';
 import 'texts.dart';
 import 'theme.dart';
 
@@ -19,6 +20,8 @@ Future<void> openExternally(String url) async {
   await launchUrl(uri, mode: LaunchMode.externalApplication);
 }
 
+Widget defaultFeedBuilder(Channel channel) => ChannelFeedView(channel: channel);
+
 /// Екран регіону: статус тривоги, де саме вона діє, канали й джерело даних.
 class RegionScreen extends StatefulWidget {
   const RegionScreen({
@@ -28,6 +31,7 @@ class RegionScreen extends StatefulWidget {
     required this.regionUid,
     this.clock,
     this.openLink = openExternally,
+    this.feedBuilder = defaultFeedBuilder,
   });
 
   final RegionApi api;
@@ -36,7 +40,12 @@ class RegionScreen extends StatefulWidget {
 
   /// Годинник для тестів.
   final DateTime Function()? clock;
+
+  /// Відкриває посилання на джерело статусу.
   final LinkOpener openLink;
+
+  /// Будує стрічку каналу. Тести підставляють власну: вебперегляд у них недоступний.
+  final FeedBuilder feedBuilder;
 
   @override
   State<RegionScreen> createState() => _RegionScreenState();
@@ -139,7 +148,8 @@ class _RegionScreenState extends State<RegionScreen> with WidgetsBindingObserver
         _ChannelsCard(
           channels: _controller.channels,
           settings: widget.settings,
-          openLink: widget.openLink,
+          onOpen: (channel) =>
+              showChannelFeed(context, channel, feedBuilder: widget.feedBuilder),
         ),
         gap,
       ],
@@ -485,16 +495,19 @@ class _ThreatsCard extends StatelessWidget {
 }
 
 /// Telegram-канали регіону. Офіційні видно одразу, неофіційні вмикає користувач.
+/// Канал відкривається у вікні всередині застосунку, а не в Telegram.
 class _ChannelsCard extends StatelessWidget {
   const _ChannelsCard({
     required this.channels,
     required this.settings,
-    required this.openLink,
+    required this.onOpen,
   });
 
   final List<Channel> channels;
   final SettingsController settings;
-  final LinkOpener openLink;
+
+  /// Відкриває стрічку каналу у вікні всередині застосунку.
+  final ValueChanged<Channel> onOpen;
 
   @override
   Widget build(BuildContext context) {
@@ -518,7 +531,7 @@ class _ChannelsCard extends StatelessWidget {
             const _CardTitle('Що пишуть канали'),
             Text(
               'Це повідомлення самих каналів, а не статус тривоги. '
-              'Канал відкривається в Telegram.',
+              'Натисніть на канал, щоб побачити останні дописи.',
               style: muted,
             ),
             for (final channel in visible)
@@ -530,8 +543,8 @@ class _ChannelsCard extends StatelessWidget {
                       ? channel.description
                       : 'Неофіційний канал. ${channel.description}',
                 ),
-                trailing: const Icon(Icons.open_in_new, size: 20),
-                onTap: () => openLink(channel.url),
+                trailing: const Icon(Icons.chevron_right),
+                onTap: () => onOpen(channel),
               ),
             if (hasUnofficial)
               SwitchListTile(

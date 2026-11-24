@@ -263,6 +263,7 @@ class Channel {
     required this.official,
     required this.national,
     required this.url,
+    required this.previewUrl,
   });
 
   factory Channel.fromJson(Map<String, dynamic> json) {
@@ -273,6 +274,7 @@ class Channel {
       official: _string(json, 'kind') == 'official',
       national: _string(json, 'scope') == 'national',
       url: _string(json, 'url'),
+      previewUrl: _string(json, 'preview_url'),
     );
   }
 
@@ -294,6 +296,9 @@ class Channel {
   /// Загальнонаціональний канал, а не канал регіону.
   final bool national;
   final String url;
+
+  /// Сторінка вебперегляду Telegram: її застосунок показує у вікні стрічки.
+  final String previewUrl;
 }
 
 /// Стан області на карті України.
