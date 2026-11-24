@@ -1,6 +1,6 @@
 import 'dart:math' as math;
-import 'dart:ui';
 
+import 'package:flutter/painting.dart';
 import 'package:latlong2/latlong.dart';
 
 /// Підпис на карті: текст, точка й важливість.
@@ -78,7 +78,8 @@ class MapFit {
     required this.northEast,
   });
 
-  /// Вписує прямокутник у екран із полями.
+  /// Вписує прямокутник у вільну частину екрана: [padding] — місце, зайняте
+  /// заголовком і кнопками поверх карти.
   ///
   /// Межі для прокручування — ділянка, яку видно за цього масштабу, з невеликим
   /// запасом. Карту не можна віддалити далі чи відтягнути вбік: країна лишається
@@ -89,20 +90,20 @@ class MapFit {
     required double east,
     required double north,
     required Size size,
-    double padding = 12,
+    EdgeInsets padding = const EdgeInsets.all(12),
   }) {
     final topLeft = worldPixel(LatLng(north, west), 0);
     final bottomRight = worldPixel(LatLng(south, east), 0);
-    final width = math.max(size.width - 2 * padding, 1);
-    final height = math.max(size.height - 2 * padding, 1);
+    final free = padding.deflateRect(Offset.zero & size);
     final scale = math.min(
-      width / (bottomRight.dx - topLeft.dx),
-      height / (bottomRight.dy - topLeft.dy),
+      math.max(free.width, 1) / (bottomRight.dx - topLeft.dx),
+      math.max(free.height, 1) / (bottomRight.dy - topLeft.dy),
     );
-    final middle = Offset(
-      (topLeft.dx + bottomRight.dx) / 2,
-      (topLeft.dy + bottomRight.dy) / 2,
-    );
+    // Середина країни має опинитися в середині вільної частини екрана,
+    // тому центр карти зсунуто на різницю між серединами.
+    final shift = (size.center(Offset.zero) - free.center) / scale;
+    final middle =
+        Offset((topLeft.dx + bottomRight.dx) / 2, (topLeft.dy + bottomRight.dy) / 2) + shift;
     // Половина видимої ділянки у світових пікселях нульового масштабу, із запасом 4 %.
     final half = Offset(size.width / scale / 2, size.height / scale / 2) * 1.04;
     return MapFit(

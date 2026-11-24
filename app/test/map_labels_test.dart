@@ -1,9 +1,9 @@
 import 'dart:convert';
 import 'dart:io';
-import 'dart:ui';
 
 import 'package:chutky/geo/geo_data.dart';
 import 'package:chutky/ui/map_labels.dart';
+import 'package:flutter/painting.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:latlong2/latlong.dart';
 
@@ -59,6 +59,34 @@ void main() {
     expect(southWest.dy - northEast.dy, closeTo(700 * 1.04, 0.001));
     expect(fit.southWest.latitude, lessThan(44.18));
     expect(fit.northEast.latitude, greaterThan(52.38));
+  });
+
+  test('карта вписується у вільну частину екрана під заголовком', () {
+    const size = Size(393, 800);
+    const padding = EdgeInsets.fromLTRB(12, 112, 12, 104);
+    final fit = MapFit.of(
+      west: 22.14,
+      south: 44.18,
+      east: 40.23,
+      north: 52.38,
+      size: size,
+      padding: padding,
+    );
+
+    // Положення точок на екрані: центр карти відповідає центру екрана.
+    final origin = worldPixel(fit.center, fit.zoom) - size.center(Offset.zero);
+    final topLeft = worldPixel(const LatLng(52.38, 22.14), fit.zoom) - origin;
+    final bottomRight = worldPixel(const LatLng(44.18, 40.23), fit.zoom) - origin;
+
+    // Країна займає ширину між полями й стоїть посередині вільної частини.
+    expect(topLeft.dx, closeTo(12, 0.001));
+    expect(bottomRight.dx, closeTo(393 - 12, 0.001));
+    expect(topLeft.dy, greaterThan(112));
+    expect(bottomRight.dy, lessThan(800 - 104));
+    expect(
+      (topLeft.dy + bottomRight.dy) / 2,
+      closeTo((112 + (800 - 104)) / 2, 0.001),
+    );
   });
 
   test('на широкому екрані карту обмежує висота', () {

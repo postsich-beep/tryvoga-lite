@@ -178,57 +178,101 @@ class _MapScreenState extends State<MapScreen> with WidgetsBindingObserver {
     );
   }
 
+  /// Місце, зайняте заголовком і нижньою смугою поверх карти.
+  static const _mapInsets = EdgeInsets.fromLTRB(12, 112, 12, 104);
+
   @override
   Widget build(BuildContext context) {
+    final palette = MapPalette.of(context);
+    // Заголовок і нижня смуга лежать поверх карти на напівпрозорому тлі.
+    final veil = palette.background.withValues(alpha: 0.82);
     return Scaffold(
-      backgroundColor: MapPalette.of(context).background,
+      backgroundColor: palette.background,
       body: SafeArea(
-        child: ListenableBuilder(
-          listenable: _live,
-          builder: (context, _) {
-            final status = _live.value;
+        child: LayoutBuilder(
+          builder: (context, constraints) {
             final geo = _geo;
-            return Column(
-              crossAxisAlignment: CrossAxisAlignment.stretch,
-              children: [
-                _Header(
-                  status: status,
-                  error: _live.error,
-                  stale: _live.isStale,
-                  receivedAt: _live.receivedAt,
-                  onRefresh: _live.refresh,
-                ),
-                Expanded(
-                  child: Stack(
-                    children: [
-                      if (geo == null)
-                        const Center(child: CircularProgressIndicator())
-                      else
-                        _UkraineMap(
-                          geo: geo,
-                          status: status,
-                          controller: _mapController,
-                          onOblastTap: _openRegion,
-                        ),
-                      Positioned(
-                        right: 8,
-                        bottom: 8,
-                        child: Row(
-                          children: [
-                            IconButton(
-                              tooltip: 'Позначення та джерела',
-                              icon: const Icon(Icons.info_outline),
-                              onPressed: () => _showInfo(status),
+            // Карта займає весь екран, тому її розмір не залежить від заголовка,
+            // а положення країни й межі прокручування лишаються сталими.
+            final fit = geo == null
+                ? null
+                : MapFit.of(
+                    west: geo.west,
+                    south: geo.south,
+                    east: geo.east,
+                    north: geo.north,
+                    size: constraints.biggest,
+                    padding: _mapInsets,
+                  );
+            return ListenableBuilder(
+              listenable: _live,
+              builder: (context, _) {
+                final status = _live.value;
+                return Stack(
+                  children: [
+                    Positioned.fill(
+                      child: geo == null || fit == null
+                          ? const Center(child: CircularProgressIndicator())
+                          : _UkraineMap(
+                              // Після зміни розміру екрана карта вписується заново.
+                              key: ValueKey(constraints.biggest),
+                              geo: geo,
+                              status: status,
+                              fit: fit,
+                              controller: _mapController,
+                              onOblastTap: _openRegion,
                             ),
-                            ThemeMenu(settings: widget.settings),
-                          ],
+                    ),
+                    Positioned(
+                      top: 0,
+                      left: 0,
+                      right: 0,
+                      child: ColoredBox(
+                        color: veil,
+                        child: _Header(
+                          status: status,
+                          error: _live.error,
+                          stale: _live.isStale,
+                          receivedAt: _live.receivedAt,
+                          onRefresh: _live.refresh,
                         ),
                       ),
-                    ],
-                  ),
-                ),
-                const _Notice(),
-              ],
+                    ),
+                    Positioned(
+                      left: 0,
+                      right: 0,
+                      bottom: 0,
+                      child: Column(
+                        mainAxisSize: MainAxisSize.min,
+                        crossAxisAlignment: CrossAxisAlignment.stretch,
+                        children: [
+                          Padding(
+                            padding: const EdgeInsets.symmetric(horizontal: 8),
+                            child: Row(
+                              children: [
+                                if (fit != null)
+                                  IconButton(
+                                    tooltip: 'Показати всю карту',
+                                    icon: const Icon(Icons.zoom_out_map),
+                                    onPressed: () => _mapController.move(fit.center, fit.zoom),
+                                  ),
+                                const Spacer(),
+                                IconButton(
+                                  tooltip: 'Позначення та джерела',
+                                  icon: const Icon(Icons.info_outline),
+                                  onPressed: () => _showInfo(status),
+                                ),
+                                ThemeMenu(settings: widget.settings),
+                              ],
+                            ),
+                          ),
+                          ColoredBox(color: veil, child: const _Notice()),
+                        ],
+                      ),
+                    ),
+                  ],
+                );
+              },
             );
           },
         ),
@@ -393,14 +437,17 @@ class _Notice extends StatelessWidget {
 /// Карта: райони зафарбовано за рівнем тривоги, межі областей — зверху.
 class _UkraineMap extends StatelessWidget {
   const _UkraineMap({
+    super.key,
     required this.geo,
     required this.status,
+    required this.fit,
     required this.controller,
     required this.onOblastTap,
   });
 
   final GeoData geo;
   final MapStatus? status;
+  final MapFit fit;
   final MapController controller;
   final ValueChanged<String> onOblastTap;
 
@@ -464,64 +511,40 @@ class _UkraineMap extends StatelessWidget {
           ),
     ];
 
-    return LayoutBuilder(
-      builder: (context, constraints) {
-        final fit = MapFit.of(
-          west: geo.west,
-          south: geo.south,
-          east: geo.east,
-          north: geo.north,
-          size: constraints.biggest,
-        );
-        return Stack(
-          children: [
-            FlutterMap(
-              mapController: controller,
-              options: MapOptions(
-                initialCenter: fit.center,
-                initialZoom: fit.zoom,
-                // Країна завжди вміщається на екрані й не відтягується вбік.
-                minZoom: fit.zoom,
-                maxZoom: 10,
-                cameraConstraint: CameraConstraint.contain(
-                  bounds: LatLngBounds(fit.southWest, fit.northEast),
-                ),
-                backgroundColor: Colors.transparent,
-                interactionOptions: const InteractionOptions(
-                  flags: InteractiveFlag.all & ~InteractiveFlag.rotate,
-                ),
-                onTap: (_, point) {
-                  final oblastUid = geo.oblastAt(point);
-                  if (oblastUid != null) {
-                    onOblastTap(oblastUid);
-                  }
-                },
-              ),
-              children: [
-                // Межі вже спрощено під час збирання файла карти, зі спільними
-                // ділянками сусідніх фігур. Додаткове спрощення на екрані розводить
-                // сусідів і лишає щілини, тому його вимкнено.
-                PolygonLayer(polygons: polygons, simplificationTolerance: 0),
-                _Labels(
-                  geo: geo,
-                  palette: palette,
-                  fill: (shape) => _fill(palette, shape),
-                  alerted: _alerted,
-                ),
-              ],
-            ),
-            Positioned(
-              left: 8,
-              bottom: 8,
-              child: IconButton(
-                tooltip: 'Показати всю карту',
-                icon: const Icon(Icons.zoom_out_map),
-                onPressed: () => controller.move(fit.center, fit.zoom),
-              ),
-            ),
-          ],
-        );
-      },
+    return FlutterMap(
+      mapController: controller,
+      options: MapOptions(
+        initialCenter: fit.center,
+        initialZoom: fit.zoom,
+        // Країна завжди вміщається на екрані й не відтягується вбік.
+        minZoom: fit.zoom,
+        maxZoom: 10,
+        cameraConstraint: CameraConstraint.contain(
+          bounds: LatLngBounds(fit.southWest, fit.northEast),
+        ),
+        backgroundColor: Colors.transparent,
+        interactionOptions: const InteractionOptions(
+          flags: InteractiveFlag.all & ~InteractiveFlag.rotate,
+        ),
+        onTap: (_, point) {
+          final oblastUid = geo.oblastAt(point);
+          if (oblastUid != null) {
+            onOblastTap(oblastUid);
+          }
+        },
+      ),
+      children: [
+        // Межі вже спрощено під час збирання файла карти, зі спільними ділянками
+        // сусідніх фігур. Додаткове спрощення на екрані розводить сусідів
+        // і лишає щілини, тому його вимкнено.
+        PolygonLayer(polygons: polygons, simplificationTolerance: 0),
+        _Labels(
+          geo: geo,
+          palette: palette,
+          fill: (shape) => _fill(palette, shape),
+          alerted: _alerted,
+        ),
+      ],
     );
   }
 }
