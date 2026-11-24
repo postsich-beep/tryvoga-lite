@@ -1,0 +1,33 @@
+name: geo-fetch
+
+# Ручний запуск: межі областей і районів України з OpenStreetMap для карти застосунку.
+# Результат: артефакт geo-coarse і копія в журналі (gzip + base64).
+# Остаточну обробку робить tools/geo/build_asset.py.
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  fetch:
+    name: Межі з OpenStreetMap
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v7
+      - name: Завантажити й спростити
+        run: |
+          mkdir -p "$RUNNER_TEMP/geo" && cd "$RUNNER_TEMP/geo"
+          "$GITHUB_WORKSPACE/tools/geo/fetch_osm.sh"
+      - uses: actions/upload-artifact@v7
+        with:
+          name: geo-coarse
+          path: ${{ runner.temp }}/geo/coarse.geojson
+          retention-days: 14
+      - name: Копія в журналі
+        run: |
+          echo "=====BEGIN coarse.geojson.gz====="
+          gzip -9 -c "$RUNNER_TEMP/geo/coarse.geojson" | base64 -w 160
+          echo "=====END coarse.geojson.gz====="
