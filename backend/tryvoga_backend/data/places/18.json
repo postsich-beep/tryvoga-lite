@@ -95,6 +95,11 @@
     "title": "Одеса-Медіа (odessamedia.net)",
     "kind": "media_site",
     "url": "https://odessamedia.net"
+   },
+   {
+    "title": "Теза Одещини (thesis.od.ua) — регіональне видання; пише про Бессарабську й Нерубайську громади, Ізмаїл, Арциз, Болград, Білгород-Дністровський",
+    "kind": "media_site",
+    "url": "https://www.thesis.od.ua"
    }
   ]
  },
@@ -169,7 +174,38 @@
    "raion_uid": "101",
    "hromada_uid": "1037",
    "occupied": false,
-   "channels": [],
+   "channels": [
+    {
+     "handle": "abramchenko",
+     "title": "Андрій Абрамченко",
+     "category": "official",
+     "subscribers": 6820,
+     "language": "uk",
+     "media_id": null,
+     "last_post": "2026-11-24T20:37:24+00:00",
+     "score": 67
+    },
+    {
+     "handle": "moy_izmail1303",
+     "title": "Мій Ізмаїл",
+     "category": "news",
+     "subscribers": 4170,
+     "language": "uk",
+     "media_id": null,
+     "last_post": "2026-11-24T19:53:08+00:00",
+     "score": 65
+    },
+    {
+     "handle": "izmail_now",
+     "title": "Izmail Now",
+     "category": "news",
+     "subscribers": 18400,
+     "language": "uk",
+     "media_id": null,
+     "last_post": "2026-11-24T20:39:24+00:00",
+     "score": 71
+    }
+   ],
    "links": []
   },
   {
@@ -180,7 +216,18 @@
    "raion_uid": "104",
    "hromada_uid": "969",
    "occupied": false,
-   "channels": [],
+   "channels": [
+    {
+     "handle": "vasilgyulaev",
+     "title": "Гуляєв Василь Олександрович",
+     "category": "official",
+     "subscribers": 10900,
+     "language": "uk",
+     "media_id": null,
+     "last_post": "2026-11-20T13:11:21+00:00",
+     "score": 62
+    }
+   ],
    "links": []
   },
   {
@@ -192,7 +239,13 @@
    "hromada_uid": "1011",
    "occupied": false,
    "channels": [],
-   "links": []
+   "links": [
+    {
+     "title": "04849.com.ua — місцевий новинний сайт Білгорода-Дністровського (також Татарбунари)",
+     "kind": "media_site",
+     "url": "https://04849.com.ua"
+    }
+   ]
   },
   {
    "id": "podilsk",
@@ -235,7 +288,18 @@
    "raion_uid": "101",
    "hromada_uid": "1038",
    "occupied": false,
-   "channels": [],
+   "channels": [
+    {
+     "handle": "moy_izmail1303",
+     "title": "Мій Ізмаїл",
+     "category": "news",
+     "subscribers": 4170,
+     "language": "uk",
+     "media_id": null,
+     "last_post": "2026-11-24T19:53:08+00:00",
+     "score": 65
+    }
+   ],
    "links": []
   },
   {
@@ -246,7 +310,18 @@
    "raion_uid": "101",
    "hromada_uid": "1039",
    "occupied": false,
-   "channels": [],
+   "channels": [
+    {
+     "handle": "moy_izmail1303",
+     "title": "Мій Ізмаїл",
+     "category": "news",
+     "subscribers": 4170,
+     "language": "uk",
+     "media_id": null,
+     "last_post": "2026-11-24T19:53:08+00:00",
+     "score": 65
+    }
+   ],
    "links": []
   },
   {
@@ -268,7 +343,18 @@
    "raion_uid": "105",
    "hromada_uid": "1002",
    "occupied": false,
-   "channels": [],
+   "channels": [
+    {
+     "handle": "moy_izmail1303",
+     "title": "Мій Ізмаїл",
+     "category": "news",
+     "subscribers": 4170,
+     "language": "uk",
+     "media_id": null,
+     "last_post": "2026-11-24T19:53:08+00:00",
+     "score": 65
+    }
+   ],
    "links": []
   },
   {

@@ -100,6 +100,15 @@
    "registered_media": null,
    "evidence_url": "https://www.ukr.net/source/odessa-media-1072.html",
    "confidence": "medium"
+  },
+  {
+   "name": "Теза Одещини (thesis.od.ua) — регіональне видання; пише про Бессарабську й Нерубайську громади, Ізмаїл, Арциз, Болград, Білгород-Дністровський",
+   "kind": "media_site",
+   "telegram": null,
+   "url": "https://www.thesis.od.ua",
+   "registered_media": null,
+   "evidence_url": "https://www.ukr.net/ru/source/teza-odeshini-3294.html",
+   "confidence": "medium"
   }
  ],
  "cities": [
@@ -197,7 +206,7 @@
      "confidence": "medium"
     }
    ],
-   "notes": "Великі канали «Одеса і область» (odessa_infonews, xydessa, our_odessa, odessapublic) лежать в oblast_channels — на екрані міста Одеса показувати й їх. Посилання на odesacityofficial бачив у статті Суспільного 2022 р.; чи веде канал тепер МВА — не перевірено. Окремого Telegram Лисака / Одеської МВА в доступних мені сторінках не знайдено. Канал @odweek («Одеса. Офіційно», ~1 тис., пости часів Труханова) не додано: малий і, схоже, неактуальний. «Повітряна тривога | Бережіть себе!» (~216 тис.) і «Курс Одесса» (~122 тис.) є на telemetr, але без хендла — не додано. Не додано також @soborka_odessa (25,7 тис.), @nwodessa (15,5 тис.), @timerodessa (2,2 тис.): малі, позицію не перевірено."
+   "notes": "Великі канали «Одеса і область» (odessa_infonews, xydessa, our_odessa, odessapublic) лежать в oblast_channels — на екрані міста Одеса показувати й їх. Посилання на odesacityofficial бачив у статті Суспільного 2022 р.; чи веде канал тепер МВА — не перевірено. Окремого Telegram Лисака / Одеської МВА в доступних мені сторінках не знайдено. Канал @odweek («Одеса. Офіційно», ~1 тис., пости часів Труханова) не додано: малий і, схоже, неактуальний. «Повітряна тривога | Бережіть себе!» (~216 тис.) і «Курс Одесса» (~122 тис.) є на telemetr, але без хендла — не додано. Не додано також @soborka_odessa (25,7 тис.), @nwodessa (15,5 тис.), @timerodessa (2,2 тис.): малі, позицію не перевірено. | Друга хвиля: Друга хвиля: на telemetr.me (25.11.2026) без хендлів видно ще «Типичная Одесса» ~251 тис., «Курс Одесса» ~122 тис., «Odesa Alerts 🚨⚓️», «ОДЕССА ИНФО | LIVE - радар Одеса»; «Новости Одессы» (слаг uaodessa, 22 265, рос., плітки «Привозу») — username приховано, не додано."
   },
   {
    "name": "Ізмаїл",
@@ -206,9 +215,56 @@
    "raion": "Ізмаїльський район",
    "population_approx": 69000,
    "occupied": false,
-   "channels": [],
-   "official": [],
-   "notes": "Не досліджено: вичерпано пошуковий ліміт сесії."
+   "channels": [
+    {
+     "handle": "moy_izmail1303",
+     "title": "Мій Ізмаїл",
+     "type": "news",
+     "subscribers": 4163,
+     "subscribers_source": "telemetr.me, 25.11.2026",
+     "language": "uk",
+     "evidence_url": "https://telemetr.me/content/moy_izmail1303",
+     "confidence": "high",
+     "flags": [
+      "anonymous"
+     ],
+     "notes": "Регіональний паблік Придунав'я: Ізмаїл, Болград, Рені, Кілія, Вилкове й околиці."
+    },
+    {
+     "handle": "izmail_now",
+     "title": "Izmail Now",
+     "type": "news",
+     "subscribers": 18400,
+     "language": "uk",
+     "evidence_url": "https://t.me/izmail_now",
+     "confidence": "auto",
+     "flags": [
+      "auto_verified"
+     ],
+     "notes": "Знайдено за пам'яттю консиліуму й перевірено автоматично: назва «Izmail Now» збігається"
+    }
+   ],
+   "official": [
+    {
+     "name": "Андрій Абрамченко — міський голова Ізмаїла (6 823 підп., telemetr.me 25.11.2026)",
+     "kind": "mayor_telegram",
+     "telegram": "abramchenko",
+     "url": null,
+     "registered_media": false,
+     "evidence_url": "https://telemetr.me/content/abramchenko",
+     "confidence": "high"
+    },
+    {
+     "name": "Бессарабія ІНФОРМ (bessarabiainform) — регіональне видання Придунав'я, стрічка ukr.net",
+     "kind": "media_site",
+     "telegram": null,
+     "url": null,
+     "registered_media": null,
+     "evidence_url": "https://www.ukr.net/ru/source/bessarabiainform-1596.html",
+     "confidence": "medium"
+    }
+   ],
+   "notes": "На telemetr.me (25.11.2026) без хендлів видно ще: «Новини Ізмаїл || Новости Измаил» ~26,1 тис., «Izmail Now» ~18,4 тис. — найбільші міські, хендли не знайдено. @izmail_news (260 підп., 4 дописи, рос.) — фактично неактивний, не додано. [Перша хвиля: Не досліджено: вичерпано пошуковий ліміт сесії.]"
   },
   {
    "name": "Чорноморськ",
@@ -218,8 +274,18 @@
    "population_approx": 57000,
    "occupied": false,
    "channels": [],
-   "official": [],
-   "notes": "Не досліджено: вичерпано пошуковий ліміт сесії."
+   "official": [
+    {
+     "name": "Василь Гуляєв — міський голова Чорноморська (хендл видно в посиланні на допис, liga.net 09.04.2022)",
+     "kind": "mayor_telegram",
+     "telegram": "vasilgyulaev",
+     "url": null,
+     "registered_media": false,
+     "evidence_url": "https://news.liga.net/ua/politics/news/v-chernomorske-pod-odessoy-progremel-vzryv-mer-prosit-spustitsya-v-bomboubejischa",
+     "confidence": "medium"
+    }
+   ],
+   "notes": "Неофіційних каналів Чорноморська не знайдено. УВАГА: @tvchernomorsk («Черноморское ТВЧ») — канал окупованого Чорноморського району Криму, НЕ Чорноморська Одеської області; не додавати. Посилання на канал мера — з 2022 р., чинність посади й каналу на 2026 перевірить скрипт/ручна звірка (тому medium). [Перша хвиля: Не досліджено: вичерпано пошуковий ліміт сесії.] | Друга хвиля: На сторінці odessa_infonews (telemetr.me, 25.11.2026) серед каналів, що часто згадуються, є «Chornomorsk INFO» — хендл не показано."
   },
   {
    "name": "Білгород-Дністровський",
@@ -229,8 +295,27 @@
    "population_approx": 48000,
    "occupied": false,
    "channels": [],
-   "official": [],
-   "notes": "Не досліджено: вичерпано пошуковий ліміт сесії."
+   "official": [
+    {
+     "name": "04849.com.ua — місцевий новинний сайт Білгорода-Дністровського (також Татарбунари)",
+     "kind": "media_site",
+     "telegram": null,
+     "url": "https://04849.com.ua",
+     "registered_media": null,
+     "evidence_url": "https://www.ukr.net/source/04849-com-ua-3061.html",
+     "confidence": "medium"
+    },
+    {
+     "name": "Білгород-Дністровська районна (військова) адміністрація — сайт, стрічка ukr.net «bdrdaodgovua»",
+     "kind": "media_site",
+     "telegram": null,
+     "url": null,
+     "registered_media": false,
+     "evidence_url": "https://www.ukr.net/source/bdrdaodgovua-4735.html",
+     "confidence": "low"
+    }
+   ],
+   "notes": "Telegram-каналів міста не знайдено. Адресу сайту РДА з назви стрічки ukr.net не відтворював. [Перша хвиля: Не досліджено: вичерпано пошуковий ліміт сесії.]"
   },
   {
    "name": "Подільськ",
@@ -272,7 +357,22 @@
    "raion": "Ізмаїльський район",
    "population_approx": 19000,
    "occupied": false,
-   "channels": [],
+   "channels": [
+    {
+     "handle": "moy_izmail1303",
+     "title": "Мій Ізмаїл",
+     "type": "news",
+     "subscribers": 4163,
+     "subscribers_source": "telemetr.me, 25.11.2026",
+     "language": "uk",
+     "evidence_url": "https://telemetr.me/content/moy_izmail1303",
+     "confidence": "medium",
+     "flags": [
+      "anonymous"
+     ],
+     "notes": "Канал Ізмаїла; в описі згадано Кілію й Вилкове. Окремого каналу Кілії не знайдено."
+    }
+   ],
    "official": [],
    "notes": "Не досліджено: вичерпано пошуковий ліміт сесії."
   },
@@ -283,7 +383,22 @@
    "raion": "Ізмаїльський район",
    "population_approx": 19000,
    "occupied": false,
-   "channels": [],
+   "channels": [
+    {
+     "handle": "moy_izmail1303",
+     "title": "Мій Ізмаїл",
+     "type": "news",
+     "subscribers": 4163,
+     "subscribers_source": "telemetr.me, 25.11.2026",
+     "language": "uk",
+     "evidence_url": "https://telemetr.me/content/moy_izmail1303",
+     "confidence": "medium",
+     "flags": [
+      "anonymous"
+     ],
+     "notes": "Канал Ізмаїла; в описі згадано Рені. Окремого каналу Рені не знайдено."
+    }
+   ],
    "official": [],
    "notes": "Не досліджено: вичерпано пошуковий ліміт сесії."
   },
@@ -305,7 +420,22 @@
    "raion": "Болградський район",
    "population_approx": 15000,
    "occupied": false,
-   "channels": [],
+   "channels": [
+    {
+     "handle": "moy_izmail1303",
+     "title": "Мій Ізмаїл",
+     "type": "news",
+     "subscribers": 4163,
+     "subscribers_source": "telemetr.me, 25.11.2026",
+     "language": "uk",
+     "evidence_url": "https://telemetr.me/content/moy_izmail1303",
+     "confidence": "medium",
+     "flags": [
+      "anonymous"
+     ],
+     "notes": "Канал Ізмаїла; в описі згадано Болград серед охоплених міст. Окремого каналу Болграда не знайдено."
+    }
+   ],
    "official": [],
    "notes": "Не досліджено: вичерпано пошуковий ліміт сесії."
   },
@@ -333,5 +463,5 @@
   }
  ],
  "researched_at": "2026-11-25",
- "coverage_notes": "Знайдено: 4 великі канали на область, 5 каналів Одеси (2 з них low), ОВА, Суспільне Одеса, Думська, Одеса-Медіа, канал міськради (2022). Підписники — telemetr.me на 25.11.2026. Не знайдено: ДСНС і поліцію області, Telegram Одеської МВА/Лисака, жодного міста, крім Одеси. Причина: на 13-му пошуку вичерпано спільний ліміт WebSearch сесії (200 на всіх агентів), а WebFetch на адреси, яких немає в результатах пошуку (t.me, tgstat), вимагає дозволу власника, і запити не підтверджено. tgstat.ru і tgstat.com повернули помилку. Населення — довоєнні оцінки (порядок величин, з загальних знань, у сесії не перевірялося). Наступний запуск: telemetr/tgstat за назвами «Ізмаїл», «Чорноморськ», «Білгород», «Подільськ», «Южне»; ДСНС Одещини, ГУНП в Одеській області; канал Одеської МВА."
+ "coverage_notes": "Знайдено: 4 великі канали на область, 5 каналів Одеси (2 з них low), ОВА, Суспільне Одеса, Думська, Одеса-Медіа, канал міськради (2022). Підписники — telemetr.me на 25.11.2026. Не знайдено: ДСНС і поліцію області, Telegram Одеської МВА/Лисака, жодного міста, крім Одеси. Причина: на 13-му пошуку вичерпано спільний ліміт WebSearch сесії (200 на всіх агентів), а WebFetch на адреси, яких немає в результатах пошуку (t.me, tgstat), вимагає дозволу власника, і запити не підтверджено. tgstat.ru і tgstat.com повернули помилку. Населення — довоєнні оцінки (порядок величин, з загальних знань, у сесії не перевірялося). Наступний запуск: telemetr/tgstat за назвами «Ізмаїл», «Чорноморськ», «Білгород», «Подільськ», «Южне»; ДСНС Одещини, ГУНП в Одеській області; канал Одеської МВА. || ДРУГА ХВИЛЯ (25.11.2026): Додано: Ізмаїл — мер Абрамченко (abramchenko), паблік «Мій Ізмаїл» (moy_izmail1303, також для Болграда, Рені, Кілії), Бессарабія ІНФОРМ; Чорноморськ — мер Гуляєв (vasilgyulaev, 2022); Білгород-Дністровський — сайт 04849.com.ua. Не знайдено: Подільськ, Южне, Балта, Роздільна, Арциз, Теплодар; ДСНС і поліція області. Обережно: @tvchernomorsk — окупований Крим, не Чорноморськ. Витрачено 4 пошуки."
 }

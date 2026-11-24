@@ -223,6 +223,16 @@
    "registered_media": false,
    "evidence_url": "https://tvoemisto.tv/uk/news/103906-lvivyany-mozhut-otrymuvaty-spovishchennya-pro-nadzvychayni-sytuatsii-v-misti-ta-oblasti-cherez-telegram",
    "confidence": "low"
+  },
+  {
+   "name": "Львівобленерго💡Новини (≈185 тис. підп.) — енергокомпанія, відключення світла",
+   "kind": "emergency_service",
+   "telegram": "lvivoblenergo",
+   "url": "https://loe.lviv.ua",
+   "registered_media": false,
+   "evidence_url": "https://t.me/s/lvivoblenergo?before=2665",
+   "confidence": "high",
+   "notes": "Не орган влади й не ДСНС — обласний оператор розподілу електроенергії (kind обрано найближчий; за потреби завести окремий kind «utility»). Аварійні відключення по населених пунктах; міські канали (Ехо 80100) пересилають звідси."
   }
  ],
  "cities": [
@@ -341,9 +351,75 @@
    "raion": "Дрогобицький район",
    "population_approx": 73000,
    "occupied": false,
-   "channels": [],
-   "official": [],
-   "notes": "Не досліджено: спільний ліміт вебпошуку вичерпано на 34-му запиті цього агента. Колишнє місто обласного значення, районний центр."
+   "channels": [
+    {
+     "handle": "drohobych_nez",
+     "title": "Дрогобич⚡️Незламний",
+     "type": "news",
+     "subscribers": 3970,
+     "subscribers_source": "uk.telegram-store.com (блок «Схожі Новини канали»), 25.11.2026",
+     "language": "uk",
+     "evidence_url": "https://uk.telegram-store.com/catalog/channels/typical_novoyavorivsk",
+     "confidence": "medium",
+     "flags": [],
+     "notes": "Бачили лише в переліку схожих каналів telegram-store; сторінку каналу не відкривали."
+    },
+    {
+     "handle": "drogmedia",
+     "title": "Медіа Дрогобиччина",
+     "type": "media",
+     "subscribers": 385,
+     "subscribers_source": "t.me/s/drogmedia, 25.11.2026",
+     "language": "uk",
+     "evidence_url": "https://t.me/s/drogmedia",
+     "confidence": "high",
+     "flags": [],
+     "notes": "Газета «Твоя правдива газета!», сайт drogmedia.net.ua. Малий канал."
+    },
+    {
+     "handle": "Vartonews",
+     "title": "Варто — Галицькі Новини",
+     "type": "media",
+     "subscribers": 2360,
+     "subscribers_source": "t.me/s/Vartonews, 25.11.2026",
+     "language": "uk",
+     "evidence_url": "https://t.me/s/Vartonews?before=7345",
+     "confidence": "high",
+     "flags": [],
+     "notes": "Сайт vartonews.com.ua; новини Галичини, часто Дрогобич, Борислав, Трускавець. Можна показувати і в Бориславі/Трускавці."
+    }
+   ],
+   "official": [
+    {
+     "name": "Медіа Дрогобиччина (сайт)",
+     "kind": "media_site",
+     "telegram": "drogmedia",
+     "url": "https://drogmedia.net.ua",
+     "registered_media": false,
+     "evidence_url": "https://t.me/s/drogmedia",
+     "confidence": "high"
+    },
+    {
+     "name": "Варто — Галицькі Новини (сайт)",
+     "kind": "media_site",
+     "telegram": "Vartonews",
+     "url": "https://vartonews.com.ua",
+     "registered_media": false,
+     "evidence_url": "https://t.me/s/Vartonews?before=7345",
+     "confidence": "high"
+    },
+    {
+     "name": "Дрогобицька міська рада (8,81 тис. підп.; раніше «📣 Рупор Дрогобицької ратуші»)",
+     "kind": "city_council_telegram",
+     "telegram": "DCSpeaker",
+     "url": null,
+     "registered_media": false,
+     "evidence_url": "https://t.me/s/DCSpeaker/32214",
+     "confidence": "high",
+     "notes": "«Офіційні новини Дрогобицької міської ради». Міський голова Тарас Кучма — окремого каналу не знайдено."
+    }
+   ],
+   "notes": "Друга хвиля: 3 неофіційні/медійні канали (малі) + міськрада DCSpeaker. Переселенці: @drogobuch_vpo_info (tgstat, не додано — тематичний)."
   },
   {
    "name": "Шептицький (до 2024 р. Червоноград)",
@@ -353,6 +429,18 @@
    "population_approx": 64000,
    "occupied": false,
    "channels": [
+    {
+     "handle": "echo80100",
+     "title": "Ехо 80100 (раніше «Ехо Червонограда»)",
+     "type": "news",
+     "subscribers": 37100,
+     "subscribers_source": "t.me/s/echo80100, 25.11.2026",
+     "language": "uk",
+     "evidence_url": "https://t.me/s/echo80100",
+     "confidence": "high",
+     "flags": [],
+     "notes": "«Новини Шептицького (Червонограда)»; 80100 — поштовий індекс міста. Пересилає @lvivoblenergo."
+    },
     {
      "handle": "chervonograd_news",
      "title": "Мій Червоноград TrP",
@@ -368,7 +456,7 @@
     }
    ],
    "official": [],
-   "notes": "Не досліджено (ліміт пошуку). Шукати і за старою назвою «Червоноград»: канали могли не перейменуватися."
+   "notes": "Друга хвиля: 1 великий канал. Міськради не знайдено."
   },
   {
    "name": "Стрий",
@@ -378,6 +466,18 @@
    "population_approx": 59000,
    "occupied": false,
    "channels": [
+    {
+     "handle": "stryi_info",
+     "title": "Стрий Інфо | Новини Стрийщини",
+     "type": "news",
+     "subscribers": 26200,
+     "subscribers_source": "t.me/s/stryi_info, 25.11.2026",
+     "language": "uk",
+     "evidence_url": "https://t.me/s/stryi_info?before=5886",
+     "confidence": "high",
+     "flags": [],
+     "notes": "«Найсвіжіші та найактуальніші новини Стрийщини»."
+    },
     {
      "handle": "stryi_news",
      "title": "Stryi News || Стрий Новини🇺🇦",
@@ -405,8 +505,19 @@
      "notes": "Знайдено за пам'яттю консиліуму й перевірено автоматично: назва «Мій Стрий. Оголошення» збігається"
     }
    ],
-   "official": [],
-   "notes": "Не досліджено (ліміт пошуку). Колишнє місто обласного значення, районний центр."
+   "official": [
+    {
+     "name": "Стрийська міська рада — пресслужба (11 824 підп.)",
+     "kind": "city_council_telegram",
+     "telegram": "stryi_rada",
+     "url": null,
+     "registered_media": false,
+     "evidence_url": "https://t.me/stryi_rada",
+     "confidence": "high",
+     "notes": "Опис: офіційний канал пресслужби Стрийської міської ради."
+    }
+   ],
+   "notes": "Друга хвиля: 1 неофіційний канал + міськрада."
   },
   {
    "name": "Самбір",
@@ -430,8 +541,19 @@
      "notes": "Знайдено за пам'яттю консиліуму й перевірено автоматично: назва «Sambir_news» збігається"
     }
    ],
-   "official": [],
-   "notes": "Не досліджено (ліміт пошуку). Колишнє місто обласного значення, районний центр."
+   "official": [
+    {
+     "name": "Самбірська міська рада (254 підп.)",
+     "kind": "city_council_telegram",
+     "telegram": "sambirrada",
+     "url": null,
+     "registered_media": false,
+     "evidence_url": "https://t.me/s/sambirrada?before=1257",
+     "confidence": "medium",
+     "notes": "«Офіційні новини самбірської громади»; цитує міського голову Юрія Гамара. Без верифікації й посилання на сайт."
+    }
+   ],
+   "notes": "Друга хвиля: лише канал міськради (малий). Неофіційних не знайдено."
   },
   {
    "name": "Борислав",
@@ -441,8 +563,19 @@
    "population_approx": 32000,
    "occupied": false,
    "channels": [],
-   "official": [],
-   "notes": "Не досліджено (ліміт пошуку). Колишнє місто обласного значення."
+   "official": [
+    {
+     "name": "Бориславська міська рада (8,15 тис. підп.)",
+     "kind": "city_council_telegram",
+     "telegram": "boryslavrada",
+     "url": "https://boryslavrada.gov.ua",
+     "registered_media": false,
+     "evidence_url": "https://t.me/s/boryslavrada",
+     "confidence": "high",
+     "notes": "«Офіційний канал Бориславської міської ради»."
+    }
+   ],
+   "notes": "Друга хвиля: міськрада; неофіційного каналу не знайдено (Vartonews у Дрогобичі пише й про Борислав)."
   },
   {
    "name": "Новояворівськ",
@@ -451,9 +584,34 @@
    "raion": "Яворівський район",
    "population_approx": 31000,
    "occupied": false,
-   "channels": [],
+   "channels": [
+    {
+     "handle": "novrek",
+     "title": "Новояворівськ щодня",
+     "type": "city_life",
+     "subscribers": 657,
+     "subscribers_source": "t.me/s/novrek, 25.11.2026",
+     "language": "uk",
+     "evidence_url": "https://t.me/s/novrek?after=193",
+     "confidence": "high",
+     "flags": [],
+     "notes": "Оголошення + місцеві новини; малий."
+    },
+    {
+     "handle": "typical_novoyavorivsk",
+     "title": "Новояворівськ Дошка оголошень",
+     "type": "city_life",
+     "subscribers": 1790,
+     "subscribers_source": "uk.telegram-store.com, 30.10.2026",
+     "language": "uk",
+     "evidence_url": "https://uk.telegram-store.com/catalog/channels/typical_novoyavorivsk",
+     "confidence": "medium",
+     "flags": [],
+     "notes": "Дошка оголошень; останній видимий у каталозі допис — 12.2021, активність сумнівна. Низький пріоритет."
+    }
+   ],
    "official": [],
-   "notes": "Не досліджено (ліміт пошуку)."
+   "notes": "Друга хвиля: 2 малі канали оголошень. Новинного каналу не знайдено."
   },
   {
    "name": "Трускавець",
@@ -462,9 +620,22 @@
    "raion": "Дрогобицький район",
    "population_approx": 28000,
    "occupied": false,
-   "channels": [],
+   "channels": [
+    {
+     "handle": "truskavetsofficial",
+     "title": "Трускавець Офіційно",
+     "type": "official",
+     "subscribers": 13000,
+     "subscribers_source": "t.me/s/truskavetsofficial, 25.11.2026",
+     "language": "uk",
+     "evidence_url": "https://t.me/s/truskavetsofficial/5006",
+     "confidence": "medium",
+     "flags": [],
+     "notes": "Новини, події, волонтерство; дописи посилаються на tmr.gov.ua (сайт міськради) і висвітлюють сесії ради — схоже на канал міськради, але прямо це не вказано."
+    }
+   ],
    "official": [],
-   "notes": "Не досліджено (ліміт пошуку). Колишнє місто обласного значення."
+   "notes": "Друга хвиля: 1 канал (ймовірно, міськрада). truskavets_live — лише контакт, не канал, не додано."
   },
   {
    "name": "Новий Розділ",
@@ -473,9 +644,22 @@
    "raion": "Стрийський район",
    "population_approx": 28000,
    "occupied": false,
-   "channels": [],
+   "channels": [
+    {
+     "handle": "novyirozdil2022",
+     "title": "Новий Розділ. Вісник Розділля",
+     "type": "news",
+     "subscribers": null,
+     "subscribers_source": null,
+     "language": "uk",
+     "evidence_url": "https://uk.tgstat.com/channel/@novyirozdil2022",
+     "confidence": "medium",
+     "flags": [],
+     "notes": "Хендл лише із заголовка tgstat у видачі; підписників не з'ясовано."
+    }
+   ],
    "official": [],
-   "notes": "Не досліджено (ліміт пошуку). Колишнє місто обласного значення."
+   "notes": "Друга хвиля: 1 канал (низька певність)."
   },
   {
    "name": "Золочів",
@@ -484,9 +668,22 @@
    "raion": "Золочівський район",
    "population_approx": 24000,
    "occupied": false,
-   "channels": [],
+   "channels": [
+    {
+     "handle": "zolochivt",
+     "title": "ТЕМНИЙ ЗОЛОЧІВ | НОВИНИ ✙",
+     "type": "news",
+     "subscribers": 25280,
+     "subscribers_source": "uk.telegram-store.com, 22.11.2026",
+     "language": "uk",
+     "evidence_url": "https://uk.telegram-store.com/catalog/channels/zolochivt",
+     "confidence": "high",
+     "flags": [],
+     "notes": "«Створений для поширення інформації у м. Золочів, Буськ, Броди» — отже Золочів Львівської області (не Харківської). Підходить і для Бродів."
+    }
+   ],
    "official": [],
-   "notes": "Не досліджено (ліміт пошуку). Районний центр."
+   "notes": "Друга хвиля: 1 канал."
   },
   {
    "name": "Броди",
@@ -497,7 +694,7 @@
    "occupied": false,
    "channels": [],
    "official": [],
-   "notes": "Не досліджено (ліміт пошуку)."
+   "notes": "Друга хвиля: окремого каналу не знайдено; zolochivt (див. Золочів) охоплює Броди й Буськ."
   },
   {
    "name": "Сокаль",
@@ -507,8 +704,19 @@
    "population_approx": 21000,
    "occupied": false,
    "channels": [],
-   "official": [],
-   "notes": "Не досліджено (ліміт пошуку)."
+   "official": [
+    {
+     "name": "Сокальська міська рада (6,38 тис. підп.)",
+     "kind": "city_council_telegram",
+     "telegram": "miskradasokal",
+     "url": null,
+     "registered_media": false,
+     "evidence_url": "https://t.me/s/miskradasokal?after=3510",
+     "confidence": "medium",
+     "notes": "«Усі важливі повідомлення та новини Сокальської ОТГ»; дописи від імені ради й виконкому. Без верифікації."
+    }
+   ],
+   "notes": "Друга хвиля: міськрада."
   },
   {
    "name": "Яворів",
@@ -534,5 +742,5 @@
   }
  ],
  "researched_at": "2026-11-25",
- "coverage_notes": "Знайдено й підтверджено сторінками t.me / telemetr.me / tglist.com.ua: 9 унікальних неофіційних каналів (8 обласних, 3 з них продубльовано в місті Львів, + 1 суто міський), ОВА й голова ОВА, міськрада й міський голова Львова, Суспільне Львів, 4 медіа з Telegram, патрульна поліція, ДСНС (офіційність під питанням). tgstat.com/uk.tgstat.com WebFetch не відкриває (client_error) — хендли з tgstat видно лише в заголовках пошукової видачі; ratelist.top, city-adm.lviv.ua, nta.ua теж не відкрилися. Головна прогалина: міста області (Дрогобич, Шептицький, Стрий, Самбір, Борислав, Трускавець та ін.) не досліджено — спільний ліміт вебпошуку (200 запитів на всіх агентів) вичерпався після ~34 запитів цього агента. Не знайдено: обласна поліція (ГУНП), офіційний ДСНС Львівщини з великою аудиторією, Telegram НТА й «Твого міста». Згадано без хендла: «Захід Головне» (619 тис., telemetr, листопад 2026) — великий канал Західної України, хендл варто знайти. Чисельність населення — приблизна довоєнна оцінка (Держстат на 01.01.2022) з загальних знань, у цій сесії не перевірялась; назви громад і районів — з app/assets/geo/hromadas/27.json."
+ "coverage_notes": "Знайдено й підтверджено сторінками t.me / telemetr.me / tglist.com.ua: 9 унікальних неофіційних каналів (8 обласних, 3 з них продубльовано в місті Львів, + 1 суто міський), ОВА й голова ОВА, міськрада й міський голова Львова, Суспільне Львів, 4 медіа з Telegram, патрульна поліція, ДСНС (офіційність під питанням). tgstat.com/uk.tgstat.com WebFetch не відкриває (client_error) — хендли з tgstat видно лише в заголовках пошукової видачі; ratelist.top, city-adm.lviv.ua, nta.ua теж не відкрилися. Головна прогалина: міста області (Дрогобич, Шептицький, Стрий, Самбір, Борислав, Трускавець та ін.) не досліджено — спільний ліміт вебпошуку (200 запитів на всіх агентів) вичерпався після ~34 запитів цього агента. Не знайдено: обласна поліція (ГУНП), офіційний ДСНС Львівщини з великою аудиторією, Telegram НТА й «Твого міста». Згадано без хендла: «Захід Головне» (619 тис., telemetr, листопад 2026) — великий канал Західної України, хендл варто знайти. Чисельність населення — приблизна довоєнна оцінка (Держстат на 01.01.2022) з загальних знань, у цій сесії не перевірялась; назви громад і районів — з app/assets/geo/hromadas/27.json. ДРУГА ХВИЛЯ (25.11.2026): міста області — Дрогобич (3 малі канали + міськрада DCSpeaker), Стрий (stryi_info 26,2 тис. + міськрада stryi_rada), Шептицький (echo80100, 37,1 тис.), Золочів (zolochivt, 25,3 тис.; охоплює Броди й Буськ), Трускавець (truskavetsofficial, ймовірно міськрада), Новояворівськ (2 малі дошки оголошень), Новий Розділ (1, tgstat), міськради Борислава, Самбора, Сокаля; обласне — Львівобленерго (185 тис.). Не знайдено: Яворів, Жовква, Моршин; неофіційні канали Самбора й Борислава."
 }

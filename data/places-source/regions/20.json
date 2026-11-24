@@ -231,6 +231,32 @@
       "anonymous"
      ],
      "notes": "Хендл і назва з заголовка tgstat. Підписників не з'ясовано (tgstat не відкривається)."
+    },
+    {
+     "handle": "ppo_symu",
+     "title": "ППО - Суми🇺🇦Тривога",
+     "type": "monitoring",
+     "subscribers": 12200,
+     "language": "uk",
+     "evidence_url": "https://t.me/ppo_symu",
+     "confidence": "auto",
+     "flags": [
+      "auto_verified"
+     ],
+     "notes": "Знайдено за пам'яттю консиліуму й перевірено автоматично: назва «ППО - Суми🇺🇦Тривога» збігається"
+    },
+    {
+     "handle": "SumyInside",
+     "title": "SUMY INSIDE | Суми Інсайд",
+     "type": "news",
+     "subscribers": 5610,
+     "language": "uk",
+     "evidence_url": "https://t.me/SumyInside",
+     "confidence": "auto",
+     "flags": [
+      "auto_verified"
+     ],
+     "notes": "Знайдено за пам'яттю консиліуму й перевірено автоматично: назва «SUMY INSIDE | Суми Інсайд» збігається"
     }
    ],
    "official": [
@@ -243,6 +269,15 @@
      "evidence_url": "https://telemetr.me/content/golova_lysenko/post/631",
      "confidence": "low",
      "notes": "2 988 підписників (telemetr.me). Дописи про наслідки атак на Суми. Хто зараз очолює місто, у цій сесії не перевірено: О. Лисенко міг уже не обіймати посаду. Перевірити, чи канал активний. Telegram-хендл Сумської міської ради не знайдено, хоча назву «Сумська міська рада» видно серед згадувань."
+    },
+    {
+     "name": "Кордон.Медіа",
+     "kind": "media_telegram",
+     "telegram": "kordonmedia",
+     "url": null,
+     "evidence_url": "https://t.me/kordonmedia",
+     "confidence": "auto",
+     "notes": "Знайдено за пам'яттю консиліуму й перевірено автоматично: назва «Кордон.Медіа» збігається"
     }
    ],
    "notes": "Не знайдено хендлів для Сумської міськради, міської ВА (якщо є), поліції, місцевих медіа («Кордон.Медіа» згадується лише назвою). Канал «🇺🇦Новини міста Суми🇺🇦» (25,5 тис., telemetr) — хендл невідомий. Канал @sumyrealy («Сумы русский город», telemetr.io) проросійський, ВИКЛЮЧЕНО. @sumygorod («Сумы Информатор», 22 підписники, російськомовний) не включено: замалий."
@@ -370,7 +405,21 @@
    "raion": "Шосткинський район",
    "population_approx": 32000,
    "occupied": false,
-   "channels": [],
+   "channels": [
+    {
+     "handle": "hlukhiv_info",
+     "title": "Глухів INFO",
+     "type": "news",
+     "subscribers": 18800,
+     "language": "uk",
+     "evidence_url": "https://t.me/hlukhiv_info",
+     "confidence": "auto",
+     "flags": [
+      "auto_verified"
+     ],
+     "notes": "Знайдено за пам'яттю консиліуму й перевірено автоматично: назва «Глухів INFO» збігається"
+    }
+   ],
    "official": [],
    "notes": "НЕ ДОСЛІДЖЕНО: ліміт вебпошуку вичерпано. Прикордонне місто, часті обстріли: пріоритет для наступного проходу."
   },

@@ -13,6 +13,15 @@
    "evidence_url": "https://t.me/luhanskaVTSA",
    "confidence": "auto",
    "notes": "Знайдено за пам'яттю консиліуму й перевірено автоматично: назва «🇺🇦Олексій ХАРЧЕНКО Луганська ОВА/OFFICIAL🇺🇦» збігається"
+  },
+  {
+   "name": "Суспільне Донбас",
+   "kind": "media_telegram",
+   "telegram": "suspilnedonbas",
+   "url": null,
+   "evidence_url": "https://t.me/suspilnedonbas",
+   "confidence": "auto",
+   "notes": "Знайдено за пам'яттю консиліуму й перевірено автоматично: назва «Суспільне Донбас» збігається"
   }
  ],
  "cities": [

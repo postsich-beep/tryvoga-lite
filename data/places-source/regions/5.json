@@ -30,6 +30,99 @@
    "confidence": "medium"
   },
   {
+   "name": "Суспільне Рівне (Telegram)",
+   "kind": "public_broadcaster",
+   "telegram": "suspilnerivne",
+   "url": null,
+   "registered_media": true,
+   "evidence_url": "https://suspilne.media/211479-suspilne-novini-pidpisitsa-na-zrucnij-dla-vas-kanal-informacii/",
+   "confidence": "high",
+   "notes": "38 788 підписників (telemetr.me/content/suspilnerivne, 25.11.2026). Є також Viber-спільнота і facebook.com/suspilne.rivne."
+  },
+  {
+   "name": "Поліція Рівненщини (ГУНП в Рівненській області)",
+   "kind": "emergency_service",
+   "telegram": "NPU_Rivne",
+   "url": "https://rv.npu.gov.ua",
+   "registered_media": false,
+   "evidence_url": "https://telemetr.me/content/npu_rivne",
+   "confidence": "high",
+   "notes": "6 980 підписників (telemetr.me, 25.11.2026)."
+  },
+  {
+   "name": "ITV media group (Новини Рівного)",
+   "kind": "media_site",
+   "telegram": null,
+   "url": "https://itvmg.com",
+   "registered_media": null,
+   "evidence_url": "https://www.ukr.net/news/rivne.html",
+   "confidence": "medium",
+   "notes": "Telegram «ITV media group | Новини Рівного» ~4,8 тис. (telemetr.me, блок схожих каналів) — хендл не видно."
+  },
+  {
+   "name": "Полісся News",
+   "kind": "media_site",
+   "telegram": null,
+   "url": "https://polissia.news",
+   "registered_media": null,
+   "evidence_url": "https://www.ukr.net/news/rivne.html",
+   "confidence": "medium"
+  },
+  {
+   "name": "ТРК «Рівне 1»",
+   "kind": "media_site",
+   "telegram": null,
+   "url": "https://rivne1.tv",
+   "registered_media": null,
+   "evidence_url": "https://www.ukr.net/news/rivne.html",
+   "confidence": "medium"
+  },
+  {
+   "name": "7 днів (Рівне)",
+   "kind": "media_site",
+   "telegram": null,
+   "url": "https://7dniv.rv.ua",
+   "registered_media": null,
+   "evidence_url": "https://www.ukr.net/news/rivne.html",
+   "confidence": "medium"
+  },
+  {
+   "name": "ОГО",
+   "kind": "media_site",
+   "telegram": null,
+   "url": "https://ogo.ua",
+   "registered_media": null,
+   "evidence_url": "https://www.ukr.net/news/rivne.html",
+   "confidence": "medium"
+  },
+  {
+   "name": "Rivne.online",
+   "kind": "media_site",
+   "telegram": null,
+   "url": "https://rivne.online",
+   "registered_media": null,
+   "evidence_url": "https://www.ukr.net/news/rivne.html",
+   "confidence": "medium"
+  },
+  {
+   "name": "ПроРівне",
+   "kind": "media_site",
+   "telegram": null,
+   "url": "https://prorivne.rv.ua",
+   "registered_media": null,
+   "evidence_url": "https://www.ukr.net/news/rivne.html",
+   "confidence": "medium"
+  },
+  {
+   "name": "Сфера-ТВ",
+   "kind": "media_site",
+   "telegram": null,
+   "url": "https://sfera-tv.com.ua",
+   "registered_media": null,
+   "evidence_url": "https://www.ukr.net/news/rivne.html",
+   "confidence": "medium"
+  },
+  {
    "name": "Радіо Трек",
    "kind": "media_telegram",
    "telegram": "radiotrek",
@@ -46,15 +139,6 @@
    "evidence_url": "https://t.me/dsns_rivne",
    "confidence": "auto",
    "notes": "Знайдено за пам'яттю консиліуму й перевірено автоматично: назва «ДСНС Рівненщини» збігається"
-  },
-  {
-   "name": "Суспільне Рівне",
-   "kind": "media_telegram",
-   "telegram": "suspilnerivne",
-   "url": null,
-   "evidence_url": "https://t.me/suspilnerivne",
-   "confidence": "auto",
-   "notes": "Знайдено за пам'яттю консиліуму й перевірено автоматично: назва «Суспільне Рівне» збігається"
   }
  ],
  "cities": [
@@ -92,10 +176,49 @@
       "auto_verified"
      ],
      "notes": "Знайдено за пам'яттю консиліуму й перевірено автоматично: назва «Рівне⚡️Труха» збігається"
+    },
+    {
+     "handle": "rivne_golovne",
+     "title": "Рівне Головне",
+     "type": "news",
+     "subscribers": 264000,
+     "language": "uk",
+     "evidence_url": "https://t.me/rivne_golovne",
+     "confidence": "auto",
+     "flags": [
+      "auto_verified"
+     ],
+     "notes": "Знайдено за пам'яттю консиліуму й перевірено автоматично: назва «Рівне Головне» збігається"
+    },
+    {
+     "handle": "rivnegolovne",
+     "title": "Рівнеська область - Головне",
+     "type": "news",
+     "subscribers": 3,
+     "language": "uk",
+     "evidence_url": "https://t.me/rivnegolovne",
+     "confidence": "auto",
+     "flags": [
+      "auto_verified"
+     ],
+     "notes": "Знайдено за пам'яттю консиліуму й перевірено автоматично: назва «Рівнеська область - Головне» збігається"
+    },
+    {
+     "handle": "tvoe_rivne",
+     "title": "Rivne",
+     "type": "news",
+     "subscribers": 4,
+     "language": null,
+     "evidence_url": "https://t.me/tvoe_rivne",
+     "confidence": "auto",
+     "flags": [
+      "auto_verified"
+     ],
+     "notes": "Знайдено за пам'яттю консиліуму й перевірено автоматично: назва «Rivne» збігається"
     }
    ],
    "official": [],
-   "notes": "Знайдено лише канал мережі SMG. Не досліджено решту (ліміт пошуку): «Типове Рівне», «Труха Рівне», Рівненська міськрада, міський голова, ОВА, ДСНС, місцеві медіа. «Рівне ТБ» і «Рівне Офіційно» (мережа SMG) — лише інвайт-посилання."
+   "notes": "Знайдено лише канал мережі SMG. Не досліджено решту (ліміт пошуку): «Типове Рівне», «Труха Рівне», Рівненська міськрада, міський голова, ОВА, ДСНС, місцеві медіа. «Рівне ТБ» і «Рівне Офіційно» (мережа SMG) — лише інвайт-посилання. | Хвиля 2: Канали, бачені на telemetr.me (блоки «схожі канали»/«згадки» сторінок @suspilnerivne і @NPU_Rivne, 25.11.2026) лише за назвою, без хендла: «Рівне Головне» — 261,9 тис.; «РІВНЕ 1283 | RIVNE ⚡️» — 158,3 тис.; «Рівне⚡️Труха» — 115,9 тис.; «Твоє Рівне | Rivne» — 75,3 тис.; «Радіо Трек» — 19 тис.; «Патрульна поліція Рівненської області» — 2,8 тис.; «ДСНС Рівненщини» — 1,9 тис.; «Віктор Шакирзян / Рівненська міська рада» (канал секретаря міськради, в. о. міського голови — за Суспільним); «Часник🧄Рiвне». Хендли не підтверджено — до бази не внесено. Начальник ОВА — Олександр Коваль (Суспільне Рівне, 2026)."
   },
   {
    "name": "Вараш",
@@ -164,7 +287,7 @@
    "occupied": false,
    "channels": [],
    "official": [],
-   "notes": "Не досліджено: спільний ліміт вебпошуку (200 запитів на всіх агентів) вичерпано до початку роботи над цією областю."
+   "notes": "Не досліджено: спільний ліміт вебпошуку (200 запитів на всіх агентів) вичерпано до початку роботи над цією областю. | Хвиля 2: На telemetr.me (згадки @suspilnerivne/@NPU_Rivne) видно канал «Здолбунівська громада» (охоплення допису ~7 тис.) — хендл не видно, не внесено."
   },
   {
    "name": "Острог",
@@ -179,5 +302,5 @@
   }
  ],
  "researched_at": "2026-11-25",
- "coverage_notes": "Майже не досліджено: спільний ліміт вебпошуку вичерпано під час роботи над Львівщиною. Підтверджено лише @RivneOfficial (мережа SMG) і сайт Суспільне Рівне (за статтею Вікіпедії «Suspilne»; suspilne.media/rivne не відкрилася — потрібен був дозвіл користувача). Не знайдено: канал Рівненської ОВА та її голови, міськради, ДСНС, поліція, медіа, канали міст. Область межує з Білоруссю. Чисельність населення — приблизна довоєнна оцінка (Держстат на 01.01.2022) із загальних знань, у цій сесії не перевірялась; назви громад і районів — з app/assets/geo/hromadas/5.json."
+ "coverage_notes": "Майже не досліджено: спільний ліміт вебпошуку вичерпано під час роботи над Львівщиною. Підтверджено лише @RivneOfficial (мережа SMG) і сайт Суспільне Рівне (за статтею Вікіпедії «Suspilne»; suspilne.media/rivne не відкрилася — потрібен був дозвіл користувача). Не знайдено: канал Рівненської ОВА та її голови, міськради, ДСНС, поліція, медіа, канали міст. Область межує з Білоруссю. Чисельність населення — приблизна довоєнна оцінка (Держстат на 01.01.2022) із загальних знань, у цій сесії не перевірялась; назви громад і районів — з app/assets/geo/hromadas/5.json. || Хвиля 2 (25.11.2026): Додано Суспільне Рівне @suspilnerivne (38,8 тис.), поліцію @NPU_Rivne, 8 медіа-сайтів зі стрічки ukr.net. У переліку КМУ/ОП офіційних каналів ОДА (2022–2023) для Рівненської вказано t.me/vitalykoval8 — це особистий канал колишнього голови Віталія Коваля (нині голова ОВА — Олександр Коваль), тому як офіційний НЕ внесено. Найбільші неофіційні канали відомі лише за назвою (див. notes міста Рівне). Мережа «Труха»: у червні 2026 р. повідомлялося про можливий продаж мережі підприємцю з імовірним громадянством РФ (zaxid.net, 16.06.2026; власник заперечує) — регіональні «Труха»-канали варто позначати прапорцем."
 }

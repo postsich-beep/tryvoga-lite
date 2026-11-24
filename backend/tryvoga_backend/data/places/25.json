@@ -13,6 +13,26 @@
     "media_id": null,
     "last_post": "2026-11-24T19:02:08+00:00",
     "score": 74
+   },
+   {
+    "handle": "suspilnechernihiv",
+    "title": "Суспільне Чернігів",
+    "category": "media",
+    "subscribers": 195000,
+    "language": "uk",
+    "media_id": null,
+    "last_post": "2026-11-24T21:57:48+00:00",
+    "score": 80
+   },
+   {
+    "handle": "newchnews",
+    "title": "Новини Чернігівщини",
+    "category": "news",
+    "subscribers": 25300,
+    "language": "uk",
+    "media_id": null,
+    "last_post": "2026-11-24T19:34:56+00:00",
+    "score": 72
    }
   ],
   "links": [
@@ -37,7 +57,98 @@
    "raion_uid": "140",
    "hromada_uid": "1591",
    "occupied": false,
-   "channels": [],
+   "channels": [
+    {
+     "handle": "suspilnechernihiv",
+     "title": "Суспільне Чернігів",
+     "category": "media",
+     "subscribers": 195000,
+     "language": "uk",
+     "media_id": null,
+     "last_post": "2026-11-24T21:57:48+00:00",
+     "score": 80
+    },
+    {
+     "handle": "chernihivrada",
+     "title": "Пресслужба Чернігівської міської ради",
+     "category": "official",
+     "subscribers": 3940,
+     "language": "uk",
+     "media_id": null,
+     "last_post": "2026-11-24T13:50:30+00:00",
+     "score": 65
+    },
+    {
+     "handle": "chernigiv_truexa",
+     "title": "Труха⚡️Чернігів",
+     "category": "news",
+     "subscribers": 165000,
+     "language": "uk",
+     "media_id": "R40-07076",
+     "last_post": "2026-11-24T21:59:03+00:00",
+     "score": 88
+    },
+    {
+     "handle": "chernihiv_tviy",
+     "title": "Твій Чернігів",
+     "category": "news",
+     "subscribers": 66400,
+     "language": "uk",
+     "media_id": null,
+     "last_post": "2026-11-24T23:10:08+00:00",
+     "score": 76
+    },
+    {
+     "handle": "ChernigivOperative",
+     "title": "Чернігів Оперативний",
+     "category": "news",
+     "subscribers": 60200,
+     "language": "uk",
+     "media_id": null,
+     "last_post": "2026-11-24T23:10:04+00:00",
+     "score": 76
+    },
+    {
+     "handle": "times_chernihiv",
+     "title": "Чернігів | Times",
+     "category": "news",
+     "subscribers": 54600,
+     "language": "uk",
+     "media_id": null,
+     "last_post": "2026-11-24T22:22:16+00:00",
+     "score": 75
+    },
+    {
+     "handle": "lovechernihiv",
+     "title": "Love Chernihiv | Новини Чернігів",
+     "category": "city_life",
+     "subscribers": 51900,
+     "language": "uk",
+     "media_id": null,
+     "last_post": "2026-11-24T23:09:51+00:00",
+     "score": 75
+    },
+    {
+     "handle": "chernigov_chernigiv1",
+     "title": "Мій Чернігів | Світло",
+     "category": "news",
+     "subscribers": 45900,
+     "language": "uk",
+     "media_id": null,
+     "last_post": "2026-11-24T23:10:12+00:00",
+     "score": 75
+    },
+    {
+     "handle": "h_chernihiv",
+     "title": "Хуйовий Чернігів | Чернигов",
+     "category": "news",
+     "subscribers": 36100,
+     "language": "uk",
+     "media_id": null,
+     "last_post": "2026-11-24T19:37:39+00:00",
+     "score": 74
+    }
+   ],
    "links": []
   },
   {
@@ -48,8 +159,35 @@
    "raion_uid": "142",
    "hromada_uid": "1567",
    "occupied": false,
-   "channels": [],
-   "links": []
+   "channels": [
+    {
+     "handle": "info_nizhyn",
+     "title": "Ніжин / Офіційно",
+     "category": "official",
+     "subscribers": 22700,
+     "language": "uk",
+     "media_id": null,
+     "last_post": "2026-11-24T18:36:36+00:00",
+     "score": 72
+    },
+    {
+     "handle": "nezhatin",
+     "title": "НЕЖАТИН: Новини Ніжинщини💙та💛України",
+     "category": "news",
+     "subscribers": 8660,
+     "language": "uk",
+     "media_id": null,
+     "last_post": "2026-11-24T20:58:12+00:00",
+     "score": 68
+    }
+   ],
+   "links": [
+    {
+     "title": "Ніжин / Офіційно — офіційний інформаційний канал Ніжинської міської ради",
+     "kind": "council_site",
+     "url": "https://nizhynrada.gov.ua"
+    }
+   ]
   },
   {
    "id": "pryluky",
@@ -59,7 +197,18 @@
    "raion_uid": "143",
    "hromada_uid": "1598",
    "occupied": false,
-   "channels": [],
+   "channels": [
+    {
+     "handle": "priluki",
+     "title": "Прилуки Оперативні",
+     "category": "news",
+     "subscribers": 66900,
+     "language": "uk",
+     "media_id": null,
+     "last_post": "2026-11-24T21:52:23+00:00",
+     "score": 76
+    }
+   ],
    "links": []
   },
   {
@@ -103,7 +252,18 @@
    "raion_uid": "144",
    "hromada_uid": "1607",
    "occupied": false,
-   "channels": [],
+   "channels": [
+    {
+     "handle": "susidycity",
+     "title": "Сусіди.city",
+     "category": "news",
+     "subscribers": 1010,
+     "language": "uk",
+     "media_id": null,
+     "last_post": "2026-11-24T20:20:02+00:00",
+     "score": 60
+    }
+   ],
    "links": []
   },
   {
@@ -114,7 +274,18 @@
    "raion_uid": "144",
    "hromada_uid": "1608",
    "occupied": false,
-   "channels": [],
+   "channels": [
+    {
+     "handle": "susidycity",
+     "title": "Сусіди.city",
+     "category": "news",
+     "subscribers": 1010,
+     "language": "uk",
+     "media_id": null,
+     "last_post": "2026-11-24T20:20:02+00:00",
+     "score": 60
+    }
+   ],
    "links": []
   },
   {

@@ -4,7 +4,35 @@
  "center": "Донецьк",
  "situation": "mostly_occupied",
  "oblast_channels": [],
- "official": [],
+ "official": [
+  {
+   "name": "Донецька ОДА",
+   "kind": "city_council_telegram",
+   "telegram": "donetskaODA",
+   "url": null,
+   "evidence_url": "https://t.me/donetskaODA",
+   "confidence": "auto",
+   "notes": "Знайдено за пам'яттю консиліуму й перевірено автоматично: назва «Донецька ОДА» збігається"
+  },
+  {
+   "name": "Суспільне Донбас",
+   "kind": "media_telegram",
+   "telegram": "suspilnedonbas",
+   "url": null,
+   "evidence_url": "https://t.me/suspilnedonbas",
+   "confidence": "auto",
+   "notes": "Знайдено за пам'яттю консиліуму й перевірено автоматично: назва «Суспільне Донбас» збігається"
+  },
+  {
+   "name": "Вчасно |Донбас| Війна |Україна|",
+   "kind": "media_telegram",
+   "telegram": "vchasnoua",
+   "url": null,
+   "evidence_url": "https://t.me/vchasnoua",
+   "confidence": "auto",
+   "notes": "Знайдено за пам'яттю консиліуму й перевірено автоматично: назва «Вчасно |Донбас| Війна |Україна|» збігається"
+  }
+ ],
  "cities": [
   {
    "name": "Донецьк",
@@ -36,7 +64,17 @@
    "population_approx": 147000,
    "occupied": false,
    "channels": [],
-   "official": [],
+   "official": [
+    {
+     "name": "Краматорська міська рада",
+     "kind": "city_council_telegram",
+     "telegram": "kramatorsk_rada",
+     "url": null,
+     "evidence_url": "https://t.me/kramatorsk_rada",
+     "confidence": "auto",
+     "notes": "Знайдено за пам'яттю консиліуму й перевірено автоматично: назва «Краматорська міська рада» збігається"
+    }
+   ],
    "notes": "Не досліджено: спільний ліміт вебпошуку (200 запитів на всіх агентів) вичерпано до початку роботи над цією областю. Фактичний адміністративний центр області (Донецька ОВА)."
   },
   {

@@ -6,6 +6,15 @@
  "oblast_channels": [],
  "official": [
   {
+   "name": "Вінницька ОВА — офіційний телеграм-канал (4,7 тис. підп., telemetr.me «схожі канали», 25.11.2026; хендл — з переліку ОП/Мінцифри 2022, official_oblast.json)",
+   "kind": "ova_telegram",
+   "telegram": "vinnytskaODA",
+   "url": "http://vin.gov.ua",
+   "registered_media": false,
+   "evidence_url": "https://t.me/s/OP_UA?before=5817",
+   "confidence": "medium"
+  },
+  {
    "name": "Наталя Заболотна, начальниця Вінницької ОВА (Facebook)",
    "kind": "ova_telegram",
    "telegram": null,
@@ -15,7 +24,7 @@
    "confidence": "medium"
   },
   {
-   "name": "Суспільне Вінниця (Telegram)",
+   "name": "Суспільне Вінниця (Telegram) — 76 120 підп. (ІМІ, 21.10.2026)",
    "kind": "public_broadcaster",
    "telegram": "suspilne_vinnytsia",
    "url": null,
@@ -85,6 +94,24 @@
    "registered_media": null,
    "evidence_url": "https://www.ukr.net/news/vinnytsya.html",
    "confidence": "medium"
+  },
+  {
+   "name": "Поліція Вінницької області (4 597 підп., telemetr.me, 25.11.2026)",
+   "kind": "emergency_service",
+   "telegram": "vinnpol",
+   "url": null,
+   "registered_media": false,
+   "evidence_url": "https://telemetr.me/content/vinnpol",
+   "confidence": "high"
+  },
+  {
+   "name": "Патрульна поліція Вінницької області (1 804 підп., telemetr.me, 25.11.2026)",
+   "kind": "emergency_service",
+   "telegram": "patrolpolice_vinnytsia",
+   "url": null,
+   "registered_media": false,
+   "evidence_url": "https://telemetr.me/content/patrolpolice_vinnytsia",
+   "confidence": "high"
   }
  ],
  "cities": [
@@ -95,7 +122,142 @@
    "raion": "Вінницький район",
    "population_approx": 370000,
    "occupied": false,
-   "channels": [],
+   "channels": [
+    {
+     "handle": "vinnytsiarealll",
+     "title": "Реальна Вінниця",
+     "type": "news",
+     "subscribers": 328631,
+     "subscribers_source": "ІМІ (блог 04.11.2026), дані на 21.10.2026",
+     "language": "uk",
+     "evidence_url": "https://imi.org.ua/blogs/sotni-tysyach-pidpysnykiv-i-nevidomi-vlasnyky-naskilky-prozori-telegram-kanaly-vinnychchyny",
+     "confidence": "high",
+     "flags": [
+      "anonymous"
+     ],
+     "notes": "Найбільший канал Вінниці; анонімний (ІМІ: власників/редакторів не знайдено, лише рекламний контакт). telemetr.me «схожі канали»: 352,6 тис. (25.11.2026)."
+    },
+    {
+     "handle": "vinnicatruexa",
+     "title": "Труха⚡️Вінниця | Новини",
+     "type": "news",
+     "subscribers": 218797,
+     "subscribers_source": "ІМІ (блог 04.11.2026), дані на 21.10.2026",
+     "language": "uk",
+     "evidence_url": "https://imi.org.ua/blogs/sotni-tysyach-pidpysnykiv-i-nevidomi-vlasnyky-naskilky-prozori-telegram-kanaly-vinnychchyny",
+     "confidence": "high",
+     "flags": [
+      "registered_media"
+     ],
+     "notes": "Зареєстрований за ТОВ «Труха Україна», бенефіціар у реєстрах (ІМІ). telemetr.me: 234,1 тис. (25.11.2026)."
+    },
+    {
+     "handle": "vinnitsia1",
+     "title": "Вінниця ІНФО 24/7",
+     "type": "news",
+     "subscribers": 87068,
+     "subscribers_source": "ІМІ (блог 04.11.2026), дані на 21.10.2026",
+     "language": "uk",
+     "evidence_url": "https://imi.org.ua/blogs/sotni-tysyach-pidpysnykiv-i-nevidomi-vlasnyky-naskilky-prozori-telegram-kanaly-vinnychchyny",
+     "confidence": "high",
+     "flags": [
+      "anonymous"
+     ],
+     "notes": "Анонімний, лише боти (ІМІ); ІМІ висловлює сумнів щодо реальності аудиторії (без доказів)."
+    },
+    {
+     "handle": "vn20minut",
+     "title": "Новини Вінниця 20 хвилин",
+     "type": "media",
+     "subscribers": 67963,
+     "subscribers_source": "ІМІ (блог 04.11.2026), дані на 21.10.2026",
+     "language": "uk",
+     "evidence_url": "https://imi.org.ua/blogs/sotni-tysyach-pidpysnykiv-i-nevidomi-vlasnyky-naskilky-prozori-telegram-kanaly-vinnychchyny",
+     "confidence": "high",
+     "flags": [
+      "registered_media"
+     ],
+     "notes": "Зареєстроване медіа «20 хвилин»; найвищий бал прозорості серед десятки (ІМІ). telemetr.me: 69,1 тис."
+    },
+    {
+     "handle": "times_vinnytsia",
+     "title": "Вінниця | Times",
+     "type": "news",
+     "subscribers": 64355,
+     "subscribers_source": "ІМІ (блог 04.11.2026), дані на 21.10.2026",
+     "language": "uk",
+     "evidence_url": "https://imi.org.ua/blogs/sotni-tysyach-pidpysnykiv-i-nevidomi-vlasnyky-naskilky-prozori-telegram-kanaly-vinnychchyny",
+     "confidence": "high",
+     "flags": [],
+     "notes": "Регіональна гілка мережі Times of Ukraine; прозорість у статті ІМІ окремо не оцінено."
+    },
+    {
+     "handle": "moment_vinnytsia",
+     "title": "Вінниця Момент",
+     "type": "news",
+     "subscribers": 60557,
+     "subscribers_source": "ІМІ (блог 04.11.2026), дані на 21.10.2026",
+     "language": "uk",
+     "evidence_url": "https://imi.org.ua/blogs/sotni-tysyach-pidpysnykiv-i-nevidomi-vlasnyky-naskilky-prozori-telegram-kanaly-vinnychchyny",
+     "confidence": "high",
+     "flags": [
+      "anonymous"
+     ],
+     "notes": "0 балів прозорості; перегляди ≈8% від підписників (ІМІ) — можлива неактивна аудиторія."
+    },
+    {
+     "handle": "tvoya_vinnytsia",
+     "title": "Твоя Вінниця",
+     "type": "news",
+     "subscribers": 58353,
+     "subscribers_source": "ІМІ (блог 04.11.2026), дані на 21.10.2026",
+     "language": "uk",
+     "evidence_url": "https://imi.org.ua/blogs/sotni-tysyach-pidpysnykiv-i-nevidomi-vlasnyky-naskilky-prozori-telegram-kanaly-vinnychchyny",
+     "confidence": "high",
+     "flags": [],
+     "notes": "Регіональна гілка загальнонаціональної мережі «Твій/Твоя …»; прозорість у статті окремо не оцінено."
+    },
+    {
+     "handle": "vinnitsa_vinnistya",
+     "title": "Типова Вінниця",
+     "type": "news",
+     "subscribers": 49648,
+     "subscribers_source": "ІМІ (блог 04.11.2026), дані на 21.10.2026",
+     "language": "uk",
+     "evidence_url": "https://imi.org.ua/blogs/sotni-tysyach-pidpysnykiv-i-nevidomi-vlasnyky-naskilky-prozori-telegram-kanaly-vinnychchyny",
+     "confidence": "high",
+     "flags": [],
+     "notes": "Мережа «Типова/Типовий …»; прозорість у статті окремо не оцінено."
+    },
+    {
+     "handle": "vinnitsa_info",
+     "title": "Вінниця.info",
+     "type": "media",
+     "subscribers": 49560,
+     "subscribers_source": "ІМІ (блог 04.11.2026), дані на 21.10.2026",
+     "language": "uk",
+     "evidence_url": "https://imi.org.ua/blogs/sotni-tysyach-pidpysnykiv-i-nevidomi-vlasnyky-naskilky-prozori-telegram-kanaly-vinnychchyny",
+     "confidence": "high",
+     "flags": [
+      "registered_media"
+     ],
+     "notes": "Зареєстроване медіа: редакція, юрособа і головна редакторка названі на сайті (ІМІ)."
+    },
+    {
+     "handle": "h_vinnytsia",
+     "title": "Хуйова Вінниця | Винница",
+     "type": "news",
+     "subscribers": 18916,
+     "subscribers_source": "telemetr.me, графік до 06.11.2026",
+     "language": "uk",
+     "evidence_url": "https://telemetr.me/content/h_vinnytsia",
+     "confidence": "high",
+     "flags": [
+      "anonymous"
+     ],
+     "notes": "Місцеві новини «без цензури»; бот @h_vinnytsia_bot, адмін-контакт @madmax_adm; нецензурна назва — враховувати при показі."
+    }
+   ],
    "official": [
     {
      "name": "Сергій Моргунов, вінницький міський голова (Facebook)",
@@ -105,6 +267,24 @@
      "registered_media": null,
      "evidence_url": "https://suspilne.media/vinnytsia/1456676-cetvero-travmovanih-poskodzeni-obekt-kriticnoi-infrastrukturi-ta-pidpriemstvo-naslidki-vlucanna-bpla-u-vinnici/",
      "confidence": "medium"
+    },
+    {
+     "name": "Вінницька міська рада — офіційний канал (74 053 підп., ІМІ, 21.10.2026)",
+     "kind": "city_council_telegram",
+     "telegram": "vmroficial",
+     "url": "https://vmr.gov.ua",
+     "registered_media": false,
+     "evidence_url": "https://imi.org.ua/blogs/sotni-tysyach-pidpysnykiv-i-nevidomi-vlasnyky-naskilky-prozori-telegram-kanaly-vinnychchyny",
+     "confidence": "high"
+    },
+    {
+     "name": "Вінниця.info | Вінниця Інфо | Новини | Вінниця | Вінницька область",
+     "kind": "media_telegram",
+     "telegram": "vinnitsa_info",
+     "url": null,
+     "evidence_url": "https://t.me/vinnitsa_info",
+     "confidence": "auto",
+     "notes": "Знайдено за пам'яттю консиліуму й перевірено автоматично: назва «Вінниця.info | Вінниця Інфо | Новини | Вінниця | Вінницька область» збігається"
     }
    ],
    "notes": "Telegram мера/міськради не знайдено. Інші вінницькі сайти зі стрічки ukr.net: vinbazar.com, ilikenews.com, naparisi.com («NaПарижі»), vinrayon.online (Вінницький район)."
@@ -116,7 +296,20 @@
    "raion": "Жмеринський район",
    "population_approx": 34000,
    "occupied": false,
-   "channels": [],
+   "channels": [
+    {
+     "handle": "zhmerynska_gazeta",
+     "title": "Жмеринська Газета",
+     "type": "media",
+     "subscribers": 8765,
+     "subscribers_source": "t.me/zhmerynska_gazeta, 25.11.2026",
+     "language": "uk",
+     "evidence_url": "https://t.me/zhmerynska_gazeta",
+     "confidence": "high",
+     "flags": [],
+     "notes": "«Єдиний офіційний телеграм-канал видання «Жмеринська газета»»: новини міста й району; повні новини на zhmerynka.city."
+    }
+   ],
    "official": [
     {
      "name": "Жмеринка Онлайн",
@@ -147,6 +340,15 @@
      "registered_media": null,
      "evidence_url": "https://www.ukr.net/news/vinnytsya.html",
      "confidence": "medium"
+    },
+    {
+     "name": "Могилів-Подільська міська рада — офіційний канал (12,2 тис. підп.; оперативні оповіщення про тривоги)",
+     "kind": "city_council_telegram",
+     "telegram": "Mog_Pod_MR",
+     "url": null,
+     "registered_media": false,
+     "evidence_url": "https://t.me/s/Mog_Pod_MR?before=5248",
+     "confidence": "high"
     }
    ],
    "notes": "Колишнє місто обласного значення."
@@ -260,5 +462,5 @@
   }
  ],
  "researched_at": "2026-11-25",
- "coverage_notes": "ОБМЕЖЕННЯ СЕСІЇ: спільний ліміт WebSearch (200 на хід для всіх агентів) вичерпано після 3 пошуків цього дослідника; WebFetch пропускав лише окремі адреси (решта — PROVENANCE_REQUIRED). Тому неофіційних каналів із підтвердженими хендлами немає; регіон потрібно дослідити повторно в наступному ході. Підтверджено: Суспільне Вінниця (@suspilne_vinnytsia, сайт), Facebook начальниці ОВА Заболотної та мера Моргунова, медіа-сайти зі стрічки ukr.net (мережа «<місто> Онлайн» має окремі сайти для Жмеринки, Могилева-Подільського, Хмільника, Гайсина, Тульчина). Telegram цих сайтів не перевірено. Не знайдено: Telegram ОВА, ДСНС, поліції, міськрад, неофіційні канали. population_approx — округлена оцінка (Держстат, 01.01.2022) з пам'яті дослідника; у цій сесії не перевірялась."
+ "coverage_notes": "ОБМЕЖЕННЯ СЕСІЇ: спільний ліміт WebSearch (200 на хід для всіх агентів) вичерпано після 3 пошуків цього дослідника; WebFetch пропускав лише окремі адреси (решта — PROVENANCE_REQUIRED). Тому неофіційних каналів із підтвердженими хендлами немає; регіон потрібно дослідити повторно в наступному ході. Підтверджено: Суспільне Вінниця (@suspilne_vinnytsia, сайт), Facebook начальниці ОВА Заболотної та мера Моргунова, медіа-сайти зі стрічки ukr.net (мережа «<місто> Онлайн» має окремі сайти для Жмеринки, Могилева-Подільського, Хмільника, Гайсина, Тульчина). Telegram цих сайтів не перевірено. Не знайдено: Telegram ОВА, ДСНС, поліції, міськрад, неофіційні канали. population_approx — округлена оцінка (Держстат, 01.01.2022) з пам'яті дослідника; у цій сесії не перевірялась. | ДРУГА ХВИЛЯ (25.11.2026): за блогом ІМІ (04.11.2026, дані 21.10.2026) додано 9 каналів Вінниці з хендлами + @h_vinnytsia (telemetr), канал міськради @vmroficial, поліцію @vinnpol і патрульну @patrolpolice_vinnytsia. Без хендла (не додано): «Blacklist Вінниця» 40,6 тис. (ФОП, ІМІ), «Ситуаційний центр м. Вінниця» 4,1 тис., «Онлайн Вінниця» (online_vinn?) 38,4 тис., радіо «Місто над Бугом» 8,2 тис. (telemetr «схожі канали»). Малі міста (Жмеринка, Могилів-Подільський, Хмільник, Козятин тощо) — Telegram-каналів не знайдено; є сайти мережі «<місто> Онлайн» (перша хвиля). Стаття ukranews.com про анонімні канали Поділля не відкрилася. | Друга хвиля, міста: Жмеринка (@zhmerynska_gazeta 8,8K), Могилів-Подільський (офіційний канал міськради @Mog_Pod_MR 12,2K). Хмільник, Козятин, Ладижин, Гайсин, Тульчин, Бар, Калинівка — Telegram-каналів не знайдено."
 }

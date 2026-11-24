@@ -5,14 +5,14 @@
  "oblast": {
   "channels": [
    {
-    "handle": "dsns_ternopil",
-    "title": "ДСНС ТЕРНОПІЛЬ",
+    "handle": "ternopilskaODA",
+    "title": "Тернопільська ОДА (ОВА)",
     "category": "official",
-    "subscribers": 1080,
+    "subscribers": 19400,
     "language": "uk",
     "media_id": null,
-    "last_post": "2026-11-24T12:52:54+00:00",
-    "score": 60
+    "last_post": "2026-11-24T19:14:23+00:00",
+    "score": 71
    },
    {
     "handle": "suspilneternopil",
@@ -25,14 +25,14 @@
     "score": 69
    },
    {
-    "handle": "ternopilskaODA",
-    "title": "Тернопільська ОДА (ОВА)",
+    "handle": "dsns_ternopil",
+    "title": "ДСНС ТЕРНОПІЛЬ",
     "category": "official",
-    "subscribers": 19400,
+    "subscribers": 1080,
     "language": "uk",
     "media_id": null,
-    "last_post": "2026-11-24T19:14:23+00:00",
-    "score": 71
+    "last_post": "2026-11-24T12:52:54+00:00",
+    "score": 60
    }
   ],
   "links": [
@@ -40,6 +40,41 @@
     "title": "Суспільне Тернопіль (колишнє ТТБ) (сайт; Telegram-хендл не знайдено)",
     "kind": "public_broadcaster",
     "url": "https://suspilne.media/ternopil"
+   },
+   {
+    "title": "Тернополяни",
+    "kind": "media_site",
+    "url": "https://ternopoliany.te.ua"
+   },
+   {
+    "title": "TeNews",
+    "kind": "media_site",
+    "url": "https://tenews.org.ua"
+   },
+   {
+    "title": "Місто (газета)",
+    "kind": "media_site",
+    "url": "https://gazeta-misto.te.ua"
+   },
+   {
+    "title": "Все про все",
+    "kind": "media_site",
+    "url": "https://v-p-v.com"
+   },
+   {
+    "title": "Тернопільська Липа",
+    "kind": "media_site",
+    "url": "https://lypa.com.ua"
+   },
+   {
+    "title": "Наш день",
+    "kind": "media_site",
+    "url": "https://nday.te.ua"
+   },
+   {
+    "title": "Голос (Тернопіль)",
+    "kind": "media_site",
+    "url": "https://golos.te.ua"
    }
   ]
  },
@@ -62,6 +97,16 @@
      "media_id": "R40-07086",
      "last_post": "2026-11-24T19:58:01+00:00",
      "score": 88
+    },
+    {
+     "handle": "ternopil_golovne",
+     "title": "Тернопіль Головне",
+     "category": "news",
+     "subscribers": 55300,
+     "language": "uk",
+     "media_id": null,
+     "last_post": "2026-11-24T20:35:55+00:00",
+     "score": 75
     }
    ],
    "links": []

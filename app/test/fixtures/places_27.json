@@ -7,6 +7,21 @@
  "oblast": {
   "channels": [
    {
+    "id": "lvivoblenergo",
+    "title": "Львівобленерго💡Новини",
+    "description": "",
+    "kind": "official",
+    "scope": "region",
+    "default_enabled": true,
+    "url": "https://t.me/lvivoblenergo",
+    "preview_url": "https://t.me/s/lvivoblenergo",
+    "category": "official",
+    "subscribers": 185000,
+    "media_id": null,
+    "language": "uk",
+    "score": 80
+   },
+   {
     "id": "kozytskyy_maksym_official",
     "title": "Максим Козицький/Львівська ОВА (ОДА)",
     "description": "",
@@ -287,6 +302,11 @@
     "title": "Телеканал НТА (сайт; Telegram не знайдено)",
     "kind": "media_site",
     "url": "https://nta.ua/"
+   },
+   {
+    "title": "Львівобленерго💡Новини — енергокомпанія, відключення світла",
+    "kind": "emergency_service",
+    "url": "https://loe.lviv.ua"
    }
   ]
  },
@@ -427,8 +447,30 @@
    "raion_uid": "91",
    "hromada_uid": "867",
    "occupied": false,
-   "channels": [],
-   "links": []
+   "channels": [
+    {
+     "id": "boryslavrada",
+     "title": "Бориславська міська рада",
+     "description": "",
+     "kind": "official",
+     "scope": "place",
+     "default_enabled": true,
+     "url": "https://t.me/boryslavrada",
+     "preview_url": "https://t.me/s/boryslavrada",
+     "category": "official",
+     "subscribers": 8110,
+     "media_id": null,
+     "language": "uk",
+     "score": 68
+    }
+   ],
+   "links": [
+    {
+     "title": "Бориславська міська рада",
+     "kind": "council_site",
+     "url": "https://boryslavrada.gov.ua"
+    }
+   ]
   },
   {
    "id": "brody",
@@ -449,8 +491,80 @@
    "raion_uid": "91",
    "hromada_uid": "868",
    "occupied": false,
-   "channels": [],
-   "links": []
+   "channels": [
+    {
+     "id": "DCSpeaker",
+     "title": "Дрогобицька міська рада",
+     "description": "",
+     "kind": "official",
+     "scope": "place",
+     "default_enabled": true,
+     "url": "https://t.me/DCSpeaker",
+     "preview_url": "https://t.me/s/DCSpeaker",
+     "category": "official",
+     "subscribers": 8810,
+     "media_id": null,
+     "language": "uk",
+     "score": 68
+    },
+    {
+     "id": "drohobych_nez",
+     "title": "Дрогобич⚡️Незламний",
+     "description": "",
+     "kind": "unofficial",
+     "scope": "place",
+     "default_enabled": true,
+     "url": "https://t.me/drohobych_nez",
+     "preview_url": "https://t.me/s/drohobych_nez",
+     "category": "news",
+     "subscribers": 3860,
+     "media_id": null,
+     "language": "uk",
+     "score": 65
+    },
+    {
+     "id": "Vartonews",
+     "title": "Варто - Галицькі Новини",
+     "description": "",
+     "kind": "unofficial",
+     "scope": "place",
+     "default_enabled": true,
+     "url": "https://t.me/Vartonews",
+     "preview_url": "https://t.me/s/Vartonews",
+     "category": "media",
+     "subscribers": 2360,
+     "media_id": null,
+     "language": "uk",
+     "score": 55
+    },
+    {
+     "id": "drogmedia",
+     "title": "Медіа Дрогобиччина",
+     "description": "",
+     "kind": "unofficial",
+     "scope": "place",
+     "default_enabled": true,
+     "url": "https://t.me/drogmedia",
+     "preview_url": "https://t.me/s/drogmedia",
+     "category": "media",
+     "subscribers": 385,
+     "media_id": null,
+     "language": null,
+     "score": 50
+    }
+   ],
+   "links": [
+    {
+     "title": "Медіа Дрогобиччина (сайт)",
+     "kind": "media_site",
+     "url": "https://drogmedia.net.ua"
+    },
+    {
+     "title": "Варто — Галицькі Новини (сайт)",
+     "kind": "media_site",
+     "url": "https://vartonews.com.ua"
+    }
+   ]
   },
   {
    "id": "zolochiv",
@@ -460,7 +574,23 @@
    "raion_uid": "94",
    "hromada_uid": "875",
    "occupied": false,
-   "channels": [],
+   "channels": [
+    {
+     "id": "zolochivt",
+     "title": "ТЕМНИЙ ЗОЛОЧІВ | НОВИНИ",
+     "description": "",
+     "kind": "unofficial",
+     "scope": "place",
+     "default_enabled": true,
+     "url": "https://t.me/zolochivt",
+     "preview_url": "https://t.me/s/zolochivt",
+     "category": "news",
+     "subscribers": 25300,
+     "media_id": null,
+     "language": "uk",
+     "score": 72
+    }
+   ],
    "links": []
   },
   {
@@ -482,7 +612,23 @@
    "raion_uid": "89",
    "hromada_uid": "886",
    "occupied": false,
-   "channels": [],
+   "channels": [
+    {
+     "id": "novyirozdil2022",
+     "title": "Новий Розділ. Вісник Розділля",
+     "description": "",
+     "kind": "unofficial",
+     "scope": "place",
+     "default_enabled": true,
+     "url": "https://t.me/novyirozdil2022",
+     "preview_url": "https://t.me/s/novyirozdil2022",
+     "category": "news",
+     "subscribers": 1150,
+     "media_id": null,
+     "language": "uk",
+     "score": 60
+    }
+   ],
    "links": []
   },
   {
@@ -515,7 +661,23 @@
    "raion_uid": "92",
    "hromada_uid": "831",
    "occupied": false,
-   "channels": [],
+   "channels": [
+    {
+     "id": "miskradasokal",
+     "title": "Сокальська міська рада",
+     "description": "",
+     "kind": "official",
+     "scope": "place",
+     "default_enabled": true,
+     "url": "https://t.me/miskradasokal",
+     "preview_url": "https://t.me/s/miskradasokal",
+     "category": "official",
+     "subscribers": 6380,
+     "media_id": null,
+     "language": "uk",
+     "score": 67
+    }
+   ],
    "links": []
   },
   {
@@ -526,7 +688,38 @@
    "raion_uid": "89",
    "hromada_uid": "890",
    "occupied": false,
-   "channels": [],
+   "channels": [
+    {
+     "id": "stryi_rada",
+     "title": "Стрийська міська рада",
+     "description": "",
+     "kind": "official",
+     "scope": "place",
+     "default_enabled": true,
+     "url": "https://t.me/stryi_rada",
+     "preview_url": "https://t.me/s/stryi_rada",
+     "category": "official",
+     "subscribers": 11800,
+     "media_id": null,
+     "language": "uk",
+     "score": 69
+    },
+    {
+     "id": "stryi_info",
+     "title": "Стрий Інфо | Новини Стрийщини",
+     "description": "",
+     "kind": "unofficial",
+     "scope": "place",
+     "default_enabled": true,
+     "url": "https://t.me/stryi_info",
+     "preview_url": "https://t.me/s/stryi_info",
+     "category": "news",
+     "subscribers": 26200,
+     "media_id": null,
+     "language": "uk",
+     "score": 73
+    }
+   ],
    "links": []
   },
   {
@@ -537,7 +730,23 @@
    "raion_uid": "91",
    "hromada_uid": "871",
    "occupied": false,
-   "channels": [],
+   "channels": [
+    {
+     "id": "truskavetsofficial",
+     "title": "Трускавець Офіційно",
+     "description": "",
+     "kind": "official",
+     "scope": "place",
+     "default_enabled": true,
+     "url": "https://t.me/truskavetsofficial",
+     "preview_url": "https://t.me/s/truskavetsofficial",
+     "category": "official",
+     "subscribers": 13000,
+     "media_id": null,
+     "language": "uk",
+     "score": 70
+    }
+   ],
    "links": []
   },
   {
@@ -548,7 +757,23 @@
    "raion_uid": "92",
    "hromada_uid": "832",
    "occupied": false,
-   "channels": [],
+   "channels": [
+    {
+     "id": "echo80100",
+     "title": "Ехо 80100",
+     "description": "",
+     "kind": "unofficial",
+     "scope": "place",
+     "default_enabled": true,
+     "url": "https://t.me/echo80100",
+     "preview_url": "https://t.me/s/echo80100",
+     "category": "news",
+     "subscribers": 37100,
+     "media_id": null,
+     "language": "uk",
+     "score": 74
+    }
+   ],
    "links": []
   },
   {

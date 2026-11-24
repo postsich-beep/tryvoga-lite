@@ -124,6 +124,16 @@
      "score": 56
     },
     {
+     "handle": "kordonmedia",
+     "title": "Кордон.Медіа",
+     "category": "media",
+     "subscribers": 44900,
+     "language": "uk",
+     "media_id": null,
+     "last_post": "2026-11-24T18:48:57+00:00",
+     "score": 75
+    },
+    {
      "handle": "sumygo",
      "title": "СУМИ / SUMY GO",
      "category": "city_life",
@@ -182,6 +192,26 @@
      "media_id": null,
      "last_post": "2026-11-24T19:48:39+00:00",
      "score": 76
+    },
+    {
+     "handle": "ppo_symu",
+     "title": "ППО - Суми🇺🇦Тривога",
+     "category": "monitoring",
+     "subscribers": 12200,
+     "language": "uk",
+     "media_id": null,
+     "last_post": "2026-11-24T22:03:44+00:00",
+     "score": 69
+    },
+    {
+     "handle": "SumyInside",
+     "title": "SUMY INSIDE | Суми Інсайд",
+     "category": "news",
+     "subscribers": 5610,
+     "language": "uk",
+     "media_id": null,
+     "last_post": "2026-11-24T23:09:22+00:00",
+     "score": 66
     }
    ],
    "links": []
@@ -270,7 +300,18 @@
    "raion_uid": "115",
    "hromada_uid": "1191",
    "occupied": false,
-   "channels": [],
+   "channels": [
+    {
+     "handle": "hlukhiv_info",
+     "title": "Глухів INFO",
+     "category": "news",
+     "subscribers": 18800,
+     "language": "uk",
+     "media_id": null,
+     "last_post": "2026-11-24T23:09:22+00:00",
+     "score": 71
+    }
+   ],
    "links": []
   },
   {

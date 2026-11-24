@@ -5,6 +5,106 @@
  "oblast": {
   "channels": [
    {
+    "handle": "KyivCityOfficial",
+    "title": "КМДА – офіційний канал",
+    "category": "official",
+    "subscribers": 404000,
+    "language": "uk",
+    "media_id": null,
+    "last_post": "2026-11-24T21:01:33+00:00",
+    "score": 83
+   },
+   {
+    "handle": "vitaliy_klitschko",
+    "title": "Віталій Кличко",
+    "category": "official",
+    "subscribers": 196000,
+    "language": "uk",
+    "media_id": null,
+    "last_post": "2026-11-24T21:01:04+00:00",
+    "score": 81
+   },
+   {
+    "handle": "suspilne_kyiv",
+    "title": "Суспільне Київ",
+    "category": "media",
+    "subscribers": 8530,
+    "language": "uk",
+    "media_id": null,
+    "last_post": "2026-11-24T21:35:45+00:00",
+    "score": 68
+   },
+   {
+    "handle": "kyivtv",
+    "title": "КИЇВ24 | ТЕРМІНОВО",
+    "category": "media",
+    "subscribers": 10600,
+    "language": "uk",
+    "media_id": null,
+    "last_post": "2026-11-24T21:14:21+00:00",
+    "score": 69
+   },
+   {
+    "handle": "vgorodeukr",
+    "title": "Vgorode.ua | Київ",
+    "category": "media",
+    "subscribers": 1980,
+    "language": "uk",
+    "media_id": null,
+    "last_post": "2026-11-24T20:19:31+00:00",
+    "score": 62
+   },
+   {
+    "handle": "gunpKyiv",
+    "title": "Поліція Києва",
+    "category": "official",
+    "subscribers": 8410,
+    "language": "uk",
+    "media_id": null,
+    "last_post": "2026-11-24T14:00:01+00:00",
+    "score": 68
+   },
+   {
+    "handle": "VA_Kyiv",
+    "title": "КМВА (Київська міська військова адміністрація)",
+    "category": "official",
+    "subscribers": 54500,
+    "language": "uk",
+    "media_id": null,
+    "last_post": "2026-11-24T20:27:39+00:00",
+    "score": 75
+   },
+   {
+    "handle": "dsns_kyiv",
+    "title": "ДСНС Києва",
+    "category": "official",
+    "subscribers": 4480,
+    "language": "uk",
+    "media_id": null,
+    "last_post": "2026-11-24T21:14:01+00:00",
+    "score": 65
+   },
+   {
+    "handle": "kyivvlada",
+    "title": "КиївВлада",
+    "category": "media",
+    "subscribers": 7040,
+    "language": "uk",
+    "media_id": null,
+    "last_post": "2026-11-24T19:03:46+00:00",
+    "score": 67
+   },
+   {
+    "handle": "hmarochos",
+    "title": "Хмарочос",
+    "category": "media",
+    "subscribers": 15500,
+    "language": "uk",
+    "media_id": null,
+    "last_post": "2026-11-24T17:55:10+00:00",
+    "score": 70
+   },
+   {
     "handle": "kievreal1",
     "title": "Реальний Київ | Украина",
     "category": "news",
@@ -12,6 +112,16 @@
     "language": "uk",
     "media_id": null,
     "last_post": "2026-11-24T21:20:35+00:00",
+    "score": 87
+   },
+   {
+    "handle": "kievinfo_kyiv",
+    "title": "Київ ІНФО | Новини Україна",
+    "category": "news",
+    "subscribers": 1260000,
+    "language": "uk",
+    "media_id": null,
+    "last_post": "2026-11-24T20:43:43+00:00",
     "score": 87
    },
    {
@@ -33,6 +143,36 @@
     "media_id": null,
     "last_post": "2026-11-24T21:07:30+00:00",
     "score": 83
+   },
+   {
+    "handle": "kyivsegodna",
+    "title": "Київ Сьогодні",
+    "category": "news",
+    "subscribers": 50600,
+    "language": "uk",
+    "media_id": null,
+    "last_post": "2026-11-24T20:47:08+00:00",
+    "score": 75
+   },
+   {
+    "handle": "kyiv_live",
+    "title": "Київ LIVE | Новини Києва",
+    "category": "news",
+    "subscribers": 48500,
+    "language": "uk",
+    "media_id": null,
+    "last_post": "2026-11-24T15:08:41+00:00",
+    "score": 75
+   },
+   {
+    "handle": "praviy_bereg_kiev",
+    "title": "Правый Берег Киева",
+    "category": "news",
+    "subscribers": 141000,
+    "language": "uk",
+    "media_id": null,
+    "last_post": "2026-11-24T21:05:52+00:00",
+    "score": 79
    }
   ],
   "links": [
@@ -60,6 +200,11 @@
     "title": "Київ. Наживо — міське онлайн-медіа",
     "kind": "media_site",
     "url": "https://nazhyvo.kyiv.ua"
+   },
+   {
+    "title": "Поліція Києва — офіційна сторінка ГУНП у м. Києві",
+    "kind": "emergency_service",
+    "url": "https://kyiv.npu.gov.ua"
    }
   ]
  },
@@ -94,7 +239,18 @@
    "raion_uid": null,
    "hromada_uid": null,
    "occupied": false,
-   "channels": [],
+   "channels": [
+    {
+     "handle": "typicaltroeschina",
+     "title": "Типова Троєщина | Війна Україна",
+     "category": "news",
+     "subscribers": 22400,
+     "language": "uk",
+     "media_id": null,
+     "last_post": "2026-11-24T21:49:25+00:00",
+     "score": 72
+    }
+   ],
    "links": [
     {
      "title": "Деснянська районна в місті Києві державна адміністрація — Facebook (Telegram-каналу РДА в документі немає)",
@@ -111,7 +267,18 @@
    "raion_uid": null,
    "hromada_uid": null,
    "occupied": false,
-   "channels": [],
+   "channels": [
+    {
+     "handle": "RusBerNews",
+     "title": "R&B News. Русанівка та Березняки.",
+     "category": "city_life",
+     "subscribers": 17600,
+     "language": "uk",
+     "media_id": null,
+     "last_post": "2026-11-24T20:19:31+00:00",
+     "score": 71
+    }
+   ],
    "links": []
   },
   {
@@ -122,7 +289,28 @@
    "raion_uid": null,
    "hromada_uid": null,
    "occupied": false,
-   "channels": [],
+   "channels": [
+    {
+     "handle": "obolonlife",
+     "title": "Життя ОБОЛОНЬ Київ",
+     "category": "city_life",
+     "subscribers": 75400,
+     "language": "uk",
+     "media_id": null,
+     "last_post": "2026-11-24T20:20:16+00:00",
+     "score": 77
+    },
+    {
+     "handle": "obolon_info",
+     "title": "Оболонь INFO - Оболонський район",
+     "category": "news",
+     "subscribers": 5930,
+     "language": "uk",
+     "media_id": null,
+     "last_post": "2026-11-24T20:37:01+00:00",
+     "score": 67
+    }
+   ],
    "links": []
   },
   {

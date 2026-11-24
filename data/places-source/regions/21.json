@@ -15,6 +15,90 @@
    "confidence": "medium"
   },
   {
+   "name": "Тернопільська ОДА/ОВА (офіційний Telegram)",
+   "kind": "ova_telegram",
+   "telegram": "ternopilskaODA",
+   "url": null,
+   "registered_media": false,
+   "evidence_url": "https://www.kmu.gov.ua/news/shchob-uniknuti-fejkiv-koristuyemos-oficijnimi-dzherelami",
+   "confidence": "medium",
+   "notes": "Перелік офіційних каналів ОДА на сайті КМУ (18.10.2023) і перелік ОП (glavred.net, 01.03.2022). Активність у 2026 р. не перевірено."
+  },
+  {
+   "name": "Суспільне Тернопіль (Telegram)",
+   "kind": "public_broadcaster",
+   "telegram": "suspilneternopil",
+   "url": "https://suspilne.media/ternopil/",
+   "registered_media": true,
+   "evidence_url": "https://suspilne.media/ternopil/archive/",
+   "confidence": "high",
+   "notes": "Посилання також у переліку каналів Суспільного: https://suspilne.media/211479-suspilne-novini-pidpisitsa-na-zrucnij-dla-vas-kanal-informacii/ . Facebook: facebook.com/suspilne.ternopil"
+  },
+  {
+   "name": "Тернополяни",
+   "kind": "media_site",
+   "telegram": null,
+   "url": "https://ternopoliany.te.ua",
+   "registered_media": null,
+   "evidence_url": "https://www.ukr.net/ua/news/ternopil.html",
+   "confidence": "medium",
+   "notes": "Найактивніше джерело у стрічці ukr.net Тернопіль (~23 з 80 новин, 25.11.2026)."
+  },
+  {
+   "name": "TeNews",
+   "kind": "media_site",
+   "telegram": null,
+   "url": "https://tenews.org.ua",
+   "registered_media": null,
+   "evidence_url": "https://www.ukr.net/ua/news/ternopil.html",
+   "confidence": "medium"
+  },
+  {
+   "name": "Місто (газета)",
+   "kind": "media_site",
+   "telegram": null,
+   "url": "https://gazeta-misto.te.ua",
+   "registered_media": null,
+   "evidence_url": "https://www.ukr.net/ua/news/ternopil.html",
+   "confidence": "medium"
+  },
+  {
+   "name": "Все про все",
+   "kind": "media_site",
+   "telegram": null,
+   "url": "https://v-p-v.com",
+   "registered_media": null,
+   "evidence_url": "https://www.ukr.net/ua/news/ternopil.html",
+   "confidence": "medium"
+  },
+  {
+   "name": "Тернопільська Липа",
+   "kind": "media_site",
+   "telegram": null,
+   "url": "https://lypa.com.ua",
+   "registered_media": null,
+   "evidence_url": "https://www.ukr.net/ua/news/ternopil.html",
+   "confidence": "medium"
+  },
+  {
+   "name": "Наш день",
+   "kind": "media_site",
+   "telegram": null,
+   "url": "https://nday.te.ua",
+   "registered_media": null,
+   "evidence_url": "https://www.ukr.net/ua/news/ternopil.html",
+   "confidence": "medium"
+  },
+  {
+   "name": "Голос (Тернопіль)",
+   "kind": "media_site",
+   "telegram": null,
+   "url": "https://golos.te.ua",
+   "registered_media": null,
+   "evidence_url": "https://www.ukr.net/ua/news/ternopil.html",
+   "confidence": "medium"
+  },
+  {
    "name": "ДСНС ТЕРНОПІЛЬ",
    "kind": "city_council_telegram",
    "telegram": "dsns_ternopil",
@@ -22,15 +106,6 @@
    "evidence_url": "https://t.me/dsns_ternopil",
    "confidence": "auto",
    "notes": "Знайдено за пам'яттю консиліуму й перевірено автоматично: назва «ДСНС ТЕРНОПІЛЬ» збігається"
-  },
-  {
-   "name": "Суспільне Тернопіль",
-   "kind": "media_telegram",
-   "telegram": "suspilneternopil",
-   "url": null,
-   "evidence_url": "https://t.me/suspilneternopil",
-   "confidence": "auto",
-   "notes": "Знайдено за пам'яттю консиліуму й перевірено автоматично: назва «Суспільне Тернопіль» збігається"
   }
  ],
  "cities": [
@@ -67,6 +142,19 @@
       "auto_verified"
      ],
      "notes": "Знайдено за пам'яттю консиліуму й перевірено автоматично: назва «Тернопіль⚡️Труха» збігається"
+    },
+    {
+     "handle": "ternopil_golovne",
+     "title": "Тернопіль Головне",
+     "type": "news",
+     "subscribers": 55300,
+     "language": "uk",
+     "evidence_url": "https://t.me/ternopil_golovne",
+     "confidence": "auto",
+     "flags": [
+      "auto_verified"
+     ],
+     "notes": "Знайдено за пам'яттю консиліуму й перевірено автоматично: назва «Тернопіль Головне» збігається"
     }
    ],
    "official": [
@@ -89,7 +177,7 @@
      "notes": "Знайдено за пам'яттю консиліуму й перевірено автоматично: назва «Тернопіль NEWS» збігається"
     }
    ],
-   "notes": "Не досліджено: спільний ліміт вебпошуку (200 запитів на всіх агентів) вичерпано до початку роботи над цією областю. Канали мережі SMG «Славний Тернопіль», «Тернопіль ТБ», «Тернопіль Офіційно» мають лише інвайт-посилання — не додано."
+   "notes": "Не досліджено: спільний ліміт вебпошуку (200 запитів на всіх агентів) вичерпано до початку роботи над цією областю. Канали мережі SMG «Славний Тернопіль», «Тернопіль ТБ», «Тернопіль Офіційно» мають лише інвайт-посилання — не додано. | Хвиля 2: Стаття Л. Комінярської (mold.kubg.edu.ua, дані 2022–2023) називає найпопулярніші тернопільські канали без хендлів: канал міського голови Сергія Надала (~58,3 тис.), «Тернопіль Труха» (~56,3 тис.), канал тодішнього голови ОВА Володимира Труша, «Тернопіль-1», «Терен – тернопільські новини», «Оперативні новини Тернопільщини». Хендли не підтверджено — не внесено. Канал «Красный Тернополь» (~4 тис.) поширював погрози терактів (telegraf.com.ua, 24.10.2024) — НЕ ДОДАВАТИ."
   },
   {
    "name": "Чортків",
@@ -159,5 +247,5 @@
   }
  ],
  "researched_at": "2026-11-25",
- "coverage_notes": "Не досліджено: спільний ліміт вебпошуку вичерпано до початку роботи над областю. Є лише сайт Суспільне Тернопіль (за статтею Вікіпедії «Suspilne»). Жодного Telegram-хендла не підтверджено. Чисельність населення — приблизна довоєнна оцінка (Держстат на 01.01.2022) із загальних знань, у цій сесії не перевірялась; назви громад і районів — з app/assets/geo/hromadas/21.json."
+ "coverage_notes": "Не досліджено: спільний ліміт вебпошуку вичерпано до початку роботи над областю. Є лише сайт Суспільне Тернопіль (за статтею Вікіпедії «Suspilne»). Жодного Telegram-хендла не підтверджено. Чисельність населення — приблизна довоєнна оцінка (Держстат на 01.01.2022) із загальних знань, у цій сесії не перевірялась; назви громад і районів — з app/assets/geo/hromadas/21.json. || Хвиля 2 (25.11.2026): Додано: @ternopilskaODA (перелік КМУ 2023), Суспільне @suspilneternopil, 7 медіа-сайтів зі стрічки ukr.net. Інші джерела у стрічці ukr.net (за назвами сторінок-джерел, сайти не перевірено): «ТО Тернопільщина», «Все місто» (vsemisto.te.info), «Pro.te.ua», «Тернопільські події», «Ternopil Live», «Часопис», «Тернопільська газета». || Хвиля 2 (25.11.2026): Чортків, Кременець, Бережани — каналів не знайдено (ліміт пошуку)."
 }

@@ -3,7 +3,38 @@
  "title": "Донецька область",
  "checked_at": "2026-11-25",
  "oblast": {
-  "channels": [],
+  "channels": [
+   {
+    "handle": "donetskaODA",
+    "title": "Донецька ОДА",
+    "category": "official",
+    "subscribers": 2120,
+    "language": "uk",
+    "media_id": null,
+    "last_post": "2026-11-24T22:49:52+00:00",
+    "score": 62
+   },
+   {
+    "handle": "suspilnedonbas",
+    "title": "Суспільне Донбас",
+    "category": "media",
+    "subscribers": 8910,
+    "language": "uk",
+    "media_id": null,
+    "last_post": "2026-11-24T20:48:44+00:00",
+    "score": 68
+   },
+   {
+    "handle": "vchasnoua",
+    "title": "Вчасно |Донбас| Війна |Україна",
+    "category": "media",
+    "subscribers": 10300,
+    "language": "uk",
+    "media_id": null,
+    "last_post": "2026-11-24T21:18:37+00:00",
+    "score": 69
+   }
+  ],
   "links": [
    {
     "title": "Донецька ОВА",
@@ -48,7 +79,18 @@
    "raion_uid": "50",
    "hromada_uid": "375",
    "occupied": false,
-   "channels": [],
+   "channels": [
+    {
+     "handle": "kramatorsk_rada",
+     "title": "Краматорська міська рада",
+     "category": "official",
+     "subscribers": 29000,
+     "language": "uk",
+     "media_id": null,
+     "last_post": "2026-11-24T11:29:58+00:00",
+     "score": 73
+    }
+   ],
    "links": []
   },
   {

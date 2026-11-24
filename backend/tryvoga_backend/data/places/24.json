@@ -23,13 +23,93 @@
     "media_id": null,
     "last_post": "2026-11-24T20:54:31+00:00",
     "score": 82
+   },
+   {
+    "handle": "provce",
+    "title": "Про Все | Новини Черкас",
+    "category": "media",
+    "subscribers": 18200,
+    "language": "uk",
+    "media_id": null,
+    "last_post": "2026-11-24T20:54:47+00:00",
+    "score": 71
+   },
+   {
+    "handle": "novadoba",
+    "title": "Нова Доба",
+    "category": "media",
+    "subscribers": 1130,
+    "language": "uk",
+    "media_id": "R40-05919",
+    "last_post": "2026-11-24T20:55:03+00:00",
+    "score": 68
+   },
+   {
+    "handle": "CherkassyPolice",
+    "title": "Поліція Черкащини",
+    "category": "official",
+    "subscribers": 7310,
+    "language": "uk",
+    "media_id": null,
+    "last_post": "2026-11-24T19:06:55+00:00",
+    "score": 67
+   },
+   {
+    "handle": "cherkasypatrolpolice",
+    "title": "Патрульна поліція Черкаської області",
+    "category": "official",
+    "subscribers": 1370,
+    "language": "uk",
+    "media_id": null,
+    "last_post": "2026-11-24T10:49:03+00:00",
+    "score": 61
+   },
+   {
+    "handle": "dsns_cherkasy",
+    "title": "ДСНС Черкаси",
+    "category": "official",
+    "subscribers": 1300,
+    "language": "uk",
+    "media_id": null,
+    "last_post": "2026-11-24T18:50:04+00:00",
+    "score": 61
+   },
+   {
+    "handle": "news_chrkssy",
+    "title": "News⚡️Cherkassy",
+    "category": "news",
+    "subscribers": 164000,
+    "language": "uk",
+    "media_id": null,
+    "last_post": "2026-11-24T20:57:22+00:00",
+    "score": 80
+   },
+   {
+    "handle": "typicalcherkassy",
+    "title": "Типові Черкаси",
+    "category": "news",
+    "subscribers": 81000,
+    "language": "uk",
+    "media_id": null,
+    "last_post": "2026-11-24T20:10:33+00:00",
+    "score": 77
    }
   ],
   "links": [
    {
-    "title": "Черкаська ОВА",
+    "title": "Ігор Табурець — начальник Черкаської ОВА",
     "kind": "authority_site",
     "url": "https://ck-oda.gov.ua"
+   },
+   {
+    "title": "Про Все | Новини Черкас — онлайн-видання provce.ck.ua",
+    "kind": "media_site",
+    "url": "https://provce.ck.ua"
+   },
+   {
+    "title": "Нова Доба — онлайн-медіа Черкащини",
+    "kind": "media_site",
+    "url": "https://novadoba.com.ua"
    },
    {
     "title": "Суспільне Черкаси",
@@ -47,8 +127,65 @@
    "raion_uid": "152",
    "hromada_uid": "1473",
    "occupied": false,
-   "channels": [],
-   "links": []
+   "channels": [
+    {
+     "handle": "provce",
+     "title": "Про Все | Новини Черкас",
+     "category": "media",
+     "subscribers": 18200,
+     "language": "uk",
+     "media_id": null,
+     "last_post": "2026-11-24T20:54:47+00:00",
+     "score": 71
+    },
+    {
+     "handle": "cherkasy_rada",
+     "title": "Черкаська міська рада",
+     "category": "official",
+     "subscribers": 1340,
+     "language": "uk",
+     "media_id": null,
+     "last_post": "2026-11-24T14:47:41+00:00",
+     "score": 61
+    },
+    {
+     "handle": "news_chrkssy",
+     "title": "News⚡️Cherkassy",
+     "category": "news",
+     "subscribers": 164000,
+     "language": "uk",
+     "media_id": null,
+     "last_post": "2026-11-24T20:57:22+00:00",
+     "score": 80
+    },
+    {
+     "handle": "typicalcherkassy",
+     "title": "Типові Черкаси",
+     "category": "news",
+     "subscribers": 81000,
+     "language": "uk",
+     "media_id": null,
+     "last_post": "2026-11-24T20:10:33+00:00",
+     "score": 77
+    },
+    {
+     "handle": "chepost",
+     "title": "CHERKASY POST",
+     "category": "news",
+     "subscribers": 11800,
+     "language": "uk",
+     "media_id": null,
+     "last_post": "2026-11-24T20:11:45+00:00",
+     "score": 69
+    }
+   ],
+   "links": [
+    {
+     "title": "Про Все (сайт)",
+     "kind": "media_site",
+     "url": "https://provce.ck.ua"
+    }
+   ]
   },
   {
    "id": "uman",
@@ -58,7 +195,38 @@
    "raion_uid": "151",
    "hromada_uid": "1447",
    "occupied": false,
-   "channels": [],
+   "channels": [
+    {
+     "handle": "vykonkomumr",
+     "title": "Уманська міська рада",
+     "category": "official",
+     "subscribers": 24000,
+     "language": "uk",
+     "media_id": null,
+     "last_post": "2026-11-24T20:55:25+00:00",
+     "score": 72
+    },
+    {
+     "handle": "umvkofficial",
+     "title": "УМАНЬВОДОКАНАЛ",
+     "category": "official",
+     "subscribers": 2090,
+     "language": "uk",
+     "media_id": null,
+     "last_post": "2026-11-24T10:25:34+00:00",
+     "score": 62
+    },
+    {
+     "handle": "uman_insider",
+     "title": "Умань ⚡️ Новини",
+     "category": "news",
+     "subscribers": 22800,
+     "language": "uk",
+     "media_id": null,
+     "last_post": "2026-11-24T20:47:08+00:00",
+     "score": 72
+    }
+   ],
    "links": []
   },
   {
@@ -69,8 +237,35 @@
    "raion_uid": "152",
    "hromada_uid": "1468",
    "occupied": false,
-   "channels": [],
-   "links": []
+   "channels": [
+    {
+     "handle": "smila_ua_news",
+     "title": "СМІЛА.ua",
+     "category": "media",
+     "subscribers": 980,
+     "language": "uk",
+     "media_id": null,
+     "last_post": "2026-11-24T21:12:14+00:00",
+     "score": 59
+    },
+    {
+     "handle": "smela_novosti",
+     "title": "Сміла новини / Смела новости",
+     "category": "news",
+     "subscribers": 12200,
+     "language": "uk",
+     "media_id": null,
+     "last_post": "2026-11-24T18:28:50+00:00",
+     "score": 69
+    }
+   ],
+   "links": [
+    {
+     "title": "Сміла ua (сайт)",
+     "kind": "media_site",
+     "url": "https://smila-ua.com"
+    }
+   ]
   },
   {
    "id": "zolotonosha",
@@ -80,8 +275,45 @@
    "raion_uid": "153",
    "hromada_uid": "1496",
    "occupied": false,
-   "channels": [],
-   "links": []
+   "channels": [
+    {
+     "handle": "Zolotonosha_City",
+     "title": "Золотоноша.City",
+     "category": "media",
+     "subscribers": 826,
+     "language": "uk",
+     "media_id": null,
+     "last_post": "2026-11-24T13:59:57+00:00",
+     "score": 59
+    },
+    {
+     "handle": "zolotonosha",
+     "title": "Золотоноша INFO",
+     "category": "news",
+     "subscribers": 20300,
+     "language": "uk",
+     "media_id": null,
+     "last_post": "2026-11-24T20:54:55+00:00",
+     "score": 71
+    },
+    {
+     "handle": "zolo_live",
+     "title": "Золотоноша Live",
+     "category": "news",
+     "subscribers": 18300,
+     "language": "uk",
+     "media_id": null,
+     "last_post": "2026-11-24T20:12:42+00:00",
+     "score": 71
+    }
+   ],
+   "links": [
+    {
+     "title": "Zoloto.City (сайт)",
+     "kind": "media_site",
+     "url": "https://zoloto.city/"
+    }
+   ]
   },
   {
    "id": "kaniv",

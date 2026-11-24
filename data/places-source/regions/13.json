@@ -38,8 +38,9 @@
    "telegram": "suspilnekarpaty",
    "url": null,
    "registered_media": true,
-   "evidence_url": "https://suspilne.media/122153-didzital-gid-stanislav-posvacuvatime-turistiv-u-frankivci/",
-   "confidence": "medium"
+   "evidence_url": "https://suspilne.media/211479-suspilne-novini-pidpisitsa-na-zrucnij-dla-vas-kanal-informacii/",
+   "confidence": "high",
+   "notes": "Підтверджено в офіційному переліку каналів Суспільного (регіон «Карпати»). Facebook: facebook.com/suspilne.karpaty"
   },
   {
    "name": "Суспільне Івано-Франківськ (сайт)",
@@ -113,9 +114,46 @@
    "raion": "Івано-Франківський район",
    "population_approx": 238000,
    "occupied": false,
-   "channels": [],
-   "official": [],
-   "notes": "Неофіційні канали, бачені лише як назви без хендлів (telemetr.me, блок «схожі канали» на сторінці @onyshchuksvitlana, 25.11.2026): «Івано-Франківськ 24/7📱» — 314,4 тис.; «Труха⚡️Івано-Франківськ» — 167,7 тис.; «GALKA.IF.UA - Новини Івано-Франківська» — 79,3 тис.; «Чесний з Івано-Франківська» — 72,8 тис. Хендли не підтверджено — до бази не внесено. Міськрада у 2026 р. фінансувала висвітлення в 16 медіа (zaxid.net), серед них «Галицький кореспондент», «Репортер», ТРК «РАІ», ТРК «3-Студія», обласне ТБ «Галичина», «Фіртка», «Канал-402»: https://zaxid.net/ivano_frankivska_miskrada_vidilila_ponad_4_mln_grn_na_reklamu_v_media_n1612642 . Telegram міськради/міського голови не знайдено."
+   "channels": [
+    {
+     "handle": "if247",
+     "title": "Ivano-Frankivsk 24/7 Івано-Франківськ Франківськ",
+     "type": "news",
+     "subscribers": 21,
+     "language": null,
+     "evidence_url": "https://t.me/if247",
+     "confidence": "auto",
+     "flags": [
+      "auto_verified"
+     ],
+     "notes": "Знайдено за пам'яттю консиліуму й перевірено автоматично: назва «Ivano-Frankivsk 24/7 Івано-Франківськ Франківськ» збігається"
+    },
+    {
+     "handle": "chesnyy_if",
+     "title": "Чесний з Івано-Франківська",
+     "type": "news",
+     "subscribers": 72800,
+     "language": "uk",
+     "evidence_url": "https://t.me/chesnyy_if",
+     "confidence": "auto",
+     "flags": [
+      "auto_verified"
+     ],
+     "notes": "Знайдено за пам'яттю консиліуму й перевірено автоматично: назва «Чесний з Івано-Франківська» збігається"
+    }
+   ],
+   "official": [
+    {
+     "name": "Агенція новин «Фіртка»",
+     "kind": "media_telegram",
+     "telegram": "firtka_if",
+     "url": null,
+     "evidence_url": "https://t.me/firtka_if",
+     "confidence": "auto",
+     "notes": "Знайдено за пам'яттю консиліуму й перевірено автоматично: назва «Агенція новин «Фіртка»» збігається"
+    }
+   ],
+   "notes": "Неофіційні канали, бачені лише як назви без хендлів (telemetr.me, блок «схожі канали» на сторінці @onyshchuksvitlana, 25.11.2026): «Івано-Франківськ 24/7📱» — 314,4 тис.; «Труха⚡️Івано-Франківськ» — 167,7 тис.; «GALKA.IF.UA - Новини Івано-Франківська» — 79,3 тис.; «Чесний з Івано-Франківська» — 72,8 тис. Хендли не підтверджено — до бази не внесено. Міськрада у 2026 р. фінансувала висвітлення в 16 медіа (zaxid.net), серед них «Галицький кореспондент», «Репортер», ТРК «РАІ», ТРК «3-Студія», обласне ТБ «Галичина», «Фіртка», «Канал-402»: https://zaxid.net/ivano_frankivska_miskrada_vidilila_ponad_4_mln_grn_na_reklamu_v_media_n1612642 . Telegram міськради/міського голови не знайдено. | Хвиля 2: Хендли «Івано-Франківськ 24/7», «Труха Івано-Франківськ», «GALKA.IF.UA», «Чесний з Івано-Франківська» знайти не вдалося (telemetr.me показує їх лише в «схожих каналах» без @-адреси; Google-документ зі списком каналів заблоковано). За дослідженням Л. Василик (nz.knu.ua, 2024) «Івано-Франківськ 24/7» мав 236,4 тис. на початок 2024 р.; 24.03.2025 його скріншот фігурував у вкиданні про «серію вибухів», яке спростувала ОВА (news.liga.net). Мережа «Труха»: у червні 2026 р. повідомлялося про можливий продаж підприємцю з імовірним громадянством РФ (zaxid.net, 16.06.2026; власник заперечує) — регіональні «Труха»-канали позначати прапорцем. Інше на telemetr.me: вакансії «Є робота! | Івано-Франківськ» @yerobotaif (24 553) — не новинний, не внесено."
   },
   {
    "name": "Калуш",
@@ -210,7 +248,21 @@
    "raion": "Надвірнянський район",
    "population_approx": 8000,
    "occupied": false,
-   "channels": [],
+   "channels": [
+    {
+     "handle": "yaremche_live",
+     "title": "Яремче.Live",
+     "type": "city_life",
+     "subscribers": 10500,
+     "language": "uk",
+     "evidence_url": "https://t.me/yaremche_live",
+     "confidence": "auto",
+     "flags": [
+      "auto_verified"
+     ],
+     "notes": "Знайдено за пам'яттю консиліуму й перевірено автоматично: назва «Яремче.Live» збігається"
+    }
+   ],
    "official": [],
    "notes": "Колишнє місто обласного значення. На telemetr.me у згадках каналу @onyshchuksvitlana видно назву «Яремче.Live» без хендла — не внесено."
   },
@@ -227,5 +279,5 @@
   }
  ],
  "researched_at": "2026-11-25",
- "coverage_notes": "ОБМЕЖЕННЯ СЕСІЇ: спільний ліміт WebSearch (200 на хід для всіх агентів) вичерпано після 3 пошуків цього дослідника; WebFetch пропускав лише окремі адреси (решта — PROVENANCE_REQUIRED). Тому неофіційних каналів із підтвердженими хендлами немає; регіон потрібно дослідити повторно в наступному ході. Підтверджено: канал голови ОВА @onyshchuksvitlana (21 325 підписників, telemetr.me, 25.11.2026), Суспільне (@suspilneivano_frankivsk, @suspilnekarpaty, сайт), медіа-сайти з регіональної стрічки ukr.net (також: vikna.if.ua, pik.net.ua, mi100.info «Місто», mega.if.ua, ifnews.org.ua, golosinfo.com.ua «Голос-Інфо»). Реєстрацію медіа в Нацраді не перевіряли (registered_media=null). Не знайдено: окремий канал ОВА, ДСНС, поліція, Telegram міськрад. population_approx — округлена оцінка (Держстат, 01.01.2022) з пам'яті дослідника; у цій сесії не перевірялась. Заблоковано (PROVENANCE_REQUIRED): galka.if.ua, versii.if.ua, vikna.if.ua, golosinfo.com.ua, telemetr.me/content/<інші>."
+ "coverage_notes": "ОБМЕЖЕННЯ СЕСІЇ: спільний ліміт WebSearch (200 на хід для всіх агентів) вичерпано після 3 пошуків цього дослідника; WebFetch пропускав лише окремі адреси (решта — PROVENANCE_REQUIRED). Тому неофіційних каналів із підтвердженими хендлами немає; регіон потрібно дослідити повторно в наступному ході. Підтверджено: канал голови ОВА @onyshchuksvitlana (21 325 підписників, telemetr.me, 25.11.2026), Суспільне (@suspilneivano_frankivsk, @suspilnekarpaty, сайт), медіа-сайти з регіональної стрічки ukr.net (також: vikna.if.ua, pik.net.ua, mi100.info «Місто», mega.if.ua, ifnews.org.ua, golosinfo.com.ua «Голос-Інфо»). Реєстрацію медіа в Нацраді не перевіряли (registered_media=null). Не знайдено: окремий канал ОВА, ДСНС, поліція, Telegram міськрад. population_approx — округлена оцінка (Держстат, 01.01.2022) з пам'яті дослідника; у цій сесії не перевірялась. Заблоковано (PROVENANCE_REQUIRED): galka.if.ua, versii.if.ua, vikna.if.ua, golosinfo.com.ua, telemetr.me/content/<інші>. || Хвиля 2 (25.11.2026): Хвиля 2: @suspilnekarpaty підтверджено офіційним переліком Суспільного. У переліку КМУ (2023) канал ОВА — той самий @onyshchuksvitlana. Неофіційних хендлів не підтверджено; кандидати — у candidates/13.jsonl (дописував інший агент). Калуш, Коломия, Надвірна, Долина — нових даних немає (ліміт пошуку)."
 }

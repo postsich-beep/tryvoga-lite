@@ -73,6 +73,16 @@
    "evidence_url": "https://t.me/s/poltava_to",
    "confidence": "high",
    "notes": "Онлайн-видання з редакцією (редактор і телефон указані). Новини Полтави й області: міськрада, суди, інфраструктура. Чат видання — @poltava."
+  },
+  {
+   "name": "Поліція Полтавщини (3,64 тис. підп.)",
+   "kind": "emergency_service",
+   "telegram": "police_polt_obl",
+   "url": "https://pl.npu.gov.ua",
+   "registered_media": false,
+   "evidence_url": "https://t.me/s/police_polt_obl/8265",
+   "confidence": "medium",
+   "notes": "Не названо прямо «ГУНП», але посилається на pl.npu.gov.ua, пересилає НПУ/МВС, соцмережі під іменем police.polt — ймовірно, офіційний канал ГУНП у Полтавській області."
   }
  ],
  "cities": [
@@ -163,9 +173,48 @@
      "registered_media": false,
      "evidence_url": "https://t.me/s/polltava0532ua?before=29923",
      "confidence": "high"
+    },
+    {
+     "name": "Полтавська міська рада (5 649 підп.)",
+     "kind": "city_council_telegram",
+     "telegram": "radapoltava",
+     "url": "https://rada-poltava.gov.ua",
+     "registered_media": false,
+     "evidence_url": "https://t.me/radapoltava",
+     "confidence": "medium",
+     "notes": "Назва «Полтавська міська рада», опису немає; більше підписників, ніж у rada_poltava. Який із двох основний — перевірити скриптом (дата останнього допису)."
+    },
+    {
+     "name": "Полтавська міська рада — офіційний канал (543 підп.)",
+     "kind": "city_council_telegram",
+     "telegram": "rada_poltava",
+     "url": "https://rada-poltava.gov.ua",
+     "registered_media": false,
+     "evidence_url": "https://t.me/s/rada_poltava",
+     "confidence": "high",
+     "notes": "«Офіційний канал Полтавської міської ради та виконавчого комітету», посилання на rada-poltava.gov.ua. Збігається з кандидатом першої хвилі."
+    },
+    {
+     "name": "Катерина Ямщикова — секретар Полтавської міської ради (4 025 підп.)",
+     "kind": "mayor_telegram",
+     "telegram": "kateryna_yamshchikova",
+     "url": null,
+     "registered_media": false,
+     "evidence_url": "https://t.me/kateryna_yamshchikova",
+     "confidence": "high",
+     "notes": "«Офіційний телеграм-канал секретаря Полтавської міської ради». Чи виконує вона обов'язки міського голови — сторінка не каже (kind mayor_telegram умовно)."
+    },
+    {
+     "name": "Полтавська хвиля",
+     "kind": "media_telegram",
+     "telegram": "poltavawave",
+     "url": null,
+     "evidence_url": "https://t.me/poltavawave",
+     "confidence": "auto",
+     "notes": "Знайдено за пам'яттю консиліуму й перевірено автоматично: назва «Полтавська хвиля» збігається"
     }
    ],
-   "notes": "Друга хвиля (25.11.2026): знайдено обласний моніторинговий канал (region_poltava_syrena), канал голови ОВА, видання poltava.to, Зміст, 0532.ua, Труха Полтава. Не знайдено хендлів Полтавської міськради / в.о. міського голови, поліції, ДСНС Полтавщини. Без хендла: «Моя Полтава», «Славна Полтава», «Полтава БЕЗ цензури» — у видачі tgstat/telemetr лише приватні інвайт-ідентифікатори, не додано."
+   "notes": "Друга хвиля (25.11.2026): знайдено обласний моніторинговий канал (region_poltava_syrena), канал голови ОВА, видання poltava.to, Зміст, 0532.ua, Труха Полтава. Не знайдено хендлів Полтавської міськради / в.о. міського голови, поліції, ДСНС Полтавщини. Без хендла: «Моя Полтава», «Славна Полтава», «Полтава БЕЗ цензури» — у видачі tgstat/telemetr лише приватні інвайт-ідентифікатори, не додано. Додано (друга хвиля, пізніше): 2 канали міськради, канал секретаря ради, поліція Полтавщини (в official області)."
   },
   {
    "name": "Кременчук",
@@ -224,10 +273,75 @@
      "confidence": "high",
      "flags": [],
      "notes": "«Лише новини, без політики»; дописи з посиланнями на сайт kop.net.ua. Малий."
+    },
+    {
+     "handle": "telegraf_kremenchuk",
+     "title": "✙ Кременчуцький ТелеграфЪ",
+     "type": "media",
+     "subscribers": 35400,
+     "subscribers_source": "t.me/s/telegraf_kremenchuk, 25.11.2026 (telemetr.me — 35,3 тис.)",
+     "language": "uk",
+     "evidence_url": "https://t.me/s/telegraf_kremenchuk?before=62305",
+     "confidence": "high",
+     "flags": [],
+     "notes": "Канал газети/сайту telegraf.in.ua; редакційний телефон, бот для новин."
+    },
+    {
+     "handle": "ok_kremen",
+     "title": "ОК Кременчук",
+     "type": "news",
+     "subscribers": 23200,
+     "subscribers_source": "t.me/s/ok_kremen, 25.11.2026 (telemetr.me — 23,7 тис.)",
+     "language": "uk",
+     "evidence_url": "https://t.me/s/ok_kremen",
+     "confidence": "high",
+     "flags": [],
+     "notes": "Неофіційний: ДТП, суди, тривоги, графіки світла по місту й району. Операторів не названо."
+    },
+    {
+     "handle": "kgua_news",
+     "title": "KG.UA | Кременчуцька газета",
+     "type": "media",
+     "subscribers": 7790,
+     "subscribers_source": "t.me/s/kgua_news, 25.11.2026",
+     "language": "uk",
+     "evidence_url": "https://t.me/s/kgua_news",
+     "confidence": "high",
+     "flags": [],
+     "notes": "Канал газети KG.UA (редактор Олег Булашев), сайт kg.ua."
     }
    ],
-   "official": [],
-   "notes": "Друга хвиля: є 2 великі канали (Х Кременчук, Труха). На telemetr.me у «схожих» видно без хендлів: «ОК Кременчук» (23,7 тис.), «✙ Кременчуцький ТелеграфЪ» (35,3 тис., сайт telegraf.in.ua), «KG.UA | Кременчуцька газета» (7,8 тис., сайт kg.ua), «Патрульна поліція Кременчука» (1,1 тис.), «БУЛАШЕВ 🇺🇦 КРЕМЕНЧУК» (2,3 тис.), «КРЕМЕНЧУЦЬКИЙ РАЙОН» (930)."
+   "official": [
+    {
+     "name": "Віталій Малецький — міський голова Кременчука (6,23 тис. підп.)",
+     "kind": "mayor_telegram",
+     "telegram": "vitalii_maletskyi",
+     "url": null,
+     "registered_media": false,
+     "evidence_url": "https://t.me/s/vitalii_maletskyi?after=364",
+     "confidence": "high",
+     "notes": "Опис — канал міського голови, дописи від першої особи, посилання на його Facebook/Instagram. Без позначки верифікації. Міський канал «Кременчук. Офіційний» поширюється лише за приватним інвайтом — хендла немає."
+    },
+    {
+     "name": "Кременчуцький Телеграф (сайт)",
+     "kind": "media_site",
+     "telegram": "telegraf_kremenchuk",
+     "url": "https://telegraf.in.ua",
+     "registered_media": false,
+     "evidence_url": "https://t.me/s/telegraf_kremenchuk?before=62305",
+     "confidence": "high"
+    },
+    {
+     "name": "Кременчуцька газета KG.UA (сайт)",
+     "kind": "media_site",
+     "telegram": "kgua_news",
+     "url": "https://kg.ua",
+     "registered_media": false,
+     "evidence_url": "https://t.me/s/kgua_news",
+     "confidence": "high"
+    }
+   ],
+   "notes": "Друга хвиля: 7 неофіційних/медійних каналів + канал мера. Міський «Кременчук. Офіційний» — лише приватний інвайт (у застосунок не вставити через t.me/s/). Без хендла: «Патрульна поліція Кременчука» (1,1 тис.), «БУЛАШЕВ 🇺🇦 КРЕМЕНЧУК» (2,3 тис.), «КРЕМЕНЧУЦЬКИЙ РАЙОН» (930)."
   },
   {
    "name": "Горішні Плавні",
@@ -296,10 +410,35 @@
      "confidence": "high",
      "flags": [],
      "notes": "«Важливі новини в Лубенському районі: Лубни, Пирятин, Хорол, Гребінка, Оржиця, Чорнухи» — підходить і для Пирятина. Багато дописів пересилає з @lybnygde (назву не з'ясовано — кандидат)."
+    },
+    {
+     "handle": "lubnytv",
+     "title": "телестудія Лубни",
+     "type": "media",
+     "subscribers": 513,
+     "subscribers_source": "t.me/lubnytv, 25.11.2026",
+     "language": "uk",
+     "evidence_url": "https://t.me/lubnytv",
+     "confidence": "high",
+     "flags": [],
+     "notes": "«Новини міста Лубни та району, оголошення, прямі трансляції». Малий; сайт не вказано."
+    },
+    {
+     "handle": "lybnygde",
+     "title": "Лубни ЩДК?",
+     "type": "news",
+     "subscribers": 6940,
+     "language": "uk",
+     "evidence_url": "https://t.me/lybnygde",
+     "confidence": "auto",
+     "flags": [
+      "auto_verified"
+     ],
+     "notes": "Знайдено за пам'яттю консиліуму й перевірено автоматично: назва «Лубни ЩДК?» збігається"
     }
    ],
    "official": [],
-   "notes": "Друга хвиля: 1 районний канал. Каналу міськради не знайдено."
+   "notes": "Друга хвиля: 2 канали (районний lybnusvitlo + телестудія). Каналу міськради не знайдено."
   },
   {
    "name": "Миргород",

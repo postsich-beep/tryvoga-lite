@@ -17,6 +17,11 @@
   ],
   "links": [
    {
+    "title": "Новий Регіон (n-region.org) — видання про Миколаїв, Одесу й Херсонщину, стрічка ukr.net",
+    "kind": "media_site",
+    "url": "https://n-region.org"
+   },
+   {
     "title": "Миколаївська ОВА",
     "kind": "authority_site",
     "url": "https://mk.gov.ua"
@@ -37,7 +42,18 @@
    "raion_uid": "98",
    "hromada_uid": "926",
    "occupied": false,
-   "channels": [],
+   "channels": [
+    {
+     "handle": "nikvesti",
+     "title": "МикВісті",
+     "category": "media",
+     "subscribers": 45400,
+     "language": "uk",
+     "media_id": null,
+     "last_post": "2026-11-24T21:55:41+00:00",
+     "score": 75
+    }
+   ],
    "links": []
   },
   {
@@ -49,7 +65,13 @@
    "hromada_uid": "905",
    "occupied": false,
    "channels": [],
-   "links": []
+   "links": [
+    {
+     "title": "Гард.City (thegard.city) — місцеві новини Первомайська",
+     "kind": "media_site",
+     "url": "https://thegard.city"
+    }
+   ]
   },
   {
    "id": "iuzhnoukrainsk",
@@ -60,7 +82,13 @@
    "hromada_uid": null,
    "occupied": false,
    "channels": [],
-   "links": []
+   "links": [
+    {
+     "title": "ЮжкаNews.City — місцеві новини Южноукраїнська (також Вознесенськ, Первомайськ)",
+     "kind": "media_site",
+     "url": "https://yuzhkanews.city"
+    }
+   ]
   },
   {
    "id": "voznesensk",

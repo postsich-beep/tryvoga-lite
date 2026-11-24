@@ -13,6 +13,16 @@
     "media_id": null,
     "last_post": "2026-11-24T19:08:04+00:00",
     "score": 72
+   },
+   {
+    "handle": "suspilneivano_frankivsk",
+    "title": "Суспільне Івано-Франківськ",
+    "category": "media",
+    "subscribers": 23400,
+    "language": "uk",
+    "media_id": null,
+    "last_post": "2026-11-24T21:08:34+00:00",
+    "score": 72
    }
   ],
   "links": [
@@ -72,7 +82,28 @@
    "raion_uid": "68",
    "hromada_uid": "632",
    "occupied": false,
-   "channels": [],
+   "channels": [
+    {
+     "handle": "firtka_if",
+     "title": "Агенція новин «Фіртка»",
+     "category": "media",
+     "subscribers": 2960,
+     "language": "uk",
+     "media_id": null,
+     "last_post": "2026-11-24T19:02:47+00:00",
+     "score": 64
+    },
+    {
+     "handle": "chesnyy_if",
+     "title": "Чесний з Івано-Франківська",
+     "category": "news",
+     "subscribers": 72800,
+     "language": "uk",
+     "media_id": null,
+     "last_post": "2026-11-24T22:22:47+00:00",
+     "score": 77
+    }
+   ],
    "links": []
   },
   {
@@ -161,7 +192,18 @@
    "raion_uid": "72",
    "hromada_uid": "663",
    "occupied": false,
-   "channels": [],
+   "channels": [
+    {
+     "handle": "yaremche_live",
+     "title": "Яремче.Live",
+     "category": "city_life",
+     "subscribers": 10500,
+     "language": "uk",
+     "media_id": null,
+     "last_post": "2026-11-24T19:35:25+00:00",
+     "score": 69
+    }
+   ],
    "links": []
   },
   {

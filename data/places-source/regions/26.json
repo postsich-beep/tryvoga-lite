@@ -87,13 +87,42 @@
    "confidence": "medium"
   },
   {
-   "name": "Руслан Осипенко / Чернівецька ОВА",
-   "kind": "city_council_telegram",
+   "name": "Чернівецька ОДА/ОВА (офіційний Telegram)",
+   "kind": "ova_telegram",
    "telegram": "chernivetskaODA",
    "url": null,
-   "evidence_url": "https://t.me/chernivetskaODA",
+   "registered_media": false,
+   "evidence_url": "https://www.kmu.gov.ua/news/shchob-uniknuti-fejkiv-koristuyemos-oficijnimi-dzherelami",
+   "confidence": "medium",
+   "notes": "Перелік офіційних каналів ОДА на сайті КМУ (18.10.2023) і перелік ОП (glavred.net, 01.03.2022). Активність у 2026 р. не перевірено."
+  },
+  {
+   "name": "Суспільне Буковина (Telegram)",
+   "kind": "public_broadcaster",
+   "telegram": "suspilnebukovyna",
+   "url": "https://suspilne.media/chernivtsi/",
+   "registered_media": true,
+   "evidence_url": "https://suspilne.media/211479-suspilne-novini-pidpisitsa-na-zrucnij-dla-vas-kanal-informacii/",
+   "confidence": "high",
+   "notes": "Офіційний перелік каналів Суспільного називає для Буковини саме @suspilnebukovyna; @suspilne_chernivtsi (хвиля 1) — можливо, другий/міський канал, скрипт перевірить."
+  },
+  {
+   "name": "Молодий буковинець",
+   "kind": "media_telegram",
+   "telegram": "molbuk",
+   "url": null,
+   "evidence_url": "https://t.me/molbuk",
    "confidence": "auto",
-   "notes": "Знайдено за пам'яттю консиліуму й перевірено автоматично: назва «Руслан Осипенко / Чернівецька ОВА» збігається"
+   "notes": "Знайдено за пам'яттю консиліуму й перевірено автоматично: назва «Молодий буковинець» збігається"
+  },
+  {
+   "name": "Шпальта. Чернівці",
+   "kind": "media_telegram",
+   "telegram": "shpalta_media",
+   "url": null,
+   "evidence_url": "https://t.me/shpalta_media",
+   "confidence": "auto",
+   "notes": "Знайдено за пам'яттю консиліуму й перевірено автоматично: назва «Шпальта. Чернівці» збігається"
   }
  ],
  "cities": [
@@ -104,7 +133,34 @@
    "raion": "Чернівецький район",
    "population_approx": 264000,
    "occupied": false,
-   "channels": [],
+   "channels": [
+    {
+     "handle": "chernivtsi_live",
+     "title": "🇺🇦Чернівці LIVE",
+     "type": "news",
+     "subscribers": 279,
+     "language": "uk",
+     "evidence_url": "https://t.me/chernivtsi_live",
+     "confidence": "auto",
+     "flags": [
+      "auto_verified"
+     ],
+     "notes": "Знайдено за пам'яттю консиліуму й перевірено автоматично: назва «🇺🇦Чернівці LIVE» збігається"
+    },
+    {
+     "handle": "chernivtsi_online",
+     "title": "ЧЕРНІВЦІ Onlineua",
+     "type": "news",
+     "subscribers": 5,
+     "language": "uk",
+     "evidence_url": "https://t.me/chernivtsi_online",
+     "confidence": "auto",
+     "flags": [
+      "auto_verified"
+     ],
+     "notes": "Знайдено за пам'яттю консиліуму й перевірено автоматично: назва «ЧЕРНІВЦІ Onlineua» збігається"
+    }
+   ],
    "official": [
     {
      "name": "Роман Клічук, чернівецький міський голова (Telegram)",
@@ -208,5 +264,5 @@
   }
  ],
  "researched_at": "2026-11-25",
- "coverage_notes": "ОБМЕЖЕННЯ СЕСІЇ: спільний ліміт WebSearch (200 на хід для всіх агентів) вичерпано після 3 пошуків цього дослідника; WebFetch пропускав лише окремі адреси (решта — PROVENANCE_REQUIRED). Тому неофіційних каналів із підтвердженими хендлами немає; регіон потрібно дослідити повторно в наступному ході. Підтверджено: Суспільне Чернівці (@suspilne_chernivtsi, сайт), Telegram міського голови Чернівців @rklichuk, Facebook начальника ОВА Осипенка, 6 місцевих медіа-сайтів зі стрічки ukr.net. ДСНС області публікує у Facebook (у статті Суспільного лише share-посилання на допис, сторінку не встановлено). Не знайдено: Telegram ОВА, ДСНС, поліції, неофіційні канали. population_approx — округлена оцінка (Держстат, 01.01.2022) з пам'яті дослідника; у цій сесії не перевірялась."
+ "coverage_notes": "ОБМЕЖЕННЯ СЕСІЇ: спільний ліміт WebSearch (200 на хід для всіх агентів) вичерпано після 3 пошуків цього дослідника; WebFetch пропускав лише окремі адреси (решта — PROVENANCE_REQUIRED). Тому неофіційних каналів із підтвердженими хендлами немає; регіон потрібно дослідити повторно в наступному ході. Підтверджено: Суспільне Чернівці (@suspilne_chernivtsi, сайт), Telegram міського голови Чернівців @rklichuk, Facebook начальника ОВА Осипенка, 6 місцевих медіа-сайтів зі стрічки ukr.net. ДСНС області публікує у Facebook (у статті Суспільного лише share-посилання на допис, сторінку не встановлено). Не знайдено: Telegram ОВА, ДСНС, поліції, неофіційні канали. population_approx — округлена оцінка (Держстат, 01.01.2022) з пам'яті дослідника; у цій сесії не перевірялась. || Хвиля 2 (25.11.2026): Додано: @chernivetskaODA (перелік КМУ 2023), Суспільне @suspilnebukovyna. || Хвиля 2 (25.11.2026): Футер suspilne.media/chernivtsi (25.11.2026) веде на @suspilne_chernivtsi, а Viber-посилання там те саме, що в переліку Суспільного для «Буковини» (@suspilnebukovyna) — отже @suspilne_chernivtsi, найімовірніше, актуальна назва; обидва хендли лишено для перевірки скриптом. Новодністровськ, Хотин — каналів не знайдено (ліміт пошуку)."
 }

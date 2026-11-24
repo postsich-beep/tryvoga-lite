@@ -23,6 +23,16 @@
     "media_id": null,
     "last_post": "2026-11-24T21:46:16+00:00",
     "score": 73
+   },
+   {
+    "handle": "ivan_fedorov_zp",
+    "title": "Іван Федоров | Рада Оборони Запорізької обл.",
+    "category": "official",
+    "subscribers": 51800,
+    "language": "uk",
+    "media_id": null,
+    "last_post": "2026-11-24T14:03:45+00:00",
+    "score": 75
    }
   ],
   "links": [
@@ -47,8 +57,35 @@
    "raion_uid": "149",
    "hromada_uid": "564",
    "occupied": false,
-   "channels": [],
-   "links": []
+   "channels": [
+    {
+     "handle": "informzp1",
+     "title": "INFORM.ZP 🇺🇦 Новини Запоріжжя | Новости Запорожье",
+     "category": "media",
+     "subscribers": 10300,
+     "language": "uk",
+     "media_id": null,
+     "last_post": "2026-11-24T23:30:05+00:00",
+     "score": 69
+    },
+    {
+     "handle": "ZapoLife",
+     "title": "Запоріжжя Online 🇺🇦 Новини _ Новости Запорожье",
+     "category": "news",
+     "subscribers": 3960,
+     "language": "uk",
+     "media_id": null,
+     "last_post": "2026-11-24T19:16:11+00:00",
+     "score": 65
+    }
+   ],
+   "links": [
+    {
+     "title": "Inform.zp.ua — місцеве інтернет-видання",
+     "kind": "media_site",
+     "url": "https://www.inform.zp.ua/"
+    }
+   ]
   },
   {
    "id": "melitopol",
@@ -58,8 +95,25 @@
    "raion_uid": "148",
    "hromada_uid": "607",
    "occupied": true,
-   "channels": [],
-   "links": []
+   "channels": [
+    {
+     "handle": "riamelitopolua",
+     "title": "РІА Південь | Запоріжжя | Мелітополь | Україна | Новини",
+     "category": "media",
+     "subscribers": 26100,
+     "language": "uk",
+     "media_id": null,
+     "last_post": "2026-11-24T23:01:01+00:00",
+     "score": 72
+    }
+   ],
+   "links": [
+    {
+     "title": "РІА-Мелітополь (РІА Південь) — новий канал редакції після злому старого окупантами ; проукраїнське видання у вигнанні, сайт ria-m.tv",
+     "kind": "media_site",
+     "url": "https://ria-m.tv"
+    }
+   ]
   },
   {
    "id": "berdiansk",
@@ -80,7 +134,18 @@
    "raion_uid": "146",
    "hromada_uid": "598",
    "occupied": true,
-   "channels": [],
+   "channels": [
+    {
+     "handle": "orlovdmytroEn",
+     "title": "Дмитро Орлов - Енергодарський міський голова",
+     "category": "official",
+     "subscribers": 13600,
+     "language": "uk",
+     "media_id": null,
+     "last_post": "2026-11-24T07:11:47+00:00",
+     "score": 70
+    }
+   ],
    "links": []
   },
   {

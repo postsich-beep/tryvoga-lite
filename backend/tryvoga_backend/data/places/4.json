@@ -3,7 +3,38 @@
  "title": "Вінницька область",
  "checked_at": "2026-11-25",
  "oblast": {
-  "channels": [],
+  "channels": [
+   {
+    "handle": "suspilne_vinnytsia",
+    "title": "Суспільне Вінниця",
+    "category": "media",
+    "subscribers": 77000,
+    "language": "uk",
+    "media_id": null,
+    "last_post": "2026-11-24T19:28:17+00:00",
+    "score": 77
+   },
+   {
+    "handle": "vinnpol",
+    "title": "Поліція Вінницької області",
+    "category": "official",
+    "subscribers": 4600,
+    "language": "uk",
+    "media_id": null,
+    "last_post": "2026-11-24T19:59:26+00:00",
+    "score": 66
+   },
+   {
+    "handle": "patrolpolice_vinnytsia",
+    "title": "Патрульна поліція Вінницької області",
+    "category": "official",
+    "subscribers": 1800,
+    "language": "uk",
+    "media_id": null,
+    "last_post": "2026-11-24T15:51:19+00:00",
+    "score": 62
+   }
+  ],
   "links": [
    {
     "title": "Наталя Заболотна, начальниця Вінницької ОВА (Facebook)",
@@ -56,12 +87,128 @@
    "raion_uid": "36",
    "hromada_uid": "155",
    "occupied": false,
-   "channels": [],
+   "channels": [
+    {
+     "handle": "vmroficial",
+     "title": "Вінницька міська рада",
+     "category": "official",
+     "subscribers": 74400,
+     "language": "uk",
+     "media_id": null,
+     "last_post": "2026-11-24T14:21:31+00:00",
+     "score": 77
+    },
+    {
+     "handle": "vinnitsa_info",
+     "title": "Вінниця.info | Вінниця Інфо | Новини | Вінниця | Вінницька область",
+     "category": "media",
+     "subscribers": 50200,
+     "language": "uk",
+     "media_id": "R40-03203",
+     "last_post": "2026-11-24T17:08:09+00:00",
+     "score": 83
+    },
+    {
+     "handle": "vinnytsiarealll",
+     "title": "Реальна Вінниця",
+     "category": "news",
+     "subscribers": 353000,
+     "language": "uk",
+     "media_id": null,
+     "last_post": "2026-11-24T19:28:56+00:00",
+     "score": 83
+    },
+    {
+     "handle": "vinnicatruexa",
+     "title": "Труха⚡️Вінниця | Новини",
+     "category": "news",
+     "subscribers": 234000,
+     "language": "uk",
+     "media_id": "R40-07063",
+     "last_post": "2026-11-24T20:31:33+00:00",
+     "score": 89
+    },
+    {
+     "handle": "vinnitsia1",
+     "title": "Вінниця ІНФО 24/7 ⚡️ Новини Світло Вінниччина",
+     "category": "news",
+     "subscribers": 96400,
+     "language": "uk",
+     "media_id": null,
+     "last_post": "2026-11-24T21:23:18+00:00",
+     "score": 78
+    },
+    {
+     "handle": "vn20minut",
+     "title": "Новини Вінниця 20 хвилин",
+     "category": "media",
+     "subscribers": 69100,
+     "language": "uk",
+     "media_id": null,
+     "last_post": "2026-11-24T20:02:02+00:00",
+     "score": 76
+    },
+    {
+     "handle": "times_vinnytsia",
+     "title": "Вінниця | Times",
+     "category": "news",
+     "subscribers": 62700,
+     "language": "uk",
+     "media_id": null,
+     "last_post": "2026-11-24T20:59:58+00:00",
+     "score": 76
+    },
+    {
+     "handle": "moment_vinnytsia",
+     "title": "Вінниця Момент | Новини",
+     "category": "news",
+     "subscribers": 59200,
+     "language": "uk",
+     "media_id": null,
+     "last_post": "2026-11-24T18:04:22+00:00",
+     "score": 76
+    },
+    {
+     "handle": "tvoya_vinnytsia",
+     "title": "Твоя Вінниця",
+     "category": "news",
+     "subscribers": 59700,
+     "language": "uk",
+     "media_id": null,
+     "last_post": "2026-11-24T20:32:51+00:00",
+     "score": 76
+    },
+    {
+     "handle": "vinnitsa_vinnistya",
+     "title": "Типова Вінниця",
+     "category": "news",
+     "subscribers": 50300,
+     "language": "uk",
+     "media_id": null,
+     "last_post": "2026-11-24T20:04:42+00:00",
+     "score": 75
+    },
+    {
+     "handle": "h_vinnytsia",
+     "title": "Хуйова Вінниця | Винница",
+     "category": "news",
+     "subscribers": 19600,
+     "language": "uk",
+     "media_id": null,
+     "last_post": "2026-11-24T18:00:36+00:00",
+     "score": 71
+    }
+   ],
    "links": [
     {
      "title": "Сергій Моргунов, вінницький міський голова (Facebook)",
      "kind": "council_site",
      "url": "https://www.facebook.com/SAMorgunov"
+    },
+    {
+     "title": "Вінницька міська рада — офіційний канал",
+     "kind": "council_site",
+     "url": "https://vmr.gov.ua"
     }
    ]
   },
@@ -73,7 +220,18 @@
    "raion_uid": "35",
    "hromada_uid": "179",
    "occupied": false,
-   "channels": [],
+   "channels": [
+    {
+     "handle": "zhmerynska_gazeta",
+     "title": "Жмеринська Газета",
+     "category": "media",
+     "subscribers": 8770,
+     "language": "uk",
+     "media_id": null,
+     "last_post": "2026-11-24T20:44:07+00:00",
+     "score": 68
+    }
+   ],
    "links": [
     {
      "title": "Жмеринка Онлайн",
@@ -90,7 +248,18 @@
    "raion_uid": "33",
    "hromada_uid": "172",
    "occupied": false,
-   "channels": [],
+   "channels": [
+    {
+     "handle": "Mog_Pod_MR",
+     "title": "Могилів-Подільська міська рада",
+     "category": "official",
+     "subscribers": 12200,
+     "language": "uk",
+     "media_id": null,
+     "last_post": "2026-11-24T19:55:33+00:00",
+     "score": 69
+    }
+   ],
    "links": [
     {
      "title": "Могилів-Подільський Онлайн",

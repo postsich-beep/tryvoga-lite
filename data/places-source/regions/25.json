@@ -3,25 +3,40 @@
  "name": "Чернігівська область",
  "center": "Чернігів",
  "situation": "free",
- "oblast_channels": [],
+ "oblast_channels": [
+  {
+   "handle": "newchnews",
+   "title": "Новини Чернігівщини",
+   "type": "news",
+   "subscribers": 25000,
+   "subscribers_source": "Газета «Вість» 27.10.2026 за моніторингом ІМІ (жовтень 2026), «понад»",
+   "language": "uk",
+   "evidence_url": "https://vestgazeta.com.ua/perehrestya/hto-stoyit-za-novynamy-telegram-kanaly-chernigivshhyny-zdebilshogo-anonimni/",
+   "confidence": "medium",
+   "flags": [
+    "anonymous"
+   ],
+   "notes": "Анонімний; ІМІ фіксує немарковані політичні замовні дописи та маніпулятивні матеріали — показувати з обережністю, нижче в рейтингу."
+  }
+ ],
  "official": [
   {
-   "name": "Суспільне Чернігів (філія Суспільного мовлення)",
+   "name": "Чернігівська ОДА (ОВА) / В'ячеслав Чаус — офіційний канал (35 тис.+, ІМІ, жовтень 2026)",
+   "kind": "ova_telegram",
+   "telegram": "chernigivskaODA",
+   "url": null,
+   "registered_media": false,
+   "evidence_url": "https://vestgazeta.com.ua/perehrestya/hto-stoyit-za-novynamy-telegram-kanaly-chernigivshhyny-zdebilshogo-anonimni/",
+   "confidence": "high"
+  },
+  {
+   "name": "Суспільне Чернігів (філія Суспільного мовлення) — 193 тис.+ підп. (ІМІ, жовтень 2026; найбільший канал області)",
    "kind": "public_broadcaster",
    "telegram": "suspilnechernihiv",
    "url": null,
    "registered_media": true,
    "evidence_url": "https://suspilne.media/211479-suspilne-novini-pidpisitsa-na-zrucnij-dla-vas-kanal-informacii/",
    "confidence": "high"
-  },
-  {
-   "name": "🇺🇦 В'ячеслав Чаус/ Чернігівська ОДА (ОВА)",
-   "kind": "city_council_telegram",
-   "telegram": "chernigivskaODA",
-   "url": null,
-   "evidence_url": "https://t.me/chernigivskaODA",
-   "confidence": "auto",
-   "notes": "Знайдено за пам'яттю консиліуму й перевірено автоматично: назва «🇺🇦 В'ячеслав Чаус/ Чернігівська ОДА (ОВА)» збігається"
   }
  ],
  "cities": [
@@ -32,7 +47,119 @@
    "raion": "Чернігівський район",
    "population_approx": 283000,
    "occupied": false,
-   "channels": [],
+   "channels": [
+    {
+     "handle": "chernigiv_truexa",
+     "title": "Труха⚡️Чернігів",
+     "type": "news",
+     "subscribers": 163000,
+     "subscribers_source": "Газета «Вість» 27.10.2026 за моніторингом ІМІ (жовтень 2026), «понад»",
+     "language": "uk",
+     "evidence_url": "https://vestgazeta.com.ua/perehrestya/hto-stoyit-za-novynamy-telegram-kanaly-chernigivshhyny-zdebilshogo-anonimni/",
+     "confidence": "high",
+     "flags": [
+      "registered_media"
+     ],
+     "notes": "Зареєстроване онлайн-медіа (реєстр Нацради, лютий 2026); мережевий канал «Труха», власника в каналі не названо, у реєстрі є кінцевий бенефіціар. Також є на telemetr.me та uk.tgstat.com (@chernigiv_truexa)."
+    },
+    {
+     "handle": "chernihiv_tviy",
+     "title": "Твій Чернігів",
+     "type": "news",
+     "subscribers": 66000,
+     "subscribers_source": "Газета «Вість» 27.10.2026 за моніторингом ІМІ (жовтень 2026), «понад»",
+     "language": "uk",
+     "evidence_url": "https://vestgazeta.com.ua/perehrestya/hto-stoyit-za-novynamy-telegram-kanaly-chernigivshhyny-zdebilshogo-anonimni/",
+     "confidence": "high",
+     "flags": [
+      "anonymous"
+     ],
+     "notes": "Регіональна гілка загальнонаціональної мережі; анонімний (ІМІ)."
+    },
+    {
+     "handle": "ChernigivOperative",
+     "title": "Чернігів Оперативний",
+     "type": "news",
+     "subscribers": 60000,
+     "subscribers_source": "Газета «Вість» 27.10.2026 за моніторингом ІМІ (жовтень 2026), «понад»",
+     "language": "uk",
+     "evidence_url": "https://vestgazeta.com.ua/perehrestya/hto-stoyit-za-novynamy-telegram-kanaly-chernigivshhyny-zdebilshogo-anonimni/",
+     "confidence": "high",
+     "flags": [
+      "anonymous"
+     ],
+     "notes": "Анонімний (ІМІ). Створено в серпні 2018; НП, ДТП, правопорядок; бере плату з читачів за термінові повідомлення (cntime.cn.ua, 10.08.2023)."
+    },
+    {
+     "handle": "times_chernihiv",
+     "title": "Чернігів | Times",
+     "type": "news",
+     "subscribers": 54000,
+     "subscribers_source": "Газета «Вість» 27.10.2026 за моніторингом ІМІ (жовтень 2026), «понад»",
+     "language": "uk",
+     "evidence_url": "https://vestgazeta.com.ua/perehrestya/hto-stoyit-za-novynamy-telegram-kanaly-chernigivshhyny-zdebilshogo-anonimni/",
+     "confidence": "high",
+     "flags": [
+      "anonymous"
+     ],
+     "notes": "Регіональна гілка мережі Times of Ukraine (репости); анонімний (ІМІ)."
+    },
+    {
+     "handle": "lovechernihiv",
+     "title": "Love Chernihiv",
+     "type": "city_life",
+     "subscribers": 52000,
+     "subscribers_source": "Газета «Вість» 27.10.2026 за моніторингом ІМІ (жовтень 2026), «понад»",
+     "language": "uk",
+     "evidence_url": "https://vestgazeta.com.ua/perehrestya/hto-stoyit-za-novynamy-telegram-kanaly-chernigivshhyny-zdebilshogo-anonimni/",
+     "confidence": "high",
+     "flags": [
+      "anonymous"
+     ],
+     "notes": "У каналі власника не вказано; розслідування «Печери» (2025) пов'язало канал з Денисом Гакалом, який підтвердив власність (за ІМІ)."
+    },
+    {
+     "handle": "chernigov_chernigiv1",
+     "title": "Мій Чернігів | Світло",
+     "type": "news",
+     "subscribers": 46000,
+     "subscribers_source": "Газета «Вість» 27.10.2026 за моніторингом ІМІ (жовтень 2026), «понад»",
+     "language": "uk",
+     "evidence_url": "https://vestgazeta.com.ua/perehrestya/hto-stoyit-za-novynamy-telegram-kanaly-chernigivshhyny-zdebilshogo-anonimni/",
+     "confidence": "high",
+     "flags": [
+      "anonymous"
+     ],
+     "notes": "Регіональна гілка загальнонаціональної мережі; анонімний (ІМІ)."
+    },
+    {
+     "handle": "h_chernihiv",
+     "title": "Хуйовий Чернігів",
+     "type": "news",
+     "subscribers": 34000,
+     "subscribers_source": "Газета «Вість» 27.10.2026 за моніторингом ІМІ (жовтень 2026), «понад»",
+     "language": "uk",
+     "evidence_url": "https://vestgazeta.com.ua/perehrestya/hto-stoyit-za-novynamy-telegram-kanaly-chernigivshhyny-zdebilshogo-anonimni/",
+     "confidence": "high",
+     "flags": [
+      "anonymous"
+     ],
+     "notes": "Анонімний, власника не встановлено (ІМІ). Нецензурна назва — врахувати при показі."
+    },
+    {
+     "handle": "chernihiv_news",
+     "title": "Чернігівські новини",
+     "type": "news",
+     "subscribers": 23,
+     "language": null,
+     "evidence_url": "https://t.me/chernihiv_news",
+     "confidence": "auto",
+     "flags": [
+      "auto_verified"
+     ],
+     "notes": "Знайдено за пам'яттю консиліуму й перевірено автоматично: назва «Чернігівські новини» збігається"
+    }
+   ],
    "official": [
     {
      "name": "Суспільне Чернігів (філія Суспільного мовлення)",
@@ -42,6 +169,15 @@
      "registered_media": true,
      "evidence_url": "https://suspilne.media/211479-suspilne-novini-pidpisitsa-na-zrucnij-dla-vas-kanal-informacii/",
      "confidence": "high"
+    },
+    {
+     "name": "Пресслужба Чернігівської міської ради",
+     "kind": "city_council_telegram",
+     "telegram": "chernihivrada",
+     "url": null,
+     "evidence_url": "https://t.me/chernihivrada",
+     "confidence": "auto",
+     "notes": "Знайдено за пам'яттю консиліуму й перевірено автоматично: назва «Пресслужба Чернігівської міської ради» збігається"
     }
    ],
    "notes": "Не досліджено: спільний ліміт вебпошуку вичерпано. Каналів із підтвердженими хендлами немає. Суспільне Чернігів — єдиний підтверджений ресурс."
@@ -53,8 +189,44 @@
    "raion": "Ніжинський район",
    "population_approx": 66000,
    "occupied": false,
-   "channels": [],
-   "official": [],
+   "channels": [
+    {
+     "handle": "nezhatin",
+     "title": "НЕЖАТИН: Новини Ніжинщини💙та💛України",
+     "type": "news",
+     "subscribers": 8660,
+     "subscribers_source": "t.me/s/nezhatin, 25.11.2026",
+     "language": "uk",
+     "evidence_url": "https://t.me/s/nezhatin?before=125966",
+     "confidence": "high",
+     "flags": [],
+     "notes": "Тривоги по громадах області, погода, новини Ніжина; чат t.me/nezhatin_chat; власника не вказано."
+    },
+    {
+     "handle": "nizhyn_city",
+     "title": "Все про Нежин",
+     "type": "news",
+     "subscribers": 1,
+     "language": null,
+     "evidence_url": "https://t.me/nizhyn_city",
+     "confidence": "auto",
+     "flags": [
+      "auto_verified"
+     ],
+     "notes": "Знайдено за пам'яттю консиліуму й перевірено автоматично: назва «Все про Нежин» збігається"
+    }
+   ],
+   "official": [
+    {
+     "name": "Ніжин / Офіційно — офіційний інформаційний канал Ніжинської міської ради",
+     "kind": "city_council_telegram",
+     "telegram": "info_nizhyn",
+     "url": "https://nizhynrada.gov.ua",
+     "registered_media": false,
+     "evidence_url": "https://nizhynrada.gov.ua/news/novini/oficiyniy-telegram-kanal-dlya-informuvannya-nizhinciv",
+     "confidence": "high"
+    }
+   ],
    "notes": "Не досліджено: спільний ліміт вебпошуку вичерпано. Каналів із підтвердженими хендлами немає."
   },
   {
@@ -64,7 +236,20 @@
    "raion": "Прилуцький район",
    "population_approx": 52000,
    "occupied": false,
-   "channels": [],
+   "channels": [
+    {
+     "handle": "priluki",
+     "title": "🛡 Прилуки Оперативні",
+     "type": "news",
+     "subscribers": 66900,
+     "subscribers_source": "t.me/s/priluki, 25.11.2026",
+     "language": "uk",
+     "evidence_url": "https://t.me/s/priluki?before=41548",
+     "confidence": "high",
+     "flags": [],
+     "notes": "«Актуальні новини Прилук, єдина незалежна спільнота»; новини через @Priluki_Operative та @kanalads_bot; власника не вказано."
+    }
+   ],
    "official": [],
    "notes": "Не досліджено: спільний ліміт вебпошуку вичерпано. Каналів із підтвердженими хендлами немає."
   },
@@ -75,7 +260,21 @@
    "raion": "Ніжинський район",
    "population_approx": 17000,
    "occupied": false,
-   "channels": [],
+   "channels": [
+    {
+     "handle": "bakhmach_news",
+     "title": "БАХМАЧ НОВИНИ | НІЖИН НОВИНИ | БОРЗНА НОВИНИ | НІЖИН ТРИВОГА | БАХМАЧ ТРИВОГА | БАХМАЧ ШАХЕД | БАХМАЧ | БАХМАЧ ОПЕРАТИВНИЙ | БАХ",
+     "type": "news",
+     "subscribers": null,
+     "language": null,
+     "evidence_url": "https://t.me/bakhmach_news",
+     "confidence": "auto",
+     "flags": [
+      "auto_verified"
+     ],
+     "notes": "Знайдено за пам'яттю консиліуму й перевірено автоматично: назва «БАХМАЧ НОВИНИ | НІЖИН НОВИНИ | БОРЗНА НОВИНИ | НІЖИН ТРИВОГА | БАХМАЧ ТРИВОГА | БАХМАЧ ШАХЕД | БАХМАЧ | БАХМАЧ ОПЕРАТИВНИЙ | БАХ» збігається"
+    }
+   ],
    "official": [],
    "notes": "Не досліджено: спільний ліміт вебпошуку вичерпано. Каналів із підтвердженими хендлами немає."
   },
@@ -97,7 +296,21 @@
    "raion": "Новгород-Сіверський район",
    "population_approx": 12000,
    "occupied": false,
-   "channels": [],
+   "channels": [
+    {
+     "handle": "nsiverskyi",
+     "title": "Новгород-Сіверский діти",
+     "type": "news",
+     "subscribers": 2,
+     "language": null,
+     "evidence_url": "https://t.me/nsiverskyi",
+     "confidence": "auto",
+     "flags": [
+      "auto_verified"
+     ],
+     "notes": "Знайдено за пам'яттю консиліуму й перевірено автоматично: назва «Новгород-Сіверский діти» збігається"
+    }
+   ],
    "official": [],
    "notes": "Не досліджено: спільний ліміт вебпошуку вичерпано. Каналів із підтвердженими хендлами немає. Прикордонний район (кордон з рф)."
   },
@@ -108,7 +321,20 @@
    "raion": "Корюківський район",
    "population_approx": 12000,
    "occupied": false,
-   "channels": [],
+   "channels": [
+    {
+     "handle": "susidycity",
+     "title": "Сусіди.city",
+     "type": "news",
+     "subscribers": 1005,
+     "subscribers_source": "telemetr.me, 25.11.2026",
+     "language": "uk",
+     "evidence_url": "https://telemetr.me/content/susidycity",
+     "confidence": "high",
+     "flags": [],
+     "notes": "Новини Менщини, Корюківщини та сусідніх громад; мала аудиторія; останній допис 30.09.2026 — перевірити активність."
+    }
+   ],
    "official": [],
    "notes": "Не досліджено: спільний ліміт вебпошуку вичерпано. Каналів із підтвердженими хендлами немає. Прикордонний район (кордон з рф)."
   },
@@ -119,7 +345,20 @@
    "raion": "Корюківський район",
    "population_approx": 11000,
    "occupied": false,
-   "channels": [],
+   "channels": [
+    {
+     "handle": "susidycity",
+     "title": "Сусіди.city",
+     "type": "news",
+     "subscribers": 1005,
+     "subscribers_source": "telemetr.me, 25.11.2026",
+     "language": "uk",
+     "evidence_url": "https://telemetr.me/content/susidycity",
+     "confidence": "high",
+     "flags": [],
+     "notes": "Новини Менщини, Корюківщини та сусідніх громад; мала аудиторія; останній допис 30.09.2026 — перевірити активність."
+    }
+   ],
    "official": [],
    "notes": "Не досліджено: спільний ліміт вебпошуку вичерпано. Каналів із підтвердженими хендлами немає."
   },
@@ -136,5 +375,5 @@
   }
  ],
  "researched_at": "2026-11-25",
- "coverage_notes": "Майже не досліджено: спільний ліміт вебпошуку (200 на всіх агентів) вичерпався до початку роботи з Чернігівщиною. Підтверджено лише Суспільне Чернігів (@suspilnechernihiv, перелік регіональних каналів на suspilne.media). Міста — 9 записів-каркасів (громада і район — з app/assets/geo/hromadas/25.json); не включено Городню, Семенівку, Сновськ, Бобровицю, Борзну, Остер, Батурин (громади є в geo-файлі). НЕ знайдено: Telegram Чернігівської ОВА та її голови, ДСНС, ГУНП, неофіційні обласні канали, міськради й мери, місцеві медіа. За даними skilky-skilky.info (жовтень 2025), у Чернігові 220 україномовних Telegram-каналів. situation = free: область не окупована, але прикордонні громади (Новгород-Сіверський, Корюківський, Чернігівський райони) регулярно під обстрілами — можна розглянути окрему позначку. Населення — приблизні довоєнні оцінки з загальних знань, не перевірялись."
+ "coverage_notes": "Майже не досліджено: спільний ліміт вебпошуку (200 на всіх агентів) вичерпався до початку роботи з Чернігівщиною. Підтверджено лише Суспільне Чернігів (@suspilnechernihiv, перелік регіональних каналів на suspilne.media). Міста — 9 записів-каркасів (громада і район — з app/assets/geo/hromadas/25.json); не включено Городню, Семенівку, Сновськ, Бобровицю, Борзну, Остер, Батурин (громади є в geo-файлі). НЕ знайдено: Telegram Чернігівської ОВА та її голови, ДСНС, ГУНП, неофіційні обласні канали, міськради й мери, місцеві медіа. За даними skilky-skilky.info (жовтень 2025), у Чернігові 220 україномовних Telegram-каналів. situation = free: область не окупована, але прикордонні громади (Новгород-Сіверський, Корюківський, Чернігівський райони) регулярно під обстрілами — можна розглянути окрему позначку. Населення — приблизні довоєнні оцінки з загальних знань, не перевірялись. | ДРУГА ХВИЛЯ (25.11.2026): додано топ-10 каналів області за моніторингом ІМІ (жовтень 2026, переказ «Вісті» 27.10.2026): 7 каналів Чернігова, «Новини Чернігівщини» (обласний, маніпулятивний), канал ОВА @chernigivskaODA; @susidycity для Мени/Корюківки. Ніжин, Прилуки та малі міста — каналів не знайдено (ліміт пошуку). Не знайдено ДСНС, поліції, міськрад. | Друга хвиля, міста: Ніжин (@nezhatin 8,7K; офіційний канал міськради @info_nizhyn — за сайтом nizhynrada.gov.ua, 13.03.2022), Прилуки (@priluki 66,9K). Відкинуто: @nizhyncity («Ніжин.city», 544 підп., дописи 2023 р.)."
 }

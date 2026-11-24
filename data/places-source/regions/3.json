@@ -6,7 +6,16 @@
  "oblast_channels": [],
  "official": [
   {
-   "name": "Суспільне Хмельницький (Telegram)",
+   "name": "Хмельницька ОВА (хендл з переліку ОП/Мінцифри 2022, див. official_oblast.json)",
+   "kind": "ova_telegram",
+   "telegram": "khmelnytskaODA",
+   "url": "https://adm-km.gov.ua",
+   "registered_media": false,
+   "evidence_url": "https://t.me/s/OP_UA?before=5817",
+   "confidence": "medium"
+  },
+  {
+   "name": "Суспільне Хмельницький (Telegram) — 10,7 тис. підп. (telemetr.me «схожі канали», 25.11.2026)",
    "kind": "public_broadcaster",
    "telegram": "suspilnekhmelnytskyi",
    "url": null,
@@ -60,13 +69,22 @@
    "confidence": "medium"
   },
   {
-   "name": "🇺🇦Сергій Тюрін, голова Хмельницької ОДА (ОВА)",
-   "kind": "city_council_telegram",
-   "telegram": "khmelnytskaODA",
+   "name": "Патрульна поліція Хмельницької області (1 326 підп., telemetr.me, 25.11.2026)",
+   "kind": "emergency_service",
+   "telegram": "patrolpolice_khmelnytskyi",
    "url": null,
-   "evidence_url": "https://t.me/khmelnytskaODA",
+   "registered_media": false,
+   "evidence_url": "https://telemetr.me/content/patrolpolice_khmelnytskyi",
+   "confidence": "high"
+  },
+  {
+   "name": "Поділля NEWS",
+   "kind": "media_telegram",
+   "telegram": "podillyanews",
+   "url": null,
+   "evidence_url": "https://t.me/podillyanews",
    "confidence": "auto",
-   "notes": "Знайдено за пам'яттю консиліуму й перевірено автоматично: назва «🇺🇦Сергій Тюрін, голова Хмельницької ОДА (ОВА)» збігається"
+   "notes": "Знайдено за пам'яттю консиліуму й перевірено автоматично: назва «Поділля NEWS» збігається"
   }
  ],
  "cities": [
@@ -77,7 +95,71 @@
    "raion": "Хмельницький район",
    "population_approx": 274000,
    "occupied": false,
-   "channels": [],
+   "channels": [
+    {
+     "handle": "khmlv",
+     "title": "Хмельницький LIVE",
+     "type": "news",
+     "subscribers": 290000,
+     "subscribers_source": "t.me/s/khmlv, 25.11.2026 (290K); ІМІ 2023: 232,7 тис.",
+     "language": "uk",
+     "evidence_url": "https://t.me/s/khmlv?before=35207",
+     "confidence": "high",
+     "flags": [],
+     "notes": "«Головне медіа Хмельницького» (опис). Рекламний контакт @bohdan_khmlv. ІМІ (2023): адміністратор Богдан Лищук (ФОП отримує оплату реклами); фейків/маніпуляцій у моніторингу не виявлено; коментарі російською заборонено. Перший у десятці ІМІ (жовтень 2026)."
+    },
+    {
+     "handle": "truexachmielnicki",
+     "title": "Труха⚡️Хмельницький",
+     "type": "news",
+     "subscribers": 74000,
+     "subscribers_source": "ІМІ (блог 15.08.2023) — застарілі дані",
+     "language": "uk",
+     "evidence_url": "https://imi.org.ua/blogs/telegram-kanaly-hmelnychchyny-peredruk-novyn-reklama-kazyno-video-bez-tsenzury-i54692",
+     "confidence": "high",
+     "flags": [],
+     "notes": "Мережа «Труха» (засновника Максима Лавриненка названо); ІМІ (2023): часто без джерел, публікував відео вибухів. Підписники — дані 2023 р., оновить скрипт."
+    },
+    {
+     "handle": "bbc_khm",
+     "title": "Хмельницький BBC",
+     "type": "news",
+     "subscribers": 33000,
+     "subscribers_source": "ІМІ (блог 15.08.2023) — застарілі дані",
+     "language": "uk",
+     "evidence_url": "https://imi.org.ua/blogs/telegram-kanaly-hmelnychchyny-peredruk-novyn-reklama-kazyno-video-bez-tsenzury-i54692",
+     "confidence": "high",
+     "flags": [],
+     "notes": "ІМІ (2023): адміністратор Віктор Гнідий, бот @bbckhm_admin; немаркована реклама. Назва не пов'язана з BBC."
+    },
+    {
+     "handle": "khmcity",
+     "title": "Хмельницький City",
+     "type": "news",
+     "subscribers": 15000,
+     "subscribers_source": "ІМІ (блог 15.08.2023) — застарілі дані",
+     "language": "uk",
+     "evidence_url": "https://imi.org.ua/blogs/telegram-kanaly-hmelnychchyny-peredruk-novyn-reklama-kazyno-video-bez-tsenzury-i54692",
+     "confidence": "high",
+     "flags": [
+      "anonymous"
+     ],
+     "notes": "ІМІ (2023): анонімний адміністратор «Богдан»; джерела не завжди вказані."
+    },
+    {
+     "handle": "khmelnytskyi_online",
+     "title": "Онлайн Хмельницкий ❗️",
+     "type": "news",
+     "subscribers": 24,
+     "language": null,
+     "evidence_url": "https://t.me/khmelnytskyi_online",
+     "confidence": "auto",
+     "flags": [
+      "auto_verified"
+     ],
+     "notes": "Знайдено за пам'яттю консиліуму й перевірено автоматично: назва «Онлайн Хмельницкий ❗️» збігається"
+    }
+   ],
    "official": [],
    "notes": "Не досліджено (ліміт пошуку)."
   },
@@ -88,7 +170,57 @@
    "raion": "Кам’янець-Подільський район",
    "population_approx": 97000,
    "occupied": false,
-   "channels": [],
+   "channels": [
+    {
+     "handle": "kamianetsplus",
+     "title": "Kamianets PLUS 🇺🇦",
+     "type": "news",
+     "subscribers": 61800,
+     "subscribers_source": "t.me/s/kamianetsplus, 25.11.2026",
+     "language": "uk",
+     "evidence_url": "https://t.me/s/kamianetsplus?before=21762",
+     "confidence": "high",
+     "flags": [],
+     "notes": "«Єдиний найбільший новинний ресурс міста та району», 10 років; сайт kamianets.com.ua («Kamianets S-MEDIA»). Входить до десятки найбільших каналів Хмельниччини (ІМІ, жовтень 2026)."
+    },
+    {
+     "handle": "kamianets",
+     "title": "Камʼянець LIVE",
+     "type": "news",
+     "subscribers": 36481,
+     "subscribers_source": "telemetr.me, 25.11.2026",
+     "language": "uk",
+     "evidence_url": "https://telemetr.me/content/kamianets_online",
+     "confidence": "low",
+     "flags": [],
+     "notes": "«Найбільший новинний ресурс міста без цензури». ХЕНДЛ НЕПЕВНИЙ: адреса telemetr.me/content/kamianets_online, у заголовку пошуку — kamianetslv, на сторінці показано @kamianets; усі три варіанти — у candidates."
+    },
+    {
+     "handle": "vkkpinfo",
+     "title": "Вечірній Кам'янець",
+     "type": "media",
+     "subscribers": 2360,
+     "subscribers_source": "t.me/s/vkkpinfo, 25.11.2026",
+     "language": "uk",
+     "evidence_url": "https://t.me/s/vkkpinfo?before=15636",
+     "confidence": "medium",
+     "flags": [],
+     "notes": "Канал місцевої газети/медіа «Вечірній Кам'янець»; опису немає, реєстрацію не перевірено. Мала аудиторія."
+    },
+    {
+     "handle": "kamianets_online",
+     "title": "Камʼянець online",
+     "type": "news",
+     "subscribers": 2760,
+     "language": "uk",
+     "evidence_url": "https://t.me/kamianets_online",
+     "confidence": "auto",
+     "flags": [
+      "auto_verified"
+     ],
+     "notes": "Знайдено за пам'яттю консиліуму й перевірено автоматично: назва «Камʼянець online» збігається"
+    }
+   ],
    "official": [
     {
      "name": "Magnolia-TV (Кам'янець-Подільський)",
@@ -109,8 +241,44 @@
    "raion": "Шепетівський район",
    "population_approx": 40000,
    "occupied": false,
-   "channels": [],
-   "official": [],
+   "channels": [
+    {
+     "handle": "shepetivka",
+     "title": "Сайт міста Шепетівка",
+     "type": "news",
+     "subscribers": 54089,
+     "subscribers_source": "t.me/shepetivka, 25.11.2026",
+     "language": "uk",
+     "evidence_url": "https://t.me/shepetivka",
+     "confidence": "high",
+     "flags": [],
+     "notes": "Telegram сайту shepetivka.com.ua: загрози й головні новини; чат @shepetivka_chat. Входить до десятки найбільших каналів Хмельниччини (ІМІ, жовтень 2026)."
+    },
+    {
+     "handle": "shepetivka_info",
+     "title": "Шепетівка інформує 🏘",
+     "type": "news",
+     "subscribers": 91,
+     "language": "uk",
+     "evidence_url": "https://t.me/shepetivka_info",
+     "confidence": "auto",
+     "flags": [
+      "auto_verified"
+     ],
+     "notes": "Знайдено за пам'яттю консиліуму й перевірено автоматично: назва «Шепетівка інформує 🏘» збігається"
+    }
+   ],
+   "official": [
+    {
+     "name": "shepetivka.com.ua — міський новинний сайт",
+     "kind": "media_site",
+     "telegram": "shepetivka",
+     "url": "https://shepetivka.com.ua",
+     "registered_media": false,
+     "evidence_url": "https://t.me/shepetivka",
+     "confidence": "medium"
+    }
+   ],
    "notes": "Колишнє місто обласного значення. Не досліджено."
   },
   {
@@ -131,7 +299,46 @@
    "raion": "Шепетівський район",
    "population_approx": 35000,
    "occupied": false,
-   "channels": [],
+   "channels": [
+    {
+     "handle": "slavuta_sity",
+     "title": "Славута, Slavuta _ _ _",
+     "type": "news",
+     "subscribers": 25200,
+     "subscribers_source": "t.me/s/slavuta_sity, 25.11.2026",
+     "language": "uk",
+     "evidence_url": "https://t.me/s/slavuta_sity?before=120213",
+     "confidence": "high",
+     "flags": [],
+     "notes": "Новини України та Славути для мешканців Славутчини; адмін @A_Admin_0."
+    },
+    {
+     "handle": "slavuta_online",
+     "title": "Славута Online",
+     "type": "news",
+     "subscribers": 1,
+     "language": "uk",
+     "evidence_url": "https://t.me/slavuta_online",
+     "confidence": "auto",
+     "flags": [
+      "auto_verified"
+     ],
+     "notes": "Знайдено за пам'яттю консиліуму й перевірено автоматично: назва «Славута Online» збігається"
+    },
+    {
+     "handle": "slavuta_info",
+     "title": "СЛАВУТА • ІНФОРМАЦІЙНА",
+     "type": "news",
+     "subscribers": 3,
+     "language": null,
+     "evidence_url": "https://t.me/slavuta_info",
+     "confidence": "auto",
+     "flags": [
+      "auto_verified"
+     ],
+     "notes": "Знайдено за пам'яттю консиліуму й перевірено автоматично: назва «СЛАВУТА • ІНФОРМАЦІЙНА» збігається"
+    }
+   ],
    "official": [],
    "notes": "Колишнє місто обласного значення. Не досліджено."
   },
@@ -142,7 +349,20 @@
    "raion": "Хмельницький район",
    "population_approx": 34000,
    "occupied": false,
-   "channels": [],
+   "channels": [
+    {
+     "handle": "Starkon_city",
+     "title": "Старкон.City❤️",
+     "type": "city_life",
+     "subscribers": 14700,
+     "subscribers_source": "t.me/s/Starkon_city, 25.11.2026",
+     "language": "uk",
+     "evidence_url": "https://t.me/s/Starkon_city?before=31124",
+     "confidence": "medium",
+     "flags": [],
+     "notes": "Новини Старокостянтинова та громади, історії мешканців; реклама @StarkonCityNews. Переглянуті дописи — ймовірно кінець 2023 р.; активність перевірити скриптом."
+    }
+   ],
    "official": [],
    "notes": "Колишнє місто обласного значення. Не досліджено. Увага ст. 114-2 КК: місцеві канали можуть публікувати дані про військові об'єкти."
   },
@@ -164,7 +384,21 @@
    "raion": "Хмельницький район",
    "population_approx": 19000,
    "occupied": false,
-   "channels": [],
+   "channels": [
+    {
+     "handle": "krasyliv_info",
+     "title": "Красилів INFO",
+     "type": "news",
+     "subscribers": 1,
+     "language": "uk",
+     "evidence_url": "https://t.me/krasyliv_info",
+     "confidence": "auto",
+     "flags": [
+      "auto_verified"
+     ],
+     "notes": "Знайдено за пам'яттю консиліуму й перевірено автоматично: назва «Красилів INFO» збігається"
+    }
+   ],
    "official": [],
    "notes": "Не досліджено."
   },
@@ -181,5 +415,5 @@
   }
  ],
  "researched_at": "2026-11-25",
- "coverage_notes": "ОБМЕЖЕННЯ СЕСІЇ: спільний ліміт WebSearch (200 на хід для всіх агентів) вичерпано після 3 пошуків цього дослідника; WebFetch пропускав лише окремі адреси (решта — PROVENANCE_REQUIRED). Тому неофіційних каналів із підтвердженими хендлами немає; регіон потрібно дослідити повторно в наступному ході. Підтверджено лише Суспільне Хмельницький (@suspilnekhmelnytskyi, сайт) і 5 місцевих медіа-сайтів зі стрічки ukr.net. Статті Суспільного Хмельницький із посиланнями на ОВА/міськради відкрити не вдалося (PROVENANCE_REQUIRED). Не знайдено: ОВА, голова ОВА, ДСНС, поліція, міськради, неофіційні канали. population_approx — округлена оцінка (Держстат, 01.01.2022) з пам'яті дослідника; у цій сесії не перевірялась."
+ "coverage_notes": "ОБМЕЖЕННЯ СЕСІЇ: спільний ліміт WebSearch (200 на хід для всіх агентів) вичерпано після 3 пошуків цього дослідника; WebFetch пропускав лише окремі адреси (решта — PROVENANCE_REQUIRED). Тому неофіційних каналів із підтвердженими хендлами немає; регіон потрібно дослідити повторно в наступному ході. Підтверджено лише Суспільне Хмельницький (@suspilnekhmelnytskyi, сайт) і 5 місцевих медіа-сайтів зі стрічки ukr.net. Статті Суспільного Хмельницький із посиланнями на ОВА/міськради відкрити не вдалося (PROVENANCE_REQUIRED). Не знайдено: ОВА, голова ОВА, ДСНС, поліція, міськради, неофіційні канали. population_approx — округлена оцінка (Держстат, 01.01.2022) з пам'яті дослідника; у цій сесії не перевірялась. | ДРУГА ХВИЛЯ (25.11.2026): додано 4 канали Хмельницького (@khmlv — 290K; @truexachmielnicki, @bbc_khm, @khmcity — підписники з ІМІ 2023), @shepetivka (54K) для Шепетівки, патрульну поліцію. Десятка ІМІ (жовтень 2026) також містить без хендлів: «Реальний Хмельницький» (лише інвайт-посилання t.me/+B1EXWgBUCttjNDAy, 84 тис. у 2023, анонімний — НЕ додано), «Твій Хмельницький», «Kamianets PLUS» (Кам'янець-Подільський), «Доброго вечора, ми з Хмельницького», «Новини Хмельницький Vsim.ua» (49,8 тис., telemetr), «Хмельницький Новини»; також «Є Новини Хмельницького та області» 5,1 тис. і «Поліція Хмельницької області» 1,3 тис. (telemetr «схожі канали»). Статті zhar.org.ua і ukranews.com про канали Поділля не відкрилися. | Друга хвиля, малі міста: Кам'янець-Подільський (@kamianetsplus 61,8K; «Камʼянець LIVE» — хендл непевний; @vkkpinfo), Старокостянтинів (@Starkon_city), Славута (@slavuta_sity). Відкинуто: @starkon24_7 (230 підп., лише посилання на інший канал). Нетішин, Полонне, Красилів, Волочиськ — не знайдено."
 }

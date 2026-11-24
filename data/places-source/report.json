@@ -1,132 +1,132 @@
 {
- "kept": 149,
+ "kept": 408,
  "rejected_by_reason": {
-  "not_verified": 40,
-  "silent": 23,
-  "too_small": 1,
-  "not_found": 2,
+  "too_small": 5,
+  "silent": 66,
+  "not_found": 6,
+  "no_preview": 1,
   "spam_title": 1
  },
  "regions": {
   "3": {
    "places": 9,
-   "places_with_channels": 0,
-   "channels": 1
+   "places_with_channels": 5,
+   "channels": 13
   },
   "4": {
    "places": 10,
-   "places_with_channels": 0,
-   "channels": 0
+   "places_with_channels": 3,
+   "channels": 16
   },
   "5": {
    "places": 7,
    "places_with_channels": 1,
-   "channels": 6
+   "channels": 8
   },
   "8": {
    "places": 6,
    "places_with_channels": 1,
-   "channels": 4
+   "channels": 5
   },
   "9": {
    "places": 14,
-   "places_with_channels": 1,
-   "channels": 3
+   "places_with_channels": 3,
+   "channels": 13
   },
   "10": {
    "places": 8,
-   "places_with_channels": 0,
-   "channels": 1
+   "places_with_channels": 5,
+   "channels": 17
   },
   "11": {
    "places": 8,
    "places_with_channels": 0,
-   "channels": 1
+   "channels": 2
   },
   "12": {
    "places": 10,
-   "places_with_channels": 0,
-   "channels": 2
+   "places_with_channels": 3,
+   "channels": 7
   },
   "13": {
    "places": 9,
-   "places_with_channels": 0,
-   "channels": 1
+   "places_with_channels": 2,
+   "channels": 5
   },
   "14": {
    "places": 16,
-   "places_with_channels": 0,
-   "channels": 4
+   "places_with_channels": 12,
+   "channels": 23
   },
   "15": {
    "places": 6,
-   "places_with_channels": 0,
-   "channels": 2
+   "places_with_channels": 3,
+   "channels": 17
   },
   "16": {
    "places": 8,
    "places_with_channels": 0,
-   "channels": 1
+   "channels": 2
   },
   "17": {
    "places": 7,
-   "places_with_channels": 0,
-   "channels": 1
+   "places_with_channels": 1,
+   "channels": 2
   },
   "18": {
    "places": 13,
-   "places_with_channels": 1,
-   "channels": 12
+   "places_with_channels": 6,
+   "channels": 19
   },
   "19": {
    "places": 7,
-   "places_with_channels": 0,
-   "channels": 2
+   "places_with_channels": 5,
+   "channels": 29
   },
   "20": {
    "places": 12,
-   "places_with_channels": 7,
-   "channels": 23
+   "places_with_channels": 8,
+   "channels": 27
   },
   "21": {
    "places": 7,
    "places_with_channels": 1,
-   "channels": 4
+   "channels": 5
   },
   "22": {
    "places": 13,
-   "places_with_channels": 3,
-   "channels": 26
+   "places_with_channels": 10,
+   "channels": 43
   },
   "23": {
    "places": 8,
-   "places_with_channels": 0,
-   "channels": 2
+   "places_with_channels": 1,
+   "channels": 5
   },
   "24": {
    "places": 9,
-   "places_with_channels": 0,
-   "channels": 2
+   "places_with_channels": 4,
+   "channels": 22
   },
   "25": {
    "places": 9,
-   "places_with_channels": 0,
-   "channels": 1
+   "places_with_channels": 5,
+   "channels": 17
   },
   "26": {
    "places": 9,
-   "places_with_channels": 0,
-   "channels": 1
+   "places_with_channels": 1,
+   "channels": 5
   },
   "27": {
    "places": 14,
-   "places_with_channels": 1,
-   "channels": 24
+   "places_with_channels": 9,
+   "channels": 37
   },
   "28": {
    "places": 15,
-   "places_with_channels": 0,
-   "channels": 0
+   "places_with_channels": 1,
+   "channels": 4
   },
   "29": {
    "places": 1,
@@ -140,20 +140,45 @@
   },
   "31": {
    "places": 10,
-   "places_with_channels": 0,
-   "channels": 3
+   "places_with_channels": 3,
+   "channels": 21
   }
  },
  "rejected": [
   {
    "where": "3 Хмельницька область",
-   "handle": "suspilnekhmelnytskyi",
-   "reason": "not_verified"
+   "handle": "podillyanews",
+   "reason": "too_small"
   },
   {
-   "where": "4 Вінницька область",
-   "handle": "suspilne_vinnytsia",
-   "reason": "not_verified"
+   "where": "3 Хмельницька область / Хмельницький",
+   "handle": "bbc_khm",
+   "reason": "silent"
+  },
+  {
+   "where": "3 Хмельницька область / Хмельницький",
+   "handle": "khmelnytskyi_online",
+   "reason": "silent"
+  },
+  {
+   "where": "3 Хмельницька область / Шепетівка",
+   "handle": "shepetivka_info",
+   "reason": "silent"
+  },
+  {
+   "where": "3 Хмельницька область / Славута",
+   "handle": "slavuta_online",
+   "reason": "silent"
+  },
+  {
+   "where": "3 Хмельницька область / Славута",
+   "handle": "slavuta_info",
+   "reason": "silent"
+  },
+  {
+   "where": "3 Хмельницька область / Красилів",
+   "handle": "krasyliv_info",
+   "reason": "silent"
   },
   {
    "where": "4 Вінницька область",
@@ -161,8 +186,28 @@
    "reason": "silent"
   },
   {
+   "where": "4 Вінницька область",
+   "handle": "vinnytskaODA",
+   "reason": "silent"
+  },
+  {
+   "where": "5 Рівненська область / Рівне",
+   "handle": "rivnegolovne",
+   "reason": "silent"
+  },
+  {
+   "where": "5 Рівненська область / Рівне",
+   "handle": "tvoe_rivne",
+   "reason": "silent"
+  },
+  {
    "where": "5 Рівненська область / Вараш",
    "handle": "varash_news",
+   "reason": "silent"
+  },
+  {
+   "where": "8 Волинська область",
+   "handle": "suspilnevolyn",
    "reason": "silent"
   },
   {
@@ -176,14 +221,74 @@
    "reason": "silent"
   },
   {
+   "where": "8 Волинська область / Луцьк",
+   "handle": "luchany",
+   "reason": "not_found"
+  },
+  {
    "where": "8 Волинська область / Ковель",
    "handle": "kovel_online",
    "reason": "silent"
   },
   {
-   "where": "10 Житомирська область",
-   "handle": "suspilnezhytomyr",
-   "reason": "not_verified"
+   "where": "9 Дніпропетровська область",
+   "handle": "dnipro_operativ",
+   "reason": "silent"
+  },
+  {
+   "where": "9 Дніпропетровська область / Дніпро",
+   "handle": "tipdp",
+   "reason": "too_small"
+  },
+  {
+   "where": "9 Дніпропетровська область / Дніпро",
+   "handle": "hyevuy_dp",
+   "reason": "silent"
+  },
+  {
+   "where": "9 Дніпропетровська область / Кривий Ріг",
+   "handle": "rudana_tv",
+   "reason": "silent"
+  },
+  {
+   "where": "10 Житомирська область / Житомир",
+   "handle": "truexazhytomyr",
+   "reason": "silent"
+  },
+  {
+   "where": "10 Житомирська область / Бердичів",
+   "handle": "berdychiv_online",
+   "reason": "silent"
+  },
+  {
+   "where": "10 Житомирська область / Бердичів",
+   "handle": "berdychiv_info",
+   "reason": "silent"
+  },
+  {
+   "where": "10 Житомирська область / Коростень",
+   "handle": "korosten_info",
+   "reason": "silent"
+  },
+  {
+   "where": "10 Житомирська область / Звягель",
+   "handle": "zviahel_online",
+   "reason": "silent"
+  },
+  {
+   "where": "10 Житомирська область / Коростишів",
+   "handle": "korostyshiv_info",
+   "reason": "silent"
+  },
+  {
+   "where": "10 Житомирська область / Радомишль",
+   "handle": "radomyshl_info",
+   "reason": "silent"
+  },
+  {
+   "where": "11 Закарпатська область",
+   "handle": "suspilne_zakarpattia",
+   "reason": "silent"
   },
   {
    "where": "11 Закарпатська область",
@@ -207,23 +312,23 @@
   },
   {
    "where": "13 Івано-Франківська область",
-   "handle": "suspilneivano_frankivsk",
-   "reason": "not_verified"
-  },
-  {
-   "where": "13 Івано-Франківська область",
    "handle": "suspilnekarpaty",
-   "reason": "not_verified"
+   "reason": "not_found"
+  },
+  {
+   "where": "13 Івано-Франківська область / Івано-Франківськ",
+   "handle": "if247",
+   "reason": "silent"
   },
   {
    "where": "14 Київська область",
-   "handle": "tkachenkotymur",
-   "reason": "not_verified"
+   "handle": "kyivshchyna",
+   "reason": "silent"
   },
   {
-   "where": "14 Київська область",
-   "handle": "suspilne_kyiv",
-   "reason": "not_verified"
+   "where": "14 Київська область / Боярка",
+   "handle": "boyarka_news",
+   "reason": "silent"
   },
   {
    "where": "17 Миколаївська область",
@@ -233,6 +338,11 @@
   {
    "where": "17 Миколаївська область",
    "handle": "mykolaivskaODA",
+   "reason": "silent"
+  },
+  {
+   "where": "17 Миколаївська область / Миколаїв",
+   "handle": "huevyi_nikolaev",
    "reason": "silent"
   },
   {
@@ -241,104 +351,14 @@
    "reason": "silent"
   },
   {
-   "where": "19 Полтавська область",
-   "handle": "poltavskaOVA",
-   "reason": "not_verified"
-  },
-  {
-   "where": "19 Полтавська область",
-   "handle": "poltavskaoda",
-   "reason": "not_verified"
-  },
-  {
-   "where": "19 Полтавська область",
-   "handle": "poltava_to",
-   "reason": "not_verified"
-  },
-  {
-   "where": "19 Полтавська область",
-   "handle": "region_poltava_syrena",
-   "reason": "not_verified"
-  },
-  {
    "where": "19 Полтавська область / Полтава",
-   "handle": "pl_zmist",
-   "reason": "not_verified"
-  },
-  {
-   "where": "19 Полтавська область / Полтава",
-   "handle": "polltava0532ua",
-   "reason": "not_verified"
-  },
-  {
-   "where": "19 Полтавська область / Полтава",
-   "handle": "truexapoltava",
-   "reason": "not_verified"
-  },
-  {
-   "where": "19 Полтавська область / Полтава",
-   "handle": "poltava_to",
-   "reason": "not_verified"
-  },
-  {
-   "where": "19 Полтавська область / Полтава",
-   "handle": "pl_zmist",
-   "reason": "not_verified"
-  },
-  {
-   "where": "19 Полтавська область / Полтава",
-   "handle": "polltava0532ua",
-   "reason": "not_verified"
-  },
-  {
-   "where": "19 Полтавська область / Полтава",
-   "handle": "poltavanovosti",
-   "reason": "not_verified"
-  },
-  {
-   "where": "19 Полтавська область / Кременчук",
-   "handle": "h_kremenchug",
-   "reason": "not_verified"
-  },
-  {
-   "where": "19 Полтавська область / Кременчук",
-   "handle": "kremenchugtruexa",
-   "reason": "not_verified"
-  },
-  {
-   "where": "19 Полтавська область / Кременчук",
-   "handle": "gromada_best",
-   "reason": "not_verified"
-  },
-  {
-   "where": "19 Полтавська область / Кременчук",
-   "handle": "kremenkop",
-   "reason": "not_verified"
-  },
-  {
-   "where": "19 Полтавська область / Горішні Плавні",
-   "handle": "gorishnie_plavni1",
-   "reason": "not_verified"
-  },
-  {
-   "where": "19 Полтавська область / Горішні Плавні",
-   "handle": "gorishnie_plavni",
-   "reason": "not_verified"
-  },
-  {
-   "where": "19 Полтавська область / Горішні Плавні",
-   "handle": "horishniplavni_2022",
-   "reason": "not_verified"
+   "handle": "radapoltava",
+   "reason": "silent"
   },
   {
    "where": "19 Полтавська область / Лубни",
-   "handle": "lybnusvitlo",
-   "reason": "not_verified"
-  },
-  {
-   "where": "19 Полтавська область / Миргород",
-   "handle": "myrhorodtown",
-   "reason": "not_verified"
+   "handle": "lubnytv",
+   "reason": "silent"
   },
   {
    "where": "20 Сумська область / Суми",
@@ -381,24 +401,79 @@
    "reason": "silent"
   },
   {
-   "where": "25 Чернігівська область",
-   "handle": "suspilnechernihiv",
-   "reason": "not_verified"
+   "where": "22 Харківська область / Богодухів",
+   "handle": "bogodukhovtv",
+   "reason": "silent"
+  },
+  {
+   "where": "23 Херсонська область",
+   "handle": "shtab_kakhovska_hes",
+   "reason": "silent"
+  },
+  {
+   "where": "24 Черкаська область / Черкаси",
+   "handle": "cherkassylive",
+   "reason": "not_found"
+  },
+  {
+   "where": "24 Черкаська область / Черкаси",
+   "handle": "cherkassynovyny",
+   "reason": "silent"
+  },
+  {
+   "where": "24 Черкаська область / Умань",
+   "handle": "umanstream",
+   "reason": "silent"
+  },
+  {
+   "where": "24 Черкаська область / Умань",
+   "handle": "umangram",
+   "reason": "silent"
+  },
+  {
+   "where": "24 Черкаська область / Канів",
+   "handle": "kaniv1",
+   "reason": "no_preview"
+  },
+  {
+   "where": "24 Черкаська область / Канів",
+   "handle": "kanivnet",
+   "reason": "too_small"
   },
   {
    "where": "25 Чернігівська область / Чернігів",
-   "handle": "suspilnechernihiv",
-   "reason": "not_verified"
+   "handle": "chernihiv_news",
+   "reason": "silent"
+  },
+  {
+   "where": "25 Чернігівська область / Ніжин",
+   "handle": "nizhyn_city",
+   "reason": "silent"
+  },
+  {
+   "where": "25 Чернігівська область / Бахмач",
+   "handle": "bakhmach_news",
+   "reason": "silent"
+  },
+  {
+   "where": "25 Чернігівська область / Новгород-Сіверський",
+   "handle": "nsiverskyi",
+   "reason": "silent"
   },
   {
    "where": "26 Чернівецька область",
-   "handle": "suspilne_chernivtsi",
-   "reason": "not_verified"
+   "handle": "suspilnebukovyna",
+   "reason": "not_found"
   },
   {
    "where": "26 Чернівецька область / Чернівці",
-   "handle": "rklichuk",
-   "reason": "not_verified"
+   "handle": "chernivtsi_live",
+   "reason": "silent"
+  },
+  {
+   "where": "26 Чернівецька область / Чернівці",
+   "handle": "chernivtsi_online",
+   "reason": "silent"
   },
   {
    "where": "27 Львівська область",
@@ -432,53 +507,38 @@
   },
   {
    "where": "27 Львівська область / Самбір",
+   "handle": "sambirrada",
+   "reason": "silent"
+  },
+  {
+   "where": "27 Львівська область / Самбір",
    "handle": "sambir_news",
    "reason": "silent"
   },
   {
-   "where": "31 м. Київ",
-   "handle": "KyivCityOfficial",
-   "reason": "not_verified"
+   "where": "27 Львівська область / Новояворівськ",
+   "handle": "novrek",
+   "reason": "silent"
+  },
+  {
+   "where": "27 Львівська область / Новояворівськ",
+   "handle": "typical_novoyavorivsk",
+   "reason": "silent"
   },
   {
    "where": "31 м. Київ",
-   "handle": "vitaliy_klitschko",
-   "reason": "not_verified"
+   "handle": "kyivpolice",
+   "reason": "silent"
   },
   {
    "where": "31 м. Київ",
-   "handle": "suspilne_kyiv",
-   "reason": "not_verified"
+   "handle": "nazhyvo_kyiv",
+   "reason": "silent"
   },
   {
    "where": "31 м. Київ",
-   "handle": "kyivtv",
-   "reason": "not_verified"
-  },
-  {
-   "where": "31 м. Київ",
-   "handle": "vgorodeukr",
-   "reason": "not_verified"
-  },
-  {
-   "where": "31 м. Київ",
-   "handle": "kievinfo_kyiv",
-   "reason": "not_verified"
-  },
-  {
-   "where": "31 м. Київ",
-   "handle": "kyivsegodna",
-   "reason": "not_verified"
-  },
-  {
-   "where": "31 м. Київ",
-   "handle": "kyiv_live",
-   "reason": "not_verified"
-  },
-  {
-   "where": "31 м. Київ",
-   "handle": "praviy_bereg_kiev",
-   "reason": "not_verified"
+   "handle": "esvitlo_kyiv",
+   "reason": "too_small"
   }
  ]
 }

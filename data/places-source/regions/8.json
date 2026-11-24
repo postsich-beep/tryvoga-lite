@@ -30,6 +30,35 @@
    "confidence": "medium"
   },
   {
+   "name": "Волинська ОДА/ОВА (офіційний Telegram)",
+   "kind": "ova_telegram",
+   "telegram": "volynskaODA",
+   "url": null,
+   "registered_media": false,
+   "evidence_url": "https://www.kmu.gov.ua/news/shchob-uniknuti-fejkiv-koristuyemos-oficijnimi-dzherelami",
+   "confidence": "medium",
+   "notes": "Перелік офіційних каналів ОДА на сайті КМУ (18.10.2023) і перелік ОП (glavred.net, 01.03.2022). Активність у 2026 р. не перевірено."
+  },
+  {
+   "name": "Суспільне Волинь (Telegram)",
+   "kind": "public_broadcaster",
+   "telegram": "suspilnevolyn",
+   "url": "https://suspilne.media/lutsk/",
+   "registered_media": true,
+   "evidence_url": "https://suspilne.media/211479-suspilne-novini-pidpisitsa-na-zrucnij-dla-vas-kanal-informacii/",
+   "confidence": "high"
+  },
+  {
+   "name": "Суспільне Луцьк (Telegram, «термінові новини»)",
+   "kind": "public_broadcaster",
+   "telegram": "suspilne_lutsk",
+   "url": "https://suspilne.media/lutsk/",
+   "registered_media": true,
+   "evidence_url": "https://suspilne.media/lutsk/1325357-u-lucku-z-8-cervna-castkovo-perekriut-ruh-na-prospekti-voli/",
+   "confidence": "high",
+   "notes": "Посилання у футері статей suspilne.media/lutsk. Можливо, той самий редакційний ресурс, що й @suspilnevolyn, — скрипт перевірить."
+  },
+  {
    "name": "Волинські новини",
    "kind": "media_telegram",
    "telegram": "volynnews",
@@ -79,10 +108,22 @@
       "anonymous"
      ],
      "notes": "Дубль з oblast_channels."
+    },
+    {
+     "handle": "luchany",
+     "title": "ЛУЧАНИ",
+     "type": "news",
+     "subscribers": 15971,
+     "subscribers_source": "telemetr.me/content/luchany, 25.11.2026",
+     "language": "uk",
+     "evidence_url": "https://telemetr.me/content/luchany",
+     "confidence": "medium",
+     "flags": [],
+     "notes": "Хендл узято зі slug сторінки telemetr.me (саму @-адресу сторінка не показує). Опис «Ділимось новинами», бот @luchany_bot, Instagram luchany.news, чат «Луцьк ДТП». Власника не вказано."
     }
    ],
    "official": [],
-   "notes": "Знайдено лише канал мережі SMG. Не досліджено решту (ліміт пошуку): «Типовий Луцьк», «Труха Луцьк», Луцька міськрада, міський голова, ОВА, ДСНС, Волинь24/Конкурент/Волинські новини тощо. Канали мережі SMG «Луцьк ТБ» і «Луцьк Офіційно» мають лише інвайт-посилання — не додано."
+   "notes": "Знайдено лише канал мережі SMG. Не досліджено решту (ліміт пошуку): «Типовий Луцьк», «Труха Луцьк», Луцька міськрада, міський голова, ОВА, ДСНС, Волинь24/Конкурент/Волинські новини тощо. Канали мережі SMG «Луцьк ТБ» і «Луцьк Офіційно» мають лише інвайт-посилання — не додано. | Хвиля 2: Секретар Луцької міськради Катерина Шкльода публікує оголошення міста у Facebook (suspilne.media/lutsk, 2025). Telegram міськради/міського голови не знайдено."
   },
   {
    "name": "Ковель",
@@ -155,5 +196,5 @@
   }
  ],
  "researched_at": "2026-11-25",
- "coverage_notes": "Майже не досліджено: спільний ліміт вебпошуку вичерпано під час роботи над Львівщиною. Підтверджено лише @LutskOfficial (мережа SMG) і сайт Суспільне Луцьк (за статтею Вікіпедії «Suspilne»; сторінку suspilne.media/lutsk відкрити не вдалося — запит потребував дозволу користувача, на який не було відповіді). Не знайдено: канал Волинської ОВА та її голови, Луцька міськрада/міський голова, ДСНС, поліція, місцеві медіа, канали міст. Область межує з Білоруссю. Чисельність населення — приблизна довоєнна оцінка (Держстат на 01.01.2022) із загальних знань, у цій сесії не перевірялась; назви громад і районів — з app/assets/geo/hromadas/8.json."
+ "coverage_notes": "Майже не досліджено: спільний ліміт вебпошуку вичерпано під час роботи над Львівщиною. Підтверджено лише @LutskOfficial (мережа SMG) і сайт Суспільне Луцьк (за статтею Вікіпедії «Suspilne»; сторінку suspilne.media/lutsk відкрити не вдалося — запит потребував дозволу користувача, на який не було відповіді). Не знайдено: канал Волинської ОВА та її голови, Луцька міськрада/міський голова, ДСНС, поліція, місцеві медіа, канали міст. Область межує з Білоруссю. Чисельність населення — приблизна довоєнна оцінка (Держстат на 01.01.2022) із загальних знань, у цій сесії не перевірялась; назви громад і районів — з app/assets/geo/hromadas/8.json. || Хвиля 2 (25.11.2026): Додано: @volynskaODA (перелік КМУ 2023), Суспільне @suspilnevolyn і @suspilne_lutsk, неофіційний луцький @luchany (16 тис.). Ковель, Нововолинськ, Володимир — не знайдено (ліміт пошуку)."
 }

@@ -15,6 +15,16 @@
     "score": 75
    },
    {
+    "handle": "suspilnednipro",
+    "title": "Суспільне Дніпро",
+    "category": "media",
+    "subscribers": 23700,
+    "language": "uk",
+    "media_id": null,
+    "last_post": "2026-11-24T20:54:37+00:00",
+    "score": 72
+   },
+   {
     "handle": "hyevuy_dnepr",
     "title": "ХДніпро",
     "category": "news",
@@ -23,18 +33,48 @@
     "media_id": null,
     "last_post": "2026-11-24T20:25:10+00:00",
     "score": 84
+   },
+   {
+    "handle": "truexadnepr",
+    "title": "Труха⚡️Дніпро | Новини",
+    "category": "news",
+    "subscribers": 401000,
+    "language": "uk",
+    "media_id": "R40-07072",
+    "last_post": "2026-11-24T23:39:01+00:00",
+    "score": 91
+   },
+   {
+    "handle": "sirena_dp",
+    "title": "СИРЕНА. ДНІПРО",
+    "category": "monitoring",
+    "subscribers": 243000,
+    "language": "uk",
+    "media_id": null,
+    "last_post": "2026-11-24T23:39:22+00:00",
+    "score": 81
+   },
+   {
+    "handle": "dnepr_operativ",
+    "title": "Дніпро Оперативний 🇺🇦| Війна",
+    "category": "news",
+    "subscribers": 313000,
+    "language": "uk",
+    "media_id": null,
+    "last_post": "2026-11-24T23:38:54+00:00",
+    "score": 82
    }
   ],
   "links": [
    {
-    "title": "Дніпропетровська ОВА",
-    "kind": "authority_site",
-    "url": "https://adm.dp.gov.ua"
-   },
-   {
     "title": "Суспільне Дніпро",
     "kind": "public_broadcaster",
     "url": "https://suspilne.media/dnipro/"
+   },
+   {
+    "title": "Дніпропетровська ОВА",
+    "kind": "authority_site",
+    "url": "https://adm.dp.gov.ua"
    }
   ]
  },
@@ -57,6 +97,16 @@
      "media_id": null,
      "last_post": "2026-11-24T20:25:10+00:00",
      "score": 84
+    },
+    {
+     "handle": "dnipro_alerts",
+     "title": "Дніпро Alerts",
+     "category": "monitoring",
+     "subscribers": 809000,
+     "language": "uk",
+     "media_id": null,
+     "last_post": "2026-11-24T23:34:35+00:00",
+     "score": 86
     }
    ],
    "links": []
@@ -69,7 +119,48 @@
    "raion_uid": "46",
    "hromada_uid": "279",
    "occupied": false,
-   "channels": [],
+   "channels": [
+    {
+     "handle": "vilkul",
+     "title": "Олександр Вілкул",
+     "category": "official",
+     "subscribers": 42500,
+     "language": "uk",
+     "media_id": null,
+     "last_post": "2026-11-24T16:57:33+00:00",
+     "score": 74
+    },
+    {
+     "handle": "patrolpolice_kr",
+     "title": "Патрульна поліція Кривого Рогу",
+     "category": "official",
+     "subscribers": 791,
+     "language": "uk",
+     "media_id": null,
+     "last_post": "2026-11-24T16:46:16+00:00",
+     "score": 59
+    },
+    {
+     "handle": "terny_kr",
+     "title": "TERNY_KR | Тернівський район | Кривий Ріг",
+     "category": "city_life",
+     "subscribers": 32600,
+     "language": "uk",
+     "media_id": null,
+     "last_post": "2026-11-24T22:11:13+00:00",
+     "score": 73
+    },
+    {
+     "handle": "krivoy_town",
+     "title": "Кривий Ріг 24/7",
+     "category": "news",
+     "subscribers": 1780,
+     "language": "uk",
+     "media_id": null,
+     "last_post": "2026-11-24T17:32:14+00:00",
+     "score": 62
+    }
+   ],
    "links": []
   },
   {
@@ -81,7 +172,23 @@
    "hromada_uid": "300",
    "occupied": false,
    "channels": [],
-   "links": []
+   "links": [
+    {
+     "title": "МІС (mis.dp.ua) — новини Кам'янського",
+     "kind": "media_site",
+     "url": "https://mis.dp.ua"
+    },
+    {
+     "title": "Любиме місто (lcity.dp.ua) — новини Кам'янського",
+     "kind": "media_site",
+     "url": "https://lcity.dp.ua"
+    },
+    {
+     "title": "Kamianske.city (kamenskoe.city) — місцеве видання Кам'янського",
+     "kind": "media_site",
+     "url": "https://kamenskoe.city"
+    }
+   ]
   },
   {
    "id": "nikopol",
@@ -91,7 +198,18 @@
    "raion_uid": "47",
    "hromada_uid": "351",
    "occupied": false,
-   "channels": [],
+   "channels": [
+    {
+     "handle": "yevtushenko_e",
+     "title": "Євген Євтушенко",
+     "category": "official",
+     "subscribers": 23300,
+     "language": "uk",
+     "media_id": null,
+     "last_post": "2026-11-24T07:30:09+00:00",
+     "score": 72
+    }
+   ],
    "links": []
   },
   {
@@ -103,7 +221,13 @@
    "hromada_uid": "289",
    "occupied": false,
    "channels": [],
-   "links": []
+   "links": [
+    {
+     "title": "Павлоград.dp.ua — місцевий новинний сайт",
+     "kind": "media_site",
+     "url": "https://new.xn--80aafeg3bveo.dp.ua"
+    }
+   ]
   },
   {
    "id": "samar-do-2024-r-novomoskovsk",
@@ -114,7 +238,13 @@
    "hromada_uid": "327",
    "occupied": false,
    "channels": [],
-   "links": []
+   "links": [
+    {
+     "title": "Корисна Газета (poleznaya.dp.ua) — місцеве видання Самара й Самарівського району",
+     "kind": "media_site",
+     "url": "https://poleznaya.dp.ua"
+    }
+   ]
   },
   {
    "id": "marhanets",

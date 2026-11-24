@@ -27,6 +27,36 @@
    "registered_media": true,
    "evidence_url": "https://en.wikipedia.org/wiki/Suspilne",
    "confidence": "medium"
+  },
+  {
+   "name": "Закарпатська ОДА/ОВА (офіційний Telegram)",
+   "kind": "ova_telegram",
+   "telegram": "zakarpatskaODA",
+   "url": null,
+   "registered_media": false,
+   "evidence_url": "https://www.kmu.gov.ua/news/shchob-uniknuti-fejkiv-koristuyemos-oficijnimi-dzherelami",
+   "confidence": "medium",
+   "notes": "Перелік офіційних каналів ОДА на сайті КМУ (18.10.2023) і перелік ОП (glavred.net, 01.03.2022). Активність у 2026 р. не перевірено."
+  },
+  {
+   "name": "Суспільне Закарпаття (Telegram)",
+   "kind": "public_broadcaster",
+   "telegram": "suspilne_zakarpattia",
+   "url": "https://suspilne.media/uzhhorod/",
+   "registered_media": true,
+   "evidence_url": "https://suspilne.media/211479-suspilne-novini-pidpisitsa-na-zrucnij-dla-vas-kanal-informacii/",
+   "confidence": "high",
+   "notes": "Facebook: facebook.com/suspilne.zakarpattia"
+  },
+  {
+   "name": "Суспільне Ужгород (Telegram)",
+   "kind": "public_broadcaster",
+   "telegram": "suspilne_uzhhorod",
+   "url": "https://suspilne.media/uzhhorod/",
+   "registered_media": true,
+   "evidence_url": "https://suspilne.media/uzhhorod/339926-v-uzgorodi-planuut-perejmenuvati-54-vulici/",
+   "confidence": "high",
+   "notes": "Посилання «Читайте нас у Telegram» і в шапці/футері suspilne.media/uzhhorod (також archive/2026/6/30). Viber-спільнота та сама, що в переліку для «Закарпаття» (@suspilne_zakarpattia) — імовірно, @suspilne_uzhhorod — актуальна назва; скрипт перевірить обидва."
   }
  ],
  "cities": [
@@ -66,7 +96,7 @@
     }
    ],
    "official": [],
-   "notes": "Не досліджено: спільний ліміт вебпошуку (200 запитів на всіх агентів) вичерпано до початку роботи над цією областю. Канали мережі SMG «Славний Ужгород», «Ужгород ТБ», «Ужгород Офіційно» мають лише інвайт-посилання — не додано."
+   "notes": "Не досліджено: спільний ліміт вебпошуку (200 запитів на всіх агентів) вичерпано до початку роботи над цією областю. Канали мережі SMG «Славний Ужгород», «Ужгород ТБ», «Ужгород Офіційно» мають лише інвайт-посилання — не додано. | Хвиля 2: На telemetr.me (сторінка @TVUzh, блок схожих каналів, 25.11.2026) видно «Ужгородська міська рада. Офіційна сторінка» — 8,5 тис. підписників; хендл не показано — не внесено. Закарпатські джерела у стрічці ukr.net (лише назви сторінок-джерел, сайти не перевірено): Uzhgorod.in, «Варош», «Репортер» (ua-reporter.com), Uzhgorod.net.ua, «Р.І.О.». | Хвиля 2: Ужгородська міськрада публікує оголошення у Facebook (сторінка id=100064902481459, за Суспільним). Мукачево, Хуст, Берегове, Виноградів — каналів не знайдено (ліміт пошуку)."
   },
   {
    "name": "Мукачево",
@@ -161,5 +191,5 @@
   }
  ],
  "researched_at": "2026-11-25",
- "coverage_notes": "Не досліджено: спільний ліміт вебпошуку вичерпано до початку роботи над областю. Є лише сайт Суспільне Ужгород (за статтею Вікіпедії «Suspilne»). Жодного Telegram-хендла не підтверджено. При дослідженні особливо ретельно відсіювати проросійські й антиукраїнські канали, що орієнтуються на Закарпаття. Чисельність населення — приблизна довоєнна оцінка (Держстат на 01.01.2022) із загальних знань, у цій сесії не перевірялась; назви громад і районів — з app/assets/geo/hromadas/11.json."
+ "coverage_notes": "Не досліджено: спільний ліміт вебпошуку вичерпано до початку роботи над областю. Є лише сайт Суспільне Ужгород (за статтею Вікіпедії «Suspilne»). Жодного Telegram-хендла не підтверджено. При дослідженні особливо ретельно відсіювати проросійські й антиукраїнські канали, що орієнтуються на Закарпаття. Чисельність населення — приблизна довоєнна оцінка (Держстат на 01.01.2022) із загальних знань, у цій сесії не перевірялась; назви громад і районів — з app/assets/geo/hromadas/11.json. || Хвиля 2 (25.11.2026): Додано: @zakarpatskaODA (перелік КМУ 2023), Суспільне @suspilne_zakarpattia. Неофіційних каналів із хендлами не знайдено. || Хвиля 2 (25.11.2026): Додано @suspilne_uzhhorod. На telemetr.me бачено «Откритки Закарпаття» (8,7 тис., листівки — не новинний, не внесено)."
 }

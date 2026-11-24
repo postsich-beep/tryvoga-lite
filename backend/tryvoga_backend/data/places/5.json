@@ -5,6 +5,26 @@
  "oblast": {
   "channels": [
    {
+    "handle": "suspilnerivne",
+    "title": "Суспільне Рівне",
+    "category": "media",
+    "subscribers": 38800,
+    "language": "uk",
+    "media_id": null,
+    "last_post": "2026-11-24T19:15:06+00:00",
+    "score": 74
+   },
+   {
+    "handle": "NPU_Rivne",
+    "title": "Поліція Рівненщини",
+    "category": "official",
+    "subscribers": 7090,
+    "language": "uk",
+    "media_id": null,
+    "last_post": "2026-11-24T17:32:22+00:00",
+    "score": 67
+   },
+   {
     "handle": "radiotrek",
     "title": "Радіо Трек",
     "category": "media",
@@ -25,16 +45,6 @@
     "score": 62
    },
    {
-    "handle": "suspilnerivne",
-    "title": "Суспільне Рівне",
-    "category": "media",
-    "subscribers": 38800,
-    "language": "uk",
-    "media_id": null,
-    "last_post": "2026-11-24T19:15:06+00:00",
-    "score": 74
-   },
-   {
     "handle": "RivneOfficial",
     "title": "Славне Рівне | Графіки відключення",
     "category": "news",
@@ -50,6 +60,51 @@
     "title": "Суспільне Рівне (колишнє РТБ) (сайт; Telegram-хендл не знайдено)",
     "kind": "public_broadcaster",
     "url": "https://suspilne.media/rivne"
+   },
+   {
+    "title": "Поліція Рівненщини (ГУНП в Рівненській області)",
+    "kind": "emergency_service",
+    "url": "https://rv.npu.gov.ua"
+   },
+   {
+    "title": "ITV media group (Новини Рівного)",
+    "kind": "media_site",
+    "url": "https://itvmg.com"
+   },
+   {
+    "title": "Полісся News",
+    "kind": "media_site",
+    "url": "https://polissia.news"
+   },
+   {
+    "title": "ТРК «Рівне 1»",
+    "kind": "media_site",
+    "url": "https://rivne1.tv"
+   },
+   {
+    "title": "7 днів (Рівне)",
+    "kind": "media_site",
+    "url": "https://7dniv.rv.ua"
+   },
+   {
+    "title": "ОГО",
+    "kind": "media_site",
+    "url": "https://ogo.ua"
+   },
+   {
+    "title": "Rivne.online",
+    "kind": "media_site",
+    "url": "https://rivne.online"
+   },
+   {
+    "title": "ПроРівне",
+    "kind": "media_site",
+    "url": "https://prorivne.rv.ua"
+   },
+   {
+    "title": "Сфера-ТВ",
+    "kind": "media_site",
+    "url": "https://sfera-tv.com.ua"
    },
    {
     "title": "Рівненська ОВА",
@@ -87,6 +142,16 @@
      "media_id": "R40-07082",
      "last_post": "2026-11-24T20:26:15+00:00",
      "score": 86
+    },
+    {
+     "handle": "rivne_golovne",
+     "title": "Рівне Головне",
+     "category": "news",
+     "subscribers": 264000,
+     "language": "uk",
+     "media_id": null,
+     "last_post": "2026-11-24T21:31:27+00:00",
+     "score": 82
     }
    ],
    "links": []

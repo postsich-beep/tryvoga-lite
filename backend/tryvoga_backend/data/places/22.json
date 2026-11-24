@@ -45,6 +45,46 @@
     "score": 65
    },
    {
+    "handle": "kharkivoda",
+    "title": "Харківська ОВА",
+    "category": "official",
+    "subscribers": 6970,
+    "language": "uk",
+    "media_id": null,
+    "last_post": "2026-11-24T20:16:36+00:00",
+    "score": 67
+   },
+   {
+    "handle": "dsns_kharkiv",
+    "title": "ДСНС Харківщини",
+    "category": "official",
+    "subscribers": 4680,
+    "language": "uk",
+    "media_id": null,
+    "last_post": "2026-11-24T17:57:01+00:00",
+    "score": 66
+   },
+   {
+    "handle": "gwaramedia",
+    "title": "Ґвара | Новини Харків та область | Гвара",
+    "category": "media",
+    "subscribers": 6410,
+    "language": "uk",
+    "media_id": null,
+    "last_post": "2026-11-24T17:36:57+00:00",
+    "score": 67
+   },
+   {
+    "handle": "dumka_media",
+    "title": "Думка. Новини Харкова",
+    "category": "media",
+    "subscribers": 10600,
+    "language": "uk",
+    "media_id": null,
+    "last_post": "2026-11-24T18:45:36+00:00",
+    "score": 69
+   },
+   {
     "handle": "kharkivlife",
     "title": "Харьков life | Харків",
     "category": "news",
@@ -290,7 +330,28 @@
    "raion_uid": "128",
    "hromada_uid": "1297",
    "occupied": false,
-   "channels": [],
+   "channels": [
+    {
+     "handle": "lozova_news",
+     "title": "LozovaNews",
+     "category": "news",
+     "subscribers": 13900,
+     "language": "uk",
+     "media_id": null,
+     "last_post": "2026-11-24T13:13:16+00:00",
+     "score": 70
+    },
+    {
+     "handle": "xlozova",
+     "title": "Лозова",
+     "category": "news",
+     "subscribers": 36400,
+     "language": "uk",
+     "media_id": null,
+     "last_post": "2026-11-24T23:36:21+00:00",
+     "score": 74
+    }
+   ],
    "links": []
   },
   {
@@ -301,8 +362,35 @@
    "raion_uid": "125",
    "hromada_uid": "1276",
    "occupied": false,
-   "channels": [],
-   "links": []
+   "channels": [
+    {
+     "handle": "izyum_official",
+     "title": "Ізюмська МВА",
+     "category": "official",
+     "subscribers": 9320,
+     "language": "uk",
+     "media_id": null,
+     "last_post": "2026-11-24T21:57:08+00:00",
+     "score": 68
+    },
+    {
+     "handle": "izyum_live_news",
+     "title": "Ізюм live",
+     "category": "news",
+     "subscribers": 51600,
+     "language": "uk",
+     "media_id": null,
+     "last_post": "2026-11-24T20:01:09+00:00",
+     "score": 75
+    }
+   ],
+   "links": [
+    {
+     "title": "Ізюмська МВА",
+     "kind": "council_site",
+     "url": "https://city-izyum.gov.ua"
+    }
+   ]
   },
   {
    "id": "chuhuiv",
@@ -322,6 +410,16 @@
      "media_id": null,
      "last_post": "2026-11-24T19:14:26+00:00",
      "score": 62
+    },
+    {
+     "handle": "Chuguiv_Life_Love",
+     "title": "Чугуев🌶️ LIFE",
+     "category": "news",
+     "subscribers": 11000,
+     "language": "uk",
+     "media_id": null,
+     "last_post": "2026-11-24T22:24:14+00:00",
+     "score": 69
     }
    ],
    "links": [
@@ -361,6 +459,26 @@
      "media_id": null,
      "last_post": "2026-11-23T06:00:47+00:00",
      "score": 61
+    },
+    {
+     "handle": "kuptg",
+     "title": "Куп'янськ Телеграм / Kupyansk Telegram",
+     "category": "news",
+     "subscribers": 26300,
+     "language": "uk",
+     "media_id": null,
+     "last_post": "2026-11-24T23:24:15+00:00",
+     "score": 73
+    },
+    {
+     "handle": "kupyansk",
+     "title": "Куп'янськ 🇺🇦 Перший",
+     "category": "news",
+     "subscribers": 15000,
+     "language": "uk",
+     "media_id": null,
+     "last_post": "2026-11-24T18:19:16+00:00",
+     "score": 70
     }
    ],
    "links": []
@@ -373,7 +491,28 @@
    "raion_uid": "125",
    "hromada_uid": "1272",
    "occupied": false,
-   "channels": [],
+   "channels": [
+    {
+     "handle": "balakliya_news",
+     "title": "Типова Балаклія / Новини",
+     "category": "news",
+     "subscribers": 23700,
+     "language": "uk",
+     "media_id": null,
+     "last_post": "2026-11-24T21:57:08+00:00",
+     "score": 72
+    },
+    {
+     "handle": "balakleya_life",
+     "title": "Балаклія life | Новини",
+     "category": "news",
+     "subscribers": 22700,
+     "language": "uk",
+     "media_id": null,
+     "last_post": "2026-11-24T22:50:08+00:00",
+     "score": 72
+    }
+   ],
    "links": []
   },
   {
@@ -384,7 +523,18 @@
    "raion_uid": "124",
    "hromada_uid": "1287",
    "occupied": false,
-   "channels": [],
+   "channels": [
+    {
+     "handle": "pmerefa",
+     "title": "Підслухано Мерефа",
+     "category": "city_life",
+     "subscribers": 5180,
+     "language": "uk",
+     "media_id": null,
+     "last_post": "2026-11-24T22:25:35+00:00",
+     "score": 66
+    }
+   ],
    "links": []
   },
   {
@@ -406,7 +556,18 @@
    "raion_uid": "124",
    "hromada_uid": "1285",
    "occupied": false,
-   "channels": [],
+   "channels": [
+    {
+     "handle": "liubotyn",
+     "title": "ЛЮБОТИН",
+     "category": "news",
+     "subscribers": 20400,
+     "language": "uk",
+     "media_id": null,
+     "last_post": "2026-11-24T23:13:06+00:00",
+     "score": 72
+    }
+   ],
    "links": []
   },
   {
@@ -417,7 +578,18 @@
    "raion_uid": "127",
    "hromada_uid": "1324",
    "occupied": false,
-   "channels": [],
+   "channels": [
+    {
+     "handle": "krasnogradinfo",
+     "title": "Берестин.info",
+     "category": "news",
+     "subscribers": 7400,
+     "language": "uk",
+     "media_id": null,
+     "last_post": "2026-11-24T19:23:01+00:00",
+     "score": 67
+    }
+   ],
    "links": []
   },
   {
@@ -428,7 +600,18 @@
    "raion_uid": "122",
    "hromada_uid": "1313",
    "occupied": false,
-   "channels": [],
+   "channels": [
+    {
+     "handle": "VovchanskInformaciyniy",
+     "title": "Вовчанськ інформаційний",
+     "category": "official",
+     "subscribers": 11600,
+     "language": "uk",
+     "media_id": null,
+     "last_post": "2026-11-24T19:45:27+00:00",
+     "score": 69
+    }
+   ],
    "links": []
   },
   {

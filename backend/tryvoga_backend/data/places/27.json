@@ -95,6 +95,16 @@
     "score": 75
    },
    {
+    "handle": "lvivoblenergo",
+    "title": "Львівобленерго💡Новини",
+    "category": "official",
+    "subscribers": 185000,
+    "language": "uk",
+    "media_id": null,
+    "last_post": "2026-11-24T18:25:07+00:00",
+    "score": 80
+   },
+   {
     "handle": "lvivych_news",
     "title": "Львівич | Новини",
     "category": "news",
@@ -200,6 +210,11 @@
     "title": "Телеканал НТА (сайт; Telegram не знайдено)",
     "kind": "media_site",
     "url": "https://nta.ua/"
+   },
+   {
+    "title": "Львівобленерго💡Новини — енергокомпанія, відключення світла",
+    "kind": "emergency_service",
+    "url": "https://loe.lviv.ua"
    }
   ]
  },
@@ -305,8 +320,60 @@
    "raion_uid": "91",
    "hromada_uid": "868",
    "occupied": false,
-   "channels": [],
-   "links": []
+   "channels": [
+    {
+     "handle": "drogmedia",
+     "title": "Медіа Дрогобиччина",
+     "category": "media",
+     "subscribers": 385,
+     "language": null,
+     "media_id": null,
+     "last_post": "2026-11-24T18:34:39+00:00",
+     "score": 50
+    },
+    {
+     "handle": "Vartonews",
+     "title": "Варто - Галицькі Новини",
+     "category": "media",
+     "subscribers": 2360,
+     "language": "uk",
+     "media_id": null,
+     "last_post": "2026-11-20T11:38:02+00:00",
+     "score": 55
+    },
+    {
+     "handle": "DCSpeaker",
+     "title": "Дрогобицька міська рада",
+     "category": "official",
+     "subscribers": 8810,
+     "language": "uk",
+     "media_id": null,
+     "last_post": "2026-11-24T15:00:58+00:00",
+     "score": 68
+    },
+    {
+     "handle": "drohobych_nez",
+     "title": "Дрогобич⚡️Незламний",
+     "category": "news",
+     "subscribers": 3860,
+     "language": "uk",
+     "media_id": null,
+     "last_post": "2026-11-24T20:47:28+00:00",
+     "score": 65
+    }
+   ],
+   "links": [
+    {
+     "title": "Медіа Дрогобиччина (сайт)",
+     "kind": "media_site",
+     "url": "https://drogmedia.net.ua"
+    },
+    {
+     "title": "Варто — Галицькі Новини (сайт)",
+     "kind": "media_site",
+     "url": "https://vartonews.com.ua"
+    }
+   ]
   },
   {
    "id": "sheptytskyi-do-2024-r-chervonohrad",
@@ -316,7 +383,18 @@
    "raion_uid": "92",
    "hromada_uid": "832",
    "occupied": false,
-   "channels": [],
+   "channels": [
+    {
+     "handle": "echo80100",
+     "title": "Ехо 80100",
+     "category": "news",
+     "subscribers": 37100,
+     "language": "uk",
+     "media_id": null,
+     "last_post": "2026-11-24T20:42:29+00:00",
+     "score": 74
+    }
+   ],
    "links": []
   },
   {
@@ -327,7 +405,28 @@
    "raion_uid": "89",
    "hromada_uid": "890",
    "occupied": false,
-   "channels": [],
+   "channels": [
+    {
+     "handle": "stryi_rada",
+     "title": "Стрийська міська рада",
+     "category": "official",
+     "subscribers": 11800,
+     "language": "uk",
+     "media_id": null,
+     "last_post": "2026-11-24T13:42:12+00:00",
+     "score": 69
+    },
+    {
+     "handle": "stryi_info",
+     "title": "Стрий Інфо | Новини Стрийщини",
+     "category": "news",
+     "subscribers": 26200,
+     "language": "uk",
+     "media_id": null,
+     "last_post": "2026-11-24T18:27:50+00:00",
+     "score": 73
+    }
+   ],
    "links": []
   },
   {
@@ -349,8 +448,25 @@
    "raion_uid": "91",
    "hromada_uid": "867",
    "occupied": false,
-   "channels": [],
-   "links": []
+   "channels": [
+    {
+     "handle": "boryslavrada",
+     "title": "Бориславська міська рада",
+     "category": "official",
+     "subscribers": 8110,
+     "language": "uk",
+     "media_id": null,
+     "last_post": "2026-11-24T14:59:37+00:00",
+     "score": 68
+    }
+   ],
+   "links": [
+    {
+     "title": "Бориславська міська рада",
+     "kind": "council_site",
+     "url": "https://boryslavrada.gov.ua"
+    }
+   ]
   },
   {
    "id": "novoiavorivsk",
@@ -371,7 +487,18 @@
    "raion_uid": "91",
    "hromada_uid": "871",
    "occupied": false,
-   "channels": [],
+   "channels": [
+    {
+     "handle": "truskavetsofficial",
+     "title": "Трускавець Офіційно",
+     "category": "official",
+     "subscribers": 13000,
+     "language": "uk",
+     "media_id": null,
+     "last_post": "2026-11-24T07:13:33+00:00",
+     "score": 70
+    }
+   ],
    "links": []
   },
   {
@@ -382,7 +509,18 @@
    "raion_uid": "89",
    "hromada_uid": "886",
    "occupied": false,
-   "channels": [],
+   "channels": [
+    {
+     "handle": "novyirozdil2022",
+     "title": "Новий Розділ. Вісник Розділля",
+     "category": "news",
+     "subscribers": 1150,
+     "language": "uk",
+     "media_id": null,
+     "last_post": "2026-11-24T19:04:34+00:00",
+     "score": 60
+    }
+   ],
    "links": []
   },
   {
@@ -393,7 +531,18 @@
    "raion_uid": "94",
    "hromada_uid": "875",
    "occupied": false,
-   "channels": [],
+   "channels": [
+    {
+     "handle": "zolochivt",
+     "title": "ТЕМНИЙ ЗОЛОЧІВ | НОВИНИ",
+     "category": "news",
+     "subscribers": 25300,
+     "language": "uk",
+     "media_id": null,
+     "last_post": "2026-11-24T21:01:24+00:00",
+     "score": 72
+    }
+   ],
    "links": []
   },
   {
@@ -415,7 +564,18 @@
    "raion_uid": "92",
    "hromada_uid": "831",
    "occupied": false,
-   "channels": [],
+   "channels": [
+    {
+     "handle": "miskradasokal",
+     "title": "Сокальська міська рада",
+     "category": "official",
+     "subscribers": 6380,
+     "language": "uk",
+     "media_id": null,
+     "last_post": "2026-11-23T14:14:58+00:00",
+     "score": 67
+    }
+   ],
    "links": []
   },
   {

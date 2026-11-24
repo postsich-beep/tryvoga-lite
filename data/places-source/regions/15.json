@@ -3,17 +3,72 @@
  "name": "Кіровоградська область",
  "center": "Кропивницький",
  "situation": "free",
- "oblast_channels": [],
+ "oblast_channels": [
+  {
+   "handle": "SvitloKropyvnytskyiMisto",
+   "title": "Світло Кропивницький місто",
+   "type": "monitoring",
+   "subscribers": 84114,
+   "subscribers_source": "t.me/SvitloKropyvnytskyiMisto, 25.11.2026",
+   "language": "uk",
+   "evidence_url": "https://t.me/SvitloKropyvnytskyiMisto",
+   "confidence": "medium",
+   "flags": [
+    "anonymous"
+   ],
+   "notes": "Опису немає; за назвою — графіки відключень світла. Вміст не перевірено (сторінка t.me/s/ не відкривалась), тип — припущення."
+  }
+ ],
  "official": [
   {
-   "name": "Суспільне Кропивницький (Telegram)",
+   "name": "Суспільне Кропивницький (Telegram; 45,7 тис. підп., t.me/s, 25.11.2026)",
    "kind": "public_broadcaster",
    "telegram": "suspilnekropyvnytskyi",
    "url": null,
    "registered_media": true,
    "evidence_url": "https://suspilne.media/211479-suspilne-novini-pidpisitsa-na-zrucnij-dla-vas-kanal-informacii/",
    "confidence": "high",
-   "notes": "Хендл з офіційного переліку регіональних каналів на сайті Суспільного. Підписників не з'ясовано. Сайт розділу, ймовірно, suspilne.media/<місто>/ (за зразком suspilne.media/sumy/), у цій сесії не перевірено, тому url не вказано."
+   "notes": "Хендл з офіційного переліку регіональних каналів на сайті Суспільного. Підписників не з'ясовано. Сайт розділу, ймовірно, suspilne.media/<місто>/ (за зразком suspilne.media/sumy/), у цій сесії не перевірено, тому url не вказано. Підписники: 45,7 тис. (https://t.me/s/suspilnekropyvnytskyi, 25.11.2026)."
+  },
+  {
+   "name": "Андрій Райкович — Кіровоградська ОДА (ОВА), канал голови (63,5 тис. підп., t.me, 25.11.2026)",
+   "kind": "ova_telegram",
+   "telegram": "kirovogradskaODA",
+   "url": "http://kr-admin.gov.ua",
+   "registered_media": false,
+   "evidence_url": "https://t.me/s/kirovogradskaODA",
+   "confidence": "high",
+   "notes": "Назва «🇺🇦 Андрій Райкович/ Кіровоградська ОДА (ОВА)»; тривоги по районах, заяви. УВАГА: хендл через «g» — kirovogradskaODA. У official_oblast.json записано kirovohradskaODA (через «h») — це інший, інституційний канал, див. нижче."
+  },
+  {
+   "name": "Кіровоградська ОДА/ОВА — інституційний канал (≈5,3 тис. підп.)",
+   "kind": "ova_telegram",
+   "telegram": "kirovohradskaODA",
+   "url": "http://kr-admin.gov.ua",
+   "registered_media": false,
+   "evidence_url": "https://t.me/s/kirovohradskaODA?before=6584",
+   "confidence": "medium",
+   "notes": "Офіційний канал ОДА з посиланнями на Facebook, Instagram і сайт; на відкритій сторінці видно дописи ≈січня 2023 р. — поточну активність перевірить скрипт. Основний — kirovogradskaODA."
+  },
+  {
+   "name": "Кіровоградська Правда — газета й онлайн-медіа (50,1 тис. підп.; ідентифікатор медіа R40-07429)",
+   "kind": "media_telegram",
+   "telegram": "k_pravda",
+   "url": null,
+   "registered_media": true,
+   "evidence_url": "https://t.me/s/k_pravda?before=39647",
+   "confidence": "high",
+   "notes": "«Найбільший телеграм-канал серед ЗМІ Кіровоградщини». Сайт у каналі не вказано."
+  },
+  {
+   "name": "«Гречка» — незалежне медіа Кропивницького та області (3,09 тис. підп.)",
+   "kind": "media_telegram",
+   "telegram": "gre4kainfo",
+   "url": "https://gre4ka.info",
+   "registered_media": false,
+   "evidence_url": "https://t.me/s/gre4kainfo",
+   "confidence": "high",
+   "notes": "Справжній хендл gre4kainfo (кандидат першої хвилі gre4ka_info — хибний)."
   }
  ],
  "cities": [
@@ -24,9 +79,125 @@
    "raion": "Кропивницький район",
    "population_approx": 222000,
    "occupied": false,
-   "channels": [],
-   "official": [],
-   "notes": "НЕ ДОСЛІДЖЕНО: спільний ліміт вебпошуку (200 на хід для всіх агентів) вичерпано до початку роботи з цією областю."
+   "channels": [
+    {
+     "handle": "truexakropivnicky",
+     "title": "Труха⚡️Кропивницький",
+     "type": "news",
+     "subscribers": 190000,
+     "subscribers_source": "t.me/s/truexakropivnicky, 25.11.2026",
+     "language": "uk",
+     "evidence_url": "https://t.me/s/truexakropivnicky",
+     "confidence": "high",
+     "flags": [
+      "registered_media"
+     ],
+     "notes": "Ідентифікатор медіа R40-07074; «Контент 21+». Мережа «Труха» — див. застереження в 22.json. Найбільший канал міста."
+    },
+    {
+     "handle": "SvitloKropyvnytskyiMisto",
+     "title": "Світло Кропивницький місто",
+     "type": "monitoring",
+     "subscribers": 84114,
+     "subscribers_source": "t.me, 25.11.2026",
+     "language": "uk",
+     "evidence_url": "https://t.me/SvitloKropyvnytskyiMisto",
+     "confidence": "medium",
+     "flags": [
+      "anonymous"
+     ],
+     "notes": "Продубльовано з oblast_channels; вміст не перевірено."
+    },
+    {
+     "handle": "k_pravda",
+     "title": "Кіровоградська Правда",
+     "type": "media",
+     "subscribers": 50100,
+     "subscribers_source": "t.me/s/k_pravda, 25.11.2026",
+     "language": "uk",
+     "evidence_url": "https://t.me/s/k_pravda?before=39647",
+     "confidence": "high",
+     "flags": [
+      "registered_media"
+     ],
+     "notes": "R40-07429; продубльовано з official області."
+    },
+    {
+     "handle": "kroppolice2",
+     "title": "KROP.POLICE | КРОПИВНИЦЬКИЙ 🔍 НОВИНИ",
+     "type": "news",
+     "subscribers": 10500,
+     "subscribers_source": "t.me/s/kroppolice2, 25.11.2026",
+     "language": "uk",
+     "evidence_url": "https://t.me/s/kroppolice2?before=10470",
+     "confidence": "medium",
+     "flags": [
+      "anonymous"
+     ],
+     "notes": "НЕ офіційна поліція, попри назву: загальні міські новини, тривоги/відбій, реклама (зокрема вейпів). Операторів не вказано."
+    },
+    {
+     "handle": "gre4kainfo",
+     "title": "Gre4ka.info",
+     "type": "media",
+     "subscribers": 3090,
+     "subscribers_source": "t.me/s/gre4kainfo, 25.11.2026",
+     "language": "uk",
+     "evidence_url": "https://t.me/s/gre4kainfo",
+     "confidence": "high",
+     "flags": [],
+     "notes": "Незалежне медіа, сайт gre4ka.info."
+    },
+    {
+     "handle": "kypurnet",
+     "title": "Без купюр Кропивницький 🇺🇦",
+     "type": "news",
+     "subscribers": 1528,
+     "subscribers_source": "t.me/kypurnet, 25.11.2026",
+     "language": "uk",
+     "evidence_url": "https://t.me/kypurnet",
+     "confidence": "high",
+     "flags": [],
+     "notes": "Малий."
+    },
+    {
+     "handle": "mykrop1",
+     "title": "Мій Кропивницький | новини",
+     "type": "news",
+     "subscribers": 1220,
+     "subscribers_source": "t.me/s/mykrop1, 25.11.2026",
+     "language": "uk",
+     "evidence_url": "https://t.me/s/mykrop1?before=184",
+     "confidence": "high",
+     "flags": [],
+     "notes": "Малий; поточну активність не підтверджено."
+    },
+    {
+     "handle": "kirovogradnovyny",
+     "title": "Новини Кіровограда / Кропивницький",
+     "type": "news",
+     "subscribers": 2670,
+     "language": "uk",
+     "evidence_url": "https://t.me/kirovogradnovyny",
+     "confidence": "auto",
+     "flags": [
+      "auto_verified"
+     ],
+     "notes": "Знайдено за пам'яттю консиліуму й перевірено автоматично: назва «Новини Кіровограда / Кропивницький» збігається"
+    }
+   ],
+   "official": [
+    {
+     "name": "Гречка (сайт)",
+     "kind": "media_site",
+     "telegram": "gre4kainfo",
+     "url": "https://gre4ka.info",
+     "registered_media": false,
+     "evidence_url": "https://t.me/s/gre4kainfo",
+     "confidence": "high"
+    }
+   ],
+   "notes": "Друга хвиля: 7 каналів. Каналу «Новини Кіровограда / Кропивницький» (kirovogradnovyny) не додано — на t.me/s/ видно лише ~81 допис, підписників не з'ясовано (кандидат). Хендлів міськради, міського голови, поліції, ДСНС не знайдено."
   },
   {
    "name": "Олександрія",
@@ -35,9 +206,34 @@
    "raion": "Олександрійський район",
    "population_approx": 78000,
    "occupied": false,
-   "channels": [],
+   "channels": [
+    {
+     "handle": "hyevuy_alex",
+     "title": "ХУАлекс | Олександрія",
+     "type": "news",
+     "subscribers": 29900,
+     "subscribers_source": "t.me/s/hyevuy_alex, 25.11.2026",
+     "language": "uk",
+     "evidence_url": "https://t.me/s/hyevuy_alex?before=7825",
+     "confidence": "high",
+     "flags": [],
+     "notes": "Нецензурна гра слів у назві (аналог «Хуйовий Харків»). «Найоперативніші новини міста»; проукраїнський за дописами."
+    },
+    {
+     "handle": "olexsanriya",
+     "title": "Олександрія",
+     "type": "news",
+     "subscribers": 22600,
+     "subscribers_source": "t.me/s/olexsanriya, 25.11.2026",
+     "language": "uk",
+     "evidence_url": "https://t.me/s/olexsanriya?before=8971",
+     "confidence": "high",
+     "flags": [],
+     "notes": "«Оперативні новини міста та району»."
+    }
+   ],
    "official": [],
-   "notes": "НЕ ДОСЛІДЖЕНО: спільний ліміт вебпошуку (200 на хід для всіх агентів) вичерпано до початку роботи з цією областю."
+   "notes": "Друга хвиля: 2 канали. Міськради не знайдено."
   },
   {
    "name": "Світловодськ",
@@ -46,9 +242,32 @@
    "raion": "Олександрійський район",
    "population_approx": 43000,
    "occupied": false,
-   "channels": [],
-   "official": [],
-   "notes": "НЕ ДОСЛІДЖЕНО: спільний ліміт вебпошуку (200 на хід для всіх агентів) вичерпано до початку роботи з цією областю."
+   "channels": [
+    {
+     "handle": "svitlovodsk",
+     "title": "Світловодськ",
+     "type": "media",
+     "subscribers": 1130,
+     "subscribers_source": "t.me/s/svitlovodsk, 25.11.2026",
+     "language": "uk",
+     "evidence_url": "https://t.me/s/svitlovodsk?before=1463",
+     "confidence": "high",
+     "flags": [],
+     "notes": "«Офіційний канал Інтернет-видання „Світловодськ“», сайт svetlovodsk.com.ua; частина дописів російською. @svetlovodsk_online — заглушка-переходник (28 підп.), НЕ додано."
+    }
+   ],
+   "official": [
+    {
+     "name": "Інтернет-видання «Світловодськ» (сайт)",
+     "kind": "media_site",
+     "telegram": "svitlovodsk",
+     "url": "https://svetlovodsk.com.ua",
+     "registered_media": false,
+     "evidence_url": "https://t.me/s/svitlovodsk?before=1463",
+     "confidence": "high"
+    }
+   ],
+   "notes": "Друга хвиля: 1 медіа-канал. Міськради не знайдено."
   },
   {
    "name": "Знам'янка",
@@ -59,7 +278,7 @@
    "occupied": false,
    "channels": [],
    "official": [],
-   "notes": "НЕ ДОСЛІДЖЕНО: спільний ліміт вебпошуку (200 на хід для всіх агентів) вичерпано до початку роботи з цією областю."
+   "notes": "Друга хвиля: у видачі лише «Знам'янські ЕМ» (znamelektro — енергетики) — не новинний, не додано. Новинних каналів не знайдено."
   },
   {
    "name": "Новоукраїнка",
@@ -85,5 +304,5 @@
   }
  ],
  "researched_at": "2026-11-25",
- "coverage_notes": "Майже порожньо. Підтверджено лише Telegram Суспільного Кропивницький (@suspilnekropyvnytskyi). Не зібрано: обласні неофіційні канали, ОВА та її голова, ДСНС, поліція, місцеві медіа, усі міста. Чисельність населення приблизна (оцінки Держстату 2022 р. з пам'яті), громади й райони за реформою 2020 р. Telegram-хендли неофіційних і міських каналів НЕ зібрано: вебпошук вичерпано (спільний ліміт 200 на хід). Сторінки tgstat і telemetr.io не відкриваються через WebFetch (client_error), telemetr.me і t.me/s/ відкриваються, але лише за адресами з видачі пошуку. Потрібен повторний прохід: запити на кшталт «<місто>» з allowed_domains t.me / telemetr.me / uk.tgstat.com дають хендли в заголовках результатів."
+ "coverage_notes": "Майже порожньо. Підтверджено лише Telegram Суспільного Кропивницький (@suspilnekropyvnytskyi). Не зібрано: обласні неофіційні канали, ОВА та її голова, ДСНС, поліція, місцеві медіа, усі міста. Чисельність населення приблизна (оцінки Держстату 2022 р. з пам'яті), громади й райони за реформою 2020 р. Telegram-хендли неофіційних і міських каналів НЕ зібрано: вебпошук вичерпано (спільний ліміт 200 на хід). Сторінки tgstat і telemetr.io не відкриваються через WebFetch (client_error), telemetr.me і t.me/s/ відкриваються, але лише за адресами з видачі пошуку. Потрібен повторний прохід: запити на кшталт «<місто>» з allowed_domains t.me / telemetr.me / uk.tgstat.com дають хендли в заголовках результатів. ДРУГА ХВИЛЯ (25.11.2026): знайдено канал голови ОВА kirovogradskaODA (63,5 тис.; через «g» — не плутати з інституційним kirovohradskaODA), Суспільне Кропивницький (45,7 тис.), Кіровоградська Правда (50,1 тис., R40-07429), Гречка; Кропивницький — 7 каналів, Олександрія — 2, Світловодськ — 1. Прогалини: міськради й мери, поліція, ДСНС, Знам'янка, Новоукраїнка, Гайворон."
 }

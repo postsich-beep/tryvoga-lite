@@ -33,7 +33,7 @@ OUT = ROOT / "backend" / "tryvoga_backend" / "data"
 
 MAX_SILENCE_DAYS = 30
 #: Менші канали — найчастіше порожні клони або зайняті адреси з назвою міста.
-MIN_SUBSCRIBERS = {"official": 100, "default": 1000}
+MIN_SUBSCRIBERS = {"official": 100, "default": 1000, "city": 300}
 #: Оголошення, робота, казино й ставки — не новини, навіть якщо в назві є місто.
 SPAM_TITLE = re.compile(
     r"оголошен|объявлен|робот[аи]|работа|вакансі|ваканси|казино|casino|знайомств|знакомств"
@@ -159,7 +159,7 @@ class Builder:
     def reject(self, where: str, handle: str, reason: str) -> None:
         self.rejected.append({"where": where, "handle": handle, "reason": reason})
 
-    def channel(self, raw: dict, category: str, where: str) -> dict | None:
+    def channel(self, raw: dict, category: str, where: str, *, city: bool = False) -> dict | None:
         handle = str(raw.get("handle") or raw.get("telegram") or "").strip().lstrip("@")
         handle = handle.removeprefix("https://t.me/").removeprefix("t.me/").split("/")[0]
         if not HANDLE.match(handle):
@@ -183,7 +183,10 @@ class Builder:
         if days is None or days > MAX_SILENCE_DAYS:
             self.reject(where, handle, "silent")
             return None
-        minimum = MIN_SUBSCRIBERS.get(category, MIN_SUBSCRIBERS["default"])
+        # Канал малого міста — кілька сотень читачів; на рівні області поріг вищий.
+        minimum = MIN_SUBSCRIBERS.get(
+            category, MIN_SUBSCRIBERS["city" if city else "default"]
+        )
         if (check.get("subscribers") or 0) < minimum:
             self.reject(where, handle, "too_small")
             return None
@@ -203,14 +206,17 @@ class Builder:
             "score": score(check, self.today),
         }
 
-    def resources(self, items: list[dict], where: str) -> tuple[list[dict], list[dict]]:
+    def resources(
+        self, items: list[dict], where: str, *, city: bool = False
+    ) -> tuple[list[dict], list[dict]]:
         channels, links = [], []
         for res in items or []:
             kind = res.get("kind", "")
             if res.get("telegram"):
                 category = "official" if kind in OFFICIAL_KINDS else "media"
                 channel = self.channel(
-                    {"handle": res["telegram"], "title": res.get("name")}, category, where
+                    {"handle": res["telegram"], "title": res.get("name")}, category, where,
+                    city=city,
                 )
                 if channel:
                     # Назва — справжня назва каналу з перевірки, а не примітка дослідника.
@@ -223,13 +229,13 @@ class Builder:
                 )
         return channels, links
 
-    def unofficial(self, items: list[dict], where: str) -> list[dict]:
+    def unofficial(self, items: list[dict], where: str, *, city: bool = False) -> list[dict]:
         out = []
         for raw in items or []:
             category = raw.get("type", "news")
             if category not in CATEGORIES or category in ("official",):
                 category = "news" if category not in CATEGORIES else category
-            channel = self.channel(raw, category, where)
+            channel = self.channel(raw, category, where, city=city)
             if channel:
                 out.append(channel)
         return out
@@ -304,8 +310,10 @@ class Builder:
             if not name:
                 continue
             cwhere = f"{where} / {name}"
-            c_channels, c_links = self.resources(city.get("official", []), cwhere)
-            channels = self.dedupe(c_channels + self.unofficial(city.get("channels"), cwhere))
+            c_channels, c_links = self.resources(city.get("official", []), cwhere, city=True)
+            channels = self.dedupe(
+                c_channels + self.unofficial(city.get("channels"), cwhere, city=True)
+            )
             place_id = slug(name)
             while place_id in ids:
                 place_id += "-2"
