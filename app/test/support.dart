@@ -1,5 +1,6 @@
 import 'package:chutky/api/client.dart';
 import 'package:chutky/api/models.dart';
+import 'package:chutky/geo/geo_data.dart';
 
 /// Момент «зараз» у тестах: 24 листопада 2026 року, 17:43:30 UTC.
 final testNow = DateTime.utc(2026, 11, 24, 17, 43, 30);
@@ -136,18 +137,133 @@ Map<String, dynamic> channelsJson() {
   };
 }
 
+/// Відповідь сервера для карти: Львівщина спокійна, на Київщині жовтий рівень
+/// в одному районі, на Донеччині червоний в усій області, про Севастополь даних немає.
+Map<String, dynamic> mapJson({bool stale = false}) {
+  Map<String, dynamic> oblast(String uid, String title, String? status, String? level) {
+    return {
+      'uid': uid,
+      'title': title,
+      'covered': status != null,
+      'status': status,
+      'alert_level': level,
+      'started_at': status == null || status == 'none' ? null : '2026-11-24T16:53:38Z',
+    };
+  }
+
+  return {
+    'oblasts': [
+      oblast('27', 'Львівська область', 'none', null),
+      oblast('14', 'Київська область', 'partial', 'yellow'),
+      oblast('28', 'Донецька область', 'active', 'red'),
+      oblast('30', 'м. Севастополь', null, null),
+    ],
+    'areas': [
+      {
+        'uid': '74',
+        'title': 'Вишгородський район',
+        'type': 'raion',
+        'oblast_uid': '14',
+        'raion': 'Вишгородський район',
+        'alert_level': 'yellow',
+        'alert_types': ['air_raid'],
+        'started_at': '2026-11-24T16:53:38Z',
+      },
+      {
+        'uid': '28',
+        'title': 'Донецька область',
+        'type': 'oblast',
+        'oblast_uid': '28',
+        'raion': null,
+        'alert_level': 'red',
+        'alert_types': ['air_raid'],
+        'started_at': '2026-11-24T05:11:10Z',
+      },
+    ],
+    'source': sourceJson(stale: stale),
+    'disclaimer': null,
+  };
+}
+
+List<double> _square(double west, double south, double east, double north) {
+  return [west, south, east, south, east, north, west, north, west, south];
+}
+
+/// Умовна карта з прямокутників: Львівщина ліворуч і в центрі, Київщина праворуч.
+/// Центр карти потрапляє у Львівську область.
+GeoData testGeo() {
+  return GeoData.fromJson({
+    'attribution': '© тестові дані',
+    'bounds': [22.0, 48.0, 32.0, 51.0],
+    'oblasts': [
+      {
+        'uid': '27',
+        'oblast': '27',
+        'title': 'Львівська область',
+        'label': [26.0, 49.5],
+        'rings': [_square(22, 48, 30, 51)],
+      },
+      {
+        'uid': '14',
+        'oblast': '14',
+        'title': 'Київська область',
+        'label': [31.0, 49.5],
+        'rings': [_square(30, 48, 32, 51)],
+      },
+    ],
+    'raions': [
+      {
+        'uid': '90',
+        'oblast': '27',
+        'title': 'Львівський район',
+        'label': [24.0, 49.5],
+        'rings': [_square(22, 48, 26, 51)],
+      },
+      {
+        'uid': '91',
+        'oblast': '27',
+        'title': 'Дрогобицький район',
+        'label': [28.0, 49.5],
+        'rings': [_square(26, 48, 30, 51)],
+      },
+      {
+        'uid': '74',
+        'oblast': '14',
+        'title': 'Вишгородський район',
+        'label': [31.0, 49.5],
+        'rings': [_square(30, 48, 32, 51)],
+      },
+    ],
+  });
+}
+
 /// Сервер у тестах: віддає заготовлений статус або помилку.
 class FakeApi implements RegionApi {
-  FakeApi({this.status, this.error, this.channels = const []});
+  FakeApi({this.status, this.error, this.channels = const [], this.map, this.mapError});
 
   RegionStatus? status;
   ApiException? error;
   List<Channel> channels;
+  MapStatus? map;
+  ApiException? mapError;
   int regionCalls = 0;
+  int mapCalls = 0;
+  final List<String> regionUids = [];
+
+  @override
+  Future<MapStatus> fetchMap() async {
+    mapCalls++;
+    final error = mapError;
+    if (error != null) {
+      throw error;
+    }
+    return map!;
+  }
 
   @override
   Future<RegionStatus> fetchRegion(String uid) async {
     regionCalls++;
+    regionUids.add(uid);
     final error = this.error;
     if (error != null) {
       throw error;

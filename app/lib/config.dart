@@ -11,9 +11,6 @@ abstract final class AppConfig {
   /// Порожньо, доки сервер не розгорнуто: docs/hosting.md.
   static const String defaultApiBaseUrl = '';
 
-  /// Пілотний регіон: Львівська область.
-  static const String regionUid = '27';
-
   /// Як часто застосунок запитує статус, поки його відкрито.
   static const Duration pollInterval = Duration(seconds: 15);
 

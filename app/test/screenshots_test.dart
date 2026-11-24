@@ -3,11 +3,14 @@
 // Звичайний запуск тестів цей файл пропускає. Знімки робить workflow
 // app-screenshots: він задає теку зі шрифтами й запускає
 // `flutter test --update-goldens test/screenshots_test.dart`.
+import 'dart:convert';
 import 'dart:io';
 
 import 'package:chutky/api/client.dart';
 import 'package:chutky/api/models.dart';
+import 'package:chutky/geo/geo_data.dart';
 import 'package:chutky/state/settings_controller.dart';
+import 'package:chutky/ui/map_screen.dart';
 import 'package:chutky/ui/region_screen.dart';
 import 'package:chutky/ui/theme.dart';
 import 'package:flutter/services.dart';
@@ -41,11 +44,11 @@ void main() {
     await loadFont('MaterialIcons', ['MaterialIcons-Regular.otf']);
   });
 
-  Future<void> shoot(
+  Future<void> capture(
     WidgetTester tester, {
     required String name,
-    required FakeApi api,
-    Brightness brightness = Brightness.light,
+    required Brightness brightness,
+    required Widget Function(SettingsController settings) screen,
     bool unofficial = false,
   }) async {
     SharedPreferences.setMockInitialValues({'show_unofficial_channels': unofficial});
@@ -64,13 +67,7 @@ void main() {
         child: MaterialApp(
           debugShowCheckedModeBanner: false,
           theme: buildTheme(brightness),
-          home: RegionScreen(
-            api: api,
-            settings: settings,
-            regionUid: '27',
-            clock: () => testNow,
-            openLink: (_) async {},
-          ),
+          home: screen(settings),
         ),
       ),
     );
@@ -79,6 +76,78 @@ void main() {
 
     await expectLater(find.byKey(key), matchesGoldenFile('screenshots/$name.png'));
   }
+
+  Future<void> shoot(
+    WidgetTester tester, {
+    required String name,
+    required FakeApi api,
+    Brightness brightness = Brightness.light,
+    bool unofficial = false,
+  }) {
+    return capture(
+      tester,
+      name: name,
+      brightness: brightness,
+      unofficial: unofficial,
+      screen: (settings) => RegionScreen(
+        api: api,
+        settings: settings,
+        regionUid: '27',
+        clock: () => testNow,
+        openLink: (_) async {},
+      ),
+    );
+  }
+
+  Future<void> shootMap(
+    WidgetTester tester, {
+    required String name,
+    required FakeApi api,
+    Brightness brightness = Brightness.light,
+  }) {
+    // Справжні межі з ресурсів застосунку.
+    final geo = GeoData.fromJson(jsonDecode(File(GeoData.assetPath).readAsStringSync()));
+    return capture(
+      tester,
+      name: name,
+      brightness: brightness,
+      screen: (settings) => MapScreen(
+        api: api,
+        settings: settings,
+        geo: geo,
+        clock: () => testNow,
+        openLink: (_) async {},
+      ),
+    );
+  }
+
+  // Стан на 24 листопада 2026 року, 17:43 UTC: справжня відповідь сервера.
+  MapStatus realMap() {
+    return MapStatus.fromJson(
+      jsonDecode(File('test/fixtures/map_real.json').readAsStringSync()),
+    );
+  }
+
+  testWidgets('карта, світла тема', skip: skip != null, (tester) async {
+    await shootMap(tester, name: 'map_light', api: FakeApi(map: realMap()));
+  });
+
+  testWidgets('карта, темна тема', skip: skip != null, (tester) async {
+    await shootMap(
+      tester,
+      name: 'map_dark',
+      api: FakeApi(map: realMap()),
+      brightness: Brightness.dark,
+    );
+  });
+
+  testWidgets('карта без зв\'язку', skip: skip != null, (tester) async {
+    await shootMap(
+      tester,
+      name: 'map_offline_light',
+      api: FakeApi(mapError: const ApiException(ApiErrorKind.offline)),
+    );
+  });
 
   final channels = Channel.listFromJson(channelsJson());
 

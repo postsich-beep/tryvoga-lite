@@ -1,0 +1,571 @@
+import 'package:flutter_map/flutter_map.dart';
+import 'package:latlong2/latlong.dart';
+import 'package:material_ui/material_ui.dart';
+
+import '../api/client.dart';
+import '../api/models.dart';
+import '../geo/geo_data.dart';
+import '../state/live_data.dart';
+import '../state/settings_controller.dart';
+import 'region_screen.dart';
+import 'texts.dart';
+
+/// Кольори карти. Рівні тривоги мають однакове значення в обох темах.
+class MapPalette {
+  const MapPalette({
+    required this.calm,
+    required this.yellow,
+    required this.red,
+    required this.noData,
+    required this.raionBorder,
+    required this.oblastBorder,
+  });
+
+  factory MapPalette.of(BuildContext context) {
+    final scheme = Theme.of(context).colorScheme;
+    final dark = scheme.brightness == Brightness.dark;
+    return MapPalette(
+      calm: dark ? const Color(0xFF2B3138) : const Color(0xFFE3E7EC),
+      yellow: dark ? const Color(0xFFC49A1C) : const Color(0xFFFFD34E),
+      red: dark ? const Color(0xFFB5443D) : const Color(0xFFE8685E),
+      noData: dark ? const Color(0xFF1B1F24) : const Color(0xFFF4F5F7),
+      raionBorder: scheme.outlineVariant,
+      oblastBorder: scheme.outline,
+    );
+  }
+
+  final Color calm;
+  final Color yellow;
+  final Color red;
+
+  /// Статус невідомий: фігура лишається без кольору.
+  final Color noData;
+  final Color raionBorder;
+  final Color oblastBorder;
+
+  /// Колір за рівнем. Тривога без зазначеного рівня показується червоним.
+  Color alert(String? level) => level == 'yellow' ? yellow : red;
+}
+
+/// Перший екран: карта України з тривогами по областях і районах.
+class MapScreen extends StatefulWidget {
+  const MapScreen({
+    super.key,
+    required this.api,
+    required this.settings,
+    this.geo,
+    this.clock,
+    this.openLink = openExternally,
+  });
+
+  final RegionApi api;
+  final SettingsController settings;
+
+  /// Межі регіонів. Якщо не задано, завантажуються з ресурсів застосунку.
+  final GeoData? geo;
+
+  /// Годинник для тестів.
+  final DateTime Function()? clock;
+  final LinkOpener openLink;
+
+  @override
+  State<MapScreen> createState() => _MapScreenState();
+}
+
+class _MapScreenState extends State<MapScreen> with WidgetsBindingObserver {
+  late final LiveData<MapStatus> _live;
+  GeoData? _geo;
+  bool _regionOpen = false;
+
+  @override
+  void initState() {
+    super.initState();
+    _live = LiveData<MapStatus>(
+      fetch: widget.api.fetchMap,
+      markedStale: (status) => status.source.stale,
+      clock: widget.clock,
+    );
+    WidgetsBinding.instance.addObserver(this);
+    _live.start();
+    _geo = widget.geo;
+    if (_geo == null) {
+      GeoData.load().then((geo) {
+        if (mounted) {
+          setState(() => _geo = geo);
+        }
+      });
+    }
+  }
+
+  @override
+  void didChangeAppLifecycleState(AppLifecycleState state) {
+    switch (state) {
+      case AppLifecycleState.resumed:
+        if (!_regionOpen) {
+          _live.start();
+        }
+      case AppLifecycleState.paused:
+      case AppLifecycleState.hidden:
+      case AppLifecycleState.detached:
+        // Згорнутий застосунок сервер не опитує.
+        _live.stop();
+      case AppLifecycleState.inactive:
+        break;
+    }
+  }
+
+  @override
+  void dispose() {
+    WidgetsBinding.instance.removeObserver(this);
+    _live.dispose();
+    super.dispose();
+  }
+
+  Future<void> _openRegion(String oblastUid) async {
+    // Поки відкрито екран області, карту у фоні не оновлюємо.
+    _regionOpen = true;
+    _live.stop();
+    await Navigator.of(context).push(
+      MaterialPageRoute<void>(
+        builder: (_) => RegionScreen(
+          api: widget.api,
+          settings: widget.settings,
+          regionUid: oblastUid,
+          clock: widget.clock,
+          openLink: widget.openLink,
+        ),
+      ),
+    );
+    _regionOpen = false;
+    if (mounted) {
+      _live.start();
+    }
+  }
+
+  void _showInfo(MapStatus? status) {
+    showModalBottomSheet<void>(
+      context: context,
+      showDragHandle: true,
+      builder: (context) => _InfoSheet(
+        status: status,
+        attribution: _geo?.attribution ?? '',
+        openLink: widget.openLink,
+      ),
+    );
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    return Scaffold(
+      body: SafeArea(
+        child: ListenableBuilder(
+          listenable: _live,
+          builder: (context, _) {
+            final status = _live.value;
+            final geo = _geo;
+            return Column(
+              crossAxisAlignment: CrossAxisAlignment.stretch,
+              children: [
+                _Header(
+                  status: status,
+                  error: _live.error,
+                  stale: _live.isStale,
+                  receivedAt: _live.receivedAt,
+                  onRefresh: _live.refresh,
+                ),
+                Expanded(
+                  child: Stack(
+                    children: [
+                      if (geo == null)
+                        const Center(child: CircularProgressIndicator())
+                      else
+                        _UkraineMap(geo: geo, status: status, onOblastTap: _openRegion),
+                      Positioned(
+                        right: 8,
+                        bottom: 8,
+                        child: Row(
+                          children: [
+                            IconButton(
+                              tooltip: 'Позначення та джерела',
+                              icon: const Icon(Icons.info_outline),
+                              onPressed: () => _showInfo(status),
+                            ),
+                            ThemeMenu(settings: widget.settings),
+                          ],
+                        ),
+                      ),
+                    ],
+                  ),
+                ),
+                const _Notice(),
+              ],
+            );
+          },
+        ),
+      ),
+    );
+  }
+}
+
+/// Назва, час даних і кількість областей із тривогою.
+class _Header extends StatelessWidget {
+  const _Header({
+    required this.status,
+    required this.error,
+    required this.stale,
+    required this.receivedAt,
+    required this.onRefresh,
+  });
+
+  final MapStatus? status;
+  final ApiException? error;
+  final bool stale;
+  final DateTime? receivedAt;
+  final VoidCallback onRefresh;
+
+  @override
+  Widget build(BuildContext context) {
+    final theme = Theme.of(context);
+    final palette = MapPalette.of(context);
+    final muted = theme.textTheme.bodyMedium?.copyWith(
+      color: theme.colorScheme.onSurfaceVariant,
+    );
+    final status = this.status;
+    final error = this.error;
+
+    final String line;
+    if (status != null) {
+      line = 'Станом на ${formatClock(status.source.checkedAt)}';
+    } else if (error != null) {
+      line = errorTexts(error.kind).title;
+    } else {
+      line = 'Отримуємо дані…';
+    }
+
+    var yellow = 0;
+    var red = 0;
+    if (status != null) {
+      for (final oblast in status.oblasts) {
+        final coverage = oblast.coverage;
+        if (coverage == null || coverage == Coverage.none) {
+          continue;
+        }
+        if (oblast.alertLevel == 'yellow') {
+          yellow++;
+        } else {
+          red++;
+        }
+      }
+    }
+
+    return Padding(
+      padding: const EdgeInsets.fromLTRB(16, 8, 4, 4),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          Row(
+            children: [
+              Expanded(
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    Text(appName, style: theme.textTheme.titleLarge),
+                    Text(line, style: muted),
+                  ],
+                ),
+              ),
+              IconButton(
+                tooltip: 'Оновити',
+                icon: const Icon(Icons.refresh),
+                onPressed: onRefresh,
+              ),
+            ],
+          ),
+          if (status == null && error != null)
+            Padding(
+              padding: const EdgeInsets.only(right: 12, top: 4),
+              child: Text(errorTexts(error.kind).text, style: muted),
+            ),
+          if (status != null) ...[
+            const SizedBox(height: 4),
+            Row(
+              children: [
+                _Counter(color: palette.yellow, count: yellow, label: 'жовтий рівень'),
+                const SizedBox(width: 16),
+                _Counter(color: palette.red, count: red, label: 'червоний рівень'),
+                const SizedBox(width: 12),
+                Expanded(
+                  child: Text(
+                    stale ? 'дані можуть бути застарілими' : 'областей із тривогою',
+                    style: theme.textTheme.bodySmall?.copyWith(
+                      color: stale ? theme.colorScheme.error : theme.colorScheme.onSurfaceVariant,
+                    ),
+                  ),
+                ),
+              ],
+            ),
+          ],
+        ],
+      ),
+    );
+  }
+}
+
+class _Counter extends StatelessWidget {
+  const _Counter({required this.color, required this.count, required this.label});
+
+  final Color color;
+  final int count;
+  final String label;
+
+  @override
+  Widget build(BuildContext context) {
+    return Semantics(
+      label: '$label: $count',
+      excludeSemantics: true,
+      child: Row(
+        children: [
+          Container(
+            width: 12,
+            height: 12,
+            decoration: BoxDecoration(color: color, shape: BoxShape.circle),
+          ),
+          const SizedBox(width: 6),
+          Text('$count', style: Theme.of(context).textTheme.titleMedium),
+        ],
+      ),
+    );
+  }
+}
+
+/// Коротке застереження під картою. Повний текст — у вікні «Позначення та джерела».
+class _Notice extends StatelessWidget {
+  const _Notice();
+
+  @override
+  Widget build(BuildContext context) {
+    final theme = Theme.of(context);
+    return Padding(
+      padding: const EdgeInsets.fromLTRB(16, 4, 16, 8),
+      child: Text(
+        'Неофіційний застосунок. Не замінює сирени та «Повітряну тривогу». '
+        'Натисніть на область, щоб побачити подробиці.',
+        style: theme.textTheme.bodySmall?.copyWith(
+          color: theme.colorScheme.onSurfaceVariant,
+        ),
+      ),
+    );
+  }
+}
+
+/// Карта: райони зафарбовано за рівнем тривоги, межі областей — зверху.
+class _UkraineMap extends StatelessWidget {
+  const _UkraineMap({required this.geo, required this.status, required this.onOblastTap});
+
+  final GeoData geo;
+  final MapStatus? status;
+  final ValueChanged<String> onOblastTap;
+
+  /// Колір фігури. Без даних фігура лишається без кольору: це не «тривог немає».
+  Color _fill(MapPalette palette, GeoShape shape) {
+    final status = this.status;
+    if (status == null) {
+      return palette.noData;
+    }
+    final oblast = status.oblast(shape.oblastUid);
+    if (oblast == null || oblast.coverage == null) {
+      return palette.noData;
+    }
+    final uid = shape.uid;
+    final own = uid == null ? null : status.area(uid);
+    if (own != null) {
+      return palette.alert(own.alertLevel);
+    }
+    // Тривога на всю область поширюється на кожен її район.
+    final whole = status.area(shape.oblastUid);
+    if (whole != null) {
+      return palette.alert(whole.alertLevel);
+    }
+    return palette.calm;
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final palette = MapPalette.of(context);
+    final polygons = <Polygon>[
+      for (final raion in geo.raions)
+        for (final ring in raion.rings)
+          Polygon(
+            points: ring,
+            color: _fill(palette, raion),
+            borderColor: palette.raionBorder,
+            borderStrokeWidth: 0.5,
+          ),
+      for (final oblast in geo.oblasts)
+        for (final ring in oblast.rings)
+          Polygon(
+            points: ring,
+            color: oblast.solid ? _fill(palette, oblast) : null,
+            borderColor: palette.oblastBorder,
+            borderStrokeWidth: 1.2,
+          ),
+    ];
+
+    return FlutterMap(
+      options: MapOptions(
+        initialCameraFit: CameraFit.bounds(
+          bounds: LatLngBounds(LatLng(geo.south, geo.west), LatLng(geo.north, geo.east)),
+          padding: const EdgeInsets.all(12),
+        ),
+        minZoom: 4,
+        maxZoom: 10,
+        backgroundColor: Colors.transparent,
+        interactionOptions: const InteractionOptions(
+          flags: InteractiveFlag.all & ~InteractiveFlag.rotate,
+        ),
+        onTap: (_, point) {
+          final oblastUid = geo.oblastAt(point);
+          if (oblastUid != null) {
+            onOblastTap(oblastUid);
+          }
+        },
+      ),
+      children: [
+        PolygonLayer(polygons: polygons),
+        _Labels(geo: geo, fill: (shape) => _fill(palette, shape)),
+      ],
+    );
+  }
+}
+
+/// Підписи: області видно завжди, райони — після наближення.
+class _Labels extends StatelessWidget {
+  const _Labels({required this.geo, required this.fill});
+
+  final GeoData geo;
+  final Color Function(GeoShape shape) fill;
+
+  static const _raionZoom = 7.2;
+
+  @override
+  Widget build(BuildContext context) {
+    final zoom = MapCamera.of(context).zoom;
+    final onSurface = Theme.of(context).colorScheme.onSurface;
+    final showRaions = zoom >= _raionZoom;
+
+    Marker label(GeoShape shape, {required double size, required FontWeight weight}) {
+      final background = fill(shape);
+      // На зафарбованій фігурі колір тексту добирається до фону.
+      final color = background.a < 0.5
+          ? onSurface
+          : (background.computeLuminance() > 0.45 ? Colors.black87 : Colors.white);
+      return Marker(
+        point: shape.label,
+        width: 110,
+        height: 18,
+        child: IgnorePointer(
+          child: Text(
+            shape.shortTitle,
+            textAlign: TextAlign.center,
+            maxLines: 1,
+            overflow: TextOverflow.visible,
+            softWrap: false,
+            style: TextStyle(fontSize: size, fontWeight: weight, color: color, height: 1.1),
+          ),
+        ),
+      );
+    }
+
+    return MarkerLayer(
+      markers: [
+        if (showRaions)
+          for (final raion in geo.raions)
+            label(raion, size: 10, weight: FontWeight.w400),
+        if (!showRaions)
+          for (final oblast in geo.oblasts)
+            label(oblast, size: zoom < 5.6 ? 8 : 10, weight: FontWeight.w500),
+      ],
+    );
+  }
+}
+
+/// Позначення кольорів, джерела даних і повне застереження.
+class _InfoSheet extends StatelessWidget {
+  const _InfoSheet({required this.status, required this.attribution, required this.openLink});
+
+  final MapStatus? status;
+  final String attribution;
+  final LinkOpener openLink;
+
+  @override
+  Widget build(BuildContext context) {
+    final theme = Theme.of(context);
+    final palette = MapPalette.of(context);
+    final muted = theme.textTheme.bodySmall?.copyWith(
+      color: theme.colorScheme.onSurfaceVariant,
+    );
+    final status = this.status;
+    final sourceDisclaimer = status?.disclaimer;
+
+    Widget legend(Color color, String text) {
+      return Padding(
+        padding: const EdgeInsets.symmetric(vertical: 4),
+        child: Row(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            Container(
+              width: 16,
+              height: 16,
+              margin: const EdgeInsets.only(top: 2, right: 12),
+              decoration: BoxDecoration(
+                color: color,
+                borderRadius: BorderRadius.circular(4),
+                border: Border.all(color: palette.oblastBorder),
+              ),
+            ),
+            Expanded(child: Text(text)),
+          ],
+        ),
+      );
+    }
+
+    return SafeArea(
+      child: SingleChildScrollView(
+        padding: const EdgeInsets.fromLTRB(20, 0, 20, 20),
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          mainAxisSize: MainAxisSize.min,
+          children: [
+            Text('Позначення', style: theme.textTheme.titleMedium),
+            const SizedBox(height: 8),
+            legend(palette.red, 'Червоний рівень: ${levelMeaning('red')}'),
+            legend(palette.yellow, 'Жовтий рівень: ${levelMeaning('yellow')}'),
+            legend(palette.calm, 'Тривог немає'),
+            legend(palette.noData, 'Статус невідомий: даних немає'),
+            const SizedBox(height: 12),
+            Text('Джерела', style: theme.textTheme.titleMedium),
+            const SizedBox(height: 4),
+            if (status != null)
+              InkWell(
+                onTap: status.source.url.isEmpty ? null : () => openLink(status.source.url),
+                child: Padding(
+                  padding: const EdgeInsets.symmetric(vertical: 4),
+                  child: Text(
+                    'Статус тривог: ${status.source.name}',
+                    style: const TextStyle(decoration: TextDecoration.underline),
+                  ),
+                ),
+              ),
+            if (attribution.isNotEmpty) Text('Межі регіонів: $attribution'),
+            if (sourceDisclaimer != null) ...[
+              const SizedBox(height: 8),
+              Text(sourceDisclaimer, style: muted),
+            ],
+            const SizedBox(height: 12),
+            Text(disclaimerText, style: muted),
+          ],
+        ),
+      ),
+    );
+  }
+}

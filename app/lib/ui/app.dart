@@ -1,19 +1,22 @@
 import 'package:material_ui/material_ui.dart';
 
 import '../api/client.dart';
-import '../config.dart';
+import '../geo/geo_data.dart';
 import '../state/settings_controller.dart';
-import 'region_screen.dart';
+import 'map_screen.dart';
 import 'texts.dart';
 import 'theme.dart';
 
 class ChutkyApp extends StatelessWidget {
-  const ChutkyApp({super.key, required this.settings, required this.api});
+  const ChutkyApp({super.key, required this.settings, required this.api, this.geo});
 
   final SettingsController settings;
 
   /// null, якщо під час збірки не задано адресу сервера.
   final RegionApi? api;
+
+  /// Межі регіонів для тестів. У застосунку вони завантажуються з ресурсів.
+  final GeoData? geo;
 
   @override
   Widget build(BuildContext context) {
@@ -29,11 +32,7 @@ class ChutkyApp extends StatelessWidget {
           themeMode: settings.themeMode,
           home: api == null
               ? const MissingServerScreen()
-              : RegionScreen(
-                  api: api,
-                  settings: settings,
-                  regionUid: AppConfig.regionUid,
-                ),
+              : MapScreen(api: api, settings: settings, geo: geo),
         );
       },
     );

@@ -154,16 +154,17 @@ void main() {
     expect(find.textContaining('Статус тривоги невідомий'), findsOneWidget);
   });
 
-  testWidgets('застосунок запускається з обраною темою', (tester) async {
+  testWidgets('застосунок відкривається на карті з обраною темою', (tester) async {
     await settings.setThemeMode(ThemeMode.dark);
-    final api = FakeApi(status: RegionStatus.fromJson(quietJson()));
+    final api = FakeApi(map: MapStatus.fromJson(mapJson()));
 
-    await tester.pumpWidget(ChutkyApp(settings: settings, api: api));
+    await tester.pumpWidget(ChutkyApp(settings: settings, api: api, geo: testGeo()));
     await tester.pump();
     await tester.pump();
 
-    expect(find.text('Тривог немає'), findsOneWidget);
-    final context = tester.element(find.text('Тривог немає'));
+    expect(find.textContaining('Станом на'), findsOneWidget);
+    expect(api.mapCalls, 1);
+    final context = tester.element(find.text(appName));
     expect(Theme.of(context).brightness, Brightness.dark);
   });
 }

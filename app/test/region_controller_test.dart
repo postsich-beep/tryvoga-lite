@@ -135,6 +135,9 @@ class _FlakyChannelsApi implements RegionApi {
   int channelCalls = 0;
 
   @override
+  Future<MapStatus> fetchMap() => _inner.fetchMap();
+
+  @override
   Future<RegionStatus> fetchRegion(String uid) => _inner.fetchRegion(uid);
 
   @override

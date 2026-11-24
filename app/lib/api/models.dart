@@ -16,6 +16,19 @@ enum Coverage {
   active,
 }
 
+Coverage parseCoverage(String value) {
+  switch (value) {
+    case 'none':
+      return Coverage.none;
+    case 'partial':
+      return Coverage.partial;
+    case 'active':
+      return Coverage.active;
+  }
+  // Невідомий статус не можна показати як «тривог немає».
+  throw FormatException('status: невідоме значення $value');
+}
+
 Map<String, dynamic> _map(Object? value, String what) {
   if (value is Map<String, dynamic>) {
     return value;
@@ -201,7 +214,7 @@ class RegionStatus {
     return RegionStatus(
       uid: _string(region, 'uid'),
       title: _string(region, 'title'),
-      coverage: _coverage(_string(json, 'status')),
+      coverage: parseCoverage(_string(json, 'status')),
       alertLevel: _stringOrNull(json, 'alert_level'),
       alertTypes: _strings(json, 'alert_types'),
       startedAt: _timeOrNull(json, 'started_at'),
@@ -219,18 +232,6 @@ class RegionStatus {
     );
   }
 
-  static Coverage _coverage(String value) {
-    switch (value) {
-      case 'none':
-        return Coverage.none;
-      case 'partial':
-        return Coverage.partial;
-      case 'active':
-        return Coverage.active;
-    }
-    // Невідомий статус не можна показати як «тривог немає».
-    throw FormatException('status: невідоме значення $value');
-  }
 
   final String uid;
   final String title;
@@ -293,4 +294,111 @@ class Channel {
   /// Загальнонаціональний канал, а не канал регіону.
   final bool national;
   final String url;
+}
+
+/// Стан області на карті України.
+class MapOblast {
+  const MapOblast({
+    required this.uid,
+    required this.title,
+    required this.coverage,
+    required this.alertLevel,
+    required this.startedAt,
+  });
+
+  factory MapOblast.fromJson(Map<String, dynamic> json) {
+    final covered = _bool(json, 'covered');
+    final status = _stringOrNull(json, 'status');
+    if (covered && status == null) {
+      throw const FormatException('status: очікувався статус області');
+    }
+    return MapOblast(
+      uid: _string(json, 'uid'),
+      title: _string(json, 'title'),
+      coverage: covered ? parseCoverage(status!) : null,
+      alertLevel: _stringOrNull(json, 'alert_level'),
+      startedAt: _timeOrNull(json, 'started_at'),
+    );
+  }
+
+  final String uid;
+  final String title;
+
+  /// null, якщо джерело не має даних про регіон: його статус невідомий.
+  final Coverage? coverage;
+  final String? alertLevel;
+  final DateTime? startedAt;
+}
+
+/// Локація з чинною тривогою: область, місто, район або громада.
+class MapArea {
+  const MapArea({
+    required this.uid,
+    required this.title,
+    required this.type,
+    required this.oblastUid,
+    required this.alertLevel,
+    required this.alertTypes,
+    required this.startedAt,
+  });
+
+  factory MapArea.fromJson(Map<String, dynamic> json) {
+    return MapArea(
+      uid: _string(json, 'uid'),
+      title: _stringOrNull(json, 'title'),
+      type: _string(json, 'type'),
+      oblastUid: _string(json, 'oblast_uid'),
+      alertLevel: _stringOrNull(json, 'alert_level'),
+      alertTypes: _strings(json, 'alert_types'),
+      startedAt: _timeOrNull(json, 'started_at'),
+    );
+  }
+
+  final String uid;
+  final String? title;
+
+  /// oblast, city, raion або hromada.
+  final String type;
+  final String oblastUid;
+  final String? alertLevel;
+  final List<String> alertTypes;
+  final DateTime? startedAt;
+}
+
+/// Дані для карти: стан усіх областей і локації з тривогою.
+class MapStatus {
+  MapStatus({
+    required this.oblasts,
+    required this.areas,
+    required this.source,
+    required this.disclaimer,
+  }) : _areaByUid = {for (final area in areas) area.uid: area},
+       _oblastByUid = {for (final oblast in oblasts) oblast.uid: oblast};
+
+  factory MapStatus.fromJson(Object? data) {
+    final json = _map(data, 'відповідь');
+    return MapStatus(
+      oblasts: [
+        for (final item in _list(json['oblasts'], 'oblasts'))
+          MapOblast.fromJson(_map(item, 'oblasts')),
+      ],
+      areas: [
+        for (final item in _list(json['areas'], 'areas'))
+          MapArea.fromJson(_map(item, 'areas')),
+      ],
+      source: SourceInfo.fromJson(_map(json['source'], 'source')),
+      disclaimer: _stringOrNull(json, 'disclaimer'),
+    );
+  }
+
+  final List<MapOblast> oblasts;
+  final List<MapArea> areas;
+  final SourceInfo source;
+  final String? disclaimer;
+  final Map<String, MapArea> _areaByUid;
+  final Map<String, MapOblast> _oblastByUid;
+
+  MapArea? area(String uid) => _areaByUid[uid];
+
+  MapOblast? oblast(String uid) => _oblastByUid[uid];
 }

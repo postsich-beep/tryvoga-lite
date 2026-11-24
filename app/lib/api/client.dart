@@ -37,6 +37,8 @@ class ApiException implements Exception {
 
 /// Те, що екранам потрібно від сервера. Тести підставляють власну реалізацію.
 abstract interface class RegionApi {
+  Future<MapStatus> fetchMap();
+
   Future<RegionStatus> fetchRegion(String uid);
 
   Future<List<Channel>> fetchChannels(String uid);
@@ -57,6 +59,12 @@ class ApiClient implements RegionApi {
   final String _base;
   final http.Client _http;
   final Duration timeout;
+
+  @override
+  Future<MapStatus> fetchMap() async {
+    final data = await _get('/v1/map');
+    return _parse(() => MapStatus.fromJson(data));
+  }
 
   @override
   Future<RegionStatus> fetchRegion(String uid) async {
