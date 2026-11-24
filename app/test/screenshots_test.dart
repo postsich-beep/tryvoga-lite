@@ -173,10 +173,11 @@ void main() {
   // Жовтий рівень у Львівському районі, червоний у Дрогобицькій і Бродівській громадах.
   RegionStatus hromadaAlerts() {
     final json = partialJson();
-    (json['alerts'] as List).addAll([
+    json['alerts'] = [
+      ...json['alerts'] as List<Object?>,
       alertJson(uid: '868', title: 'Дрогобицька територіальна громада', type: 'hromada'),
       alertJson(uid: '872', title: 'Бродівська територіальна громада', type: 'hromada'),
-    ]);
+    ];
     return RegionStatus.fromJson(json);
   }
 
