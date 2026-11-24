@@ -1,0 +1,33 @@
+{
+ "uid": "30",
+ "name": "м. Севастополь",
+ "center": "Севастополь",
+ "situation": "mostly_occupied",
+ "oblast_channels": [],
+ "official": [
+  {
+   "name": "Суспільне Крим (висвітлює весь півострів, зокрема Севастополь)",
+   "kind": "public_broadcaster",
+   "telegram": "suspilnecrimea",
+   "url": null,
+   "registered_media": true,
+   "evidence_url": "https://suspilne.media/211479-suspilne-novini-pidpisitsa-na-zrucnij-dla-vas-kanal-informacii/",
+   "confidence": "high"
+  }
+ ],
+ "cities": [
+  {
+   "name": "Севастополь",
+   "kind": "oblast_center",
+   "hromada": "",
+   "raion": "",
+   "population_approx": 385000,
+   "occupied": true,
+   "channels": [],
+   "official": [],
+   "notes": "Окуповане з 2014 р. Окремих українських ресурсів для міста не знайдено. Показувати Суспільне Крим."
+  }
+ ],
+ "researched_at": "2026-11-25",
+ "coverage_notes": "Повністю окуповано з 2014 р. Окремих перевірених українських ресурсів для Севастополя немає; додано лише Суспільне Крим, яке висвітлює й Севастополь. Ліміт WebSearch вичерпано. За docs/sources.md, у джерелі статусу тривог (siren.pp.ua) Севастополя немає, тож для цього регіону застосунок може показувати лише ресурси, без статусу тривоги. Населення — порядок величин, з загальних знань."
+}

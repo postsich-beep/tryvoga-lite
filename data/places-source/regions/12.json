@@ -1,0 +1,141 @@
+{
+ "uid": "12",
+ "name": "Запорізька область",
+ "center": "Запоріжжя",
+ "situation": "mostly_occupied",
+ "oblast_channels": [],
+ "official": [
+  {
+   "name": "Запорізька обласна військова адміністрація",
+   "kind": "ova_telegram",
+   "telegram": "zoda_gov_ua",
+   "url": null,
+   "registered_media": false,
+   "evidence_url": "https://www.kmu.gov.ua/news/shchob-uniknuti-fejkiv-koristuyemos-oficijnimi-dzherelami",
+   "confidence": "medium"
+  },
+  {
+   "name": "Суспільне Запоріжжя",
+   "kind": "public_broadcaster",
+   "telegram": "suspilnezaporizhzhya",
+   "url": null,
+   "registered_media": true,
+   "evidence_url": "https://suspilne.media/211479-suspilne-novini-pidpisitsa-na-zrucnij-dla-vas-kanal-informacii/",
+   "confidence": "high"
+  }
+ ],
+ "cities": [
+  {
+   "name": "Запоріжжя",
+   "kind": "oblast_center",
+   "hromada": "Запорізька міська громада",
+   "raion": "Запорізький район",
+   "population_approx": 710000,
+   "occupied": false,
+   "channels": [],
+   "official": [],
+   "notes": "Не досліджено: вичерпано пошуковий ліміт сесії. detector.media (20.09.2022) згадує канал секретаря міськради Анатолія Куртєва (~216 тис.), але без хендла — не додано."
+  },
+  {
+   "name": "Мелітополь",
+   "kind": "city",
+   "hromada": "Мелітопольська міська громада",
+   "raion": "Мелітопольський район",
+   "population_approx": 150000,
+   "occupied": true,
+   "channels": [],
+   "official": [],
+   "notes": "Окуповане. Додавати лише українські канали й Мелітопольську МВА (у вигнанні) з flags [\"exile_from_occupied\"]. У цій сесії хендли не підтверджено — нічого не додано."
+  },
+  {
+   "name": "Бердянськ",
+   "kind": "city",
+   "hromada": "Бердянська міська громада",
+   "raion": "Бердянський район",
+   "population_approx": 107000,
+   "occupied": true,
+   "channels": [],
+   "official": [],
+   "notes": "Окуповане. Потрібні лише Бердянська МВА (у вигнанні) і проукраїнські канали з flags [\"exile_from_occupied\"]. Хендли не підтверджено."
+  },
+  {
+   "name": "Енергодар",
+   "kind": "city",
+   "hromada": "Енергодарська міська громада",
+   "raion": "Василівський район",
+   "population_approx": 52000,
+   "occupied": true,
+   "channels": [],
+   "official": [],
+   "notes": "Окуповане (ЗАЕС). Потрібна Енергодарська МВА (у вигнанні). Хендл не підтверджено."
+  },
+  {
+   "name": "Токмак",
+   "kind": "city",
+   "hromada": "Токмацька міська громада",
+   "raion": "Пологівський район",
+   "population_approx": 30000,
+   "occupied": true,
+   "channels": [],
+   "official": [],
+   "notes": "Окуповане. Хендли українських ресурсів не підтверджено."
+  },
+  {
+   "name": "Пологи",
+   "kind": "city",
+   "hromada": "Пологівська міська громада",
+   "raion": "Пологівський район",
+   "population_approx": 19000,
+   "occupied": true,
+   "channels": [],
+   "official": [],
+   "notes": "Окуповане. Хендли українських ресурсів не підтверджено."
+  },
+  {
+   "name": "Оріхів",
+   "kind": "city",
+   "hromada": "Оріхівська міська громада",
+   "raion": "Пологівський район",
+   "population_approx": 14000,
+   "occupied": false,
+   "channels": [],
+   "official": [],
+   "notes": "Фронтове місто. Статус контролю на 25.11.2026 у сесії не перевірено. Канали не досліджено."
+  },
+  {
+   "name": "Вільнянськ",
+   "kind": "city",
+   "hromada": "Вільнянська міська громада",
+   "raion": "Запорізький район",
+   "population_approx": 14000,
+   "occupied": false,
+   "channels": [],
+   "official": [],
+   "notes": "Не досліджено: вичерпано пошуковий ліміт сесії."
+  },
+  {
+   "name": "Гуляйполе",
+   "kind": "city",
+   "hromada": "Гуляйпільська міська громада",
+   "raion": "Пологівський район",
+   "population_approx": 13000,
+   "occupied": false,
+   "channels": [],
+   "official": [],
+   "notes": "Фронтове місто. Значення occupied=false НЕ перевірене на 25.11.2026 — звірити з DeepStateMap перед показом у застосунку. Канали не досліджено."
+  },
+  {
+   "name": "Кам'янка-Дніпровська",
+   "kind": "city",
+   "hromada": "Кам'янсько-Дніпровська міська громада",
+   "raion": "Василівський район",
+   "population_approx": 12000,
+   "occupied": true,
+   "channels": [],
+   "official": [],
+   "notes": "Окуповане. Хендли українських ресурсів не підтверджено."
+  }
+ ],
+ "researched_at": "2026-11-25",
+ "coverage_notes": "Знайдено лише 2 офіційні ресурси: канал Запорізької ОВА zoda_gov_ua (перелік Кабміну від 18.10.2023; актуальність на 2026 перевірить скрипт, тому confidence medium) і Суспільне Запоріжжя. Неофіційних каналів, міськради, МВА у вигнанні (Мелітополь, Бердянськ, Енергодар), ДСНС, поліції й місцевих медіа не знайдено: спільний ліміт WebSearch сесії (200 на всіх агентів) вичерпано ще до початку роботи над цією областю, а WebFetch на адреси поза результатами пошуку не пропускає без дозволу власника. Окупаційних ресурсів свідомо не шукав і не додавав. Населення — довоєнні оцінки, з загальних знань. Потрібен повторний запуск."
+}

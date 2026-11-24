@@ -1,0 +1,506 @@
+{
+ "uid": "20",
+ "name": "Сумська область",
+ "center": "Суми",
+ "situation": "frontline",
+ "oblast_channels": [
+  {
+   "handle": "sumyregion",
+   "title": "Sumyregion △",
+   "type": "monitoring",
+   "subscribers": 191917,
+   "subscribers_source": "telemetr.me, 25.11.2026",
+   "language": "uk",
+   "evidence_url": "https://telemetr.me/content/sumy_region1",
+   "confidence": "high",
+   "flags": [
+    "anonymous"
+   ],
+   "notes": "Опис: «Моніторинговий канал з чесними новинами та оперативними попередженнями про загрози для Сумської області». Хендл підтверджує й заголовок tgstat: https://uk.tgstat.com/en/channel/@sumyregion. Слаг сторінки telemetr (sumy_region1) не є хендлом. Поряд існує схожий хендл sumyregionn (telemetr.io): імовірно клон, не включено."
+  },
+  {
+   "handle": "sumyliketop",
+   "title": "SUMYLIKE TG",
+   "type": "monitoring",
+   "subscribers": 161731,
+   "subscribers_source": "telemetr.me, 25.11.2026",
+   "language": "uk",
+   "evidence_url": "https://uk.tgstat.com/en/channel/@sumyliketop",
+   "confidence": "high",
+   "flags": [
+    "anonymous"
+   ],
+   "notes": "Попередження про загрози з боку російських військових, Суми й область. Цифра підписників зі сторінки https://telemetr.me/content/sumyliketg, у заголовку якої вказано sumyliketop. Є також окремий канал-трансляція sumyliketglive (telemetr.io), його не включено."
+  },
+  {
+   "handle": "ZhenyokSay",
+   "title": "Женьок Вещає…",
+   "type": "monitoring",
+   "subscribers": 157808,
+   "subscribers_source": "telemetr.me, 25.11.2026",
+   "language": "uk",
+   "evidence_url": "https://telemetr.me/content/zhenyoksay",
+   "confidence": "high",
+   "flags": [
+    "anonymous"
+   ],
+   "notes": "Опис: «Новини - Музика - Зведення по безпековій (Сумщина/Полтавщина/Чернігівщина/Київщина) - Гумор». Без реклами. Охоплює кілька областей, переважно Сумщину. Назва російська («Вещає»), дописи українською."
+  },
+  {
+   "handle": "surenasumy",
+   "title": "❗️Тривога. Сумська область",
+   "type": "monitoring",
+   "subscribers": 85400,
+   "subscribers_source": "telemetr.me, блок «схожі канали», 25.11.2026 (округлено)",
+   "language": "uk",
+   "evidence_url": "https://uk.tgstat.com/fa/channel/@surenasumy",
+   "confidence": "high",
+   "flags": [
+    "anonymous"
+   ],
+   "notes": "Хендл узято з заголовка tgstat. Кількість підписників зіставлено за назвою з блоку схожих каналів на telemetr.me, вона приблизна."
+  },
+  {
+   "handle": "inshadumka",
+   "title": "ІНША ДУМКА",
+   "type": "news",
+   "subscribers": 50700,
+   "subscribers_source": "t.me/s/inshadumka, 25.11.2026",
+   "language": "uk",
+   "evidence_url": "https://t.me/s/inshadumka?before=32782",
+   "confidence": "high",
+   "flags": [
+    "anonymous"
+   ],
+   "notes": "Новини всієї Сумщини: Суми, Середина-Буда, Білопілля, Шосткинський район, прикордонні села. У переглянутих дописах тон критичний до рф, проросійських ознак немає."
+  }
+ ],
+ "official": [
+  {
+   "name": "Сумська обласна військова адміністрація",
+   "kind": "ova_telegram",
+   "telegram": "Sumy_news_ODA",
+   "url": null,
+   "registered_media": false,
+   "evidence_url": "https://t.me/s/Sumy_news_ODA",
+   "confidence": "high",
+   "notes": "Опис: «Офіційні новини Сумської ОДА/ОВА». 27,5 тис. підписників (t.me, 25.11.2026). Сайт ОВА sm.gov.ua видно в посиланнях з дописів."
+  },
+  {
+   "name": "Олег Григоров | Сумська ОВА (начальник ОВА)",
+   "kind": "ova_telegram",
+   "telegram": "hryhorov_oleg",
+   "url": null,
+   "registered_media": false,
+   "evidence_url": "https://t.me/s/Sumy_news_ODA?before=40925",
+   "confidence": "high",
+   "notes": "Особистий канал начальника ОВА. Хендл видно в кількох пересланих дописах каналу ОВА (t.me/hryhorov_oleg/1363, /1517, /3248 тощо). Кількість підписників не з'ясовано: сторінку каналу відкрити не вдалося."
+  },
+  {
+   "name": "ДСНС Сумщини",
+   "kind": "emergency_service",
+   "telegram": "dsns_sumy",
+   "url": null,
+   "registered_media": false,
+   "evidence_url": "https://t.me/dsns_sumy",
+   "confidence": "high",
+   "notes": "Канал верифікований Telegram. 5 584 підписники (t.me, 25.11.2026). У дописах фігурує також під назвою «Рятувальники Сумщини»."
+  },
+  {
+   "name": "Суспільне Суми (Telegram)",
+   "kind": "public_broadcaster",
+   "telegram": "suspilnesumy",
+   "url": null,
+   "registered_media": true,
+   "evidence_url": "https://telemetr.me/content/suspilnesumy",
+   "confidence": "high",
+   "notes": "139 789 підписників (telemetr.me, 25.11.2026), на t.me близько 140 тис. Опис: «Офіційний канал Суспільного у Сумах»."
+  },
+  {
+   "name": "Суспільне Суми (сайт)",
+   "kind": "public_broadcaster",
+   "telegram": null,
+   "url": "https://suspilne.media/sumy/",
+   "registered_media": true,
+   "evidence_url": "https://suspilne.media/sumy/archive/",
+   "confidence": "high",
+   "notes": "Facebook: https://www.facebook.com/suspilne.sumy/"
+  }
+ ],
+ "cities": [
+  {
+   "name": "Суми",
+   "kind": "oblast_center",
+   "hromada": "Сумська міська громада",
+   "raion": "Сумський район",
+   "population_approx": 256000,
+   "occupied": false,
+   "channels": [
+    {
+     "handle": "sumygo",
+     "title": "СУМИ / SUMY GO ∆",
+     "type": "city_life",
+     "subscribers": 192808,
+     "subscribers_source": "telemetr.me, 25.11.2026",
+     "language": "uk",
+     "evidence_url": "https://telemetr.me/content/sumygo",
+     "confidence": "high",
+     "flags": [],
+     "notes": "«Єдиний офіційний канал проєкту SUMY GO». Міські новини, події, збори. Найбільший міський канал."
+    },
+    {
+     "handle": "sumitruexa",
+     "title": "Труха⚡️Суми",
+     "type": "news",
+     "subscribers": 118294,
+     "subscribers_source": "telemetr.me, 25.11.2026",
+     "language": "uk",
+     "evidence_url": "https://uk.tgstat.com/en/channel/@sumitruexa",
+     "confidence": "high",
+     "flags": [
+      "registered_media"
+     ],
+     "notes": "Ідентифікатор медіа R40-07070 в описі (зареєстроване онлайн-медіа). Позначка «Контент 21+». Підписники зі сторінки https://telemetr.me/content/nxQ6D4rQ36liYjli (заголовок: sumitruexa). Не плутати з @truexasumi («Сумы⚡ТРУХА»): його не включено, бо походження не з'ясовано."
+    },
+    {
+     "handle": "sumy_sumy1",
+     "title": "Сумы | Суми",
+     "type": "news",
+     "subscribers": 85600,
+     "subscribers_source": "telemetr.me, блок «схожі канали», 25.11.2026 (округлено)",
+     "language": "mixed",
+     "evidence_url": "https://uk.tgstat.com/channel/@sumy_sumy1",
+     "confidence": "medium",
+     "flags": [
+      "anonymous"
+     ],
+     "notes": "Заголовок tgstat обрізано («Сумы…»). Хендл зіставлено з назвою «Сумы | Суми» з telemetr, але повністю це не підтверджено. Є ще схожий @sumy_sumy («СУМЫ…»): його не включено. Мову дописів не перевірено, у назві спершу йде російський варіант."
+    },
+    {
+     "handle": "sumypost",
+     "title": "Новини Суми",
+     "type": "news",
+     "subscribers": 22900,
+     "subscribers_source": "t.me/s/sumypost, 25.11.2026",
+     "language": "uk",
+     "evidence_url": "https://t.me/s/sumypost",
+     "confidence": "high",
+     "flags": [
+      "anonymous"
+     ],
+     "notes": "«Оперативна та достовірна інформація про події Сум та області»."
+    },
+    {
+     "handle": "TryxaSumy",
+     "title": "ППО⚡Суми (ППО - Суми🇺🇦Тривога)",
+     "type": "monitoring",
+     "subscribers": 12191,
+     "subscribers_source": "telemetr.me, 25.11.2026",
+     "language": "uk",
+     "evidence_url": "https://uk.tgstat.com/en/channel/@TryxaSumy",
+     "confidence": "low",
+     "flags": [
+      "anonymous"
+     ],
+     "notes": "Хендл суперечливий: tgstat показує @TryxaSumy, заголовок telemetr.me показує ppo_symu (https://telemetr.me/content/tryxasumy). Мабуть, хендл змінили. Скрипт має перевірити обидва варіанти. Назва «ППО» не означає, що канал публікує розташування ППО, але перед включенням варто перевірити зміст на відповідність ст. 114-2 КК."
+    },
+    {
+     "handle": "times_sumy",
+     "title": "Суми | Times",
+     "type": "news",
+     "subscribers": null,
+     "subscribers_source": null,
+     "language": "uk",
+     "evidence_url": "https://uk.tgstat.com/en/channel/@times_sumy",
+     "confidence": "medium",
+     "flags": [
+      "anonymous"
+     ],
+     "notes": "Заголовок tgstat обрізано («Суми…»). Повна назва «Суми | Times» з блоку згадувань на https://telemetr.me/content/golova_lysenko/post/631. Підписників не з'ясовано."
+    },
+    {
+     "handle": "news_sumy24",
+     "title": "News Sumy🇺🇦",
+     "type": "news",
+     "subscribers": null,
+     "subscribers_source": null,
+     "language": "uk",
+     "evidence_url": "https://uk.tgstat.com/en/channel/@news_sumy24",
+     "confidence": "medium",
+     "flags": [
+      "anonymous"
+     ],
+     "notes": "Хендл і назва з заголовка tgstat. Підписників не з'ясовано (tgstat не відкривається)."
+    }
+   ],
+   "official": [
+    {
+     "name": "Олександр Лисенко / Сумський міський голова",
+     "kind": "mayor_telegram",
+     "telegram": "golova_lysenko",
+     "url": null,
+     "registered_media": false,
+     "evidence_url": "https://telemetr.me/content/golova_lysenko/post/631",
+     "confidence": "low",
+     "notes": "2 988 підписників (telemetr.me). Дописи про наслідки атак на Суми. Хто зараз очолює місто, у цій сесії не перевірено: О. Лисенко міг уже не обіймати посаду. Перевірити, чи канал активний. Telegram-хендл Сумської міської ради не знайдено, хоча назву «Сумська міська рада» видно серед згадувань."
+    }
+   ],
+   "notes": "Не знайдено хендлів для Сумської міськради, міської ВА (якщо є), поліції, місцевих медіа («Кордон.Медіа» згадується лише назвою). Канал «🇺🇦Новини міста Суми🇺🇦» (25,5 тис., telemetr) — хендл невідомий. Канал @sumyrealy («Сумы русский город», telemetr.io) проросійський, ВИКЛЮЧЕНО. @sumygorod («Сумы Информатор», 22 підписники, російськомовний) не включено: замалий."
+  },
+  {
+   "name": "Конотоп",
+   "kind": "city",
+   "hromada": "Конотопська міська громада",
+   "raion": "Конотопський район",
+   "population_approx": 83000,
+   "occupied": false,
+   "channels": [
+    {
+     "handle": "golos_konotopa",
+     "title": "Голос Конотопа",
+     "type": "news",
+     "subscribers": 11900,
+     "subscribers_source": "t.me/s/golos_konotopa, 25.11.2026",
+     "language": "uk",
+     "evidence_url": "https://t.me/s/golos_konotopa?before=23188",
+     "confidence": "high",
+     "flags": [
+      "anonymous"
+     ],
+     "notes": "Місцеві новини Конотопа й району. Посилається на сайт konotop.in.ua."
+    },
+    {
+     "handle": "konotop_live",
+     "title": "△ Конотоп LIVE 🔴 Сумщина",
+     "type": "monitoring",
+     "subscribers": null,
+     "subscribers_source": null,
+     "language": "uk",
+     "evidence_url": "https://uk.tgstat.com/en/channel/@konotop_live",
+     "confidence": "high",
+     "flags": [
+      "anonymous"
+     ],
+     "notes": "Хендл видно і в tgstat, і в telemetr.io (https://telemetr.io/en/channels/1498975129-konotop_live). Підписників не з'ясовано: обидві сторінки не відкриваються."
+    }
+   ],
+   "official": [],
+   "notes": "Знайдено згадку російськомовного каналу «Конотопские Сплетни», хендл невідомий. Хендлів Конотопської міськради та міського голови не знайдено."
+  },
+  {
+   "name": "Шостка",
+   "kind": "city",
+   "hromada": "Шосткинська міська громада",
+   "raion": "Шосткинський район",
+   "population_approx": 71000,
+   "occupied": false,
+   "channels": [
+    {
+     "handle": "shostkainfo",
+     "title": "Шостка.INFO",
+     "type": "news",
+     "subscribers": null,
+     "subscribers_source": null,
+     "language": "uk",
+     "evidence_url": "https://uk.tgstat.com/en/channel/@shostkainfo",
+     "confidence": "high",
+     "flags": [
+      "anonymous"
+     ],
+     "notes": "Хендл і назва з заголовка tgstat. Підписників не з'ясовано."
+    },
+    {
+     "handle": "ppo_shostkaa",
+     "title": "ППО⚡Шостка🇺🇦Тривога",
+     "type": "monitoring",
+     "subscribers": null,
+     "subscribers_source": null,
+     "language": "uk",
+     "evidence_url": "https://telemetr.io/en/channels/1517769024-truha_shostkaa",
+     "confidence": "medium",
+     "flags": [
+      "anonymous"
+     ],
+     "notes": "У заголовку telemetr.io хендл @ppo_shostkaa, у слагу адреси truha_shostkaa (мабуть, давніший хендл). Перед включенням перевірити зміст на відповідність ст. 114-2 КК."
+    },
+    {
+     "handle": "sumiglavn",
+     "title": "Шостка: Головне",
+     "type": "news",
+     "subscribers": null,
+     "subscribers_source": null,
+     "language": "uk",
+     "evidence_url": "https://uk.tgstat.com/en/channel/@sumiglavn",
+     "confidence": "medium",
+     "flags": [
+      "anonymous"
+     ],
+     "notes": "Хендл не відповідає назві (sumiglavn — «Суми головне»?), тож назву могли змінити. Перевірити скриптом."
+    }
+   ],
+   "official": [],
+   "notes": "Хендлів Шосткинської міськради не знайдено."
+  },
+  {
+   "name": "Охтирка",
+   "kind": "city",
+   "hromada": "Охтирська міська громада",
+   "raion": "Охтирський район",
+   "population_approx": 46000,
+   "occupied": false,
+   "channels": [],
+   "official": [],
+   "notes": "НЕ ДОСЛІДЖЕНО: ліміт вебпошуку в цій сесії вичерпано. Потрібен окремий прохід."
+  },
+  {
+   "name": "Ромни",
+   "kind": "city",
+   "hromada": "Роменська міська громада",
+   "raion": "Роменський район",
+   "population_approx": 38000,
+   "occupied": false,
+   "channels": [],
+   "official": [],
+   "notes": "НЕ ДОСЛІДЖЕНО: ліміт вебпошуку вичерпано."
+  },
+  {
+   "name": "Глухів",
+   "kind": "city",
+   "hromada": "Глухівська міська громада",
+   "raion": "Шосткинський район",
+   "population_approx": 32000,
+   "occupied": false,
+   "channels": [],
+   "official": [],
+   "notes": "НЕ ДОСЛІДЖЕНО: ліміт вебпошуку вичерпано. Прикордонне місто, часті обстріли: пріоритет для наступного проходу."
+  },
+  {
+   "name": "Лебедин",
+   "kind": "city",
+   "hromada": "Лебединська міська громада",
+   "raion": "Сумський район",
+   "population_approx": 24000,
+   "occupied": false,
+   "channels": [],
+   "official": [],
+   "notes": "НЕ ДОСЛІДЖЕНО: ліміт вебпошуку вичерпано."
+  },
+  {
+   "name": "Кролевець",
+   "kind": "city",
+   "hromada": "Кролевецька міська громада",
+   "raion": "Конотопський район",
+   "population_approx": 22000,
+   "occupied": false,
+   "channels": [
+    {
+     "handle": "krolevets_05453",
+     "title": "05453 - Кролевець новини",
+     "type": "news",
+     "subscribers": null,
+     "subscribers_source": null,
+     "language": "uk",
+     "evidence_url": "https://telemetr.io/en/channels/1637498231-krolevets_05453",
+     "confidence": "high",
+     "flags": [
+      "anonymous"
+     ],
+     "notes": "05453 — телефонний код Кролевця. Хендл із заголовка telemetr.io. Підписників не з'ясовано."
+    }
+   ],
+   "official": [],
+   "notes": ""
+  },
+  {
+   "name": "Тростянець",
+   "kind": "city",
+   "hromada": "Тростянецька міська громада",
+   "raion": "Охтирський район",
+   "population_approx": 19000,
+   "occupied": false,
+   "channels": [],
+   "official": [],
+   "notes": "НЕ ДОСЛІДЖЕНО: ліміт вебпошуку вичерпано."
+  },
+  {
+   "name": "Білопілля",
+   "kind": "city",
+   "hromada": "Білопільська міська громада",
+   "raion": "Сумський район",
+   "population_approx": 16000,
+   "occupied": false,
+   "channels": [
+    {
+     "handle": "bilopillya_info",
+     "title": "Білопілля INFO",
+     "type": "news",
+     "subscribers": null,
+     "subscribers_source": null,
+     "language": "uk",
+     "evidence_url": "https://uk.tgstat.com/en/channel/@bilopillya_info",
+     "confidence": "high",
+     "flags": [
+      "anonymous"
+     ],
+     "notes": "Прикордонна громада під постійними обстрілами. Підписників не з'ясовано."
+    }
+   ],
+   "official": [],
+   "notes": ""
+  },
+  {
+   "name": "Путивль",
+   "kind": "city",
+   "hromada": "Путивльська міська громада",
+   "raion": "Конотопський район",
+   "population_approx": 15000,
+   "occupied": false,
+   "channels": [
+    {
+     "handle": "putyvl_info",
+     "title": "Путивль INFO",
+     "type": "news",
+     "subscribers": 4130,
+     "subscribers_source": "t.me/s/putyvl_info, 25.11.2026",
+     "language": "uk",
+     "evidence_url": "https://t.me/s/putyvl_info?before=34468",
+     "confidence": "high",
+     "flags": [
+      "anonymous"
+     ],
+     "notes": "«Оперативні новини міста Путивль та Сумської області». Рекламний контакт той самий, що в @sumypost, тож це, ймовірно, одна мережа каналів."
+    }
+   ],
+   "official": [],
+   "notes": "Не входить у задану вибірку (менше 20 тис.), додано, бо знайдено перевірений канал. Прикордонне місто."
+  },
+  {
+   "name": "Середина-Буда",
+   "kind": "city",
+   "hromada": "Середино-Будська міська громада",
+   "raion": "Шосткинський район",
+   "population_approx": 6000,
+   "occupied": false,
+   "channels": [
+    {
+     "handle": "seredyna_buda",
+     "title": "Середина-Буда INFO",
+     "type": "news",
+     "subscribers": null,
+     "subscribers_source": null,
+     "language": "uk",
+     "evidence_url": "https://uk.tgstat.com/channel/@seredyna_buda",
+     "confidence": "high",
+     "flags": [
+      "anonymous"
+     ],
+     "notes": "Прикордонна громада. Хендл із заголовка tgstat."
+    }
+   ],
+   "official": [],
+   "notes": "Мале прикордонне місто, додано через знайдений канал."
+  }
+ ],
+ "researched_at": "2026-11-25",
+ "coverage_notes": "Знайдено 5 обласних неофіційних каналів, 5 офіційних ресурсів (ОВА, начальник ОВА, ДСНС, Суспільне: Telegram і сайт) та 17 міських каналів у 7 містах. Цифри підписників взято з telemetr.me і t.me/s/ станом на 25.11.2026. Сторінки tgstat і telemetr.io не відкривалися (client_error), тому частина хендлів підтверджена лише заголовками tgstat у видачі пошуку, без цифр. Дослідження обірвалося: спільний ліміт вебпошуку (200 на хід для всіх агентів) вичерпано приблизно на 25-му запиті цього агента. НЕ ДОСЛІДЖЕНО: Охтирка, Ромни, Глухів, Лебедин, Тростянець; Telegram міськрад (жодної не знайдено); поліція області; місцеві зареєстровані медіа (Кордон.Медіа та інші). ВИКЛЮЧЕНО: @sumyrealy («Сумы русский город», проросійський). Не включено через невідоме походження або тематику: @truexasumi, @sumy_sumy, @sumyregionn, @dnewssum, @sumydefense, @SumyInside, @people_sumy_tg, @drozdenko_sumy. Корисне поза схемою: @SumyEnergo (АТ «Сумиобленерго», графіки відключень), бот @SumkaRegionBot (громадські організації, 2022 р., актуальність невідома). Чисельність населення приблизна, за оцінками Держстату 2022 р. з пам'яті, у цій сесії не перевірена. Ситуація: прикордонна, частина прикордонних сіл Сумського району у 2025 р. окупована або у сірій зоні. Статус окремих сіл не уточнювався."
+}

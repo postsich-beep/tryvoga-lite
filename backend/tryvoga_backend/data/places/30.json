@@ -1,0 +1,39 @@
+{
+ "uid": "30",
+ "title": "м. Севастополь",
+ "checked_at": "2026-11-25",
+ "oblast": {
+  "channels": [
+   {
+    "handle": "suspilnecrimea",
+    "title": "Суспільне Крим",
+    "category": "media",
+    "subscribers": 2050,
+    "language": "uk",
+    "media_id": null,
+    "last_post": "2026-11-24T18:47:14+00:00",
+    "score": 62
+   }
+  ],
+  "links": [
+   {
+    "title": "Суспільне Крим",
+    "kind": "public_broadcaster",
+    "url": "https://suspilne.media/crimea/"
+   }
+  ]
+ },
+ "places": [
+  {
+   "id": "sevastopol",
+   "name": "Севастополь",
+   "kind": "oblast_center",
+   "raion": "",
+   "raion_uid": null,
+   "hromada_uid": null,
+   "occupied": true,
+   "channels": [],
+   "links": []
+  }
+ ]
+}

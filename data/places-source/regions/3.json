@@ -1,0 +1,185 @@
+{
+ "uid": "3",
+ "name": "Хмельницька область",
+ "center": "Хмельницький",
+ "situation": "free",
+ "oblast_channels": [],
+ "official": [
+  {
+   "name": "Суспільне Хмельницький (Telegram)",
+   "kind": "public_broadcaster",
+   "telegram": "suspilnekhmelnytskyi",
+   "url": null,
+   "registered_media": true,
+   "evidence_url": "https://suspilne.media/regions/khmelnytsky-region/",
+   "confidence": "high"
+  },
+  {
+   "name": "Суспільне Хмельницький (сайт)",
+   "kind": "public_broadcaster",
+   "telegram": null,
+   "url": "https://suspilne.media/khmelnytskiy/",
+   "registered_media": true,
+   "evidence_url": "https://suspilne.media/regions/khmelnytsky-region/",
+   "confidence": "high"
+  },
+  {
+   "name": "День за днем",
+   "kind": "media_site",
+   "telegram": null,
+   "url": "https://denzadnem.com.ua/",
+   "registered_media": null,
+   "evidence_url": "https://www.ukr.net/news/hmelnitskiy.html",
+   "confidence": "medium"
+  },
+  {
+   "name": "Поділля News",
+   "kind": "media_site",
+   "telegram": null,
+   "url": "https://podillyanews.com/",
+   "registered_media": null,
+   "evidence_url": "https://www.ukr.net/news/hmelnitskiy.html",
+   "confidence": "medium"
+  },
+  {
+   "name": "ХМ-ІНСАЙД",
+   "kind": "media_site",
+   "telegram": null,
+   "url": "https://xm-inside.com/",
+   "registered_media": null,
+   "evidence_url": "https://www.ukr.net/news/hmelnitskiy.html",
+   "confidence": "medium"
+  },
+  {
+   "name": "Сайт Є",
+   "kind": "media_site",
+   "telegram": null,
+   "url": "https://ye.ua/",
+   "registered_media": null,
+   "evidence_url": "https://www.ukr.net/news/hmelnitskiy.html",
+   "confidence": "medium"
+  },
+  {
+   "name": "🇺🇦Сергій Тюрін, голова Хмельницької ОДА (ОВА)",
+   "kind": "city_council_telegram",
+   "telegram": "khmelnytskaODA",
+   "url": null,
+   "evidence_url": "https://t.me/khmelnytskaODA",
+   "confidence": "auto",
+   "notes": "Знайдено за пам'яттю консиліуму й перевірено автоматично: назва «🇺🇦Сергій Тюрін, голова Хмельницької ОДА (ОВА)» збігається"
+  }
+ ],
+ "cities": [
+  {
+   "name": "Хмельницький",
+   "kind": "oblast_center",
+   "hromada": "Хмельницька міська громада",
+   "raion": "Хмельницький район",
+   "population_approx": 274000,
+   "occupied": false,
+   "channels": [],
+   "official": [],
+   "notes": "Не досліджено (ліміт пошуку)."
+  },
+  {
+   "name": "Кам'янець-Подільський",
+   "kind": "city",
+   "hromada": "Кам'янець-Подільська міська громада",
+   "raion": "Кам’янець-Подільський район",
+   "population_approx": 97000,
+   "occupied": false,
+   "channels": [],
+   "official": [
+    {
+     "name": "Magnolia-TV (Кам'янець-Подільський)",
+     "kind": "media_site",
+     "telegram": null,
+     "url": "https://magnolia-tv.com/",
+     "registered_media": null,
+     "evidence_url": "https://www.ukr.net/news/hmelnitskiy.html",
+     "confidence": "medium"
+    }
+   ],
+   "notes": "Колишнє місто обласного значення. Magnolia-TV ukr.net відносить до Кам'янця-Подільського (на сторінці Житомирщини теж трапляється)."
+  },
+  {
+   "name": "Шепетівка",
+   "kind": "city",
+   "hromada": "Шепетівська міська громада",
+   "raion": "Шепетівський район",
+   "population_approx": 40000,
+   "occupied": false,
+   "channels": [],
+   "official": [],
+   "notes": "Колишнє місто обласного значення. Не досліджено."
+  },
+  {
+   "name": "Нетішин",
+   "kind": "city",
+   "hromada": "Нетішинська міська громада",
+   "raion": "Шепетівський район",
+   "population_approx": 36000,
+   "occupied": false,
+   "channels": [],
+   "official": [],
+   "notes": "Колишнє місто обласного значення. Не досліджено."
+  },
+  {
+   "name": "Славута",
+   "kind": "city",
+   "hromada": "Славутська міська громада",
+   "raion": "Шепетівський район",
+   "population_approx": 35000,
+   "occupied": false,
+   "channels": [],
+   "official": [],
+   "notes": "Колишнє місто обласного значення. Не досліджено."
+  },
+  {
+   "name": "Старокостянтинів",
+   "kind": "city",
+   "hromada": "Старокостянтинівська міська громада",
+   "raion": "Хмельницький район",
+   "population_approx": 34000,
+   "occupied": false,
+   "channels": [],
+   "official": [],
+   "notes": "Колишнє місто обласного значення. Не досліджено. Увага ст. 114-2 КК: місцеві канали можуть публікувати дані про військові об'єкти."
+  },
+  {
+   "name": "Полонне",
+   "kind": "city",
+   "hromada": "Полонська міська громада",
+   "raion": "Шепетівський район",
+   "population_approx": 20000,
+   "occupied": false,
+   "channels": [],
+   "official": [],
+   "notes": "Не досліджено."
+  },
+  {
+   "name": "Красилів",
+   "kind": "city",
+   "hromada": "Красилівська міська громада",
+   "raion": "Хмельницький район",
+   "population_approx": 19000,
+   "occupied": false,
+   "channels": [],
+   "official": [],
+   "notes": "Не досліджено."
+  },
+  {
+   "name": "Волочиськ",
+   "kind": "city",
+   "hromada": "Волочиська міська громада",
+   "raion": "Хмельницький район",
+   "population_approx": 19000,
+   "occupied": false,
+   "channels": [],
+   "official": [],
+   "notes": "Не досліджено."
+  }
+ ],
+ "researched_at": "2026-11-25",
+ "coverage_notes": "ОБМЕЖЕННЯ СЕСІЇ: спільний ліміт WebSearch (200 на хід для всіх агентів) вичерпано після 3 пошуків цього дослідника; WebFetch пропускав лише окремі адреси (решта — PROVENANCE_REQUIRED). Тому неофіційних каналів із підтвердженими хендлами немає; регіон потрібно дослідити повторно в наступному ході. Підтверджено лише Суспільне Хмельницький (@suspilnekhmelnytskyi, сайт) і 5 місцевих медіа-сайтів зі стрічки ukr.net. Статті Суспільного Хмельницький із посиланнями на ОВА/міськради відкрити не вдалося (PROVENANCE_REQUIRED). Не знайдено: ОВА, голова ОВА, ДСНС, поліція, міськради, неофіційні канали. population_approx — округлена оцінка (Держстат, 01.01.2022) з пам'яті дослідника; у цій сесії не перевірялась."
+}

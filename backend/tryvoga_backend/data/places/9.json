@@ -1,0 +1,208 @@
+{
+ "uid": "9",
+ "title": "Дніпропетровська область",
+ "checked_at": "2026-11-25",
+ "oblast": {
+  "channels": [
+   {
+    "handle": "dnipropetrovskaODA",
+    "title": "Олександр Ганжа / Дніпропетровська ОДА (ОВА)",
+    "category": "official",
+    "subscribers": 47500,
+    "language": "uk",
+    "media_id": null,
+    "last_post": "2026-11-24T20:24:26+00:00",
+    "score": 75
+   },
+   {
+    "handle": "hyevuy_dnepr",
+    "title": "ХДніпро",
+    "category": "news",
+    "subscribers": 521000,
+    "language": "uk",
+    "media_id": null,
+    "last_post": "2026-11-24T20:25:10+00:00",
+    "score": 84
+   }
+  ],
+  "links": [
+   {
+    "title": "Дніпропетровська ОВА",
+    "kind": "authority_site",
+    "url": "https://adm.dp.gov.ua"
+   },
+   {
+    "title": "Суспільне Дніпро",
+    "kind": "public_broadcaster",
+    "url": "https://suspilne.media/dnipro/"
+   }
+  ]
+ },
+ "places": [
+  {
+   "id": "dnipro",
+   "name": "Дніпро",
+   "kind": "oblast_center",
+   "raion": "Дніпровський район",
+   "raion_uid": "44",
+   "hromada_uid": "332",
+   "occupied": false,
+   "channels": [
+    {
+     "handle": "hyevuy_dnepr",
+     "title": "ХДніпро",
+     "category": "news",
+     "subscribers": 521000,
+     "language": "uk",
+     "media_id": null,
+     "last_post": "2026-11-24T20:25:10+00:00",
+     "score": 84
+    }
+   ],
+   "links": []
+  },
+  {
+   "id": "kryvyi-rih",
+   "name": "Кривий Ріг",
+   "kind": "city",
+   "raion": "Криворізький район",
+   "raion_uid": "46",
+   "hromada_uid": "279",
+   "occupied": false,
+   "channels": [],
+   "links": []
+  },
+  {
+   "id": "kamianske",
+   "name": "Кам'янське",
+   "kind": "city",
+   "raion": "Кам'янський район",
+   "raion_uid": "42",
+   "hromada_uid": "300",
+   "occupied": false,
+   "channels": [],
+   "links": []
+  },
+  {
+   "id": "nikopol",
+   "name": "Нікополь",
+   "kind": "city",
+   "raion": "Нікопольський район",
+   "raion_uid": "47",
+   "hromada_uid": "351",
+   "occupied": false,
+   "channels": [],
+   "links": []
+  },
+  {
+   "id": "pavlohrad",
+   "name": "Павлоград",
+   "kind": "city",
+   "raion": "Павлоградський район",
+   "raion_uid": "45",
+   "hromada_uid": "289",
+   "occupied": false,
+   "channels": [],
+   "links": []
+  },
+  {
+   "id": "samar-do-2024-r-novomoskovsk",
+   "name": "Самар (до 2024 р. Новомосковськ)",
+   "kind": "city",
+   "raion": "Самарівський район",
+   "raion_uid": "43",
+   "hromada_uid": "327",
+   "occupied": false,
+   "channels": [],
+   "links": []
+  },
+  {
+   "id": "marhanets",
+   "name": "Марганець",
+   "kind": "city",
+   "raion": "Нікопольський район",
+   "raion_uid": "47",
+   "hromada_uid": "349",
+   "occupied": false,
+   "channels": [],
+   "links": []
+  },
+  {
+   "id": "zhovti-vody",
+   "name": "Жовті Води",
+   "kind": "city",
+   "raion": "Кам'янський район",
+   "raion_uid": "42",
+   "hromada_uid": "298",
+   "occupied": false,
+   "channels": [],
+   "links": []
+  },
+  {
+   "id": "pokrov",
+   "name": "Покров",
+   "kind": "city",
+   "raion": "Нікопольський район",
+   "raion_uid": "47",
+   "hromada_uid": "354",
+   "occupied": false,
+   "channels": [],
+   "links": []
+  },
+  {
+   "id": "synelnykove",
+   "name": "Синельникове",
+   "kind": "city",
+   "raion": "Синельниківський район",
+   "raion_uid": "48",
+   "hromada_uid": "320",
+   "occupied": false,
+   "channels": [],
+   "links": []
+  },
+  {
+   "id": "ternivka",
+   "name": "Тернівка",
+   "kind": "city",
+   "raion": "Павлоградський район",
+   "raion_uid": "45",
+   "hromada_uid": "290",
+   "occupied": false,
+   "channels": [],
+   "links": []
+  },
+  {
+   "id": "shakhtarske-do-2024-r-pershotravensk",
+   "name": "Шахтарське (до 2024 р. Першотравенськ)",
+   "kind": "city",
+   "raion": "Синельниківський район",
+   "raion_uid": "48",
+   "hromada_uid": "315",
+   "occupied": false,
+   "channels": [],
+   "links": []
+  },
+  {
+   "id": "vilnohirsk",
+   "name": "Вільногірськ",
+   "kind": "city",
+   "raion": "Кам'янський район",
+   "raion_uid": "42",
+   "hromada_uid": "297",
+   "occupied": false,
+   "channels": [],
+   "links": []
+  },
+  {
+   "id": "pidhorodne",
+   "name": "Підгородне",
+   "kind": "city",
+   "raion": "Дніпровський район",
+   "raion_uid": "44",
+   "hromada_uid": "342",
+   "occupied": false,
+   "channels": [],
+   "links": []
+  }
+ ]
+}

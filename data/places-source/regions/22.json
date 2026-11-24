@@ -1,0 +1,488 @@
+{
+ "uid": "22",
+ "name": "Харківська область",
+ "center": "Харків",
+ "situation": "frontline",
+ "oblast_channels": [
+  {
+   "handle": "kharkivlife",
+   "title": "Харьков life | Харків 🇺🇦",
+   "type": "news",
+   "subscribers": 666000,
+   "subscribers_source": "перевірка telegram-channels (GitHub Actions) 24–25.11.2026, docs/sources.md; telemetr.me — 666 тис. (переглянуто 25.11.2026); telagon.io — 671,9 тис. (09.05.2026)",
+   "language": "uk",
+   "evidence_url": "https://t.me/s/kharkivlife",
+   "confidence": "high",
+   "flags": [],
+   "notes": "Назва частково російською, дописи з 2025 р. українською; посилається на джерела, без мемів; підтримує українську позицію (IMI, 04.04.2025). Уже є в channels.py проєкту."
+  },
+  {
+   "handle": "tlknewsua",
+   "title": "TLk News",
+   "type": "monitoring",
+   "subscribers": 642470,
+   "subscribers_source": "uk.telegram-store.com, 23.11.2026; telegramrankings.com — 642,3 тис., 24.11.2026",
+   "language": "ru",
+   "evidence_url": "https://uk.telegram-store.com/catalog/channels/tlknewsua",
+   "confidence": "high",
+   "flags": [
+    "ru_language"
+   ],
+   "notes": "Попередження про КАБи, ракети й дрони по Харкову та області + короткі новини; дописи переважно російською (telegram-store). Адміністратор публічний (зустріч у ХНУ ім. Каразіна), за Objectiv (23.10.2025) співпрацює з міським департаментом з НС. Моніторинговий контент: стежити за ст. 114-2 КК."
+  },
+  {
+   "handle": "truexakharkiv",
+   "title": "Труха⚡️Харків | Новини",
+   "type": "news",
+   "subscribers": 578000,
+   "subscribers_source": "t.me/s/truexakharkiv, 25.11.2026 (uk.telegram-store.com — 589,08 тис., 24.11.2026)",
+   "language": "uk",
+   "evidence_url": "https://t.me/s/truexakharkiv",
+   "confidence": "high",
+   "flags": [
+    "registered_media"
+   ],
+   "notes": "Ідентифікатор медіа R40-07067 (uk.telegram-store.com). Мережа «Труха»: розслідування NGL.media щодо власників; «жорсткий контент без блюру» (IMI, 04.04.2025); у червні 2026 — повідомлення про можливий продаж мережі підприємцю з можливим громадянством РФ (Стерненко, Forbes; zaxid.net 16.06.2026), власник заперечує. У списках ворожих каналів не значиться за знайденими джерелами. Рішення власника проєкту — лишати чи ні."
+  },
+  {
+   "handle": "huyovy_kharkiv",
+   "title": "Хуйовий Харків 🇺🇦 Хуевый Харьков",
+   "type": "news",
+   "subscribers": 463170,
+   "subscribers_source": "uk.telegram-store.com, 24.11.2026; telemetr.me — 463,1 тис. (переглянуто 25.11.2026)",
+   "language": "uk",
+   "evidence_url": "https://uk.telegram-store.com/catalog/channels/huyovy_kharkiv",
+   "confidence": "high",
+   "flags": [],
+   "notes": "Нецензурна назва. Проукраїнська позиція з 2013 р., меми й іронія (IMI, 04.04.2025). Старий хендл hueviykharkov (outsignal.com, ru.telegram-store) — НЕ використовувати, ймовірно застарілий."
+  },
+  {
+   "handle": "kharkiv_1654",
+   "title": "Харків 1654 | Місто-герой 🇺🇦",
+   "type": "news",
+   "subscribers": 243000,
+   "subscribers_source": "t.me/s/kharkiv_1654, 25.11.2026 (IMI — 235 422, 04.2025; tgmir.org — 237 484)",
+   "language": "uk",
+   "evidence_url": "https://t.me/s/kharkiv_1654",
+   "confidence": "high",
+   "flags": [],
+   "notes": "Переважно українською, частина дописів російською. IMI (04.04.2025) відзначає сенсаційні заголовки. Пов'язаний канал моніторингу — monitor1654."
+  },
+  {
+   "handle": "SlobKray",
+   "title": "Слобідський край | Новини Харківської області",
+   "type": "media",
+   "subscribers": 3601,
+   "subscribers_source": "telemetr.me, переглянуто 25.11.2026",
+   "language": "uk",
+   "evidence_url": "https://telemetr.me/content/SlobKray",
+   "confidence": "high",
+   "flags": [],
+   "notes": "Новини громад усієї області, наголос на перевірених даних. Мала аудиторія, але єдиний знайдений канал саме про громади області."
+  }
+ ],
+ "official": [
+  {
+   "name": "Олег Синєгубов — начальник Харківської ОВА (80,2 тис. підп., telemetr.me, 25.11.2026; 79,8 тис. — telagon.io, 09.05.2026)",
+   "kind": "ova_telegram",
+   "telegram": "synegubov",
+   "url": null,
+   "registered_media": false,
+   "evidence_url": "https://telagon.io/zh/c/@synegubov",
+   "confidence": "high"
+  },
+  {
+   "name": "Суспільне Харків (110,8 тис. підп., telemetr.me, 25.11.2026; 107,5 тис. — telagon.io, 05.2026)",
+   "kind": "public_broadcaster",
+   "telegram": "suspilne_kharkiv",
+   "url": null,
+   "registered_media": true,
+   "evidence_url": "https://telagon.io/zh/c/@synegubov",
+   "confidence": "high"
+  },
+  {
+   "name": "Слідчий відділ поліції Харківщини — канал про воєнні злочини (створено 10.2022; основний канал «Поліція Харківської області», 10,9 тис., хендл не знайдено)",
+   "kind": "emergency_service",
+   "telegram": "slidstvo_police_kharkiv",
+   "url": null,
+   "registered_media": false,
+   "evidence_url": "https://www.objectiv.tv/objectively/2022/10/11/soobshhit-o-voennyh-prestupleniyah-politsiya-harkovshhiny-sozdala-telegram-kanal/",
+   "confidence": "medium"
+  },
+  {
+   "name": "Редпост. Новини Харкова (3,7 тис. підп., telemetr.me, 25.11.2026; Харків і область)",
+   "kind": "media_telegram",
+   "telegram": "redpost_kh",
+   "url": null,
+   "registered_media": false,
+   "evidence_url": "https://telemetr.me/content/redpost_kh",
+   "confidence": "high"
+  }
+ ],
+ "cities": [
+  {
+   "name": "Харків",
+   "kind": "oblast_center",
+   "hromada": "Харківська міська громада",
+   "raion": "Харківський район",
+   "population_approx": 1420000,
+   "occupied": false,
+   "channels": [
+    {
+     "handle": "kharkivlife",
+     "title": "Харьков life | Харків 🇺🇦",
+     "type": "news",
+     "subscribers": 666000,
+     "subscribers_source": "перевірка telegram-channels (GitHub Actions) 24–25.11.2026, docs/sources.md; telemetr.me — 666 тис. (переглянуто 25.11.2026); telagon.io — 671,9 тис. (09.05.2026)",
+     "language": "uk",
+     "evidence_url": "https://t.me/s/kharkivlife",
+     "confidence": "high",
+     "flags": [],
+     "notes": "Назва частково російською, дописи з 2025 р. українською; посилається на джерела, без мемів; підтримує українську позицію (IMI, 04.04.2025). Уже є в channels.py проєкту."
+    },
+    {
+     "handle": "tlknewsua",
+     "title": "TLk News",
+     "type": "monitoring",
+     "subscribers": 642470,
+     "subscribers_source": "uk.telegram-store.com, 23.11.2026; telegramrankings.com — 642,3 тис., 24.11.2026",
+     "language": "ru",
+     "evidence_url": "https://uk.telegram-store.com/catalog/channels/tlknewsua",
+     "confidence": "high",
+     "flags": [
+      "ru_language"
+     ],
+     "notes": "Попередження про КАБи, ракети й дрони по Харкову та області + короткі новини; дописи переважно російською (telegram-store). Адміністратор публічний (зустріч у ХНУ ім. Каразіна), за Objectiv (23.10.2025) співпрацює з міським департаментом з НС. Моніторинговий контент: стежити за ст. 114-2 КК."
+    },
+    {
+     "handle": "truexakharkiv",
+     "title": "Труха⚡️Харків | Новини",
+     "type": "news",
+     "subscribers": 578000,
+     "subscribers_source": "t.me/s/truexakharkiv, 25.11.2026 (uk.telegram-store.com — 589,08 тис., 24.11.2026)",
+     "language": "uk",
+     "evidence_url": "https://t.me/s/truexakharkiv",
+     "confidence": "high",
+     "flags": [
+      "registered_media"
+     ],
+     "notes": "Ідентифікатор медіа R40-07067 (uk.telegram-store.com). Мережа «Труха»: розслідування NGL.media щодо власників; «жорсткий контент без блюру» (IMI, 04.04.2025); у червні 2026 — повідомлення про можливий продаж мережі підприємцю з можливим громадянством РФ (Стерненко, Forbes; zaxid.net 16.06.2026), власник заперечує. У списках ворожих каналів не значиться за знайденими джерелами. Рішення власника проєкту — лишати чи ні."
+    },
+    {
+     "handle": "huyovy_kharkiv",
+     "title": "Хуйовий Харків 🇺🇦 Хуевый Харьков",
+     "type": "news",
+     "subscribers": 463170,
+     "subscribers_source": "uk.telegram-store.com, 24.11.2026; telemetr.me — 463,1 тис. (переглянуто 25.11.2026)",
+     "language": "uk",
+     "evidence_url": "https://uk.telegram-store.com/catalog/channels/huyovy_kharkiv",
+     "confidence": "high",
+     "flags": [],
+     "notes": "Нецензурна назва. Проукраїнська позиція з 2013 р., меми й іронія (IMI, 04.04.2025). Старий хендл hueviykharkov (outsignal.com, ru.telegram-store) — НЕ використовувати, ймовірно застарілий."
+    },
+    {
+     "handle": "kharkiv_1654",
+     "title": "Харків 1654 | Місто-герой 🇺🇦",
+     "type": "news",
+     "subscribers": 243000,
+     "subscribers_source": "t.me/s/kharkiv_1654, 25.11.2026 (IMI — 235 422, 04.2025; tgmir.org — 237 484)",
+     "language": "uk",
+     "evidence_url": "https://t.me/s/kharkiv_1654",
+     "confidence": "high",
+     "flags": [],
+     "notes": "Переважно українською, частина дописів російською. IMI (04.04.2025) відзначає сенсаційні заголовки. Пов'язаний канал моніторингу — monitor1654."
+    },
+    {
+     "handle": "hs_kharkiv",
+     "title": "ХС | Харків 🇺🇦 Харьков",
+     "type": "news",
+     "subscribers": 186600,
+     "subscribers_source": "telagon.io, 09.05.2026",
+     "language": null,
+     "evidence_url": "https://telagon.io/zh/c/@synegubov",
+     "confidence": "medium",
+     "flags": [],
+     "notes": "Колишній «ХС (Хуйова Салтівка)», починав як канал Салтівки. У старих оглядах інші хендли: @h_saltovka (kharkovblog.info), @xs (outsignal.com) — актуальний узято з telagon.io (05.2026). Мову не перевірено."
+    },
+    {
+     "handle": "place_kh",
+     "title": "Де у Харкові | Харків",
+     "type": "city_life",
+     "subscribers": 66720,
+     "subscribers_source": "telemetr.me, переглянуто 25.11.2026",
+     "language": null,
+     "evidence_url": "https://telemetr.me/content/place_kh",
+     "confidence": "medium",
+     "flags": [],
+     "notes": "Місця, історія міста, тепер переважно новини. Хендл за адресою telemetr і outsignal.com; kharkovblog.info подає @place_kharkiv — розбіжність, перевірити скриптом."
+    },
+    {
+     "handle": "tipichnoe_xtz",
+     "title": "ТипичнОЕ ХТЗ",
+     "type": "city_life",
+     "subscribers": 65000,
+     "subscribers_source": "outsignal.com (дата даних невідома, ймовірно 2023–2024)",
+     "language": "ru",
+     "evidence_url": "https://outsignal.com/smi/telegram/",
+     "confidence": "medium",
+     "flags": [
+      "ru_language"
+     ],
+     "notes": "Районний канал (ХТЗ, Індустріальний район): новини, загублені речі, пошук людей. Назва російською; хендл підтверджено двома оглядами (outsignal.com, kharkovblog.info). Цифру підписників треба оновити."
+    },
+    {
+     "handle": "kharkov_media",
+     "title": "Харьков INFO | 24/7 Свет | Графики",
+     "type": "city_life",
+     "subscribers": 56900,
+     "subscribers_source": "telagon.io, 09.05.2026",
+     "language": "ru",
+     "evidence_url": "https://telagon.io/zh/c/@synegubov",
+     "confidence": "medium",
+     "flags": [
+      "ru_language"
+     ],
+     "notes": "Графіки відключень світла й міські новини. Назва російською."
+    },
+    {
+     "handle": "ha_golovne",
+     "title": "Харків Головне",
+     "type": "news",
+     "subscribers": 49200,
+     "subscribers_source": "telagon.io, 09.05.2026",
+     "language": "uk",
+     "evidence_url": "https://telagon.io/zh/c/@synegubov",
+     "confidence": "medium",
+     "flags": [],
+     "notes": ""
+    },
+    {
+     "handle": "monitor1654",
+     "title": "Монітор Харкова (monitor 1654 | Харків)",
+     "type": "monitoring",
+     "subscribers": null,
+     "subscribers_source": "підписників не видно",
+     "language": null,
+     "evidence_url": "https://t.me/s/kharkiv_1654",
+     "confidence": "medium",
+     "flags": [],
+     "notes": "Моніторинговий канал мережі «Харків 1654», посилання в описі kharkiv_1654. Перевірити, чи не публікує дані, заборонені ст. 114-2 КК."
+    }
+   ],
+   "official": [
+    {
+     "name": "Ігор Терехов — міський голова Харкова (162 тис. підп., telemetr.me, 25.11.2026; 141,7 тис. — telagon.io, 05.2026)",
+     "kind": "mayor_telegram",
+     "telegram": "ihor_terekhov",
+     "url": null,
+     "registered_media": false,
+     "evidence_url": "https://kharkovblog.info/service/telegram/",
+     "confidence": "high"
+    },
+    {
+     "name": "City Харків — офіційний канал міськради, міського голови й виконкому (~20 тис. підп. за kharkovblog.info, 01.2026)",
+     "kind": "city_council_telegram",
+     "telegram": "citykharkivua",
+     "url": null,
+     "registered_media": false,
+     "evidence_url": "https://kharkovblog.info/service/telegram/",
+     "confidence": "medium"
+    },
+    {
+     "name": "Накипіло. Харків (10,6 тис. підп., telemetr.me, 25.11.2026; сайт nakypilo.ua; реєстрацію в Нацраді не перевірено)",
+     "kind": "media_telegram",
+     "telegram": "nakipelovo",
+     "url": "https://nakypilo.ua",
+     "registered_media": false,
+     "evidence_url": "https://telemetr.me/content/nakipelovo",
+     "confidence": "high"
+    },
+    {
+     "name": "Objectiv (харківська медіагрупа; основний Telegram-канал лише за інвайт-посиланням, @objectivtv — контакт редакції)",
+     "kind": "media_site",
+     "telegram": null,
+     "url": "https://www.objectiv.tv",
+     "registered_media": false,
+     "evidence_url": "https://www.objectiv.tv/objectively/2026/11/09/tsentr-harkova-zatyanulo-dymom-foto-video",
+     "confidence": "high"
+    },
+    {
+     "name": "Мой Харьков / mykharkov.info (~5,9 тис. підп. за outsignal.com, дата невідома; назва російською)",
+     "kind": "media_telegram",
+     "telegram": "mykharkov_info",
+     "url": null,
+     "registered_media": false,
+     "evidence_url": "https://kharkovblog.info/service/telegram/",
+     "confidence": "medium"
+    },
+    {
+     "name": "Status Quo — новини Харкова й області (підписників не знайдено; одне джерело)",
+     "kind": "media_telegram",
+     "telegram": "sq_news",
+     "url": null,
+     "registered_media": false,
+     "evidence_url": "https://kharkovblog.info/service/telegram/",
+     "confidence": "low"
+    }
+   ],
+   "notes": "Найбільші канали Харкова фактично міські й обласні водночас — продубльовано з oblast_channels. Не додано: «Харківська ОВА» (офіційний канал ОВА, ~7 тис. за telemetr), «Головне управління ДСНС у Харківській області» (4,7 тис.), «Поліція Харківської області» (10,9 тис.), «Ґвара | Новини Харків та область» (6,4 тис.) — у telemetr видно назви, але не хендли. «Харківський Простір Онлайн» (@Karkivw, 3,07 тис.) не додано: публікує рух дронів/ракет за повідомленнями читачів (ризик ст. 114-2). Харківська обласна прокуратура — @prokuraturakharkiv (17,4 тис., telemetr) — не внесено, бо схема не має відповідного kind."
+  },
+  {
+   "name": "Лозова",
+   "kind": "city",
+   "hromada": "Лозівська міська громада",
+   "raion": "Лозівський район",
+   "population_approx": 54000,
+   "occupied": false,
+   "channels": [],
+   "official": [],
+   "notes": "Не досліджено: спільний ліміт вебпошуку (200 запитів на всіх агентів) вичерпано під час роботи над цією областю."
+  },
+  {
+   "name": "Ізюм",
+   "kind": "city",
+   "hromada": "Ізюмська міська громада",
+   "raion": "Ізюмський район",
+   "population_approx": 45000,
+   "occupied": false,
+   "channels": [],
+   "official": [],
+   "notes": "Не досліджено: спільний ліміт вебпошуку (200 запитів на всіх агентів) вичерпано під час роботи над цією областю. Знайдено лише чат «Місто Ізюм» (@izymisto, 385 учасників, telegram-store) — чат, не канал, вебперегляду не дає; не додано. Місто було окуповане 04–09.2022."
+  },
+  {
+   "name": "Чугуїв",
+   "kind": "city",
+   "hromada": "Чугуївська міська громада",
+   "raion": "Чугуївський район",
+   "population_approx": 31000,
+   "occupied": false,
+   "channels": [],
+   "official": [
+    {
+     "name": "Чугуївська міська рада (Telegram і сайт громади, з футера сайту)",
+     "kind": "city_council_telegram",
+     "telegram": "chuhuiv_rada",
+     "url": "https://chuguiv-gromada.gov.ua",
+     "registered_media": false,
+     "evidence_url": "https://chuguiv-gromada.gov.ua/en/2025/05/21/",
+     "confidence": "high"
+    }
+   ],
+   "notes": "Не досліджено: спільний ліміт вебпошуку (200 запитів на всіх агентів) вичерпано під час роботи над цією областю. Неофіційних каналів не знайдено."
+  },
+  {
+   "name": "Первомайський (з 2024 р. Златопіль)",
+   "kind": "city",
+   "hromada": "Златопільська міська громада",
+   "raion": "Лозівський район",
+   "population_approx": 29000,
+   "occupied": false,
+   "channels": [],
+   "official": [],
+   "notes": "Не досліджено: спільний ліміт вебпошуку (200 запитів на всіх агентів) вичерпано під час роботи над цією областю. Перейменовано на Златопіль: шукати й за старою назвою."
+  },
+  {
+   "name": "Куп'янськ",
+   "kind": "city",
+   "hromada": "Куп'янська міська громада",
+   "raion": "Куп’янський район",
+   "population_approx": 26000,
+   "occupied": null,
+   "channels": [
+    {
+     "handle": "kupiansk_defense",
+     "title": "Захист Куп'янщини",
+     "type": "news",
+     "subscribers": 1306,
+     "subscribers_source": "uk.telegram-store.com, 24.11.2026 (блок «схожі канали»)",
+     "language": null,
+     "evidence_url": "https://uk.telegram-store.com/catalog/channels/truexakharkiv",
+     "confidence": "low",
+     "flags": [],
+     "notes": "Знайдено лише як «схожий канал» у каталозі; тематика (Куп'янськ і навколишні населені пункти) за описом каталогу, зміст і позицію не перевірено."
+    }
+   ],
+   "official": [],
+   "notes": "Не досліджено: спільний ліміт вебпошуку (200 запитів на всіх агентів) вичерпано під час роботи над цією областю. occupied: null — фронтове місто з боями в самому місті (2025); стан контролю на 25.11.2026 у цій сесії не перевірено. Окупований 02–09.2022."
+  },
+  {
+   "name": "Балаклія",
+   "kind": "city",
+   "hromada": "Балаклійська міська громада",
+   "raion": "Ізюмський район",
+   "population_approx": 26000,
+   "occupied": false,
+   "channels": [],
+   "official": [],
+   "notes": "Не досліджено: спільний ліміт вебпошуку (200 запитів на всіх агентів) вичерпано під час роботи над цією областю."
+  },
+  {
+   "name": "Мерефа",
+   "kind": "city",
+   "hromada": "Мереф'янська міська громада",
+   "raion": "Харківський район",
+   "population_approx": 21000,
+   "occupied": false,
+   "channels": [],
+   "official": [],
+   "notes": "Не досліджено: спільний ліміт вебпошуку (200 запитів на всіх агентів) вичерпано під час роботи над цією областю."
+  },
+  {
+   "name": "Південне",
+   "kind": "city",
+   "hromada": "Південна міська громада",
+   "raion": "Харківський район",
+   "population_approx": 21000,
+   "occupied": false,
+   "channels": [],
+   "official": [],
+   "notes": "Не досліджено: спільний ліміт вебпошуку (200 запитів на всіх агентів) вичерпано під час роботи над цією областю."
+  },
+  {
+   "name": "Люботин",
+   "kind": "city",
+   "hromada": "Люботинська міська громада",
+   "raion": "Харківський район",
+   "population_approx": 20000,
+   "occupied": false,
+   "channels": [],
+   "official": [],
+   "notes": "Не досліджено: спільний ліміт вебпошуку (200 запитів на всіх агентів) вичерпано під час роботи над цією областю."
+  },
+  {
+   "name": "Красноград (з 2024 р. Берестин)",
+   "kind": "city",
+   "hromada": "Берестинська міська громада",
+   "raion": "Берестинський район",
+   "population_approx": 20000,
+   "occupied": false,
+   "channels": [],
+   "official": [],
+   "notes": "Не досліджено: спільний ліміт вебпошуку (200 запитів на всіх агентів) вичерпано під час роботи над цією областю. Перейменовано на Берестин: шукати й за старою назвою."
+  },
+  {
+   "name": "Вовчанськ",
+   "kind": "city",
+   "hromada": "Вовчанська міська громада",
+   "raion": "Чугуївський район",
+   "population_approx": 17000,
+   "occupied": null,
+   "channels": [],
+   "official": [],
+   "notes": "Не досліджено: спільний ліміт вебпошуку (200 запитів на всіх агентів) вичерпано під час роботи над цією областю. occupied: null — місто на лінії фронту з травня 2024 р., зруйноване й евакуйоване; стан контролю на 25.11.2026 у цій сесії не перевірено. Для жителів у евакуації потрібні канали громади у вигнанні."
+  },
+  {
+   "name": "Богодухів",
+   "kind": "city",
+   "hromada": "Богодухівська міська громада",
+   "raion": "Богодухівський район",
+   "population_approx": 15000,
+   "occupied": false,
+   "channels": [],
+   "official": [],
+   "notes": "Не досліджено: спільний ліміт вебпошуку (200 запитів на всіх агентів) вичерпано під час роботи над цією областю. Колишнє місто обласного значення."
+  }
+ ],
+ "researched_at": "2026-11-25",
+ "coverage_notes": "Знайдено: 12 неофіційних каналів (6 обласних + 6 суто харківських; Куп'янськ — 1 з низькою довірою), голова ОВА, Суспільне Харків, міський голова й міськрада Харкова, слідчий канал поліції, 5 медіа, міськрада Чугуєва. Джерела: t.me/s, uk.telegram-store.com (дані 23–24.11.2026), telemetr.me, telagon.io (05.2026), telegramrankings.com, IMI (04.2025), kharkovblog.info (01.2026), outsignal.com, objectiv.tv. Прогалини: хендли офіційних каналів Харківської ОВА, ДСНС і основного каналу поліції (у telemetr видно лише назви); канали й міськради Лозової, Ізюма, Куп'янська, Балаклії, Мерефи, Люботина, Златополя, Берестина, Богодухова, Вовчанська, Південного — пошук не встиг (ліміт 200 пошуків на всіх агентів вичерпано). Не вдалося відкрити: uk.telegram-store.com/catalog/channels/kharkiv_1654 (редирект не підтверджено), telagon.io для інших каналів (адреса не з пошуку). Свідомо НЕ додано: «Первый Харьковский» (ворожий, detector.media 12.2022), @kh188rus «188 регион 🇷🇺 Харьков» (tgstat.ru — проросійський), @zapravdu_kh і @free_kharkov1 (дрібні, нерелевантні). Мережа «Труха»: див. примітку до truexakharkiv. occupied: null — стан контролю невідомий. registered_media: false означає «не перевірено», якщо не сказано інше. Населення — приблизна довоєнна оцінка (Держстат на 01.01.2022) із загальних знань, у цій сесії не перевірялась; громади й райони — з app/assets/geo/hromadas/22.json. Ситуація frontline: частина Куп'янського й Чугуївського районів окупована або в зоні боїв."
+}

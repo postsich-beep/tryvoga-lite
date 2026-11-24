@@ -1,0 +1,234 @@
+{
+ "uid": "14",
+ "title": "Київська область",
+ "checked_at": "2026-11-25",
+ "oblast": {
+  "channels": [
+   {
+    "handle": "kyivoda",
+    "title": "Київська обласна військова адміністрація",
+    "category": "official",
+    "subscribers": 83900,
+    "language": "uk",
+    "media_id": null,
+    "last_post": "2026-11-24T22:42:53+00:00",
+    "score": 77
+   },
+   {
+    "handle": "kievreal1",
+    "title": "Реальний Київ | Украина",
+    "category": "news",
+    "subscribers": 1550000,
+    "language": "uk",
+    "media_id": null,
+    "last_post": "2026-11-24T21:20:35+00:00",
+    "score": 87
+   },
+   {
+    "handle": "truexakyiv",
+    "title": "Труха⚡️Київ",
+    "category": "news",
+    "subscribers": 980000,
+    "language": "uk",
+    "media_id": "R40-07068",
+    "last_post": "2026-11-24T20:59:56+00:00",
+    "score": 95
+   },
+   {
+    "handle": "kyivoperat",
+    "title": "Київ Оперативний | Kyiv Operative",
+    "category": "news",
+    "subscribers": 338000,
+    "language": "uk",
+    "media_id": null,
+    "last_post": "2026-11-24T21:07:30+00:00",
+    "score": 83
+   }
+  ],
+  "links": [
+   {
+    "title": "Суспільне Київ",
+    "kind": "public_broadcaster",
+    "url": "https://suspilne.media/kyiv/"
+   }
+  ]
+ },
+ "places": [
+  {
+   "id": "bila-tserkva",
+   "name": "Біла Церква",
+   "kind": "city",
+   "raion": "Білоцерківський район",
+   "raion_uid": "73",
+   "hromada_uid": "711",
+   "occupied": false,
+   "channels": [],
+   "links": []
+  },
+  {
+   "id": "brovary",
+   "name": "Бровари",
+   "kind": "city",
+   "raion": "Броварський район",
+   "raion_uid": "79",
+   "hromada_uid": "684",
+   "occupied": false,
+   "channels": [],
+   "links": []
+  },
+  {
+   "id": "irpin",
+   "name": "Ірпінь",
+   "kind": "city",
+   "raion": "Бучанський район",
+   "raion_uid": "75",
+   "hromada_uid": "706",
+   "occupied": false,
+   "channels": [],
+   "links": []
+  },
+  {
+   "id": "boryspil",
+   "name": "Бориспіль",
+   "kind": "city",
+   "raion": "Бориспільський район",
+   "raion_uid": "78",
+   "hromada_uid": "733",
+   "occupied": false,
+   "channels": [],
+   "links": []
+  },
+  {
+   "id": "fastiv",
+   "name": "Фастів",
+   "kind": "city",
+   "raion": "Фастівський район",
+   "raion_uid": "77",
+   "hromada_uid": "697",
+   "occupied": false,
+   "channels": [],
+   "links": []
+  },
+  {
+   "id": "vyshneve",
+   "name": "Вишневе",
+   "kind": "city",
+   "raion": "Бучанський район",
+   "raion_uid": "75",
+   "hromada_uid": "703",
+   "occupied": false,
+   "channels": [],
+   "links": []
+  },
+  {
+   "id": "bucha",
+   "name": "Буча",
+   "kind": "city",
+   "raion": "Бучанський район",
+   "raion_uid": "75",
+   "hromada_uid": "702",
+   "occupied": false,
+   "channels": [],
+   "links": []
+  },
+  {
+   "id": "vasylkiv",
+   "name": "Васильків",
+   "kind": "city",
+   "raion": "Обухівський район",
+   "raion_uid": "76",
+   "hromada_uid": "725",
+   "occupied": false,
+   "channels": [],
+   "links": []
+  },
+  {
+   "id": "boiarka",
+   "name": "Боярка",
+   "kind": "city",
+   "raion": "Фастівський район",
+   "raion_uid": "77",
+   "hromada_uid": "691",
+   "occupied": false,
+   "channels": [],
+   "links": []
+  },
+  {
+   "id": "vyshhorod",
+   "name": "Вишгород",
+   "kind": "city",
+   "raion": "Вишгородський район",
+   "raion_uid": "74",
+   "hromada_uid": "744",
+   "occupied": false,
+   "channels": [],
+   "links": []
+  },
+  {
+   "id": "obukhiv",
+   "name": "Обухів",
+   "kind": "city",
+   "raion": "Обухівський район",
+   "raion_uid": "76",
+   "hromada_uid": "729",
+   "occupied": false,
+   "channels": [],
+   "links": []
+  },
+  {
+   "id": "pereiaslav",
+   "name": "Переяслав",
+   "kind": "city",
+   "raion": "Бориспільський район",
+   "raion_uid": "78",
+   "hromada_uid": "738",
+   "occupied": false,
+   "channels": [],
+   "links": []
+  },
+  {
+   "id": "slavutych",
+   "name": "Славутич",
+   "kind": "city",
+   "raion": "Вишгородський район",
+   "raion_uid": "74",
+   "hromada_uid": "750",
+   "occupied": false,
+   "channels": [],
+   "links": []
+  },
+  {
+   "id": "iahotyn",
+   "name": "Яготин",
+   "kind": "city",
+   "raion": "Бориспільський район",
+   "raion_uid": "78",
+   "hromada_uid": "743",
+   "occupied": false,
+   "channels": [],
+   "links": []
+  },
+  {
+   "id": "berezan",
+   "name": "Березань",
+   "kind": "city",
+   "raion": "Броварський район",
+   "raion_uid": "79",
+   "hromada_uid": "683",
+   "occupied": false,
+   "channels": [],
+   "links": []
+  },
+  {
+   "id": "ukrainka",
+   "name": "Українка",
+   "kind": "city",
+   "raion": "Обухівський район",
+   "raion_uid": "76",
+   "hromada_uid": "731",
+   "occupied": false,
+   "channels": [],
+   "links": []
+  }
+ ]
+}

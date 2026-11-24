@@ -1,0 +1,153 @@
+{
+ "uid": "12",
+ "title": "Запорізька область",
+ "checked_at": "2026-11-25",
+ "oblast": {
+  "channels": [
+   {
+    "handle": "zoda_gov_ua",
+    "title": "Михайло Семікін - Запорізька ОВА",
+    "category": "official",
+    "subscribers": 33700,
+    "language": "uk",
+    "media_id": null,
+    "last_post": "2026-11-24T20:36:11+00:00",
+    "score": 74
+   },
+   {
+    "handle": "suspilnezaporizhzhya",
+    "title": "Суспільне Запоріжжя",
+    "category": "media",
+    "subscribers": 33000,
+    "language": "uk",
+    "media_id": null,
+    "last_post": "2026-11-24T21:46:16+00:00",
+    "score": 73
+   }
+  ],
+  "links": [
+   {
+    "title": "Запорізька ОВА",
+    "kind": "authority_site",
+    "url": "https://zoda.gov.ua"
+   },
+   {
+    "title": "Суспільне Запоріжжя",
+    "kind": "public_broadcaster",
+    "url": "https://suspilne.media/zaporizhzhia/"
+   }
+  ]
+ },
+ "places": [
+  {
+   "id": "zaporizhzhia",
+   "name": "Запоріжжя",
+   "kind": "oblast_center",
+   "raion": "Запорізький район",
+   "raion_uid": "149",
+   "hromada_uid": "564",
+   "occupied": false,
+   "channels": [],
+   "links": []
+  },
+  {
+   "id": "melitopol",
+   "name": "Мелітополь",
+   "kind": "city",
+   "raion": "Мелітопольський район",
+   "raion_uid": "148",
+   "hromada_uid": "607",
+   "occupied": true,
+   "channels": [],
+   "links": []
+  },
+  {
+   "id": "berdiansk",
+   "name": "Бердянськ",
+   "kind": "city",
+   "raion": "Бердянський район",
+   "raion_uid": "147",
+   "hromada_uid": "555",
+   "occupied": true,
+   "channels": [],
+   "links": []
+  },
+  {
+   "id": "enerhodar",
+   "name": "Енергодар",
+   "kind": "city",
+   "raion": "Василівський район",
+   "raion_uid": "146",
+   "hromada_uid": "598",
+   "occupied": true,
+   "channels": [],
+   "links": []
+  },
+  {
+   "id": "tokmak",
+   "name": "Токмак",
+   "kind": "city",
+   "raion": "Пологівський район",
+   "raion_uid": "145",
+   "hromada_uid": "591",
+   "occupied": true,
+   "channels": [],
+   "links": []
+  },
+  {
+   "id": "polohy",
+   "name": "Пологи",
+   "kind": "city",
+   "raion": "Пологівський район",
+   "raion_uid": "145",
+   "hromada_uid": "587",
+   "occupied": true,
+   "channels": [],
+   "links": []
+  },
+  {
+   "id": "orikhiv",
+   "name": "Оріхів",
+   "kind": "city",
+   "raion": "Пологівський район",
+   "raion_uid": "145",
+   "hromada_uid": "586",
+   "occupied": false,
+   "channels": [],
+   "links": []
+  },
+  {
+   "id": "vilniansk",
+   "name": "Вільнянськ",
+   "kind": "city",
+   "raion": "Запорізький район",
+   "raion_uid": "149",
+   "hromada_uid": "562",
+   "occupied": false,
+   "channels": [],
+   "links": []
+  },
+  {
+   "id": "huliaipole",
+   "name": "Гуляйполе",
+   "kind": "city",
+   "raion": "Пологівський район",
+   "raion_uid": "145",
+   "hromada_uid": "581",
+   "occupied": false,
+   "channels": [],
+   "links": []
+  },
+  {
+   "id": "kamianka-dniprovska",
+   "name": "Кам'янка-Дніпровська",
+   "kind": "city",
+   "raion": "Василівський район",
+   "raion_uid": "146",
+   "hromada_uid": "599",
+   "occupied": true,
+   "channels": [],
+   "links": []
+  }
+ ]
+}

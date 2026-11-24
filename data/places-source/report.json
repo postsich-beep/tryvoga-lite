@@ -1,0 +1,484 @@
+{
+ "kept": 149,
+ "rejected_by_reason": {
+  "not_verified": 40,
+  "silent": 23,
+  "too_small": 1,
+  "not_found": 2,
+  "spam_title": 1
+ },
+ "regions": {
+  "3": {
+   "places": 9,
+   "places_with_channels": 0,
+   "channels": 1
+  },
+  "4": {
+   "places": 10,
+   "places_with_channels": 0,
+   "channels": 0
+  },
+  "5": {
+   "places": 7,
+   "places_with_channels": 1,
+   "channels": 6
+  },
+  "8": {
+   "places": 6,
+   "places_with_channels": 1,
+   "channels": 4
+  },
+  "9": {
+   "places": 14,
+   "places_with_channels": 1,
+   "channels": 3
+  },
+  "10": {
+   "places": 8,
+   "places_with_channels": 0,
+   "channels": 1
+  },
+  "11": {
+   "places": 8,
+   "places_with_channels": 0,
+   "channels": 1
+  },
+  "12": {
+   "places": 10,
+   "places_with_channels": 0,
+   "channels": 2
+  },
+  "13": {
+   "places": 9,
+   "places_with_channels": 0,
+   "channels": 1
+  },
+  "14": {
+   "places": 16,
+   "places_with_channels": 0,
+   "channels": 4
+  },
+  "15": {
+   "places": 6,
+   "places_with_channels": 0,
+   "channels": 2
+  },
+  "16": {
+   "places": 8,
+   "places_with_channels": 0,
+   "channels": 1
+  },
+  "17": {
+   "places": 7,
+   "places_with_channels": 0,
+   "channels": 1
+  },
+  "18": {
+   "places": 13,
+   "places_with_channels": 1,
+   "channels": 12
+  },
+  "19": {
+   "places": 7,
+   "places_with_channels": 0,
+   "channels": 2
+  },
+  "20": {
+   "places": 12,
+   "places_with_channels": 7,
+   "channels": 23
+  },
+  "21": {
+   "places": 7,
+   "places_with_channels": 1,
+   "channels": 4
+  },
+  "22": {
+   "places": 13,
+   "places_with_channels": 3,
+   "channels": 26
+  },
+  "23": {
+   "places": 8,
+   "places_with_channels": 0,
+   "channels": 2
+  },
+  "24": {
+   "places": 9,
+   "places_with_channels": 0,
+   "channels": 2
+  },
+  "25": {
+   "places": 9,
+   "places_with_channels": 0,
+   "channels": 1
+  },
+  "26": {
+   "places": 9,
+   "places_with_channels": 0,
+   "channels": 1
+  },
+  "27": {
+   "places": 14,
+   "places_with_channels": 1,
+   "channels": 24
+  },
+  "28": {
+   "places": 15,
+   "places_with_channels": 0,
+   "channels": 0
+  },
+  "29": {
+   "places": 1,
+   "places_with_channels": 0,
+   "channels": 1
+  },
+  "30": {
+   "places": 1,
+   "places_with_channels": 0,
+   "channels": 1
+  },
+  "31": {
+   "places": 10,
+   "places_with_channels": 0,
+   "channels": 3
+  }
+ },
+ "rejected": [
+  {
+   "where": "3 Хмельницька область",
+   "handle": "suspilnekhmelnytskyi",
+   "reason": "not_verified"
+  },
+  {
+   "where": "4 Вінницька область",
+   "handle": "suspilne_vinnytsia",
+   "reason": "not_verified"
+  },
+  {
+   "where": "4 Вінницька область",
+   "handle": "vinnytskaODA",
+   "reason": "silent"
+  },
+  {
+   "where": "5 Рівненська область / Вараш",
+   "handle": "varash_news",
+   "reason": "silent"
+  },
+  {
+   "where": "8 Волинська область",
+   "handle": "volynnews",
+   "reason": "silent"
+  },
+  {
+   "where": "8 Волинська область",
+   "handle": "suspilnelutsk",
+   "reason": "silent"
+  },
+  {
+   "where": "8 Волинська область / Ковель",
+   "handle": "kovel_online",
+   "reason": "silent"
+  },
+  {
+   "where": "10 Житомирська область",
+   "handle": "suspilnezhytomyr",
+   "reason": "not_verified"
+  },
+  {
+   "where": "11 Закарпатська область",
+   "handle": "zakarpattya_online",
+   "reason": "silent"
+  },
+  {
+   "where": "11 Закарпатська область / Ужгород",
+   "handle": "uzhhorod_online",
+   "reason": "silent"
+  },
+  {
+   "where": "11 Закарпатська область / Ужгород",
+   "handle": "uzhgorod_news",
+   "reason": "silent"
+  },
+  {
+   "where": "11 Закарпатська область / Мукачево",
+   "handle": "mukachevo_online",
+   "reason": "silent"
+  },
+  {
+   "where": "13 Івано-Франківська область",
+   "handle": "suspilneivano_frankivsk",
+   "reason": "not_verified"
+  },
+  {
+   "where": "13 Івано-Франківська область",
+   "handle": "suspilnekarpaty",
+   "reason": "not_verified"
+  },
+  {
+   "where": "14 Київська область",
+   "handle": "tkachenkotymur",
+   "reason": "not_verified"
+  },
+  {
+   "where": "14 Київська область",
+   "handle": "suspilne_kyiv",
+   "reason": "not_verified"
+  },
+  {
+   "where": "17 Миколаївська область",
+   "handle": "mykolaivskaODA",
+   "reason": "silent"
+  },
+  {
+   "where": "17 Миколаївська область",
+   "handle": "mykolaivskaODA",
+   "reason": "silent"
+  },
+  {
+   "where": "18 Одеська область / Одеса",
+   "handle": "odessa_svet",
+   "reason": "silent"
+  },
+  {
+   "where": "19 Полтавська область",
+   "handle": "poltavskaOVA",
+   "reason": "not_verified"
+  },
+  {
+   "where": "19 Полтавська область",
+   "handle": "poltavskaoda",
+   "reason": "not_verified"
+  },
+  {
+   "where": "19 Полтавська область",
+   "handle": "poltava_to",
+   "reason": "not_verified"
+  },
+  {
+   "where": "19 Полтавська область",
+   "handle": "region_poltava_syrena",
+   "reason": "not_verified"
+  },
+  {
+   "where": "19 Полтавська область / Полтава",
+   "handle": "pl_zmist",
+   "reason": "not_verified"
+  },
+  {
+   "where": "19 Полтавська область / Полтава",
+   "handle": "polltava0532ua",
+   "reason": "not_verified"
+  },
+  {
+   "where": "19 Полтавська область / Полтава",
+   "handle": "truexapoltava",
+   "reason": "not_verified"
+  },
+  {
+   "where": "19 Полтавська область / Полтава",
+   "handle": "poltava_to",
+   "reason": "not_verified"
+  },
+  {
+   "where": "19 Полтавська область / Полтава",
+   "handle": "pl_zmist",
+   "reason": "not_verified"
+  },
+  {
+   "where": "19 Полтавська область / Полтава",
+   "handle": "polltava0532ua",
+   "reason": "not_verified"
+  },
+  {
+   "where": "19 Полтавська область / Полтава",
+   "handle": "poltavanovosti",
+   "reason": "not_verified"
+  },
+  {
+   "where": "19 Полтавська область / Кременчук",
+   "handle": "h_kremenchug",
+   "reason": "not_verified"
+  },
+  {
+   "where": "19 Полтавська область / Кременчук",
+   "handle": "kremenchugtruexa",
+   "reason": "not_verified"
+  },
+  {
+   "where": "19 Полтавська область / Кременчук",
+   "handle": "gromada_best",
+   "reason": "not_verified"
+  },
+  {
+   "where": "19 Полтавська область / Кременчук",
+   "handle": "kremenkop",
+   "reason": "not_verified"
+  },
+  {
+   "where": "19 Полтавська область / Горішні Плавні",
+   "handle": "gorishnie_plavni1",
+   "reason": "not_verified"
+  },
+  {
+   "where": "19 Полтавська область / Горішні Плавні",
+   "handle": "gorishnie_plavni",
+   "reason": "not_verified"
+  },
+  {
+   "where": "19 Полтавська область / Горішні Плавні",
+   "handle": "horishniplavni_2022",
+   "reason": "not_verified"
+  },
+  {
+   "where": "19 Полтавська область / Лубни",
+   "handle": "lybnusvitlo",
+   "reason": "not_verified"
+  },
+  {
+   "where": "19 Полтавська область / Миргород",
+   "handle": "myrhorodtown",
+   "reason": "not_verified"
+  },
+  {
+   "where": "20 Сумська область / Суми",
+   "handle": "TryxaSumy",
+   "reason": "too_small"
+  },
+  {
+   "where": "20 Сумська область / Шостка",
+   "handle": "shostkainfo",
+   "reason": "silent"
+  },
+  {
+   "where": "20 Сумська область / Шостка",
+   "handle": "sumiglavn",
+   "reason": "silent"
+  },
+  {
+   "where": "21 Тернопільська область / Тернопіль",
+   "handle": "te20minut",
+   "reason": "silent"
+  },
+  {
+   "where": "21 Тернопільська область / Тернопіль",
+   "handle": "ternopil1",
+   "reason": "silent"
+  },
+  {
+   "where": "21 Тернопільська область / Тернопіль",
+   "handle": "ternopil_news",
+   "reason": "silent"
+  },
+  {
+   "where": "22 Харківська область / Харків",
+   "handle": "place_kh",
+   "reason": "silent"
+  },
+  {
+   "where": "22 Харківська область / Харків",
+   "handle": "tipichnoe_xtz",
+   "reason": "silent"
+  },
+  {
+   "where": "25 Чернігівська область",
+   "handle": "suspilnechernihiv",
+   "reason": "not_verified"
+  },
+  {
+   "where": "25 Чернігівська область / Чернігів",
+   "handle": "suspilnechernihiv",
+   "reason": "not_verified"
+  },
+  {
+   "where": "26 Чернівецька область",
+   "handle": "suspilne_chernivtsi",
+   "reason": "not_verified"
+  },
+  {
+   "where": "26 Чернівецька область / Чернівці",
+   "handle": "rklichuk",
+   "reason": "not_verified"
+  },
+  {
+   "where": "27 Львівська область",
+   "handle": "PravdaTUTLV",
+   "reason": "not_found"
+  },
+  {
+   "where": "27 Львівська область",
+   "handle": "blacklist_of_ua",
+   "reason": "not_found"
+  },
+  {
+   "where": "27 Львівська область / Львів",
+   "handle": "wzlviv",
+   "reason": "silent"
+  },
+  {
+   "where": "27 Львівська область / Шептицький (до 2024 р. Червоноград)",
+   "handle": "chervonograd_news",
+   "reason": "silent"
+  },
+  {
+   "where": "27 Львівська область / Стрий",
+   "handle": "stryi_news",
+   "reason": "silent"
+  },
+  {
+   "where": "27 Львівська область / Стрий",
+   "handle": "stryi_online",
+   "reason": "spam_title"
+  },
+  {
+   "where": "27 Львівська область / Самбір",
+   "handle": "sambir_news",
+   "reason": "silent"
+  },
+  {
+   "where": "31 м. Київ",
+   "handle": "KyivCityOfficial",
+   "reason": "not_verified"
+  },
+  {
+   "where": "31 м. Київ",
+   "handle": "vitaliy_klitschko",
+   "reason": "not_verified"
+  },
+  {
+   "where": "31 м. Київ",
+   "handle": "suspilne_kyiv",
+   "reason": "not_verified"
+  },
+  {
+   "where": "31 м. Київ",
+   "handle": "kyivtv",
+   "reason": "not_verified"
+  },
+  {
+   "where": "31 м. Київ",
+   "handle": "vgorodeukr",
+   "reason": "not_verified"
+  },
+  {
+   "where": "31 м. Київ",
+   "handle": "kievinfo_kyiv",
+   "reason": "not_verified"
+  },
+  {
+   "where": "31 м. Київ",
+   "handle": "kyivsegodna",
+   "reason": "not_verified"
+  },
+  {
+   "where": "31 м. Київ",
+   "handle": "kyiv_live",
+   "reason": "not_verified"
+  },
+  {
+   "where": "31 м. Київ",
+   "handle": "praviy_bereg_kiev",
+   "reason": "not_verified"
+  }
+ ]
+}

@@ -1,0 +1,161 @@
+{
+ "uid": "5",
+ "title": "Рівненська область",
+ "checked_at": "2026-11-25",
+ "oblast": {
+  "channels": [
+   {
+    "handle": "radiotrek",
+    "title": "Радіо Трек",
+    "category": "media",
+    "subscribers": 19100,
+    "language": "uk",
+    "media_id": null,
+    "last_post": "2026-11-24T19:43:12+00:00",
+    "score": 71
+   },
+   {
+    "handle": "dsns_rivne",
+    "title": "ДСНС Рівненщини",
+    "category": "official",
+    "subscribers": 1990,
+    "language": "uk",
+    "media_id": null,
+    "last_post": "2026-11-24T18:09:15+00:00",
+    "score": 62
+   },
+   {
+    "handle": "suspilnerivne",
+    "title": "Суспільне Рівне",
+    "category": "media",
+    "subscribers": 38800,
+    "language": "uk",
+    "media_id": null,
+    "last_post": "2026-11-24T19:15:06+00:00",
+    "score": 74
+   },
+   {
+    "handle": "RivneOfficial",
+    "title": "Славне Рівне | Графіки відключення",
+    "category": "news",
+    "subscribers": 20000,
+    "language": "uk",
+    "media_id": null,
+    "last_post": "2026-11-24T20:58:09+00:00",
+    "score": 71
+   }
+  ],
+  "links": [
+   {
+    "title": "Суспільне Рівне (колишнє РТБ) (сайт; Telegram-хендл не знайдено)",
+    "kind": "public_broadcaster",
+    "url": "https://suspilne.media/rivne"
+   },
+   {
+    "title": "Рівненська ОВА",
+    "kind": "authority_site",
+    "url": "https://rv.gov.ua"
+   }
+  ]
+ },
+ "places": [
+  {
+   "id": "rivne",
+   "name": "Рівне",
+   "kind": "oblast_center",
+   "raion": "Рівненський район",
+   "raion_uid": "112",
+   "hromada_uid": "1133",
+   "occupied": false,
+   "channels": [
+    {
+     "handle": "RivneOfficial",
+     "title": "Славне Рівне | Графіки відключення",
+     "category": "news",
+     "subscribers": 20000,
+     "language": "uk",
+     "media_id": null,
+     "last_post": "2026-11-24T20:58:09+00:00",
+     "score": 71
+    },
+    {
+     "handle": "rivnetruexa",
+     "title": "Рівне⚡️Труха",
+     "category": "news",
+     "subscribers": 117000,
+     "language": "uk",
+     "media_id": "R40-07082",
+     "last_post": "2026-11-24T20:26:15+00:00",
+     "score": 86
+    }
+   ],
+   "links": []
+  },
+  {
+   "id": "varash",
+   "name": "Вараш",
+   "kind": "city",
+   "raion": "Вараський район",
+   "raion_uid": "110",
+   "hromada_uid": "1103",
+   "occupied": false,
+   "channels": [],
+   "links": []
+  },
+  {
+   "id": "dubno",
+   "name": "Дубно",
+   "kind": "city",
+   "raion": "Дубенський район",
+   "raion_uid": "111",
+   "hromada_uid": "1152",
+   "occupied": false,
+   "channels": [],
+   "links": []
+  },
+  {
+   "id": "kostopil",
+   "name": "Костопіль",
+   "kind": "city",
+   "raion": "Рівненський район",
+   "raion_uid": "112",
+   "hromada_uid": "1127",
+   "occupied": false,
+   "channels": [],
+   "links": []
+  },
+  {
+   "id": "sarny",
+   "name": "Сарни",
+   "kind": "city",
+   "raion": "Сарненський район",
+   "raion_uid": "113",
+   "hromada_uid": "1144",
+   "occupied": false,
+   "channels": [],
+   "links": []
+  },
+  {
+   "id": "zdolbuniv",
+   "name": "Здолбунів",
+   "kind": "city",
+   "raion": "Рівненський район",
+   "raion_uid": "112",
+   "hromada_uid": "1122",
+   "occupied": false,
+   "channels": [],
+   "links": []
+  },
+  {
+   "id": "ostroh",
+   "name": "Острог",
+   "kind": "city",
+   "raion": "Рівненський район",
+   "raion_uid": "112",
+   "hromada_uid": "1132",
+   "occupied": false,
+   "channels": [],
+   "links": []
+  }
+ ]
+}

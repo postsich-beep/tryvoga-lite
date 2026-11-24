@@ -1,0 +1,142 @@
+{
+ "uid": "24",
+ "title": "Черкаська область",
+ "checked_at": "2026-11-25",
+ "oblast": {
+  "channels": [
+   {
+    "handle": "suspilnecherkasy",
+    "title": "Суспільне Черкаси",
+    "category": "media",
+    "subscribers": 30300,
+    "language": "uk",
+    "media_id": null,
+    "last_post": "2026-11-24T20:57:26+00:00",
+    "score": 73
+   },
+   {
+    "handle": "cherkaskaODA",
+    "title": "Ігор Табурець | Начальник Черкаської ОВА",
+    "category": "official",
+    "subscribers": 273000,
+    "language": "uk",
+    "media_id": null,
+    "last_post": "2026-11-24T20:54:31+00:00",
+    "score": 82
+   }
+  ],
+  "links": [
+   {
+    "title": "Черкаська ОВА",
+    "kind": "authority_site",
+    "url": "https://ck-oda.gov.ua"
+   },
+   {
+    "title": "Суспільне Черкаси",
+    "kind": "public_broadcaster",
+    "url": "https://suspilne.media/cherkasy/"
+   }
+  ]
+ },
+ "places": [
+  {
+   "id": "cherkasy",
+   "name": "Черкаси",
+   "kind": "oblast_center",
+   "raion": "Черкаський район",
+   "raion_uid": "152",
+   "hromada_uid": "1473",
+   "occupied": false,
+   "channels": [],
+   "links": []
+  },
+  {
+   "id": "uman",
+   "name": "Умань",
+   "kind": "city",
+   "raion": "Уманський район",
+   "raion_uid": "151",
+   "hromada_uid": "1447",
+   "occupied": false,
+   "channels": [],
+   "links": []
+  },
+  {
+   "id": "smila",
+   "name": "Сміла",
+   "kind": "city",
+   "raion": "Черкаський район",
+   "raion_uid": "152",
+   "hromada_uid": "1468",
+   "occupied": false,
+   "channels": [],
+   "links": []
+  },
+  {
+   "id": "zolotonosha",
+   "name": "Золотоноша",
+   "kind": "city",
+   "raion": "Золотоніський район",
+   "raion_uid": "153",
+   "hromada_uid": "1496",
+   "occupied": false,
+   "channels": [],
+   "links": []
+  },
+  {
+   "id": "kaniv",
+   "name": "Канів",
+   "kind": "city",
+   "raion": "Черкаський район",
+   "raion_uid": "152",
+   "hromada_uid": "1456",
+   "occupied": false,
+   "channels": [],
+   "links": []
+  },
+  {
+   "id": "korsun-shevchenkivskyi",
+   "name": "Корсунь-Шевченківський",
+   "kind": "city",
+   "raion": "Черкаський район",
+   "raion_uid": "152",
+   "hromada_uid": "1457",
+   "occupied": false,
+   "channels": [],
+   "links": []
+  },
+  {
+   "id": "zvenyhorodka",
+   "name": "Звенигородка",
+   "kind": "city",
+   "raion": "Звенигородський район",
+   "raion_uid": "150",
+   "hromada_uid": "1481",
+   "occupied": false,
+   "channels": [],
+   "links": []
+  },
+  {
+   "id": "shpola",
+   "name": "Шпола",
+   "kind": "city",
+   "raion": "Звенигородський район",
+   "raion_uid": "150",
+   "hromada_uid": "1491",
+   "occupied": false,
+   "channels": [],
+   "links": []
+  },
+  {
+   "id": "vatutine",
+   "name": "Ватутіне",
+   "kind": "city",
+   "raion": "Звенигородський район",
+   "raion_uid": null,
+   "hromada_uid": null,
+   "occupied": false,
+   "channels": [],
+   "links": []
+  }
+ ]
+}

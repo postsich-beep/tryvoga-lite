@@ -1,0 +1,757 @@
+{
+  "3": [
+    {
+      "name": "Хмельницька ОВА",
+      "kind": "ova_telegram",
+      "role": "administration",
+      "telegram": "khmelnytskaODA",
+      "url": "https://adm-km.gov.ua",
+      "registered_media": false,
+      "evidence_url": "https://t.me/s/OP_UA?before=5817",
+      "confidence": "medium",
+      "head": "Тюрін Сергій Григорович",
+      "notes": "Хендл з переліку офіційних каналів ОВА, який Офіс Президента (t.me/OP_UA, допис 5798) і Мінцифри (t.me/mintsyfra/2671) оприлюднили в березні 2022. Новішого переліку в цій сесії не знайдено; чинність і назву має підтвердити скрипт перевірки. Голова й сайт — з переліку на kmu.gov.ua (переглянуто 25.11.2026).",
+      "evidence_more": [
+        "https://bukinfo.com.ua/oblasna-vlada/oficiyni-telegram-kanaly-viyskovyh-administraciy-spysok",
+        "https://www.kmu.gov.ua/diyalnist/regionalna-politika/golovi-oblasnih-ta-kiyivskoyi-miskoyi-derzhadministracij"
+      ]
+    },
+    {
+      "name": "Суспільне Хмельницький",
+      "kind": "public_broadcaster",
+      "telegram": null,
+      "url": "https://suspilne.media/khmelnytskyi/",
+      "registered_media": true,
+      "evidence_url": null,
+      "confidence": "low",
+      "notes": "Адресу складено за шаблоном suspilne.media/<редакція>/, який підтверджено лише для Львова. У цій сесії не перевірено (вичерпано ліміт пошуку). Telegram-хендл редакції не встановлено."
+    }
+  ],
+  "4": [
+    {
+      "name": "Вінницька ОВА",
+      "kind": "ova_telegram",
+      "role": "administration",
+      "telegram": "vinnytskaODA",
+      "url": "http://vin.gov.ua",
+      "registered_media": false,
+      "evidence_url": "https://t.me/s/OP_UA?before=5817",
+      "confidence": "medium",
+      "head": "Заболотна Наталя Михайлівна",
+      "notes": "Хендл з переліку офіційних каналів ОВА, який Офіс Президента (t.me/OP_UA, допис 5798) і Мінцифри (t.me/mintsyfra/2671) оприлюднили в березні 2022. Новішого переліку в цій сесії не знайдено; чинність і назву має підтвердити скрипт перевірки. Голова й сайт — з переліку на kmu.gov.ua (переглянуто 25.11.2026).",
+      "evidence_more": [
+        "https://bukinfo.com.ua/oblasna-vlada/oficiyni-telegram-kanaly-viyskovyh-administraciy-spysok",
+        "https://www.kmu.gov.ua/diyalnist/regionalna-politika/golovi-oblasnih-ta-kiyivskoyi-miskoyi-derzhadministracij"
+      ]
+    },
+    {
+      "name": "Суспільне Вінниця",
+      "kind": "public_broadcaster",
+      "telegram": null,
+      "url": "https://suspilne.media/vinnytsia/",
+      "registered_media": true,
+      "evidence_url": null,
+      "confidence": "low",
+      "notes": "Адресу складено за шаблоном suspilne.media/<редакція>/, який підтверджено лише для Львова. У цій сесії не перевірено (вичерпано ліміт пошуку). Telegram-хендл редакції не встановлено."
+    }
+  ],
+  "5": [
+    {
+      "name": "Рівненська ОВА",
+      "kind": "ova_telegram",
+      "role": "administration",
+      "telegram": null,
+      "url": "https://rv.gov.ua",
+      "registered_media": false,
+      "evidence_url": "https://www.kmu.gov.ua/diyalnist/regionalna-politika/golovi-oblasnih-ta-kiyivskoyi-miskoyi-derzhadministracij",
+      "confidence": "high",
+      "head": "Коваль Олександр Сергійович",
+      "notes": "Telegram не встановлено; запис лише з офіційним сайтом. У переліку 2022 для області був особистий канал тодішнього голови (vitalykoval8). Чинний голова інший, тому канал не додано. Інституційного каналу в цій сесії не знайдено. Голова й сайт — з переліку на kmu.gov.ua (переглянуто 25.11.2026)."
+    },
+    {
+      "name": "Суспільне Рівне",
+      "kind": "public_broadcaster",
+      "telegram": null,
+      "url": "https://suspilne.media/rivne/",
+      "registered_media": true,
+      "evidence_url": null,
+      "confidence": "low",
+      "notes": "Адресу складено за шаблоном suspilne.media/<редакція>/, який підтверджено лише для Львова. У цій сесії не перевірено (вичерпано ліміт пошуку). Telegram-хендл редакції не встановлено."
+    }
+  ],
+  "8": [
+    {
+      "name": "Волинська ОВА",
+      "kind": "ova_telegram",
+      "role": "administration",
+      "telegram": "volynskaODA",
+      "url": "https://voladm.gov.ua",
+      "registered_media": false,
+      "evidence_url": "https://t.me/s/OP_UA?before=5817",
+      "confidence": "medium",
+      "head": "Романюк Роман В'ячеславович (т.в.о.)",
+      "notes": "Хендл з переліку офіційних каналів ОВА, який Офіс Президента (t.me/OP_UA, допис 5798) і Мінцифри (t.me/mintsyfra/2671) оприлюднили в березні 2022. Новішого переліку в цій сесії не знайдено; чинність і назву має підтвердити скрипт перевірки. Голова й сайт — з переліку на kmu.gov.ua (переглянуто 25.11.2026).",
+      "evidence_more": [
+        "https://bukinfo.com.ua/oblasna-vlada/oficiyni-telegram-kanaly-viyskovyh-administraciy-spysok",
+        "https://www.kmu.gov.ua/diyalnist/regionalna-politika/golovi-oblasnih-ta-kiyivskoyi-miskoyi-derzhadministracij"
+      ]
+    },
+    {
+      "name": "Суспільне Луцьк",
+      "kind": "public_broadcaster",
+      "telegram": null,
+      "url": "https://suspilne.media/lutsk/",
+      "registered_media": true,
+      "evidence_url": null,
+      "confidence": "low",
+      "notes": "Адресу складено за шаблоном suspilne.media/<редакція>/, який підтверджено лише для Львова. У цій сесії не перевірено (вичерпано ліміт пошуку). Telegram-хендл редакції не встановлено."
+    }
+  ],
+  "9": [
+    {
+      "name": "Дніпропетровська ОВА",
+      "kind": "ova_telegram",
+      "role": "administration",
+      "telegram": "dnipropetrovskaODA",
+      "url": "https://adm.dp.gov.ua",
+      "registered_media": false,
+      "evidence_url": "https://t.me/s/OP_UA?before=5817",
+      "confidence": "medium",
+      "head": "Ганжа Олександр Олександрович",
+      "notes": "Хендл з переліку офіційних каналів ОВА, який Офіс Президента (t.me/OP_UA, допис 5798) і Мінцифри (t.me/mintsyfra/2671) оприлюднили в березні 2022. Новішого переліку в цій сесії не знайдено; чинність і назву має підтвердити скрипт перевірки. Голова й сайт — з переліку на kmu.gov.ua (переглянуто 25.11.2026).",
+      "evidence_more": [
+        "https://bukinfo.com.ua/oblasna-vlada/oficiyni-telegram-kanaly-viyskovyh-administraciy-spysok",
+        "https://www.kmu.gov.ua/diyalnist/regionalna-politika/golovi-oblasnih-ta-kiyivskoyi-miskoyi-derzhadministracij"
+      ]
+    },
+    {
+      "name": "Суспільне Дніпро",
+      "kind": "public_broadcaster",
+      "telegram": null,
+      "url": "https://suspilne.media/dnipro/",
+      "registered_media": true,
+      "evidence_url": null,
+      "confidence": "low",
+      "notes": "Адресу складено за шаблоном suspilne.media/<редакція>/, який підтверджено лише для Львова. У цій сесії не перевірено (вичерпано ліміт пошуку). Telegram-хендл редакції не встановлено."
+    }
+  ],
+  "10": [
+    {
+      "name": "Житомирська ОВА",
+      "kind": "ova_telegram",
+      "role": "administration",
+      "telegram": "zhytomyrskaODA",
+      "url": "https://oda.zht.gov.ua",
+      "registered_media": false,
+      "evidence_url": "https://t.me/s/OP_UA?before=5817",
+      "confidence": "medium",
+      "head": "Бунечко Віталій Іванович",
+      "notes": "Хендл з переліку офіційних каналів ОВА, який Офіс Президента (t.me/OP_UA, допис 5798) і Мінцифри (t.me/mintsyfra/2671) оприлюднили в березні 2022. Новішого переліку в цій сесії не знайдено; чинність і назву має підтвердити скрипт перевірки. Голова й сайт — з переліку на kmu.gov.ua (переглянуто 25.11.2026).",
+      "evidence_more": [
+        "https://bukinfo.com.ua/oblasna-vlada/oficiyni-telegram-kanaly-viyskovyh-administraciy-spysok",
+        "https://www.kmu.gov.ua/diyalnist/regionalna-politika/golovi-oblasnih-ta-kiyivskoyi-miskoyi-derzhadministracij"
+      ]
+    },
+    {
+      "name": "Суспільне Житомир",
+      "kind": "public_broadcaster",
+      "telegram": null,
+      "url": "https://suspilne.media/zhytomyr/",
+      "registered_media": true,
+      "evidence_url": null,
+      "confidence": "low",
+      "notes": "Адресу складено за шаблоном suspilne.media/<редакція>/, який підтверджено лише для Львова. У цій сесії не перевірено (вичерпано ліміт пошуку). Telegram-хендл редакції не встановлено."
+    }
+  ],
+  "11": [
+    {
+      "name": "Закарпатська ОВА",
+      "kind": "ova_telegram",
+      "role": "administration",
+      "telegram": "zakarpatskaODA",
+      "url": "https://carpathia.gov.ua",
+      "registered_media": false,
+      "evidence_url": "https://t.me/s/OP_UA?before=5817",
+      "confidence": "medium",
+      "head": "Білецький Мирослав Золтанович",
+      "notes": "Хендл з переліку офіційних каналів ОВА, який Офіс Президента (t.me/OP_UA, допис 5798) і Мінцифри (t.me/mintsyfra/2671) оприлюднили в березні 2022. Новішого переліку в цій сесії не знайдено; чинність і назву має підтвердити скрипт перевірки. Голова й сайт — з переліку на kmu.gov.ua (переглянуто 25.11.2026).",
+      "evidence_more": [
+        "https://bukinfo.com.ua/oblasna-vlada/oficiyni-telegram-kanaly-viyskovyh-administraciy-spysok",
+        "https://www.kmu.gov.ua/diyalnist/regionalna-politika/golovi-oblasnih-ta-kiyivskoyi-miskoyi-derzhadministracij"
+      ]
+    },
+    {
+      "name": "Суспільне Ужгород",
+      "kind": "public_broadcaster",
+      "telegram": null,
+      "url": "https://suspilne.media/uzhhorod/",
+      "registered_media": true,
+      "evidence_url": null,
+      "confidence": "low",
+      "notes": "Адресу складено за шаблоном suspilne.media/<редакція>/, який підтверджено лише для Львова. У цій сесії не перевірено (вичерпано ліміт пошуку). Telegram-хендл редакції не встановлено."
+    }
+  ],
+  "12": [
+    {
+      "name": "Запорізька ОВА",
+      "kind": "ova_telegram",
+      "role": "administration",
+      "telegram": null,
+      "url": "https://zoda.gov.ua",
+      "registered_media": false,
+      "evidence_url": "https://www.kmu.gov.ua/diyalnist/regionalna-politika/golovi-oblasnih-ta-kiyivskoyi-miskoyi-derzhadministracij",
+      "confidence": "high",
+      "head": "Семікін Михайло Олександрович (т.в.о.)",
+      "notes": "Telegram не встановлено; запис лише з офіційним сайтом. У переліку 2022 був особистий канал тодішнього голови (starukhofficial). Відтоді голова змінювався двічі, тому канал не додано. Інституційного каналу в цій сесії не знайдено. Голова й сайт — з переліку на kmu.gov.ua (переглянуто 25.11.2026)."
+    },
+    {
+      "name": "Суспільне Запоріжжя",
+      "kind": "public_broadcaster",
+      "telegram": null,
+      "url": "https://suspilne.media/zaporizhzhia/",
+      "registered_media": true,
+      "evidence_url": null,
+      "confidence": "low",
+      "notes": "Адресу складено за шаблоном suspilne.media/<редакція>/, який підтверджено лише для Львова. У цій сесії не перевірено (вичерпано ліміт пошуку). Telegram-хендл редакції не встановлено."
+    }
+  ],
+  "13": [
+    {
+      "name": "Івано-Франківська ОВА",
+      "kind": "ova_telegram",
+      "role": "administration",
+      "telegram": null,
+      "url": "http://if.gov.ua",
+      "registered_media": false,
+      "evidence_url": "https://www.kmu.gov.ua/diyalnist/regionalna-politika/golovi-oblasnih-ta-kiyivskoyi-miskoyi-derzhadministracij",
+      "confidence": "high",
+      "head": "Онищук Світлана Василівна",
+      "notes": "Telegram не встановлено; запис лише з офіційним сайтом. У переліку 2022 офіційним каналом області названо канал голови (onyshchuksvitlana); вона досі голова, канал — окремим записом нижче. Голова й сайт — з переліку на kmu.gov.ua (переглянуто 25.11.2026)."
+    },
+    {
+      "name": "Голова Івано-Франківської ОВА Світлана Онищук",
+      "kind": "ova_telegram",
+      "role": "head",
+      "telegram": "onyshchuksvitlana",
+      "url": null,
+      "registered_media": false,
+      "evidence_url": "https://t.me/s/OP_UA?before=5817",
+      "confidence": "medium",
+      "notes": "Канал із переліку ОП/Мінцифри березня 2022; ця особа досі голова ОВА за kmu.gov.ua. Чинність хендла перевірить скрипт.",
+      "evidence_more": [
+        "https://bukinfo.com.ua/oblasna-vlada/oficiyni-telegram-kanaly-viyskovyh-administraciy-spysok",
+        "https://www.kmu.gov.ua/diyalnist/regionalna-politika/golovi-oblasnih-ta-kiyivskoyi-miskoyi-derzhadministracij"
+      ]
+    },
+    {
+      "name": "Суспільне Івано-Франківськ",
+      "kind": "public_broadcaster",
+      "telegram": null,
+      "url": "https://suspilne.media/frankivsk/",
+      "registered_media": true,
+      "evidence_url": null,
+      "confidence": "low",
+      "notes": "Адресу складено за шаблоном suspilne.media/<редакція>/, який підтверджено лише для Львова. У цій сесії не перевірено (вичерпано ліміт пошуку). Telegram-хендл редакції не встановлено."
+    }
+  ],
+  "14": [
+    {
+      "name": "Київська ОВА",
+      "kind": "ova_telegram",
+      "role": "administration",
+      "telegram": "kyivoda",
+      "url": "http://koda.gov.ua",
+      "registered_media": false,
+      "evidence_url": "https://t.me/s/OP_UA?before=5817",
+      "confidence": "medium",
+      "head": "Ткаченко Тимур Фіруддінович",
+      "notes": "Хендл з переліку офіційних каналів ОВА, який Офіс Президента (t.me/OP_UA, допис 5798) і Мінцифри (t.me/mintsyfra/2671) оприлюднили в березні 2022. Новішого переліку в цій сесії не знайдено; чинність і назву має підтвердити скрипт перевірки. Голова й сайт — з переліку на kmu.gov.ua (переглянуто 25.11.2026).",
+      "evidence_more": [
+        "https://bukinfo.com.ua/oblasna-vlada/oficiyni-telegram-kanaly-viyskovyh-administraciy-spysok",
+        "https://www.kmu.gov.ua/diyalnist/regionalna-politika/golovi-oblasnih-ta-kiyivskoyi-miskoyi-derzhadministracij"
+      ]
+    },
+    {
+      "name": "Суспільне Київ",
+      "kind": "public_broadcaster",
+      "telegram": null,
+      "url": "https://suspilne.media/kyiv/",
+      "registered_media": true,
+      "evidence_url": null,
+      "confidence": "low",
+      "notes": "Адресу складено за шаблоном suspilne.media/<редакція>/, який підтверджено лише для Львова. У цій сесії не перевірено (вичерпано ліміт пошуку). Telegram-хендл редакції не встановлено."
+    }
+  ],
+  "15": [
+    {
+      "name": "Кіровоградська ОВА",
+      "kind": "ova_telegram",
+      "role": "administration",
+      "telegram": "kirovohradskaODA",
+      "url": "http://kr-admin.gov.ua",
+      "registered_media": false,
+      "evidence_url": "https://to4ka.fun/perelik-ofitsijnykh-telehram-kanaliv-ova/",
+      "confidence": "low",
+      "head": "Райкович Андрій Павлович",
+      "notes": "Хендл бачили лише в передруку допису Мінреінтеграції (t.me/minre_ua/2193) на to4ka.fun; у переліку ОП 2022 для області був інший канал (chornamary), його не додано: керівник області відтоді змінився. Голова й сайт — з переліку на kmu.gov.ua (переглянуто 25.11.2026).",
+      "evidence_more": [
+        "https://www.kmu.gov.ua/diyalnist/regionalna-politika/golovi-oblasnih-ta-kiyivskoyi-miskoyi-derzhadministracij"
+      ]
+    },
+    {
+      "name": "Суспільне Кропивницький",
+      "kind": "public_broadcaster",
+      "telegram": null,
+      "url": "https://suspilne.media/kropyvnytskyi/",
+      "registered_media": true,
+      "evidence_url": null,
+      "confidence": "low",
+      "notes": "Адресу складено за шаблоном suspilne.media/<редакція>/, який підтверджено лише для Львова. У цій сесії не перевірено (вичерпано ліміт пошуку). Telegram-хендл редакції не встановлено."
+    }
+  ],
+  "16": [
+    {
+      "name": "Луганська ОВА",
+      "kind": "ova_telegram",
+      "role": "administration",
+      "telegram": "luhanskaVTSA",
+      "url": "http://loga.gov.ua",
+      "registered_media": false,
+      "evidence_url": "https://t.me/s/OP_UA?before=5817",
+      "confidence": "medium",
+      "head": "Харченко Олексій Андрійович",
+      "notes": "Хендл з переліку офіційних каналів ОВА, який Офіс Президента (t.me/OP_UA, допис 5798) і Мінцифри (t.me/mintsyfra/2671) оприлюднили в березні 2022. Новішого переліку в цій сесії не знайдено; чинність і назву має підтвердити скрипт перевірки. Область майже повністю окупована; ОВА працює з підконтрольної території. Голова й сайт — з переліку на kmu.gov.ua (переглянуто 25.11.2026).",
+      "evidence_more": [
+        "https://bukinfo.com.ua/oblasna-vlada/oficiyni-telegram-kanaly-viyskovyh-administraciy-spysok",
+        "https://www.kmu.gov.ua/diyalnist/regionalna-politika/golovi-oblasnih-ta-kiyivskoyi-miskoyi-derzhadministracij"
+      ]
+    },
+    {
+      "name": "Суспільне Донбас",
+      "kind": "public_broadcaster",
+      "telegram": null,
+      "url": "https://suspilne.media/donbas/",
+      "registered_media": true,
+      "evidence_url": null,
+      "confidence": "low",
+      "notes": "Адресу складено за шаблоном suspilne.media/<редакція>/, який підтверджено лише для Львова. У цій сесії не перевірено (вичерпано ліміт пошуку). Telegram-хендл редакції не встановлено."
+    }
+  ],
+  "17": [
+    {
+      "name": "Миколаївська ОВА",
+      "kind": "ova_telegram",
+      "role": "administration",
+      "telegram": "mykolaivskaODA",
+      "url": "https://mk.gov.ua",
+      "registered_media": false,
+      "evidence_url": "https://t.me/s/OP_UA?before=5817",
+      "confidence": "low",
+      "head": "Решетілов Георгій Олександрович (т.в.о.)",
+      "notes": "Хендл з переліку офіційних каналів ОВА, який Офіс Президента (t.me/OP_UA, допис 5798) і Мінцифри (t.me/mintsyfra/2671) оприлюднили в березні 2022. Новішого переліку в цій сесії не знайдено; чинність і назву має підтвердити скрипт перевірки. Хендл з переліку 2022. Голова ОВА відтоді змінився (kmu.gov.ua: т.в.о. Решетілов; ще у квітні 2026 «Слово і діло» називало головою Віталія Кіма). Перевірити, чи канал досі веде ОВА, а не колишній голова. Голова й сайт — з переліку на kmu.gov.ua (переглянуто 25.11.2026).",
+      "evidence_more": [
+        "https://bukinfo.com.ua/oblasna-vlada/oficiyni-telegram-kanaly-viyskovyh-administraciy-spysok",
+        "https://www.kmu.gov.ua/diyalnist/regionalna-politika/golovi-oblasnih-ta-kiyivskoyi-miskoyi-derzhadministracij"
+      ]
+    },
+    {
+      "name": "Суспільне Миколаїв",
+      "kind": "public_broadcaster",
+      "telegram": null,
+      "url": "https://suspilne.media/mykolaiv/",
+      "registered_media": true,
+      "evidence_url": null,
+      "confidence": "low",
+      "notes": "Адресу складено за шаблоном suspilne.media/<редакція>/, який підтверджено лише для Львова. У цій сесії не перевірено (вичерпано ліміт пошуку). Telegram-хендл редакції не встановлено."
+    }
+  ],
+  "18": [
+    {
+      "name": "Одеська ОВА",
+      "kind": "ova_telegram",
+      "role": "administration",
+      "telegram": "odeskaODA",
+      "url": "https://oda.od.gov.ua",
+      "registered_media": false,
+      "evidence_url": "https://t.me/s/OP_UA?before=5817",
+      "confidence": "medium",
+      "head": "Кіпер Олег Олександрович",
+      "notes": "Хендл з переліку офіційних каналів ОВА, який Офіс Президента (t.me/OP_UA, допис 5798) і Мінцифри (t.me/mintsyfra/2671) оприлюднили в березні 2022. Новішого переліку в цій сесії не знайдено; чинність і назву має підтвердити скрипт перевірки. Голова й сайт — з переліку на kmu.gov.ua (переглянуто 25.11.2026).",
+      "evidence_more": [
+        "https://bukinfo.com.ua/oblasna-vlada/oficiyni-telegram-kanaly-viyskovyh-administraciy-spysok",
+        "https://www.kmu.gov.ua/diyalnist/regionalna-politika/golovi-oblasnih-ta-kiyivskoyi-miskoyi-derzhadministracij"
+      ]
+    },
+    {
+      "name": "Суспільне Одеса",
+      "kind": "public_broadcaster",
+      "telegram": null,
+      "url": "https://suspilne.media/odesa/",
+      "registered_media": true,
+      "evidence_url": null,
+      "confidence": "low",
+      "notes": "Адресу складено за шаблоном suspilne.media/<редакція>/, який підтверджено лише для Львова. У цій сесії не перевірено (вичерпано ліміт пошуку). Telegram-хендл редакції не встановлено."
+    }
+  ],
+  "19": [
+    {
+      "name": "Полтавська ОВА",
+      "kind": "ova_telegram",
+      "role": "administration",
+      "telegram": null,
+      "url": "https://poda.gov.ua",
+      "registered_media": false,
+      "evidence_url": "https://www.kmu.gov.ua/diyalnist/regionalna-politika/golovi-oblasnih-ta-kiyivskoyi-miskoyi-derzhadministracij",
+      "confidence": "high",
+      "head": "Дяківнич Віталій Анатолійович",
+      "notes": "Telegram не встановлено; запис лише з офіційним сайтом. У переліку 2022 був особистий канал тодішнього голови (DMYTROLUNIN). Голова інший, канал не додано. Інституційного каналу в цій сесії не знайдено. Голова й сайт — з переліку на kmu.gov.ua (переглянуто 25.11.2026)."
+    },
+    {
+      "name": "Суспільне Полтава",
+      "kind": "public_broadcaster",
+      "telegram": null,
+      "url": "https://suspilne.media/poltava/",
+      "registered_media": true,
+      "evidence_url": null,
+      "confidence": "low",
+      "notes": "Адресу складено за шаблоном suspilne.media/<редакція>/, який підтверджено лише для Львова. У цій сесії не перевірено (вичерпано ліміт пошуку). Telegram-хендл редакції не встановлено."
+    }
+  ],
+  "20": [
+    {
+      "name": "Сумська ОВА",
+      "kind": "ova_telegram",
+      "role": "administration",
+      "telegram": null,
+      "url": "http://sm.gov.ua",
+      "registered_media": false,
+      "evidence_url": "https://www.kmu.gov.ua/diyalnist/regionalna-politika/golovi-oblasnih-ta-kiyivskoyi-miskoyi-derzhadministracij",
+      "confidence": "high",
+      "head": "Григоров Олег Олексійович",
+      "notes": "Telegram не встановлено; запис лише з офіційним сайтом. У переліку 2022 був особистий канал тодішнього голови (Zhyvytskyy). Голова інший, канал не додано. Інституційного каналу в цій сесії не знайдено. Голова й сайт — з переліку на kmu.gov.ua (переглянуто 25.11.2026)."
+    },
+    {
+      "name": "Суспільне Суми",
+      "kind": "public_broadcaster",
+      "telegram": null,
+      "url": "https://suspilne.media/sumy/",
+      "registered_media": true,
+      "evidence_url": null,
+      "confidence": "low",
+      "notes": "Адресу складено за шаблоном suspilne.media/<редакція>/, який підтверджено лише для Львова. У цій сесії не перевірено (вичерпано ліміт пошуку). Telegram-хендл редакції не встановлено."
+    }
+  ],
+  "21": [
+    {
+      "name": "Тернопільська ОВА",
+      "kind": "ova_telegram",
+      "role": "administration",
+      "telegram": "ternopilskaODA",
+      "url": "http://oda.te.gov.ua",
+      "registered_media": false,
+      "evidence_url": "https://t.me/s/OP_UA?before=5817",
+      "confidence": "medium",
+      "head": "Пастух Тарас Тимофійович",
+      "notes": "Хендл з переліку офіційних каналів ОВА, який Офіс Президента (t.me/OP_UA, допис 5798) і Мінцифри (t.me/mintsyfra/2671) оприлюднили в березні 2022. Новішого переліку в цій сесії не знайдено; чинність і назву має підтвердити скрипт перевірки. Голова й сайт — з переліку на kmu.gov.ua (переглянуто 25.11.2026).",
+      "evidence_more": [
+        "https://bukinfo.com.ua/oblasna-vlada/oficiyni-telegram-kanaly-viyskovyh-administraciy-spysok",
+        "https://www.kmu.gov.ua/diyalnist/regionalna-politika/golovi-oblasnih-ta-kiyivskoyi-miskoyi-derzhadministracij"
+      ]
+    },
+    {
+      "name": "Суспільне Тернопіль",
+      "kind": "public_broadcaster",
+      "telegram": null,
+      "url": "https://suspilne.media/ternopil/",
+      "registered_media": true,
+      "evidence_url": null,
+      "confidence": "low",
+      "notes": "Адресу складено за шаблоном suspilne.media/<редакція>/, який підтверджено лише для Львова. У цій сесії не перевірено (вичерпано ліміт пошуку). Telegram-хендл редакції не встановлено."
+    }
+  ],
+  "22": [
+    {
+      "name": "Харківська ОВА",
+      "kind": "ova_telegram",
+      "role": "administration",
+      "telegram": null,
+      "url": "https://kharkivoda.gov.ua",
+      "registered_media": false,
+      "evidence_url": "https://www.kmu.gov.ua/diyalnist/regionalna-politika/golovi-oblasnih-ta-kiyivskoyi-miskoyi-derzhadministracij",
+      "confidence": "high",
+      "head": "Синєгубов Олег Васильович",
+      "notes": "Telegram не встановлено; запис лише з офіційним сайтом. У переліку 2022 офіційним каналом області названо канал голови (synegubov); він досі голова, канал — окремим записом. Звіт ХОВА за 2025 рік згадує 2466 дописів у Telegram і канал у WhatsApp, без хендлів. Голова й сайт — з переліку на kmu.gov.ua (переглянуто 25.11.2026)."
+    },
+    {
+      "name": "Голова Харківської ОВА Олег Синєгубов",
+      "kind": "ova_telegram",
+      "role": "head",
+      "telegram": "synegubov",
+      "url": null,
+      "registered_media": false,
+      "evidence_url": "https://t.me/s/OP_UA?before=5817",
+      "confidence": "medium",
+      "notes": "Канал із переліку ОП/Мінцифри березня 2022; ця особа досі голова ОВА за kmu.gov.ua. Чинність хендла перевірить скрипт.",
+      "evidence_more": [
+        "https://bukinfo.com.ua/oblasna-vlada/oficiyni-telegram-kanaly-viyskovyh-administraciy-spysok",
+        "https://www.kmu.gov.ua/diyalnist/regionalna-politika/golovi-oblasnih-ta-kiyivskoyi-miskoyi-derzhadministracij"
+      ]
+    },
+    {
+      "name": "Суспільне Харків",
+      "kind": "public_broadcaster",
+      "telegram": null,
+      "url": "https://suspilne.media/kharkiv/",
+      "registered_media": true,
+      "evidence_url": null,
+      "confidence": "low",
+      "notes": "Адресу складено за шаблоном suspilne.media/<редакція>/, який підтверджено лише для Львова. У цій сесії не перевірено (вичерпано ліміт пошуку). Telegram-хендл редакції не встановлено."
+    }
+  ],
+  "23": [
+    {
+      "name": "Херсонська ОВА",
+      "kind": "ova_telegram",
+      "role": "administration",
+      "telegram": "khersonskaODA",
+      "url": "http://khoda.gov.ua",
+      "registered_media": false,
+      "evidence_url": "https://t.me/s/OP_UA?before=5817",
+      "confidence": "medium",
+      "head": "Прокудін Олександр Сергійович",
+      "notes": "Хендл з переліку офіційних каналів ОВА, який Офіс Президента (t.me/OP_UA, допис 5798) і Мінцифри (t.me/mintsyfra/2671) оприлюднили в березні 2022. Новішого переліку в цій сесії не знайдено; чинність і назву має підтвердити скрипт перевірки. Голова й сайт — з переліку на kmu.gov.ua (переглянуто 25.11.2026).",
+      "evidence_more": [
+        "https://bukinfo.com.ua/oblasna-vlada/oficiyni-telegram-kanaly-viyskovyh-administraciy-spysok",
+        "https://www.kmu.gov.ua/diyalnist/regionalna-politika/golovi-oblasnih-ta-kiyivskoyi-miskoyi-derzhadministracij"
+      ]
+    },
+    {
+      "name": "Суспільне Херсон",
+      "kind": "public_broadcaster",
+      "telegram": null,
+      "url": "https://suspilne.media/kherson/",
+      "registered_media": true,
+      "evidence_url": null,
+      "confidence": "low",
+      "notes": "Адресу складено за шаблоном suspilne.media/<редакція>/, який підтверджено лише для Львова. У цій сесії не перевірено (вичерпано ліміт пошуку). Telegram-хендл редакції не встановлено."
+    }
+  ],
+  "24": [
+    {
+      "name": "Черкаська ОВА",
+      "kind": "ova_telegram",
+      "role": "administration",
+      "telegram": "cherkaskaODA",
+      "url": "https://ck-oda.gov.ua",
+      "registered_media": false,
+      "evidence_url": "https://t.me/s/OP_UA?before=5817",
+      "confidence": "medium",
+      "head": "Табурець Ігор Іванович",
+      "notes": "Хендл з переліку офіційних каналів ОВА, який Офіс Президента (t.me/OP_UA, допис 5798) і Мінцифри (t.me/mintsyfra/2671) оприлюднили в березні 2022. Новішого переліку в цій сесії не знайдено; чинність і назву має підтвердити скрипт перевірки. У переліку 2022 поруч був і канал тодішнього голови (AleksandrSkichko); голова інший, той канал не додано. Голова й сайт — з переліку на kmu.gov.ua (переглянуто 25.11.2026).",
+      "evidence_more": [
+        "https://bukinfo.com.ua/oblasna-vlada/oficiyni-telegram-kanaly-viyskovyh-administraciy-spysok",
+        "https://www.kmu.gov.ua/diyalnist/regionalna-politika/golovi-oblasnih-ta-kiyivskoyi-miskoyi-derzhadministracij"
+      ]
+    },
+    {
+      "name": "Суспільне Черкаси",
+      "kind": "public_broadcaster",
+      "telegram": null,
+      "url": "https://suspilne.media/cherkasy/",
+      "registered_media": true,
+      "evidence_url": null,
+      "confidence": "low",
+      "notes": "Адресу складено за шаблоном suspilne.media/<редакція>/, який підтверджено лише для Львова. У цій сесії не перевірено (вичерпано ліміт пошуку). Telegram-хендл редакції не встановлено."
+    }
+  ],
+  "25": [
+    {
+      "name": "Чернігівська ОВА",
+      "kind": "ova_telegram",
+      "role": "administration",
+      "telegram": "chernigivskaODA",
+      "url": "https://cg.gov.ua",
+      "registered_media": false,
+      "evidence_url": "https://t.me/s/OP_UA?before=5817",
+      "confidence": "medium",
+      "head": "Чаус В'ячеслав Анатолійович",
+      "notes": "Хендл з переліку офіційних каналів ОВА, який Офіс Президента (t.me/OP_UA, допис 5798) і Мінцифри (t.me/mintsyfra/2671) оприлюднили в березні 2022. Новішого переліку в цій сесії не знайдено; чинність і назву має підтвердити скрипт перевірки. Голова й сайт — з переліку на kmu.gov.ua (переглянуто 25.11.2026).",
+      "evidence_more": [
+        "https://bukinfo.com.ua/oblasna-vlada/oficiyni-telegram-kanaly-viyskovyh-administraciy-spysok",
+        "https://www.kmu.gov.ua/diyalnist/regionalna-politika/golovi-oblasnih-ta-kiyivskoyi-miskoyi-derzhadministracij"
+      ]
+    },
+    {
+      "name": "Суспільне Чернігів",
+      "kind": "public_broadcaster",
+      "telegram": null,
+      "url": "https://suspilne.media/chernihiv/",
+      "registered_media": true,
+      "evidence_url": null,
+      "confidence": "low",
+      "notes": "Адресу складено за шаблоном suspilne.media/<редакція>/, який підтверджено лише для Львова. У цій сесії не перевірено (вичерпано ліміт пошуку). Telegram-хендл редакції не встановлено."
+    }
+  ],
+  "26": [
+    {
+      "name": "Чернівецька ОВА",
+      "kind": "ova_telegram",
+      "role": "administration",
+      "telegram": "chernivetskaODA",
+      "url": "https://bukoda.gov.ua",
+      "registered_media": false,
+      "evidence_url": "https://t.me/s/OP_UA?before=5817",
+      "confidence": "medium",
+      "head": "Осипенко Руслан Іванович",
+      "notes": "Хендл з переліку офіційних каналів ОВА, який Офіс Президента (t.me/OP_UA, допис 5798) і Мінцифри (t.me/mintsyfra/2671) оприлюднили в березні 2022. Новішого переліку в цій сесії не знайдено; чинність і назву має підтвердити скрипт перевірки. Голова й сайт — з переліку на kmu.gov.ua (переглянуто 25.11.2026).",
+      "evidence_more": [
+        "https://bukinfo.com.ua/oblasna-vlada/oficiyni-telegram-kanaly-viyskovyh-administraciy-spysok",
+        "https://www.kmu.gov.ua/diyalnist/regionalna-politika/golovi-oblasnih-ta-kiyivskoyi-miskoyi-derzhadministracij"
+      ]
+    },
+    {
+      "name": "Суспільне Чернівці",
+      "kind": "public_broadcaster",
+      "telegram": null,
+      "url": "https://suspilne.media/chernivtsi/",
+      "registered_media": true,
+      "evidence_url": null,
+      "confidence": "low",
+      "notes": "Адресу складено за шаблоном suspilne.media/<редакція>/, який підтверджено лише для Львова. У цій сесії не перевірено (вичерпано ліміт пошуку). Telegram-хендл редакції не встановлено."
+    }
+  ],
+  "27": [
+    {
+      "name": "Львівська ОВА",
+      "kind": "ova_telegram",
+      "role": "administration",
+      "telegram": "people_of_action",
+      "url": "https://loda.gov.ua",
+      "registered_media": false,
+      "evidence_url": "https://loda.gov.ua/news/86188",
+      "confidence": "high",
+      "head": "Козицький Максим Зіновійович",
+      "notes": "Хендл стоїть у шапці й підвалі офіційного сайту loda.gov.ua поруч зі сторінкою ОВА у Facebook (перевірено 25.11.2026); назву каналу має підтвердити скрипт. У переліку 2022 для області був канал голови — окремим записом. Голова й сайт — з переліку на kmu.gov.ua (переглянуто 25.11.2026).",
+      "evidence_more": [
+        "https://www.kmu.gov.ua/diyalnist/regionalna-politika/golovi-oblasnih-ta-kiyivskoyi-miskoyi-derzhadministracij"
+      ]
+    },
+    {
+      "name": "Голова Львівської ОВА Максим Козицький",
+      "kind": "ova_telegram",
+      "role": "head",
+      "telegram": "kozytskyy_maksym_official",
+      "url": null,
+      "registered_media": false,
+      "evidence_url": "https://t.me/s/OP_UA?before=5817",
+      "confidence": "medium",
+      "notes": "Канал із переліку ОП/Мінцифри березня 2022; ця особа досі голова ОВА за kmu.gov.ua. Чинність хендла перевірить скрипт.",
+      "evidence_more": [
+        "https://bukinfo.com.ua/oblasna-vlada/oficiyni-telegram-kanaly-viyskovyh-administraciy-spysok",
+        "https://www.kmu.gov.ua/diyalnist/regionalna-politika/golovi-oblasnih-ta-kiyivskoyi-miskoyi-derzhadministracij"
+      ]
+    },
+    {
+      "name": "Суспільне Львів",
+      "kind": "public_broadcaster",
+      "telegram": "suspilnelviv",
+      "url": "https://suspilne.media/lviv/",
+      "registered_media": true,
+      "evidence_url": "https://suspilne.media/lviv/1184912-na-lvivsini-10-grudna-budut-diati-grafiki-vidklucenna-elektroenergii/",
+      "confidence": "high",
+      "notes": "Хендл і адресу видно в соцмережах і підвалі сторінки suspilne.media/lviv (переглянуто 25.11.2026). registered_media: Суспільне — державний мовник; номер у реєстрі Нацради не перевірено."
+    }
+  ],
+  "28": [
+    {
+      "name": "Донецька ОВА",
+      "kind": "ova_telegram",
+      "role": "administration",
+      "telegram": null,
+      "url": "https://dn.gov.ua",
+      "registered_media": false,
+      "evidence_url": "https://www.kmu.gov.ua/diyalnist/regionalna-politika/golovi-oblasnih-ta-kiyivskoyi-miskoyi-derzhadministracij",
+      "confidence": "high",
+      "head": "Філашкін Вадим Сергійович",
+      "notes": "Telegram не встановлено; запис лише з офіційним сайтом. У переліку 2022 був особистий канал тодішнього голови (pavlokyrylenko_donoda). Голова інший, канал не додано. Інституційного каналу в цій сесії не знайдено. Голова й сайт — з переліку на kmu.gov.ua (переглянуто 25.11.2026)."
+    },
+    {
+      "name": "Суспільне Донбас",
+      "kind": "public_broadcaster",
+      "telegram": null,
+      "url": "https://suspilne.media/donbas/",
+      "registered_media": true,
+      "evidence_url": null,
+      "confidence": "low",
+      "notes": "Адресу складено за шаблоном suspilne.media/<редакція>/, який підтверджено лише для Львова. У цій сесії не перевірено (вичерпано ліміт пошуку). Telegram-хендл редакції не встановлено."
+    }
+  ],
+  "29": [
+    {
+      "name": "Офіційні органи влади регіону",
+      "kind": "ova_telegram",
+      "telegram": null,
+      "url": null,
+      "registered_media": false,
+      "evidence_url": null,
+      "confidence": "low",
+      "notes": "Регіон окупований. Канали окупаційної влади не додаються ніколи. Українські органи (Представництво Президента в АРК тощо) у цій сесії не досліджено."
+    },
+    {
+      "name": "Суспільне Крим",
+      "kind": "public_broadcaster",
+      "telegram": null,
+      "url": "https://suspilne.media/crimea/",
+      "registered_media": true,
+      "evidence_url": null,
+      "confidence": "low",
+      "notes": "Адресу складено за шаблоном suspilne.media/<редакція>/, який підтверджено лише для Львова. У цій сесії не перевірено (вичерпано ліміт пошуку). Telegram-хендл редакції не встановлено."
+    }
+  ],
+  "30": [
+    {
+      "name": "Офіційні органи влади регіону",
+      "kind": "ova_telegram",
+      "telegram": null,
+      "url": null,
+      "registered_media": false,
+      "evidence_url": null,
+      "confidence": "low",
+      "notes": "Регіон окупований. Канали окупаційної влади не додаються ніколи. Українські органи (Представництво Президента в АРК тощо) у цій сесії не досліджено."
+    },
+    {
+      "name": "Суспільне Крим",
+      "kind": "public_broadcaster",
+      "telegram": null,
+      "url": "https://suspilne.media/crimea/",
+      "registered_media": true,
+      "evidence_url": null,
+      "confidence": "low",
+      "notes": "Адресу складено за шаблоном suspilne.media/<редакція>/, який підтверджено лише для Львова. У цій сесії не перевірено (вичерпано ліміт пошуку). Telegram-хендл редакції не встановлено."
+    }
+  ],
+  "31": [
+    {
+      "name": "Київська міська військова адміністрація",
+      "kind": "ova_telegram",
+      "role": "administration",
+      "telegram": null,
+      "url": "https://kyivcity.gov.ua",
+      "registered_media": false,
+      "evidence_url": "https://www.kmu.gov.ua/diyalnist/regionalna-politika/golovi-oblasnih-ta-kiyivskoyi-miskoyi-derzhadministracij",
+      "confidence": "high",
+      "head": "Ткачов Андрій Сергійович (в.о. начальника КМВА)",
+      "notes": "Telegram не встановлено; запис лише з офіційним сайтом. Telegram КМВА в цій сесії не знайдено (у переліку ОП 2022 Києва немає). Голова й сайт — з переліку на kmu.gov.ua (переглянуто 25.11.2026)."
+    },
+    {
+      "name": "Суспільне Київ",
+      "kind": "public_broadcaster",
+      "telegram": null,
+      "url": "https://suspilne.media/kyiv/",
+      "registered_media": true,
+      "evidence_url": null,
+      "confidence": "low",
+      "notes": "Адресу складено за шаблоном suspilne.media/<редакція>/, який підтверджено лише для Львова. У цій сесії не перевірено (вичерпано ліміт пошуку). Telegram-хендл редакції не встановлено."
+    }
+  ]
+}

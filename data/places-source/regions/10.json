@@ -1,0 +1,210 @@
+{
+ "uid": "10",
+ "name": "Житомирська область",
+ "center": "Житомир",
+ "situation": "free",
+ "oblast_channels": [],
+ "official": [
+  {
+   "name": "Віталій Бунечко, начальник Житомирської ОВА (Facebook)",
+   "kind": "ova_telegram",
+   "telegram": null,
+   "url": "https://www.facebook.com/vitaliy.bunechko",
+   "registered_media": null,
+   "evidence_url": "https://suspilne.media/zhytomyr/1456687-unoci-vijska-rf-vdarili-po-zitomirsini-poskodzeni-budinki-obekti-energetiki-ta-nova-posta/",
+   "confidence": "medium"
+  },
+  {
+   "name": "ГУ ДСНС у Житомирській області (Facebook)",
+   "kind": "emergency_service",
+   "telegram": null,
+   "url": "https://www.facebook.com/DSNSZhytomyr",
+   "registered_media": null,
+   "evidence_url": "https://suspilne.media/zhytomyr/1456348-vibiti-vikna-vlucanna-v-obekt-infrastrukturi-armia-rf-atakuvala-malinsku-gromadu-zitomirsini/",
+   "confidence": "medium"
+  },
+  {
+   "name": "Суспільне Житомир (Telegram)",
+   "kind": "public_broadcaster",
+   "telegram": "suspilnezhytomyr",
+   "url": null,
+   "registered_media": true,
+   "evidence_url": "https://suspilne.media/regions/zhytomyr-region/",
+   "confidence": "high"
+  },
+  {
+   "name": "Суспільне Житомир (сайт)",
+   "kind": "public_broadcaster",
+   "telegram": null,
+   "url": "https://suspilne.media/zhytomyr/",
+   "registered_media": true,
+   "evidence_url": "https://suspilne.media/regions/zhytomyr-region/",
+   "confidence": "high"
+  },
+  {
+   "name": "Житомир.info",
+   "kind": "media_site",
+   "telegram": null,
+   "url": "https://zhitomir.info/",
+   "registered_media": null,
+   "evidence_url": "https://www.ukr.net/news/zhytomyr.html",
+   "confidence": "medium"
+  },
+  {
+   "name": "Субота",
+   "kind": "media_site",
+   "telegram": null,
+   "url": "https://subota.online/",
+   "registered_media": null,
+   "evidence_url": "https://www.ukr.net/news/zhytomyr.html",
+   "confidence": "medium"
+  },
+  {
+   "name": "Житомир Online",
+   "kind": "media_site",
+   "telegram": null,
+   "url": "https://zhitomir-online.com/",
+   "registered_media": null,
+   "evidence_url": "https://www.ukr.net/news/zhytomyr.html",
+   "confidence": "medium"
+  },
+  {
+   "name": "1.zt.ua",
+   "kind": "media_site",
+   "telegram": null,
+   "url": "https://1.zt.ua/",
+   "registered_media": null,
+   "evidence_url": "https://www.ukr.net/news/zhytomyr.html",
+   "confidence": "medium"
+  },
+  {
+   "name": "Рупор Житомира",
+   "kind": "media_site",
+   "telegram": null,
+   "url": "https://ruporzt.com.ua/",
+   "registered_media": null,
+   "evidence_url": "https://www.ukr.net/news/zhytomyr.html",
+   "confidence": "medium"
+  },
+  {
+   "name": "Zhytomyr.city",
+   "kind": "media_site",
+   "telegram": null,
+   "url": "https://zhytomyr.city/",
+   "registered_media": null,
+   "evidence_url": "https://www.ukr.net/news/zhytomyr.html",
+   "confidence": "medium"
+  },
+  {
+   "name": "🇺🇦 Віталій Бунечко – голова Житомирської ОВА",
+   "kind": "city_council_telegram",
+   "telegram": "zhytomyrskaODA",
+   "url": null,
+   "evidence_url": "https://t.me/zhytomyrskaODA",
+   "confidence": "auto",
+   "notes": "Знайдено за пам'яттю консиліуму й перевірено автоматично: назва «🇺🇦 Віталій Бунечко – голова Житомирської ОВА» збігається"
+  }
+ ],
+ "cities": [
+  {
+   "name": "Житомир",
+   "kind": "oblast_center",
+   "hromada": "Житомирська міська громада",
+   "raion": "Житомирський район",
+   "population_approx": 261000,
+   "occupied": false,
+   "channels": [],
+   "official": [],
+   "notes": "Telegram міськради/мера не знайдено (ліміт пошуку)."
+  },
+  {
+   "name": "Бердичів",
+   "kind": "city",
+   "hromada": "Бердичівська міська громада",
+   "raion": "Бердичівський район",
+   "population_approx": 73000,
+   "occupied": false,
+   "channels": [],
+   "official": [],
+   "notes": "Колишнє місто обласного значення. Не досліджено."
+  },
+  {
+   "name": "Коростень",
+   "kind": "city",
+   "hromada": "Коростенська міська громада",
+   "raion": "Коростенський район",
+   "population_approx": 61000,
+   "occupied": false,
+   "channels": [],
+   "official": [],
+   "notes": "Колишнє місто обласного значення. Не досліджено."
+  },
+  {
+   "name": "Звягель",
+   "kind": "city",
+   "hromada": "Звягельська міська громада",
+   "raion": "Звягельський район",
+   "population_approx": 55000,
+   "occupied": false,
+   "channels": [],
+   "official": [],
+   "notes": "Колишній Новоград-Волинський; колишнє місто обласного значення. Не досліджено."
+  },
+  {
+   "name": "Малин",
+   "kind": "city",
+   "hromada": "Малинська міська громада",
+   "raion": "Коростенський район",
+   "population_approx": 25000,
+   "occupied": false,
+   "channels": [],
+   "official": [
+    {
+     "name": "Малинська міська рада (Facebook)",
+     "kind": "city_council_telegram",
+     "telegram": null,
+     "url": "https://www.facebook.com/MalynCityCouncil",
+     "registered_media": null,
+     "evidence_url": "https://suspilne.media/zhytomyr/1456348-vibiti-vikna-vlucanna-v-obekt-infrastrukturi-armia-rf-atakuvala-malinsku-gromadu-zitomirsini/",
+     "confidence": "medium"
+    }
+   ],
+   "notes": "Колишнє місто обласного значення. Офіційний ресурс — Facebook міськради (Telegram не знайдено)."
+  },
+  {
+   "name": "Коростишів",
+   "kind": "city",
+   "hromada": "Коростишівська міська громада",
+   "raion": "Житомирський район",
+   "population_approx": 25000,
+   "occupied": false,
+   "channels": [],
+   "official": [],
+   "notes": "Не досліджено."
+  },
+  {
+   "name": "Овруч",
+   "kind": "city",
+   "hromada": "Овруцька міська громада",
+   "raion": "Коростенський район",
+   "population_approx": 16000,
+   "occupied": false,
+   "channels": [],
+   "official": [],
+   "notes": "Не досліджено."
+  },
+  {
+   "name": "Радомишль",
+   "kind": "city",
+   "hromada": "Радомишльська міська громада",
+   "raion": "Житомирський район",
+   "population_approx": 14000,
+   "occupied": false,
+   "channels": [],
+   "official": [],
+   "notes": "Не досліджено."
+  }
+ ],
+ "researched_at": "2026-11-25",
+ "coverage_notes": "ОБМЕЖЕННЯ СЕСІЇ: спільний ліміт WebSearch (200 на хід для всіх агентів) вичерпано після 3 пошуків цього дослідника; WebFetch пропускав лише окремі адреси (решта — PROVENANCE_REQUIRED). Тому неофіційних каналів із підтвердженими хендлами немає; регіон потрібно дослідити повторно в наступному ході. Підтверджено: Суспільне Житомир (@suspilnezhytomyr, сайт), Facebook начальника ОВА Бунечка, ДСНС області, Малинської міськради, 6 медіа-сайтів зі стрічки ukr.net. Не знайдено: Telegram ОВА, ДСНС, поліції, міськрад, неофіційні канали. population_approx — округлена оцінка (Держстат, 01.01.2022) з пам'яті дослідника; у цій сесії не перевірялась."
+}

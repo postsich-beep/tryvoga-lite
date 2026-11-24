@@ -1,0 +1,212 @@
+{
+ "uid": "26",
+ "name": "Чернівецька область",
+ "center": "Чернівці",
+ "situation": "free",
+ "oblast_channels": [],
+ "official": [
+  {
+   "name": "Руслан Осипенко, начальник Чернівецької ОВА (Facebook)",
+   "kind": "ova_telegram",
+   "telegram": null,
+   "url": "https://www.facebook.com/ruslan.osypenko",
+   "registered_media": null,
+   "evidence_url": "https://suspilne.media/chernivtsi/1454051-ataka-rf-na-cernivci-castina-mista-bula-bez-svitla-a-trolejbusi-tagnuli-z-depo/",
+   "confidence": "medium"
+  },
+  {
+   "name": "Суспільне Чернівці (Telegram)",
+   "kind": "public_broadcaster",
+   "telegram": "suspilne_chernivtsi",
+   "url": null,
+   "registered_media": true,
+   "evidence_url": "https://suspilne.media/regions/chernivtsi-region/",
+   "confidence": "high"
+  },
+  {
+   "name": "Суспільне Чернівці (сайт)",
+   "kind": "public_broadcaster",
+   "telegram": null,
+   "url": "https://suspilne.media/chernivtsi/",
+   "registered_media": true,
+   "evidence_url": "https://suspilne.media/regions/chernivtsi-region/",
+   "confidence": "high"
+  },
+  {
+   "name": "Молодий буковинець",
+   "kind": "media_site",
+   "telegram": null,
+   "url": "https://molbuk.ua/",
+   "registered_media": null,
+   "evidence_url": "https://www.ukr.net/news/chernivtsi.html",
+   "confidence": "medium"
+  },
+  {
+   "name": "BUK Media",
+   "kind": "media_site",
+   "telegram": null,
+   "url": "https://bukmedia.com.ua/",
+   "registered_media": null,
+   "evidence_url": "https://www.ukr.net/news/chernivtsi.html",
+   "confidence": "medium"
+  },
+  {
+   "name": "Шпальта",
+   "kind": "media_site",
+   "telegram": null,
+   "url": "https://shpalta.media/",
+   "registered_media": null,
+   "evidence_url": "https://www.ukr.net/news/chernivtsi.html",
+   "confidence": "medium"
+  },
+  {
+   "name": "Чернівці 24",
+   "kind": "media_site",
+   "telegram": null,
+   "url": "https://24.cv.ua/",
+   "registered_media": null,
+   "evidence_url": "https://www.ukr.net/news/chernivtsi.html",
+   "confidence": "medium"
+  },
+  {
+   "name": "С4",
+   "kind": "media_site",
+   "telegram": null,
+   "url": "https://c4.com.ua/",
+   "registered_media": null,
+   "evidence_url": "https://www.ukr.net/news/chernivtsi.html",
+   "confidence": "medium"
+  },
+  {
+   "name": "Cvnews",
+   "kind": "media_site",
+   "telegram": null,
+   "url": "https://cvnews.cv.ua/",
+   "registered_media": null,
+   "evidence_url": "https://www.ukr.net/news/chernivtsi.html",
+   "confidence": "medium"
+  },
+  {
+   "name": "Руслан Осипенко / Чернівецька ОВА",
+   "kind": "city_council_telegram",
+   "telegram": "chernivetskaODA",
+   "url": null,
+   "evidence_url": "https://t.me/chernivetskaODA",
+   "confidence": "auto",
+   "notes": "Знайдено за пам'яттю консиліуму й перевірено автоматично: назва «Руслан Осипенко / Чернівецька ОВА» збігається"
+  }
+ ],
+ "cities": [
+  {
+   "name": "Чернівці",
+   "kind": "oblast_center",
+   "hromada": "Чернівецька міська громада",
+   "raion": "Чернівецький район",
+   "population_approx": 264000,
+   "occupied": false,
+   "channels": [],
+   "official": [
+    {
+     "name": "Роман Клічук, чернівецький міський голова (Telegram)",
+     "kind": "mayor_telegram",
+     "telegram": "rklichuk",
+     "url": null,
+     "registered_media": null,
+     "evidence_url": "https://suspilne.media/chernivtsi/1454051-ataka-rf-na-cernivci-castina-mista-bula-bez-svitla-a-trolejbusi-tagnuli-z-depo/",
+     "confidence": "high"
+    }
+   ],
+   "notes": "Хендл rklichuk — з посилання t.me/rklichuk/2662 у статті Суспільного (17.11.2026). Неофіційні канали міста не знайдено (ліміт пошуку)."
+  },
+  {
+   "name": "Сторожинець",
+   "kind": "city",
+   "hromada": "Сторожинецька міська громада",
+   "raion": "Чернівецький район",
+   "population_approx": 14000,
+   "occupied": false,
+   "channels": [],
+   "official": [],
+   "notes": "Не досліджено."
+  },
+  {
+   "name": "Новодністровськ",
+   "kind": "city",
+   "hromada": "Новодністровська міська громада",
+   "raion": "Дністровський район",
+   "population_approx": 10000,
+   "occupied": false,
+   "channels": [],
+   "official": [],
+   "notes": "Колишнє місто обласного значення. Не досліджено."
+  },
+  {
+   "name": "Хотин",
+   "kind": "city",
+   "hromada": "Хотинська міська громада",
+   "raion": "Дністровський район",
+   "population_approx": 9000,
+   "occupied": false,
+   "channels": [],
+   "official": [],
+   "notes": "Не досліджено."
+  },
+  {
+   "name": "Сокиряни",
+   "kind": "city",
+   "hromada": "Сокирянська міська громада",
+   "raion": "Дністровський район",
+   "population_approx": 9000,
+   "occupied": false,
+   "channels": [],
+   "official": [],
+   "notes": "Не досліджено."
+  },
+  {
+   "name": "Новоселиця",
+   "kind": "city",
+   "hromada": "Новоселицька міська громада",
+   "raion": "Чернівецький район",
+   "population_approx": 7000,
+   "occupied": false,
+   "channels": [],
+   "official": [],
+   "notes": "Не досліджено."
+  },
+  {
+   "name": "Заставна",
+   "kind": "city",
+   "hromada": "Заставнівська міська громада",
+   "raion": "Чернівецький район",
+   "population_approx": 7000,
+   "occupied": false,
+   "channels": [],
+   "official": [],
+   "notes": "Не досліджено."
+  },
+  {
+   "name": "Кіцмань",
+   "kind": "city",
+   "hromada": "Кіцманська міська громада",
+   "raion": "Чернівецький район",
+   "population_approx": 6000,
+   "occupied": false,
+   "channels": [],
+   "official": [],
+   "notes": "Не досліджено."
+  },
+  {
+   "name": "Вижниця",
+   "kind": "city",
+   "hromada": "Вижницька міська громада",
+   "raion": "Вижницький район",
+   "population_approx": 4000,
+   "occupied": false,
+   "channels": [],
+   "official": [],
+   "notes": "Районний центр. Не досліджено."
+  }
+ ],
+ "researched_at": "2026-11-25",
+ "coverage_notes": "ОБМЕЖЕННЯ СЕСІЇ: спільний ліміт WebSearch (200 на хід для всіх агентів) вичерпано після 3 пошуків цього дослідника; WebFetch пропускав лише окремі адреси (решта — PROVENANCE_REQUIRED). Тому неофіційних каналів із підтвердженими хендлами немає; регіон потрібно дослідити повторно в наступному ході. Підтверджено: Суспільне Чернівці (@suspilne_chernivtsi, сайт), Telegram міського голови Чернівців @rklichuk, Facebook начальника ОВА Осипенка, 6 місцевих медіа-сайтів зі стрічки ukr.net. ДСНС області публікує у Facebook (у статті Суспільного лише share-посилання на допис, сторінку не встановлено). Не знайдено: Telegram ОВА, ДСНС, поліції, неофіційні канали. population_approx — округлена оцінка (Держстат, 01.01.2022) з пам'яті дослідника; у цій сесії не перевірялась."
+}

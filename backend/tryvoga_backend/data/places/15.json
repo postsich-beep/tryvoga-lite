@@ -1,0 +1,104 @@
+{
+ "uid": "15",
+ "title": "Кіровоградська область",
+ "checked_at": "2026-11-25",
+ "oblast": {
+  "channels": [
+   {
+    "handle": "suspilnekropyvnytskyi",
+    "title": "Суспільне Кропивницький",
+    "category": "media",
+    "subscribers": 47200,
+    "language": "uk",
+    "media_id": null,
+    "last_post": "2026-11-24T19:59:09+00:00",
+    "score": 75
+   },
+   {
+    "handle": "kirovohradskaODA",
+    "title": "Кіровоградська ОДА/ОВА",
+    "category": "official",
+    "subscribers": 5300,
+    "language": "uk",
+    "media_id": null,
+    "last_post": "2026-11-24T19:14:34+00:00",
+    "score": 66
+   }
+  ],
+  "links": [
+   {
+    "title": "Суспільне Кропивницький",
+    "kind": "public_broadcaster",
+    "url": "https://suspilne.media/kropyvnytskyi/"
+   }
+  ]
+ },
+ "places": [
+  {
+   "id": "kropyvnytskyi",
+   "name": "Кропивницький",
+   "kind": "oblast_center",
+   "raion": "Кропивницький район",
+   "raion_uid": "81",
+   "hromada_uid": "761",
+   "occupied": false,
+   "channels": [],
+   "links": []
+  },
+  {
+   "id": "oleksandriia",
+   "name": "Олександрія",
+   "kind": "city",
+   "raion": "Олександрійський район",
+   "raion_uid": "80",
+   "hromada_uid": "780",
+   "occupied": false,
+   "channels": [],
+   "links": []
+  },
+  {
+   "id": "svitlovodsk",
+   "name": "Світловодськ",
+   "kind": "city",
+   "raion": "Олександрійський район",
+   "raion_uid": "80",
+   "hromada_uid": "786",
+   "occupied": false,
+   "channels": [],
+   "links": []
+  },
+  {
+   "id": "znamianka",
+   "name": "Знам'янка",
+   "kind": "city",
+   "raion": "Кропивницький район",
+   "raion_uid": "81",
+   "hromada_uid": "757",
+   "occupied": false,
+   "channels": [],
+   "links": []
+  },
+  {
+   "id": "novoukrainka",
+   "name": "Новоукраїнка",
+   "kind": "city",
+   "raion": "Новоукраїнський район",
+   "raion_uid": "83",
+   "hromada_uid": "794",
+   "occupied": false,
+   "channels": [],
+   "links": []
+  },
+  {
+   "id": "haivoron",
+   "name": "Гайворон",
+   "kind": "city",
+   "raion": "Голованівський район",
+   "raion_uid": "82",
+   "hromada_uid": "770",
+   "occupied": false,
+   "channels": [],
+   "links": []
+  }
+ ]
+}

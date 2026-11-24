@@ -10,8 +10,10 @@ import 'package:chutky/api/client.dart';
 import 'package:chutky/api/models.dart';
 import 'package:chutky/geo/geo_data.dart';
 import 'package:chutky/geo/oblast_geo.dart';
+import 'package:chutky/state/region_controller.dart';
 import 'package:chutky/state/settings_controller.dart';
 import 'package:chutky/ui/map_screen.dart';
+import 'package:chutky/ui/place_screen.dart';
 import 'package:chutky/ui/region_screen.dart';
 import 'package:chutky/ui/theme.dart';
 import 'package:flutter/foundation.dart';
@@ -215,6 +217,73 @@ void main() {
       tester,
       name: 'offline_dark',
       api: FakeApi(error: const ApiException(ApiErrorKind.offline)),
+      brightness: Brightness.dark,
+    );
+  });
+
+  // База міст Львівщини: справжня відповідь сервера з гілки бази місць.
+  RegionPlaces lvivPlaces() {
+    return RegionPlaces.fromJson(
+      jsonDecode(File('test/fixtures/places_27.json').readAsStringSync()),
+    );
+  }
+
+  testWidgets('область із переліком міст, світла тема', skip: skip != null, (tester) async {
+    await shoot(
+      tester,
+      name: 'places_region_light',
+      api: FakeApi(status: hromadaAlerts(), channels: channels, places: lvivPlaces()),
+    );
+  });
+
+  Future<void> shootPlace(
+    WidgetTester tester, {
+    required String name,
+    required String placeId,
+    required RegionStatus status,
+    Brightness brightness = Brightness.light,
+  }) async {
+    final places = lvivPlaces();
+    final controller = RegionController(
+      api: FakeApi(status: status, places: places),
+      regionUid: '27',
+      clock: () => testNow,
+    );
+    addTearDown(controller.dispose);
+    await controller.refresh();
+    await capture(
+      tester,
+      name: name,
+      brightness: brightness,
+      screen: (settings) => PlaceScreen(
+        controller: controller,
+        places: places,
+        place: places.places.firstWhere((p) => p.id == placeId),
+        settings: settings,
+        openLink: (_) async {},
+        feedBuilder: (channel) => Text(channel.title),
+        clock: () => testNow,
+      ),
+    );
+  }
+
+  testWidgets('екран Львова, світла тема', skip: skip != null, (tester) async {
+    await shootPlace(
+      tester,
+      name: 'place_lviv_light',
+      placeId: 'lviv',
+      status: RegionStatus.fromJson(quietJson()),
+    );
+  });
+
+  testWidgets('екран Дрогобича з тривогою в громаді, темна тема', skip: skip != null, (
+    tester,
+  ) async {
+    await shootPlace(
+      tester,
+      name: 'place_drohobych_dark',
+      placeId: 'drohobych',
+      status: hromadaAlerts(),
       brightness: Brightness.dark,
     );
   });

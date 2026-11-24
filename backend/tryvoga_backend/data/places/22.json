@@ -1,0 +1,446 @@
+{
+ "uid": "22",
+ "title": "Харківська область",
+ "checked_at": "2026-11-25",
+ "oblast": {
+  "channels": [
+   {
+    "handle": "synegubov",
+    "title": "Олег Синєгубов, начальник Харківської ОДА",
+    "category": "official",
+    "subscribers": 80200,
+    "language": "uk",
+    "media_id": null,
+    "last_post": "2026-11-24T19:17:19+00:00",
+    "score": 77
+   },
+   {
+    "handle": "suspilne_kharkiv",
+    "title": "Суспільне Харків",
+    "category": "media",
+    "subscribers": 111000,
+    "language": "uk",
+    "media_id": null,
+    "last_post": "2026-11-24T21:24:56+00:00",
+    "score": 78
+   },
+   {
+    "handle": "slidstvo_police_kharkiv",
+    "title": "Воєнні злочини в Харківській області",
+    "category": "official",
+    "subscribers": 1530,
+    "language": "uk",
+    "media_id": null,
+    "last_post": "2026-11-24T15:33:02+00:00",
+    "score": 61
+   },
+   {
+    "handle": "redpost_kh",
+    "title": "Редпост. Новини Харкова",
+    "category": "media",
+    "subscribers": 3730,
+    "language": "uk",
+    "media_id": null,
+    "last_post": "2026-11-24T18:15:15+00:00",
+    "score": 65
+   },
+   {
+    "handle": "kharkivlife",
+    "title": "Харьков life | Харків",
+    "category": "news",
+    "subscribers": 666000,
+    "language": "uk",
+    "media_id": null,
+    "last_post": "2026-11-24T23:29:00+00:00",
+    "score": 85
+   },
+   {
+    "handle": "tlknewsua",
+    "title": "TLk News",
+    "category": "monitoring",
+    "subscribers": 643000,
+    "language": null,
+    "media_id": null,
+    "last_post": "2026-11-24T23:29:17+00:00",
+    "score": 79
+   },
+   {
+    "handle": "truexakharkiv",
+    "title": "Труха⚡️Харків | Новини",
+    "category": "news",
+    "subscribers": 589000,
+    "language": "uk",
+    "media_id": "R40-07067",
+    "last_post": "2026-11-24T22:44:52+00:00",
+    "score": 93
+   },
+   {
+    "handle": "huyovy_kharkiv",
+    "title": "Хуйовий Харків 🇺🇦 Хуевый Харьков",
+    "category": "news",
+    "subscribers": 463000,
+    "language": "uk",
+    "media_id": null,
+    "last_post": "2026-11-24T22:45:06+00:00",
+    "score": 84
+   },
+   {
+    "handle": "kharkiv_1654",
+    "title": "Харків 1654 | Місто-герой",
+    "category": "news",
+    "subscribers": 243000,
+    "language": "uk",
+    "media_id": null,
+    "last_post": "2026-11-24T21:02:19+00:00",
+    "score": 81
+   },
+   {
+    "handle": "SlobKray",
+    "title": "Слобідський край | Новини Харківської області",
+    "category": "media",
+    "subscribers": 3600,
+    "language": "uk",
+    "media_id": null,
+    "last_post": "2026-11-24T18:28:20+00:00",
+    "score": 65
+   }
+  ],
+  "links": [
+   {
+    "title": "Харківська ОВА",
+    "kind": "authority_site",
+    "url": "https://kharkivoda.gov.ua"
+   },
+   {
+    "title": "Суспільне Харків",
+    "kind": "public_broadcaster",
+    "url": "https://suspilne.media/kharkiv/"
+   }
+  ]
+ },
+ "places": [
+  {
+   "id": "kharkiv",
+   "name": "Харків",
+   "kind": "oblast_center",
+   "raion": "Харківський район",
+   "raion_uid": "124",
+   "hromada_uid": "1293",
+   "occupied": false,
+   "channels": [
+    {
+     "handle": "ihor_terekhov",
+     "title": "Ігор Терехов",
+     "category": "official",
+     "subscribers": 162000,
+     "language": "uk",
+     "media_id": null,
+     "last_post": "2026-11-24T13:09:13+00:00",
+     "score": 80
+    },
+    {
+     "handle": "citykharkivua",
+     "title": "Харківська міська рада",
+     "category": "official",
+     "subscribers": 27000,
+     "language": "uk",
+     "media_id": null,
+     "last_post": "2026-11-24T16:02:06+00:00",
+     "score": 73
+    },
+    {
+     "handle": "nakipelovo",
+     "title": "Накипіло. Харків",
+     "category": "media",
+     "subscribers": 10600,
+     "language": "uk",
+     "media_id": null,
+     "last_post": "2026-11-24T17:15:02+00:00",
+     "score": 69
+    },
+    {
+     "handle": "mykharkov_info",
+     "title": "Мій Харків",
+     "category": "media",
+     "subscribers": 5290,
+     "language": "uk",
+     "media_id": null,
+     "last_post": "2026-11-24T17:05:33+00:00",
+     "score": 66
+    },
+    {
+     "handle": "sq_news",
+     "title": "Новини Status Quo",
+     "category": "media",
+     "subscribers": 2310,
+     "language": "uk",
+     "media_id": null,
+     "last_post": "2026-11-24T23:06:12+00:00",
+     "score": 63
+    },
+    {
+     "handle": "kharkivlife",
+     "title": "Харьков life | Харків",
+     "category": "news",
+     "subscribers": 666000,
+     "language": "uk",
+     "media_id": null,
+     "last_post": "2026-11-24T23:29:00+00:00",
+     "score": 85
+    },
+    {
+     "handle": "tlknewsua",
+     "title": "TLk News",
+     "category": "monitoring",
+     "subscribers": 643000,
+     "language": null,
+     "media_id": null,
+     "last_post": "2026-11-24T23:29:17+00:00",
+     "score": 79
+    },
+    {
+     "handle": "truexakharkiv",
+     "title": "Труха⚡️Харків | Новини",
+     "category": "news",
+     "subscribers": 589000,
+     "language": "uk",
+     "media_id": "R40-07067",
+     "last_post": "2026-11-24T22:44:52+00:00",
+     "score": 93
+    },
+    {
+     "handle": "huyovy_kharkiv",
+     "title": "Хуйовий Харків 🇺🇦 Хуевый Харьков",
+     "category": "news",
+     "subscribers": 463000,
+     "language": "uk",
+     "media_id": null,
+     "last_post": "2026-11-24T22:45:06+00:00",
+     "score": 84
+    },
+    {
+     "handle": "kharkiv_1654",
+     "title": "Харків 1654 | Місто-герой",
+     "category": "news",
+     "subscribers": 243000,
+     "language": "uk",
+     "media_id": null,
+     "last_post": "2026-11-24T21:02:19+00:00",
+     "score": 81
+    },
+    {
+     "handle": "hs_kharkiv",
+     "title": "ХС | Харків 🇺🇦 Харьков",
+     "category": "news",
+     "subscribers": 178000,
+     "language": "uk",
+     "media_id": null,
+     "last_post": "2026-11-24T18:47:01+00:00",
+     "score": 80
+    },
+    {
+     "handle": "kharkov_media",
+     "title": "Харьков INFO | 24/7 Свет | Графики",
+     "category": "city_life",
+     "subscribers": 86600,
+     "language": "uk",
+     "media_id": null,
+     "last_post": "2026-11-24T23:20:31+00:00",
+     "score": 77
+    },
+    {
+     "handle": "ha_golovne",
+     "title": "Харків Головне",
+     "category": "news",
+     "subscribers": 55200,
+     "language": "uk",
+     "media_id": null,
+     "last_post": "2026-11-24T23:16:13+00:00",
+     "score": 75
+    },
+    {
+     "handle": "monitor1654",
+     "title": "monitor 1654 | Харків",
+     "category": "monitoring",
+     "subscribers": 245000,
+     "language": "uk",
+     "media_id": null,
+     "last_post": "2026-11-24T23:29:35+00:00",
+     "score": 81
+    }
+   ],
+   "links": [
+    {
+     "title": "Накипіло. Харків",
+     "kind": "media_site",
+     "url": "https://nakypilo.ua"
+    },
+    {
+     "title": "Objectiv (харківська медіагрупа; основний Telegram-канал лише за інвайт-посиланням, @objectivtv — контакт редакції)",
+     "kind": "media_site",
+     "url": "https://www.objectiv.tv"
+    }
+   ]
+  },
+  {
+   "id": "lozova",
+   "name": "Лозова",
+   "kind": "city",
+   "raion": "Лозівський район",
+   "raion_uid": "128",
+   "hromada_uid": "1297",
+   "occupied": false,
+   "channels": [],
+   "links": []
+  },
+  {
+   "id": "izium",
+   "name": "Ізюм",
+   "kind": "city",
+   "raion": "Ізюмський район",
+   "raion_uid": "125",
+   "hromada_uid": "1276",
+   "occupied": false,
+   "channels": [],
+   "links": []
+  },
+  {
+   "id": "chuhuiv",
+   "name": "Чугуїв",
+   "kind": "city",
+   "raion": "Чугуївський район",
+   "raion_uid": "122",
+   "hromada_uid": "1321",
+   "occupied": false,
+   "channels": [
+    {
+     "handle": "chuhuiv_rada",
+     "title": "Чугуївська міська територіальна громада",
+     "category": "official",
+     "subscribers": 1800,
+     "language": "uk",
+     "media_id": null,
+     "last_post": "2026-11-24T19:14:26+00:00",
+     "score": 62
+    }
+   ],
+   "links": [
+    {
+     "title": "Чугуївська міська рада (Telegram і сайт громади, з футера сайту)",
+     "kind": "council_site",
+     "url": "https://chuguiv-gromada.gov.ua"
+    }
+   ]
+  },
+  {
+   "id": "pervomaiskyi-z-2024-r-zlatopil",
+   "name": "Первомайський (з 2024 р. Златопіль)",
+   "kind": "city",
+   "raion": "Лозівський район",
+   "raion_uid": "128",
+   "hromada_uid": "1299",
+   "occupied": false,
+   "channels": [],
+   "links": []
+  },
+  {
+   "id": "kupiansk",
+   "name": "Куп'янськ",
+   "kind": "city",
+   "raion": "Куп’янський район",
+   "raion_uid": "123",
+   "hromada_uid": "1309",
+   "occupied": false,
+   "channels": [
+    {
+     "handle": "kupiansk_defense",
+     "title": "Захист Куп’янщини (Куп’янськ (Купянск, Купянськ), Дворічна, Великий Бурлук, Шевченкове)",
+     "category": "news",
+     "subscribers": 1300,
+     "language": "uk",
+     "media_id": null,
+     "last_post": "2026-11-23T06:00:47+00:00",
+     "score": 61
+    }
+   ],
+   "links": []
+  },
+  {
+   "id": "balakliia",
+   "name": "Балаклія",
+   "kind": "city",
+   "raion": "Ізюмський район",
+   "raion_uid": "125",
+   "hromada_uid": "1272",
+   "occupied": false,
+   "channels": [],
+   "links": []
+  },
+  {
+   "id": "merefa",
+   "name": "Мерефа",
+   "kind": "city",
+   "raion": "Харківський район",
+   "raion_uid": "124",
+   "hromada_uid": "1287",
+   "occupied": false,
+   "channels": [],
+   "links": []
+  },
+  {
+   "id": "pivdenne",
+   "name": "Південне",
+   "kind": "city",
+   "raion": "Харківський район",
+   "raion_uid": "124",
+   "hromada_uid": "1289",
+   "occupied": false,
+   "channels": [],
+   "links": []
+  },
+  {
+   "id": "liubotyn",
+   "name": "Люботин",
+   "kind": "city",
+   "raion": "Харківський район",
+   "raion_uid": "124",
+   "hromada_uid": "1285",
+   "occupied": false,
+   "channels": [],
+   "links": []
+  },
+  {
+   "id": "krasnohrad-z-2024-r-berestyn",
+   "name": "Красноград (з 2024 р. Берестин)",
+   "kind": "city",
+   "raion": "Берестинський район",
+   "raion_uid": "127",
+   "hromada_uid": "1324",
+   "occupied": false,
+   "channels": [],
+   "links": []
+  },
+  {
+   "id": "vovchansk",
+   "name": "Вовчанськ",
+   "kind": "city",
+   "raion": "Чугуївський район",
+   "raion_uid": "122",
+   "hromada_uid": "1313",
+   "occupied": false,
+   "channels": [],
+   "links": []
+  },
+  {
+   "id": "bohodukhiv",
+   "name": "Богодухів",
+   "kind": "city",
+   "raion": "Богодухівський район",
+   "raion_uid": "126",
+   "hromada_uid": "1300",
+   "occupied": false,
+   "channels": [],
+   "links": []
+  }
+ ]
+}

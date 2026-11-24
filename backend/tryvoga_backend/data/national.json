@@ -1,1 +1,64 @@
-{"channels":[{"handle":"truexanewsua","title":"Труха⚡️Україна","category":"news","subscribers":3170000,"language":"uk","media_id":"R40-06805","last_post":"2026-11-24T21:36:58+00:00","score":95}]}
+{
+ "channels": [
+  {
+   "handle": "kpszsu",
+   "title": "Повітряні Сили ЗС України / Air Force of the Armed Forces of Ukraine",
+   "category": "official",
+   "subscribers": 937000,
+   "language": "uk",
+   "media_id": null,
+   "last_post": "2026-11-24T23:20:28+00:00",
+   "score": 87
+  },
+  {
+   "handle": "vanek_nikolaev",
+   "title": "Николаевский Ванёк",
+   "category": "monitoring",
+   "subscribers": 2560000,
+   "language": "uk",
+   "media_id": null,
+   "last_post": "2026-11-24T13:12:06+00:00",
+   "score": 87
+  },
+  {
+   "handle": "war_monitor",
+   "title": "monitor",
+   "category": "monitoring",
+   "subscribers": 955000,
+   "language": "uk",
+   "media_id": null,
+   "last_post": "2026-11-20T09:01:56+00:00",
+   "score": 79
+  },
+  {
+   "handle": "eRadarrua",
+   "title": "єРадар | Повітряна тривога | Ракетна небезпека",
+   "category": "monitoring",
+   "subscribers": 411000,
+   "language": "uk",
+   "media_id": null,
+   "last_post": "2026-11-24T23:20:02+00:00",
+   "score": 83
+  },
+  {
+   "handle": "truexanewsua",
+   "title": "Труха⚡️Україна",
+   "category": "news",
+   "subscribers": 3170000,
+   "language": "uk",
+   "media_id": "R40-06805",
+   "last_post": "2026-11-24T21:36:58+00:00",
+   "score": 95
+  },
+  {
+   "handle": "lachentyt",
+   "title": "Лачен пише",
+   "category": "news",
+   "subscribers": 1570000,
+   "language": "uk",
+   "media_id": null,
+   "last_post": "2026-11-24T20:22:58+00:00",
+   "score": 87
+  }
+ ]
+}

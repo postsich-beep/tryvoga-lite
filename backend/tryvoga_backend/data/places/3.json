@@ -1,0 +1,163 @@
+{
+ "uid": "3",
+ "title": "Хмельницька область",
+ "checked_at": "2026-11-25",
+ "oblast": {
+  "channels": [
+   {
+    "handle": "khmelnytskaODA",
+    "title": "Сергій Тюрін, голова Хмельницької ОДА (ОВА)",
+    "category": "official",
+    "subscribers": 19000,
+    "language": "uk",
+    "media_id": null,
+    "last_post": "2026-11-24T17:16:55+00:00",
+    "score": 71
+   }
+  ],
+  "links": [
+   {
+    "title": "Суспільне Хмельницький (сайт)",
+    "kind": "public_broadcaster",
+    "url": "https://suspilne.media/khmelnytskiy/"
+   },
+   {
+    "title": "День за днем",
+    "kind": "media_site",
+    "url": "https://denzadnem.com.ua/"
+   },
+   {
+    "title": "Поділля News",
+    "kind": "media_site",
+    "url": "https://podillyanews.com/"
+   },
+   {
+    "title": "ХМ-ІНСАЙД",
+    "kind": "media_site",
+    "url": "https://xm-inside.com/"
+   },
+   {
+    "title": "Сайт Є",
+    "kind": "media_site",
+    "url": "https://ye.ua/"
+   },
+   {
+    "title": "Хмельницька ОВА",
+    "kind": "authority_site",
+    "url": "https://adm-km.gov.ua"
+   },
+   {
+    "title": "Суспільне Хмельницький",
+    "kind": "public_broadcaster",
+    "url": "https://suspilne.media/khmelnytskyi/"
+   }
+  ]
+ },
+ "places": [
+  {
+   "id": "khmelnytskyi",
+   "name": "Хмельницький",
+   "kind": "oblast_center",
+   "raion": "Хмельницький район",
+   "raion_uid": "134",
+   "hromada_uid": "1400",
+   "occupied": false,
+   "channels": [],
+   "links": []
+  },
+  {
+   "id": "kamianets-podilskyi",
+   "name": "Кам'янець-Подільський",
+   "kind": "city",
+   "raion": "Кам’янець-Подільський район",
+   "raion_uid": "135",
+   "hromada_uid": "1427",
+   "occupied": false,
+   "channels": [],
+   "links": [
+    {
+     "title": "Magnolia-TV (Кам'янець-Подільський)",
+     "kind": "media_site",
+     "url": "https://magnolia-tv.com/"
+    }
+   ]
+  },
+  {
+   "id": "shepetivka",
+   "name": "Шепетівка",
+   "kind": "city",
+   "raion": "Шепетівський район",
+   "raion_uid": "136",
+   "hromada_uid": "1420",
+   "occupied": false,
+   "channels": [],
+   "links": []
+  },
+  {
+   "id": "netishyn",
+   "name": "Нетішин",
+   "kind": "city",
+   "raion": "Шепетівський район",
+   "raion_uid": "136",
+   "hromada_uid": "1412",
+   "occupied": false,
+   "channels": [],
+   "links": []
+  },
+  {
+   "id": "slavuta",
+   "name": "Славута",
+   "kind": "city",
+   "raion": "Шепетівський район",
+   "raion_uid": "136",
+   "hromada_uid": "1417",
+   "occupied": false,
+   "channels": [],
+   "links": []
+  },
+  {
+   "id": "starokostiantyniv",
+   "name": "Старокостянтинів",
+   "kind": "city",
+   "raion": "Хмельницький район",
+   "raion_uid": "134",
+   "hromada_uid": "1396",
+   "occupied": false,
+   "channels": [],
+   "links": []
+  },
+  {
+   "id": "polonne",
+   "name": "Полонне",
+   "kind": "city",
+   "raion": "Шепетівський район",
+   "raion_uid": "136",
+   "hromada_uid": "1414",
+   "occupied": false,
+   "channels": [],
+   "links": []
+  },
+  {
+   "id": "krasyliv",
+   "name": "Красилів",
+   "kind": "city",
+   "raion": "Хмельницький район",
+   "raion_uid": "134",
+   "hromada_uid": "1387",
+   "occupied": false,
+   "channels": [],
+   "links": []
+  },
+  {
+   "id": "volochysk",
+   "name": "Волочиськ",
+   "kind": "city",
+   "raion": "Хмельницький район",
+   "raion_uid": "134",
+   "hromada_uid": "1381",
+   "occupied": false,
+   "channels": [],
+   "links": []
+  }
+ ]
+}

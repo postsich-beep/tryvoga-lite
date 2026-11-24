@@ -1,0 +1,136 @@
+{
+ "uid": "19",
+ "title": "Полтавська область",
+ "checked_at": "2026-11-25",
+ "oblast": {
+  "channels": [
+   {
+    "handle": "suspilnepoltava",
+    "title": "Суспільне Полтава",
+    "category": "media",
+    "subscribers": 55800,
+    "language": "uk",
+    "media_id": null,
+    "last_post": "2026-11-24T19:04:45+00:00",
+    "score": 76
+   },
+   {
+    "handle": "ZhenyokSay",
+    "title": "Женьок Вещає",
+    "category": "monitoring",
+    "subscribers": 158000,
+    "language": "uk",
+    "media_id": null,
+    "last_post": "2026-11-24T23:17:13+00:00",
+    "score": 80
+   }
+  ],
+  "links": [
+   {
+    "title": "Віталій Дяківнич — начальник Полтавської ОВА",
+    "kind": "authority_site",
+    "url": "https://poda.gov.ua"
+   },
+   {
+    "title": "Полтавщина — інтернет-видання poltava.to",
+    "kind": "media_site",
+    "url": "https://poltava.to"
+   },
+   {
+    "title": "Суспільне Полтава",
+    "kind": "public_broadcaster",
+    "url": "https://suspilne.media/poltava/"
+   }
+  ]
+ },
+ "places": [
+  {
+   "id": "poltava",
+   "name": "Полтава",
+   "kind": "oblast_center",
+   "raion": "Полтавський район",
+   "raion_uid": "109",
+   "hromada_uid": "1060",
+   "occupied": false,
+   "channels": [],
+   "links": [
+    {
+     "title": "Зміст. Полтава (сайт)",
+     "kind": "media_site",
+     "url": "https://zmist.pl.ua"
+    },
+    {
+     "title": "0532.ua — сайт міста Полтава",
+     "kind": "media_site",
+     "url": "https://www.0532.ua"
+    }
+   ]
+  },
+  {
+   "id": "kremenchuk",
+   "name": "Кременчук",
+   "kind": "city",
+   "raion": "Кременчуцький район",
+   "raion_uid": "107",
+   "hromada_uid": "1088",
+   "occupied": false,
+   "channels": [],
+   "links": []
+  },
+  {
+   "id": "horishni-plavni",
+   "name": "Горішні Плавні",
+   "kind": "city",
+   "raion": "Кременчуцький район",
+   "raion_uid": "107",
+   "hromada_uid": "1084",
+   "occupied": false,
+   "channels": [],
+   "links": []
+  },
+  {
+   "id": "lubny",
+   "name": "Лубни",
+   "kind": "city",
+   "raion": "Лубенський район",
+   "raion_uid": "106",
+   "hromada_uid": "1096",
+   "occupied": false,
+   "channels": [],
+   "links": []
+  },
+  {
+   "id": "myrhorod",
+   "name": "Миргород",
+   "kind": "city",
+   "raion": "Миргородський район",
+   "raion_uid": "108",
+   "hromada_uid": "1077",
+   "occupied": false,
+   "channels": [],
+   "links": []
+  },
+  {
+   "id": "hadiach",
+   "name": "Гадяч",
+   "kind": "city",
+   "raion": "Миргородський район",
+   "raion_uid": "108",
+   "hromada_uid": "1070",
+   "occupied": false,
+   "channels": [],
+   "links": []
+  },
+  {
+   "id": "pyriatyn",
+   "name": "Пирятин",
+   "kind": "city",
+   "raion": "Лубенський район",
+   "raion_uid": "106",
+   "hromada_uid": "1099",
+   "occupied": false,
+   "channels": [],
+   "links": []
+  }
+ ]
+}

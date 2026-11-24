@@ -1,0 +1,183 @@
+{
+ "uid": "5",
+ "name": "Рівненська область",
+ "center": "Рівне",
+ "situation": "free",
+ "oblast_channels": [
+  {
+   "handle": "RivneOfficial",
+   "title": "Славне Рівне | Графіки відключення",
+   "type": "news",
+   "subscribers": 19954,
+   "subscribers_source": "t.me/RivneOfficial, 25.11.2026",
+   "language": "uk",
+   "evidence_url": "https://t.me/s/smg_ua1/37",
+   "confidence": "high",
+   "flags": [
+    "anonymous"
+   ],
+   "notes": "Новини Рівного й області, графіки відключень. Комерційна мережа SMG «Славні міста». Посилання t.me/RivneOfficial — з опису каналу мережі @smg_ua1."
+  }
+ ],
+ "official": [
+  {
+   "name": "Суспільне Рівне (колишнє РТБ) (сайт; Telegram-хендл не знайдено)",
+   "kind": "public_broadcaster",
+   "telegram": null,
+   "url": "https://suspilne.media/rivne",
+   "registered_media": true,
+   "evidence_url": "https://en.wikipedia.org/wiki/Suspilne",
+   "confidence": "medium"
+  },
+  {
+   "name": "Радіо Трек",
+   "kind": "media_telegram",
+   "telegram": "radiotrek",
+   "url": null,
+   "evidence_url": "https://t.me/radiotrek",
+   "confidence": "auto",
+   "notes": "Знайдено за пам'яттю консиліуму й перевірено автоматично: назва «Радіо Трек» збігається"
+  },
+  {
+   "name": "ДСНС Рівненщини",
+   "kind": "city_council_telegram",
+   "telegram": "dsns_rivne",
+   "url": null,
+   "evidence_url": "https://t.me/dsns_rivne",
+   "confidence": "auto",
+   "notes": "Знайдено за пам'яттю консиліуму й перевірено автоматично: назва «ДСНС Рівненщини» збігається"
+  },
+  {
+   "name": "Суспільне Рівне",
+   "kind": "media_telegram",
+   "telegram": "suspilnerivne",
+   "url": null,
+   "evidence_url": "https://t.me/suspilnerivne",
+   "confidence": "auto",
+   "notes": "Знайдено за пам'яттю консиліуму й перевірено автоматично: назва «Суспільне Рівне» збігається"
+  }
+ ],
+ "cities": [
+  {
+   "name": "Рівне",
+   "kind": "oblast_center",
+   "hromada": "Рівненська міська громада",
+   "raion": "Рівненський район",
+   "population_approx": 244000,
+   "occupied": false,
+   "channels": [
+    {
+     "handle": "RivneOfficial",
+     "title": "Славне Рівне | Графіки відключення",
+     "type": "news",
+     "subscribers": 19954,
+     "subscribers_source": "t.me/RivneOfficial, 25.11.2026",
+     "language": "uk",
+     "evidence_url": "https://t.me/s/smg_ua1/37",
+     "confidence": "high",
+     "flags": [
+      "anonymous"
+     ],
+     "notes": "Дубль з oblast_channels."
+    },
+    {
+     "handle": "rivnetruexa",
+     "title": "Рівне⚡️Труха",
+     "type": "news",
+     "subscribers": 117000,
+     "language": "uk",
+     "evidence_url": "https://t.me/rivnetruexa",
+     "confidence": "auto",
+     "flags": [
+      "auto_verified"
+     ],
+     "notes": "Знайдено за пам'яттю консиліуму й перевірено автоматично: назва «Рівне⚡️Труха» збігається"
+    }
+   ],
+   "official": [],
+   "notes": "Знайдено лише канал мережі SMG. Не досліджено решту (ліміт пошуку): «Типове Рівне», «Труха Рівне», Рівненська міськрада, міський голова, ОВА, ДСНС, місцеві медіа. «Рівне ТБ» і «Рівне Офіційно» (мережа SMG) — лише інвайт-посилання."
+  },
+  {
+   "name": "Вараш",
+   "kind": "city",
+   "hromada": "Вараська міська громада",
+   "raion": "Вараський район",
+   "population_approx": 42000,
+   "occupied": false,
+   "channels": [
+    {
+     "handle": "varash_news",
+     "title": "Varash News",
+     "type": "news",
+     "subscribers": 351,
+     "language": "uk",
+     "evidence_url": "https://t.me/varash_news",
+     "confidence": "auto",
+     "flags": [
+      "auto_verified"
+     ],
+     "notes": "Знайдено за пам'яттю консиліуму й перевірено автоматично: назва «Varash News» збігається"
+    }
+   ],
+   "official": [],
+   "notes": "Не досліджено: спільний ліміт вебпошуку (200 запитів на всіх агентів) вичерпано до початку роботи над цією областю. Колишнє місто обласного значення (до 2016 р. Кузнецовськ), районний центр; місто Рівненської АЕС."
+  },
+  {
+   "name": "Дубно",
+   "kind": "city",
+   "hromada": "Дубенська міська громада",
+   "raion": "Дубенський район",
+   "population_approx": 37000,
+   "occupied": false,
+   "channels": [],
+   "official": [],
+   "notes": "Не досліджено: спільний ліміт вебпошуку (200 запитів на всіх агентів) вичерпано до початку роботи над цією областю. Колишнє місто обласного значення, районний центр."
+  },
+  {
+   "name": "Костопіль",
+   "kind": "city",
+   "hromada": "Костопільська міська громада",
+   "raion": "Рівненський район",
+   "population_approx": 30000,
+   "occupied": false,
+   "channels": [],
+   "official": [],
+   "notes": "Не досліджено: спільний ліміт вебпошуку (200 запитів на всіх агентів) вичерпано до початку роботи над цією областю."
+  },
+  {
+   "name": "Сарни",
+   "kind": "city",
+   "hromada": "Сарненська міська громада",
+   "raion": "Сарненський район",
+   "population_approx": 28000,
+   "occupied": false,
+   "channels": [],
+   "official": [],
+   "notes": "Не досліджено: спільний ліміт вебпошуку (200 запитів на всіх агентів) вичерпано до початку роботи над цією областю. Районний центр."
+  },
+  {
+   "name": "Здолбунів",
+   "kind": "city",
+   "hromada": "Здолбунівська міська громада",
+   "raion": "Рівненський район",
+   "population_approx": 24000,
+   "occupied": false,
+   "channels": [],
+   "official": [],
+   "notes": "Не досліджено: спільний ліміт вебпошуку (200 запитів на всіх агентів) вичерпано до початку роботи над цією областю."
+  },
+  {
+   "name": "Острог",
+   "kind": "city",
+   "hromada": "Острозька міська громада",
+   "raion": "Рівненський район",
+   "population_approx": 15000,
+   "occupied": false,
+   "channels": [],
+   "official": [],
+   "notes": "Не досліджено: спільний ліміт вебпошуку (200 запитів на всіх агентів) вичерпано до початку роботи над цією областю. Колишнє місто обласного значення."
+  }
+ ],
+ "researched_at": "2026-11-25",
+ "coverage_notes": "Майже не досліджено: спільний ліміт вебпошуку вичерпано під час роботи над Львівщиною. Підтверджено лише @RivneOfficial (мережа SMG) і сайт Суспільне Рівне (за статтею Вікіпедії «Suspilne»; suspilne.media/rivne не відкрилася — потрібен був дозвіл користувача). Не знайдено: канал Рівненської ОВА та її голови, міськради, ДСНС, поліція, медіа, канали міст. Область межує з Білоруссю. Чисельність населення — приблизна довоєнна оцінка (Держстат на 01.01.2022) із загальних знань, у цій сесії не перевірялась; назви громад і районів — з app/assets/geo/hromadas/5.json."
+}

@@ -1,0 +1,116 @@
+{
+ "uid": "16",
+ "title": "Луганська область",
+ "checked_at": "2026-11-25",
+ "oblast": {
+  "channels": [
+   {
+    "handle": "luhanskaVTSA",
+    "title": "Олексій ХАРЧЕНКО Луганська ОВА/OFFICIAL",
+    "category": "official",
+    "subscribers": 14500,
+    "language": "uk",
+    "media_id": null,
+    "last_post": "2026-11-24T17:30:37+00:00",
+    "score": 70
+   }
+  ],
+  "links": [
+   {
+    "title": "Суспільне Донбас",
+    "kind": "public_broadcaster",
+    "url": "https://suspilne.media/donbas/"
+   }
+  ]
+ },
+ "places": [
+  {
+   "id": "luhansk",
+   "name": "Луганськ",
+   "kind": "oblast_center",
+   "raion": "Луганський район",
+   "raion_uid": null,
+   "hromada_uid": null,
+   "occupied": true,
+   "channels": [],
+   "links": []
+  },
+  {
+   "id": "sievierodonetsk-siverskodonetsk",
+   "name": "Сєвєродонецьк (Сіверськодонецьк)",
+   "kind": "city",
+   "raion": "Сіверськодонецький район",
+   "raion_uid": "84",
+   "hromada_uid": "820",
+   "occupied": true,
+   "channels": [],
+   "links": []
+  },
+  {
+   "id": "lysychansk",
+   "name": "Лисичанськ",
+   "kind": "city",
+   "raion": "Сіверськодонецький район",
+   "raion_uid": "84",
+   "hromada_uid": "817",
+   "occupied": true,
+   "channels": [],
+   "links": []
+  },
+  {
+   "id": "rubizhne",
+   "name": "Рубіжне",
+   "kind": "city",
+   "raion": "Сіверськодонецький район",
+   "raion_uid": "84",
+   "hromada_uid": "819",
+   "occupied": true,
+   "channels": [],
+   "links": []
+  },
+  {
+   "id": "kreminna",
+   "name": "Кремінна",
+   "kind": "city",
+   "raion": "Сіверськодонецький район",
+   "raion_uid": "84",
+   "hromada_uid": "816",
+   "occupied": true,
+   "channels": [],
+   "links": []
+  },
+  {
+   "id": "starobilsk",
+   "name": "Старобільськ",
+   "kind": "city",
+   "raion": "Старобільський район",
+   "raion_uid": "86",
+   "hromada_uid": "805",
+   "occupied": true,
+   "channels": [],
+   "links": []
+  },
+  {
+   "id": "svatove",
+   "name": "Сватове",
+   "kind": "city",
+   "raion": "Сватівський район",
+   "raion_uid": "85",
+   "hromada_uid": "813",
+   "occupied": true,
+   "channels": [],
+   "links": []
+  },
+  {
+   "id": "shchastia",
+   "name": "Щастя",
+   "kind": "city",
+   "raion": "Щастинський район",
+   "raion_uid": "87",
+   "hromada_uid": "825",
+   "occupied": true,
+   "channels": [],
+   "links": []
+  }
+ ]
+}

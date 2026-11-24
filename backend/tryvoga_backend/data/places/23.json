@@ -1,0 +1,126 @@
+{
+ "uid": "23",
+ "title": "Херсонська область",
+ "checked_at": "2026-11-25",
+ "oblast": {
+  "channels": [
+   {
+    "handle": "khersonskaODA",
+    "title": "Херcонська ОДА (ОВА)",
+    "category": "official",
+    "subscribers": 20100,
+    "language": "uk",
+    "media_id": null,
+    "last_post": "2026-11-24T20:11:04+00:00",
+    "score": 71
+   },
+   {
+    "handle": "suspilnekherson",
+    "title": "Суспільне Херсон",
+    "category": "media",
+    "subscribers": 36500,
+    "language": "uk",
+    "media_id": null,
+    "last_post": "2026-11-24T20:11:05+00:00",
+    "score": 74
+   }
+  ],
+  "links": [
+   {
+    "title": "Суспільне Херсон",
+    "kind": "public_broadcaster",
+    "url": "https://suspilne.media/kherson/"
+   }
+  ]
+ },
+ "places": [
+  {
+   "id": "kherson",
+   "name": "Херсон",
+   "kind": "oblast_center",
+   "raion": "Херсонський район",
+   "raion_uid": "132",
+   "hromada_uid": "1370",
+   "occupied": false,
+   "channels": [],
+   "links": []
+  },
+  {
+   "id": "nova-kakhovka",
+   "name": "Нова Каховка",
+   "kind": "city",
+   "raion": "Каховський район",
+   "raion_uid": "131",
+   "hromada_uid": "1336",
+   "occupied": true,
+   "channels": [],
+   "links": []
+  },
+  {
+   "id": "kakhovka",
+   "name": "Каховка",
+   "kind": "city",
+   "raion": "Каховський район",
+   "raion_uid": "131",
+   "hromada_uid": "1333",
+   "occupied": true,
+   "channels": [],
+   "links": []
+  },
+  {
+   "id": "oleshky",
+   "name": "Олешки",
+   "kind": "city",
+   "raion": "Херсонський район",
+   "raion_uid": "132",
+   "hromada_uid": "1368",
+   "occupied": true,
+   "channels": [],
+   "links": []
+  },
+  {
+   "id": "henichesk",
+   "name": "Генічеськ",
+   "kind": "city",
+   "raion": "Генічеський район",
+   "raion_uid": "133",
+   "hromada_uid": "1373",
+   "occupied": true,
+   "channels": [],
+   "links": []
+  },
+  {
+   "id": "skadovsk",
+   "name": "Скадовськ",
+   "kind": "city",
+   "raion": "Скадовський район",
+   "raion_uid": "130",
+   "hromada_uid": "1361",
+   "occupied": true,
+   "channels": [],
+   "links": []
+  },
+  {
+   "id": "hola-prystan",
+   "name": "Гола Пристань",
+   "kind": "city",
+   "raion": "Скадовський район",
+   "raion_uid": "130",
+   "hromada_uid": "1355",
+   "occupied": true,
+   "channels": [],
+   "links": []
+  },
+  {
+   "id": "beryslav",
+   "name": "Берислав",
+   "kind": "city",
+   "raion": "Бериславський район",
+   "raion_uid": "129",
+   "hromada_uid": "1343",
+   "occupied": false,
+   "channels": [],
+   "links": []
+  }
+ ]
+}

@@ -32,6 +32,14 @@ SOURCE = ROOT / "data" / "places-source"
 OUT = ROOT / "backend" / "tryvoga_backend" / "data"
 
 MAX_SILENCE_DAYS = 30
+#: Менші канали — найчастіше порожні клони або зайняті адреси з назвою міста.
+MIN_SUBSCRIBERS = {"official": 100, "default": 1000}
+#: Оголошення, робота, казино й ставки — не новини, навіть якщо в назві є місто.
+SPAM_TITLE = re.compile(
+    r"оголошен|объявлен|робот[аи]|работа|вакансі|ваканси|казино|casino|знайомств|знакомств"
+    r"|барахолк|ставк|\bbet\b|1xbet|work zone",
+    re.IGNORECASE,
+)
 HANDLE = re.compile(r"^[A-Za-z][A-Za-z0-9_]{3,31}$")
 CATEGORIES = {"news", "monitoring", "city_life", "official", "media"}
 OFFICIAL_KINDS = {
@@ -60,6 +68,18 @@ TRANSLIT = {
     "ф": "f", "х": "kh", "ц": "ts", "ч": "ch", "ш": "sh", "щ": "shch", "ь": "", "ю": "iu",
     "я": "ia", "'": "", "’": "", "ʼ": "",
 }
+
+
+NOTE_IN_PARENS = re.compile(r"\s*\((?:[^()]*\d[^()]*|[^()]*(?:t\.me|підп|перевір|згадк|офіційн)[^()]*)\)\s*")
+EDGE_SYMBOLS = re.compile(r"^[^\w«\"(]+|[^\w»\")!?.]+$")
+
+
+def clean_title(title: str) -> str:
+    """Назва для показу: без приміток дослідника в дужках і без прапорців та емодзі по краях.
+    «🇺🇦 Максим Козицький (131 943 підп., t.me)» → «Максим Козицький»."""
+    text = NOTE_IN_PARENS.sub(" ", title or "").strip()
+    text = EDGE_SYMBOLS.sub("", text).strip()
+    return re.sub(r"\s{2,}", " ", text) or (title or "").strip()
 
 
 def slug(name: str) -> str:
@@ -163,11 +183,18 @@ class Builder:
         if days is None or days > MAX_SILENCE_DAYS:
             self.reject(where, handle, "silent")
             return None
+        minimum = MIN_SUBSCRIBERS.get(category, MIN_SUBSCRIBERS["default"])
+        if (check.get("subscribers") or 0) < minimum:
+            self.reject(where, handle, "too_small")
+            return None
+        if SPAM_TITLE.search(check.get("title") or ""):
+            self.reject(where, handle, "spam_title")
+            return None
         self.kept += 1
         return {
             # Справжній регістр хендла — з адреси, яку перевірено.
             "handle": check["handle"],
-            "title": check.get("title") or raw.get("title") or handle,
+            "title": clean_title(check.get("title") or raw.get("title") or handle),
             "category": category,
             "subscribers": check.get("subscribers"),
             "language": language(check),
@@ -186,13 +213,13 @@ class Builder:
                     {"handle": res["telegram"], "title": res.get("name")}, category, where
                 )
                 if channel:
-                    channel["title"] = res.get("name") or channel["title"]
+                    # Назва — справжня назва каналу з перевірки, а не примітка дослідника.
                     channels.append(channel)
             url = res.get("url")
             if url and str(url).startswith("https://"):
                 links.append(
-                    {"title": res.get("name") or url, "kind": SITE_KIND.get(kind, "media_site"),
-                     "url": url}
+                    {"title": clean_title(res.get("name") or url),
+                     "kind": SITE_KIND.get(kind, "media_site"), "url": url}
                 )
         return channels, links
 

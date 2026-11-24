@@ -1,0 +1,108 @@
+{
+ "uid": "17",
+ "name": "Миколаївська область",
+ "center": "Миколаїв",
+ "situation": "partly_occupied",
+ "oblast_channels": [],
+ "official": [
+  {
+   "name": "Миколаївська обласна військова адміністрація",
+   "kind": "ova_telegram",
+   "telegram": "mykolaivskaODA",
+   "url": null,
+   "registered_media": false,
+   "evidence_url": "https://www.kmu.gov.ua/news/shchob-uniknuti-fejkiv-koristuyemos-oficijnimi-dzherelami",
+   "confidence": "high"
+  },
+  {
+   "name": "Суспільне Миколаїв",
+   "kind": "public_broadcaster",
+   "telegram": "suspilnemykolaiv",
+   "url": null,
+   "registered_media": true,
+   "evidence_url": "https://suspilne.media/211479-suspilne-novini-pidpisitsa-na-zrucnij-dla-vas-kanal-informacii/",
+   "confidence": "high"
+  }
+ ],
+ "cities": [
+  {
+   "name": "Миколаїв",
+   "kind": "oblast_center",
+   "hromada": "Миколаївська міська громада",
+   "raion": "Миколаївський район",
+   "population_approx": 470000,
+   "occupied": false,
+   "channels": [],
+   "official": [],
+   "notes": "Не досліджено: вичерпано пошуковий ліміт сесії. Загальнонаціональний моніторинговий канал vanek_nikolaev («Николаевский Ванёк», 2,56 млн за docs/sources.md) уже є в channels.py як national — тут не дублюю."
+  },
+  {
+   "name": "Первомайськ",
+   "kind": "city",
+   "hromada": "Первомайська міська громада",
+   "raion": "Первомайський район",
+   "population_approx": 62000,
+   "occupied": false,
+   "channels": [],
+   "official": [],
+   "notes": "Не досліджено: вичерпано пошуковий ліміт сесії."
+  },
+  {
+   "name": "Южноукраїнськ",
+   "kind": "city",
+   "hromada": "Южноукраїнська міська громада",
+   "raion": "Вознесенський район",
+   "population_approx": 39000,
+   "occupied": false,
+   "channels": [],
+   "official": [],
+   "notes": "Не досліджено: вичерпано пошуковий ліміт сесії."
+  },
+  {
+   "name": "Вознесенськ",
+   "kind": "city",
+   "hromada": "Вознесенська міська громада",
+   "raion": "Вознесенський район",
+   "population_approx": 34000,
+   "occupied": false,
+   "channels": [],
+   "official": [],
+   "notes": "Не досліджено: вичерпано пошуковий ліміт сесії."
+  },
+  {
+   "name": "Новий Буг",
+   "kind": "city",
+   "hromada": "Новобузька міська громада",
+   "raion": "Баштанський район",
+   "population_approx": 15000,
+   "occupied": false,
+   "channels": [],
+   "official": [],
+   "notes": "Не досліджено: вичерпано пошуковий ліміт сесії."
+  },
+  {
+   "name": "Очаків",
+   "kind": "city",
+   "hromada": "Очаківська міська громада",
+   "raion": "Миколаївський район",
+   "population_approx": 14000,
+   "occupied": false,
+   "channels": [],
+   "official": [],
+   "notes": "Місто під контролем України; частина громади (Кінбурнська коса) окупована. Канали не досліджено."
+  },
+  {
+   "name": "Баштанка",
+   "kind": "city",
+   "hromada": "Баштанська міська громада",
+   "raion": "Баштанський район",
+   "population_approx": 12000,
+   "occupied": false,
+   "channels": [],
+   "official": [],
+   "notes": "Не досліджено: вичерпано пошуковий ліміт сесії."
+  }
+ ],
+ "researched_at": "2026-11-25",
+ "coverage_notes": "Знайдено 2 офіційні ресурси: канал Миколаївської ОВА mykolaivskaODA (перелік Кабміну від 18.10.2023; за detector.media, у 2022 канал голови ОВА Віталія Кіма мав ~656 тис., але хендл у статті не вказано, тому цифру до хендла не прив'язую) і Суспільне Миколаїв. Неофіційних каналів, каналів міськрад, ДСНС, поліції й медіа не знайдено, бо до початку роботи над областю вичерпано спільний ліміт WebSearch. Окупована частина — Кінбурнська коса (Очаківська громада). Населення — довоєнні оцінки, з загальних знань. Потрібен повторний запуск."
+}

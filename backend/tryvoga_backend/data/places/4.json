@@ -1,0 +1,198 @@
+{
+ "uid": "4",
+ "title": "Вінницька область",
+ "checked_at": "2026-11-25",
+ "oblast": {
+  "channels": [],
+  "links": [
+   {
+    "title": "Наталя Заболотна, начальниця Вінницької ОВА (Facebook)",
+    "kind": "authority_site",
+    "url": "https://www.facebook.com/ZabolotNAtalia"
+   },
+   {
+    "title": "Суспільне Вінниця (сайт)",
+    "kind": "public_broadcaster",
+    "url": "https://suspilne.media/vinnytsia/"
+   },
+   {
+    "title": "Вінниця.info",
+    "kind": "media_site",
+    "url": "https://vinnitsa.info/"
+   },
+   {
+    "title": "ВІТА ТБ",
+    "kind": "media_site",
+    "url": "https://vitatv.com.ua/"
+   },
+   {
+    "title": "Новини Вінниці (news.vn.ua)",
+    "kind": "media_site",
+    "url": "https://news.vn.ua/"
+   },
+   {
+    "title": "Вінниччина Онлайн",
+    "kind": "media_site",
+    "url": "https://vinnychyna.online/"
+   },
+   {
+    "title": "Реал",
+    "kind": "media_site",
+    "url": "https://real-vin.com/"
+   },
+   {
+    "title": "ПресПоінт",
+    "kind": "media_site",
+    "url": "https://presspoint.in.ua/"
+   }
+  ]
+ },
+ "places": [
+  {
+   "id": "vinnytsia",
+   "name": "Вінниця",
+   "kind": "oblast_center",
+   "raion": "Вінницький район",
+   "raion_uid": "36",
+   "hromada_uid": "155",
+   "occupied": false,
+   "channels": [],
+   "links": [
+    {
+     "title": "Сергій Моргунов, вінницький міський голова (Facebook)",
+     "kind": "council_site",
+     "url": "https://www.facebook.com/SAMorgunov"
+    }
+   ]
+  },
+  {
+   "id": "zhmerynka",
+   "name": "Жмеринка",
+   "kind": "city",
+   "raion": "Жмеринський район",
+   "raion_uid": "35",
+   "hromada_uid": "179",
+   "occupied": false,
+   "channels": [],
+   "links": [
+    {
+     "title": "Жмеринка Онлайн",
+     "kind": "media_site",
+     "url": "https://zhmerynka.online/"
+    }
+   ]
+  },
+  {
+   "id": "mohyliv-podilskyi",
+   "name": "Могилів-Подільський",
+   "kind": "city",
+   "raion": "Могилів-Подільський район",
+   "raion_uid": "33",
+   "hromada_uid": "172",
+   "occupied": false,
+   "channels": [],
+   "links": [
+    {
+     "title": "Могилів-Подільський Онлайн",
+     "kind": "media_site",
+     "url": "https://mogpod.online/"
+    }
+   ]
+  },
+  {
+   "id": "khmilnyk",
+   "name": "Хмільник",
+   "kind": "city",
+   "raion": "Хмільницький район",
+   "raion_uid": "34",
+   "hromada_uid": "216",
+   "occupied": false,
+   "channels": [],
+   "links": [
+    {
+     "title": "Хмільник Онлайн",
+     "kind": "media_site",
+     "url": "https://khmilnyk.online/"
+    }
+   ]
+  },
+  {
+   "id": "haisyn",
+   "name": "Гайсин",
+   "kind": "city",
+   "raion": "Гайсинський район",
+   "raion_uid": "37",
+   "hromada_uid": "186",
+   "occupied": false,
+   "channels": [],
+   "links": [
+    {
+     "title": "Гайсин Онлайн",
+     "kind": "media_site",
+     "url": "https://haysyn.online/"
+    }
+   ]
+  },
+  {
+   "id": "koziatyn",
+   "name": "Козятин",
+   "kind": "city",
+   "raion": "Хмільницький район",
+   "raion_uid": "34",
+   "hromada_uid": "212",
+   "occupied": false,
+   "channels": [],
+   "links": []
+  },
+  {
+   "id": "ladyzhyn",
+   "name": "Ладижин",
+   "kind": "city",
+   "raion": "Гайсинський район",
+   "raion_uid": "37",
+   "hromada_uid": "191",
+   "occupied": false,
+   "channels": [],
+   "links": []
+  },
+  {
+   "id": "kalynivka",
+   "name": "Калинівка",
+   "kind": "city",
+   "raion": "Хмільницький район",
+   "raion_uid": "34",
+   "hromada_uid": "211",
+   "occupied": false,
+   "channels": [],
+   "links": []
+  },
+  {
+   "id": "bar",
+   "name": "Бар",
+   "kind": "city",
+   "raion": "Жмеринський район",
+   "raion_uid": "35",
+   "hromada_uid": "177",
+   "occupied": false,
+   "channels": [],
+   "links": []
+  },
+  {
+   "id": "tulchyn",
+   "name": "Тульчин",
+   "kind": "city",
+   "raion": "Тульчинський район",
+   "raion_uid": "32",
+   "hromada_uid": "206",
+   "occupied": false,
+   "channels": [],
+   "links": [
+    {
+     "title": "Тульчин Онлайн",
+     "kind": "media_site",
+     "url": "https://tulchin.online/"
+    }
+   ]
+  }
+ ]
+}

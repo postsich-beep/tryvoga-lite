@@ -1,0 +1,337 @@
+{
+ "uid": "18",
+ "name": "Одеська область",
+ "center": "Одеса",
+ "situation": "free",
+ "oblast_channels": [
+  {
+   "handle": "odessa_infonews",
+   "title": "Одесса INFO ⚓️ 🇺🇦 Новости | Одеса",
+   "type": "news",
+   "subscribers": 994107,
+   "subscribers_source": "telemetr.me, 25.11.2026 (поле «Всего»; на іншій сторінці того ж дня 990 499–993 814)",
+   "language": "mixed",
+   "evidence_url": "https://telemetr.me/content/odessa_infonews",
+   "confidence": "high",
+   "flags": [
+    "ru_language",
+    "anonymous"
+   ],
+   "notes": "Опис: «Самые важные новости Одессы и области». Дописи переважно російською, частина українською. Власника на сторінці не вказано (контакт реклами @ua_4499, бот новин @Odinfo_bot). Не плутати з неіснуючим odesa_info (docs/sources.md)."
+  },
+  {
+   "handle": "xydessa",
+   "title": "Хуевая Одесса",
+   "type": "news",
+   "subscribers": 944871,
+   "subscribers_source": "telemetr.me, 25.11.2026",
+   "language": "ru",
+   "evidence_url": "https://telemetr.me/content/xydessa",
+   "confidence": "high",
+   "flags": [
+    "ru_language",
+    "anonymous"
+   ],
+   "notes": "Новини Одеси й області, гумор, меми. Контакт @xydmin. detector.media (20.09.2022) згадує його як популярний довоєнний місцевий канал. Назва нецензурна — врахувати у відображенні в застосунку."
+  },
+  {
+   "handle": "our_odessa",
+   "title": "Новости Одесса | Одеса",
+   "type": "news",
+   "subscribers": 441237,
+   "subscribers_source": "telemetr.me, 25.11.2026",
+   "language": "uk",
+   "evidence_url": "https://telemetr.me/content/our_odessa",
+   "confidence": "high",
+   "flags": [
+    "anonymous"
+   ],
+   "notes": "Українськомовний, короткі повідомлення про тривоги й події в Одесі та області. Бот новин @nov_odessabot, реклама @alex_reklama_ua."
+  },
+  {
+   "handle": "odessapublic",
+   "title": "Одесса как она есть",
+   "type": "news",
+   "subscribers": 305333,
+   "subscribers_source": "telemetr.me, 25.11.2026",
+   "language": "ru",
+   "evidence_url": "https://telemetr.me/content/odessapublic",
+   "confidence": "medium",
+   "flags": [
+    "ru_language",
+    "anonymous"
+   ],
+   "notes": "Про Одесу та область. Позицію каналу окремо не перевіряв (пошуковий ліміт); у магістерській роботі ОНУ (2023) згаданий серед каналів, якими авторка перевіряла новини. Перед увімкненням — ручний перегляд вмісту."
+  }
+ ],
+ "official": [
+  {
+   "name": "Одеська обласна військова адміністрація (голова Олег Кіпер)",
+   "kind": "ova_telegram",
+   "telegram": "odeskaODA",
+   "url": "https://oda.od.gov.ua",
+   "registered_media": false,
+   "evidence_url": "https://interfax.com.ua/news/general/1117380.html",
+   "confidence": "high"
+  },
+  {
+   "name": "Суспільне Одеса",
+   "kind": "public_broadcaster",
+   "telegram": "suspilneodesa",
+   "url": "https://suspilne.media/odesa/",
+   "registered_media": true,
+   "evidence_url": "https://suspilne.media/211479-suspilne-novini-pidpisitsa-na-zrucnij-dla-vas-kanal-informacii/",
+   "confidence": "high"
+  },
+  {
+   "name": "Думська (dumskaya.net)",
+   "kind": "media_site",
+   "telegram": "OdessaDumskayaNet",
+   "url": "https://dumskaya.net",
+   "registered_media": null,
+   "evidence_url": "https://dumskaya.net/news/chief-rabbi-of-odesa-and-the-south-of-ukraine-ab/",
+   "confidence": "high"
+  },
+  {
+   "name": "Одеса-Медіа (odessamedia.net)",
+   "kind": "media_site",
+   "telegram": null,
+   "url": "https://odessamedia.net",
+   "registered_media": null,
+   "evidence_url": "https://www.ukr.net/source/odessa-media-1072.html",
+   "confidence": "medium"
+  }
+ ],
+ "cities": [
+  {
+   "name": "Одеса",
+   "kind": "oblast_center",
+   "hromada": "Одеська міська громада",
+   "raion": "Одеський район",
+   "population_approx": 1010000,
+   "occupied": false,
+   "channels": [
+    {
+     "handle": "xydessa_live",
+     "title": "XYDESSA LIVE",
+     "type": "monitoring",
+     "subscribers": 584300,
+     "subscribers_source": "telemetr.me, 25.11.2026 (блок «схожі канали» на сторінці xydessa)",
+     "language": "ru",
+     "evidence_url": "https://telemetr.me/content/AAAAAFlOSj7UTdgzmKlRHA/post/7549/",
+     "confidence": "medium",
+     "flags": [
+      "ru_language",
+      "anonymous"
+     ],
+     "notes": "Хендл @xydessa_live згадано в дописі «Хуевой Одессы» з підписом «узнать причину тревоги»; назву й цифру взято з блоку «схожі канали». Зв'язок хендл↔назва — висновок, перевірить скрипт. Мову визначено за мережею каналів, не перевірено."
+    },
+    {
+     "handle": "odessa_typical",
+     "title": "Типичная Одесса",
+     "type": "city_life",
+     "subscribers": 251900,
+     "subscribers_source": "telemetr.me, 25.11.2026 (блок «схожі канали»); 180 648 на 30.11.2023 за роботою ОНУ",
+     "language": "ru",
+     "evidence_url": "https://dspace.onu.edu.ua/bitstreams/6e627737-a840-4c87-b6d6-f0c770077453/download",
+     "confidence": "medium",
+     "flags": [
+      "ru_language",
+      "anonymous"
+     ],
+     "notes": "Хендл @odessa_typical — з магістерської роботи ОНУ (2023). Мову визначено за назвою, не перевірено."
+    },
+    {
+     "handle": "OdessaDumskayaNet",
+     "title": "Думская. Одесса. Война в Украине",
+     "type": "media",
+     "subscribers": 102500,
+     "subscribers_source": "telemetr.me, 25.11.2026 (блок «схожі канали»)",
+     "language": "ru",
+     "evidence_url": "https://dumskaya.net/news/chief-rabbi-of-odesa-and-the-south-of-ukraine-ab/",
+     "confidence": "high",
+     "flags": [
+      "ru_language"
+     ],
+     "notes": "Канал онлайн-видання «Думська»: хендл видно у стрічці Telegram на dumskaya.net (дописи до №116442). Статус зареєстрованого медіа не перевіряв."
+    },
+    {
+     "handle": "odessa_inform",
+     "title": "радар загроз Одеси (точну назву не перевірено)",
+     "type": "monitoring",
+     "subscribers": null,
+     "subscribers_source": null,
+     "language": "ru",
+     "evidence_url": "https://telemetr.me/content/AAAAAFZwge0nmQkRNW6XNQ/post/5617/",
+     "confidence": "low",
+     "flags": [
+      "ru_language",
+      "anonymous"
+     ],
+     "notes": "Згаданий у дописі «Одесса INFO» як радар загроз. Назву, мову й підписників не бачив. Моніторинговий канал — перевірити відповідність ст. 114-2 КК (без ППО й місць влучань) до увімкнення."
+    },
+    {
+     "handle": "odessa_svet",
+     "title": "графіки відключень світла в Одесі (точну назву не перевірено)",
+     "type": "city_life",
+     "subscribers": null,
+     "subscribers_source": null,
+     "language": "ru",
+     "evidence_url": "https://telemetr.me/content/AAAAAFZwge0nmQkRNW6XNQ/post/5617/",
+     "confidence": "low",
+     "flags": [
+      "ru_language",
+      "anonymous"
+     ],
+     "notes": "Згаданий у дописі «Одесса INFO» як канал графіків відключень. Назву й підписників не бачив."
+    }
+   ],
+   "official": [
+    {
+     "name": "Одеська міська рада (з 15.10.2025 місто очолює МВА, голова Сергій Лисак)",
+     "kind": "city_council_telegram",
+     "telegram": "odesacityofficial",
+     "url": null,
+     "registered_media": false,
+     "evidence_url": "https://suspilne.media/326280-odeska-miskrada-rozviala-fejki-pro-punkti-nezlamnosti/",
+     "confidence": "medium"
+    }
+   ],
+   "notes": "Великі канали «Одеса і область» (odessa_infonews, xydessa, our_odessa, odessapublic) лежать в oblast_channels — на екрані міста Одеса показувати й їх. Посилання на odesacityofficial бачив у статті Суспільного 2022 р.; чи веде канал тепер МВА — не перевірено. Окремого Telegram Лисака / Одеської МВА в доступних мені сторінках не знайдено. Канал @odweek («Одеса. Офіційно», ~1 тис., пости часів Труханова) не додано: малий і, схоже, неактуальний. «Повітряна тривога | Бережіть себе!» (~216 тис.) і «Курс Одесса» (~122 тис.) є на telemetr, але без хендла — не додано. Не додано також @soborka_odessa (25,7 тис.), @nwodessa (15,5 тис.), @timerodessa (2,2 тис.): малі, позицію не перевірено."
+  },
+  {
+   "name": "Ізмаїл",
+   "kind": "city",
+   "hromada": "Ізмаїльська міська громада",
+   "raion": "Ізмаїльський район",
+   "population_approx": 69000,
+   "occupied": false,
+   "channels": [],
+   "official": [],
+   "notes": "Не досліджено: вичерпано пошуковий ліміт сесії."
+  },
+  {
+   "name": "Чорноморськ",
+   "kind": "city",
+   "hromada": "Чорноморська міська громада",
+   "raion": "Одеський район",
+   "population_approx": 57000,
+   "occupied": false,
+   "channels": [],
+   "official": [],
+   "notes": "Не досліджено: вичерпано пошуковий ліміт сесії."
+  },
+  {
+   "name": "Білгород-Дністровський",
+   "kind": "city",
+   "hromada": "Білгород-Дністровська міська громада",
+   "raion": "Білгород-Дністровський район",
+   "population_approx": 48000,
+   "occupied": false,
+   "channels": [],
+   "official": [],
+   "notes": "Не досліджено: вичерпано пошуковий ліміт сесії."
+  },
+  {
+   "name": "Подільськ",
+   "kind": "city",
+   "hromada": "Подільська міська громада",
+   "raion": "Подільський район",
+   "population_approx": 39000,
+   "occupied": false,
+   "channels": [],
+   "official": [],
+   "notes": "Не досліджено: вичерпано пошуковий ліміт сесії."
+  },
+  {
+   "name": "Южне",
+   "kind": "city",
+   "hromada": "Южненська міська громада",
+   "raion": "Одеський район",
+   "population_approx": 32000,
+   "occupied": false,
+   "channels": [],
+   "official": [],
+   "notes": "Не досліджено: вичерпано пошуковий ліміт сесії."
+  },
+  {
+   "name": "Балта",
+   "kind": "city",
+   "hromada": "Балтська міська громада",
+   "raion": "Подільський район",
+   "population_approx": 18000,
+   "occupied": false,
+   "channels": [],
+   "official": [],
+   "notes": "Не досліджено: вичерпано пошуковий ліміт сесії."
+  },
+  {
+   "name": "Кілія",
+   "kind": "city",
+   "hromada": "Кілійська міська громада",
+   "raion": "Ізмаїльський район",
+   "population_approx": 19000,
+   "occupied": false,
+   "channels": [],
+   "official": [],
+   "notes": "Не досліджено: вичерпано пошуковий ліміт сесії."
+  },
+  {
+   "name": "Рені",
+   "kind": "city",
+   "hromada": "Ренійська міська громада",
+   "raion": "Ізмаїльський район",
+   "population_approx": 19000,
+   "occupied": false,
+   "channels": [],
+   "official": [],
+   "notes": "Не досліджено: вичерпано пошуковий ліміт сесії."
+  },
+  {
+   "name": "Роздільна",
+   "kind": "city",
+   "hromada": "Роздільнянська міська громада",
+   "raion": "Роздільнянський район",
+   "population_approx": 17000,
+   "occupied": false,
+   "channels": [],
+   "official": [],
+   "notes": "Не досліджено: вичерпано пошуковий ліміт сесії."
+  },
+  {
+   "name": "Болград",
+   "kind": "city",
+   "hromada": "Болградська міська громада",
+   "raion": "Болградський район",
+   "population_approx": 15000,
+   "occupied": false,
+   "channels": [],
+   "official": [],
+   "notes": "Не досліджено: вичерпано пошуковий ліміт сесії."
+  },
+  {
+   "name": "Арциз",
+   "kind": "city",
+   "hromada": "Арцизька міська громада",
+   "raion": "Болградський район",
+   "population_approx": 11000,
+   "occupied": false,
+   "channels": [],
+   "official": [],
+   "notes": "Не досліджено: вичерпано пошуковий ліміт сесії."
+  },
+  {
+   "name": "Теплодар",
+   "kind": "city",
+   "hromada": "Теплодарська міська громада",
+   "raion": "Одеський район",
+   "population_approx": 10000,
+   "occupied": false,
+   "channels": [],
+   "official": [],
+   "notes": "Не досліджено: вичерпано пошуковий ліміт сесії."
+  }
+ ],
+ "researched_at": "2026-11-25",
+ "coverage_notes": "Знайдено: 4 великі канали на область, 5 каналів Одеси (2 з них low), ОВА, Суспільне Одеса, Думська, Одеса-Медіа, канал міськради (2022). Підписники — telemetr.me на 25.11.2026. Не знайдено: ДСНС і поліцію області, Telegram Одеської МВА/Лисака, жодного міста, крім Одеси. Причина: на 13-му пошуку вичерпано спільний ліміт WebSearch сесії (200 на всіх агентів), а WebFetch на адреси, яких немає в результатах пошуку (t.me, tgstat), вимагає дозволу власника, і запити не підтверджено. tgstat.ru і tgstat.com повернули помилку. Населення — довоєнні оцінки (порядок величин, з загальних знань, у сесії не перевірялося). Наступний запуск: telemetr/tgstat за назвами «Ізмаїл», «Чорноморськ», «Білгород», «Подільськ», «Южне»; ДСНС Одещини, ГУНП в Одеській області; канал Одеської МВА."
+}

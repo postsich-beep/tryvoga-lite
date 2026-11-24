@@ -152,7 +152,8 @@ def test_shipped_files_are_valid_and_known() -> None:
 def test_national_channels_are_marked_national() -> None:
     for channel in national_channels():
         assert channel.scope == "national"
-        assert channel.kind == "unofficial"
+        # Офіційний серед загальнонаціональних — лише канал органу влади (Повітряні сили).
+        assert channel.kind == ("official" if channel.category == "official" else "unofficial")
 
 
 SETTINGS = Settings(source="alerts_in_ua")

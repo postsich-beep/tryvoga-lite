@@ -1,0 +1,132 @@
+{
+ "uid": "25",
+ "title": "Чернігівська область",
+ "checked_at": "2026-11-25",
+ "oblast": {
+  "channels": [
+   {
+    "handle": "chernigivskaODA",
+    "title": "В'ячеслав Чаус/ Чернігівська ОДА (ОВА)",
+    "category": "official",
+    "subscribers": 34000,
+    "language": "uk",
+    "media_id": null,
+    "last_post": "2026-11-24T19:02:08+00:00",
+    "score": 74
+   }
+  ],
+  "links": [
+   {
+    "title": "Чернігівська ОВА",
+    "kind": "authority_site",
+    "url": "https://cg.gov.ua"
+   },
+   {
+    "title": "Суспільне Чернігів",
+    "kind": "public_broadcaster",
+    "url": "https://suspilne.media/chernihiv/"
+   }
+  ]
+ },
+ "places": [
+  {
+   "id": "chernihiv",
+   "name": "Чернігів",
+   "kind": "oblast_center",
+   "raion": "Чернігівський район",
+   "raion_uid": "140",
+   "hromada_uid": "1591",
+   "occupied": false,
+   "channels": [],
+   "links": []
+  },
+  {
+   "id": "nizhyn",
+   "name": "Ніжин",
+   "kind": "city",
+   "raion": "Ніжинський район",
+   "raion_uid": "142",
+   "hromada_uid": "1567",
+   "occupied": false,
+   "channels": [],
+   "links": []
+  },
+  {
+   "id": "pryluky",
+   "name": "Прилуки",
+   "kind": "city",
+   "raion": "Прилуцький район",
+   "raion_uid": "143",
+   "hromada_uid": "1598",
+   "occupied": false,
+   "channels": [],
+   "links": []
+  },
+  {
+   "id": "bakhmach",
+   "name": "Бахмач",
+   "kind": "city",
+   "raion": "Ніжинський район",
+   "raion_uid": "142",
+   "hromada_uid": "1556",
+   "occupied": false,
+   "channels": [],
+   "links": []
+  },
+  {
+   "id": "nosivka",
+   "name": "Носівка",
+   "kind": "city",
+   "raion": "Ніжинський район",
+   "raion_uid": "142",
+   "hromada_uid": "1569",
+   "occupied": false,
+   "channels": [],
+   "links": []
+  },
+  {
+   "id": "novhorod-siverskyi",
+   "name": "Новгород-Сіверський",
+   "kind": "city",
+   "raion": "Новгород-Сіверський район",
+   "raion_uid": "141",
+   "hromada_uid": "1604",
+   "occupied": false,
+   "channels": [],
+   "links": []
+  },
+  {
+   "id": "koriukivka",
+   "name": "Корюківка",
+   "kind": "city",
+   "raion": "Корюківський район",
+   "raion_uid": "144",
+   "hromada_uid": "1607",
+   "occupied": false,
+   "channels": [],
+   "links": []
+  },
+  {
+   "id": "mena",
+   "name": "Мена",
+   "kind": "city",
+   "raion": "Корюківський район",
+   "raion_uid": "144",
+   "hromada_uid": "1608",
+   "occupied": false,
+   "channels": [],
+   "links": []
+  },
+  {
+   "id": "ichnia",
+   "name": "Ічня",
+   "kind": "city",
+   "raion": "Прилуцький район",
+   "raion_uid": "143",
+   "hromada_uid": "1593",
+   "occupied": false,
+   "channels": [],
+   "links": []
+  }
+ ]
+}

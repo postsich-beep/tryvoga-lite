@@ -1,0 +1,119 @@
+{
+ "uid": "23",
+ "name": "Херсонська область",
+ "center": "Херсон",
+ "situation": "mostly_occupied",
+ "oblast_channels": [],
+ "official": [
+  {
+   "name": "Херсонська обласна військова адміністрація",
+   "kind": "ova_telegram",
+   "telegram": "khersonskaODA",
+   "url": null,
+   "registered_media": false,
+   "evidence_url": "https://www.kmu.gov.ua/news/shchob-uniknuti-fejkiv-koristuyemos-oficijnimi-dzherelami",
+   "confidence": "high"
+  },
+  {
+   "name": "Суспільне Херсон",
+   "kind": "public_broadcaster",
+   "telegram": "suspilnekherson",
+   "url": null,
+   "registered_media": true,
+   "evidence_url": "https://suspilne.media/211479-suspilne-novini-pidpisitsa-na-zrucnij-dla-vas-kanal-informacii/",
+   "confidence": "high"
+  }
+ ],
+ "cities": [
+  {
+   "name": "Херсон",
+   "kind": "oblast_center",
+   "hromada": "Херсонська міська громада",
+   "raion": "Херсонський район",
+   "population_approx": 280000,
+   "occupied": false,
+   "channels": [],
+   "official": [],
+   "notes": "Фронтове місто (правий берег). Канали не досліджено: вичерпано пошуковий ліміт сесії."
+  },
+  {
+   "name": "Нова Каховка",
+   "kind": "city",
+   "hromada": "Новокаховська міська громада",
+   "raion": "Каховський район",
+   "population_approx": 45000,
+   "occupied": true,
+   "channels": [],
+   "official": [],
+   "notes": "Окуповане (лівий берег). Потрібна лише Новокаховська МВА (у вигнанні) і проукраїнські канали з flags [\"exile_from_occupied\"]. Хендли в цій сесії не підтверджено."
+  },
+  {
+   "name": "Каховка",
+   "kind": "city",
+   "hromada": "Каховська міська громада",
+   "raion": "Каховський район",
+   "population_approx": 35000,
+   "occupied": true,
+   "channels": [],
+   "official": [],
+   "notes": "Окуповане. Хендли українських ресурсів не підтверджено."
+  },
+  {
+   "name": "Олешки",
+   "kind": "city",
+   "hromada": "Олешківська міська громада",
+   "raion": "Херсонський район",
+   "population_approx": 24000,
+   "occupied": true,
+   "channels": [],
+   "official": [],
+   "notes": "Окуповане. Хендли українських ресурсів не підтверджено."
+  },
+  {
+   "name": "Генічеськ",
+   "kind": "city",
+   "hromada": "Генічеська міська громада",
+   "raion": "Генічеський район",
+   "population_approx": 20000,
+   "occupied": true,
+   "channels": [],
+   "official": [],
+   "notes": "Окуповане з 2022 р. Хендли українських ресурсів не підтверджено."
+  },
+  {
+   "name": "Скадовськ",
+   "kind": "city",
+   "hromada": "Скадовська міська громада",
+   "raion": "Скадовський район",
+   "population_approx": 17000,
+   "occupied": true,
+   "channels": [],
+   "official": [],
+   "notes": "Окуповане. Хендли українських ресурсів не підтверджено."
+  },
+  {
+   "name": "Гола Пристань",
+   "kind": "city",
+   "hromada": "Голопристанська міська громада",
+   "raion": "Скадовський район",
+   "population_approx": 14000,
+   "occupied": true,
+   "channels": [],
+   "official": [],
+   "notes": "Окуповане. Хендли українських ресурсів не підтверджено."
+  },
+  {
+   "name": "Берислав",
+   "kind": "city",
+   "hromada": "Бериславська міська громада",
+   "raion": "Бериславський район",
+   "population_approx": 12000,
+   "occupied": false,
+   "channels": [],
+   "official": [],
+   "notes": "Звільнений у листопаді 2022 р., прифронтовий. Канали не досліджено."
+  }
+ ],
+ "researched_at": "2026-11-25",
+ "coverage_notes": "Знайдено 2 офіційні ресурси: канал Херсонської ОВА khersonskaODA (перелік Кабміну від 18.10.2023) і Суспільне Херсон. Неофіційних каналів, Херсонської МВА, МВА у вигнанні (Нова Каховка, Каховка, Олешки, Гола Пристань, Скадовськ, Генічеськ), ДСНС, поліції й медіа не знайдено: спільний ліміт WebSearch вичерпано до початку роботи над областю. Окупаційних ресурсів не шукав і не додавав. Населення — довоєнні оцінки, з загальних знань. Потрібен повторний запуск."
+}

@@ -1,0 +1,184 @@
+{
+ "uid": "31",
+ "title": "м. Київ",
+ "checked_at": "2026-11-25",
+ "oblast": {
+  "channels": [
+   {
+    "handle": "kievreal1",
+    "title": "Реальний Київ | Украина",
+    "category": "news",
+    "subscribers": 1550000,
+    "language": "uk",
+    "media_id": null,
+    "last_post": "2026-11-24T21:20:35+00:00",
+    "score": 87
+   },
+   {
+    "handle": "truexakyiv",
+    "title": "Труха⚡️Київ",
+    "category": "news",
+    "subscribers": 980000,
+    "language": "uk",
+    "media_id": "R40-07068",
+    "last_post": "2026-11-24T20:59:56+00:00",
+    "score": 95
+   },
+   {
+    "handle": "kyivoperat",
+    "title": "Київ Оперативний | Kyiv Operative",
+    "category": "news",
+    "subscribers": 338000,
+    "language": "uk",
+    "media_id": null,
+    "last_post": "2026-11-24T21:07:30+00:00",
+    "score": 83
+   }
+  ],
+  "links": [
+   {
+    "title": "КМДА – офіційний канал",
+    "kind": "council_site",
+    "url": "https://kyivcity.gov.ua/"
+   },
+   {
+    "title": "Київська міська військова адміністрація",
+    "kind": "authority_site",
+    "url": "https://kyivcity.gov.ua/bezpeka_ta_pravoporiadok/kivska_miska_viyskovo-tsivilna_administratsiya_959569/viyskova_administratsiya_kiyeva.html"
+   },
+   {
+    "title": "Суспільне Київ (філія Суспільного мовлення)",
+    "kind": "public_broadcaster",
+    "url": "https://suspilne.media/kyiv/"
+   },
+   {
+    "title": "Київ Цифровий — офіційний міський застосунок (під час тривог працює в режимі оповіщення; Telegram-каналу не підтверджено)",
+    "kind": "council_site",
+    "url": "https://kyiv.digital"
+   },
+   {
+    "title": "Київ. Наживо — міське онлайн-медіа",
+    "kind": "media_site",
+    "url": "https://nazhyvo.kyiv.ua"
+   }
+  ]
+ },
+ "places": [
+  {
+   "id": "holosiivskyi",
+   "name": "Голосіївський",
+   "kind": "district",
+   "raion": "Голосіївський район м. Києва",
+   "raion_uid": null,
+   "hromada_uid": null,
+   "occupied": false,
+   "channels": [],
+   "links": []
+  },
+  {
+   "id": "darnytskyi",
+   "name": "Дарницький",
+   "kind": "district",
+   "raion": "Дарницький район м. Києва",
+   "raion_uid": null,
+   "hromada_uid": null,
+   "occupied": false,
+   "channels": [],
+   "links": []
+  },
+  {
+   "id": "desnianskyi",
+   "name": "Деснянський",
+   "kind": "district",
+   "raion": "Деснянський район м. Києва",
+   "raion_uid": null,
+   "hromada_uid": null,
+   "occupied": false,
+   "channels": [],
+   "links": [
+    {
+     "title": "Деснянська районна в місті Києві державна адміністрація — Facebook (Telegram-каналу РДА в документі немає)",
+     "kind": "council_site",
+     "url": "https://www.facebook.com/desn.rda"
+    }
+   ]
+  },
+  {
+   "id": "dniprovskyi",
+   "name": "Дніпровський",
+   "kind": "district",
+   "raion": "Дніпровський район м. Києва",
+   "raion_uid": null,
+   "hromada_uid": null,
+   "occupied": false,
+   "channels": [],
+   "links": []
+  },
+  {
+   "id": "obolonskyi",
+   "name": "Оболонський",
+   "kind": "district",
+   "raion": "Оболонський район м. Києва",
+   "raion_uid": null,
+   "hromada_uid": null,
+   "occupied": false,
+   "channels": [],
+   "links": []
+  },
+  {
+   "id": "pecherskyi",
+   "name": "Печерський",
+   "kind": "district",
+   "raion": "Печерський район м. Києва",
+   "raion_uid": null,
+   "hromada_uid": null,
+   "occupied": false,
+   "channels": [],
+   "links": []
+  },
+  {
+   "id": "podilskyi",
+   "name": "Подільський",
+   "kind": "district",
+   "raion": "Подільський район м. Києва",
+   "raion_uid": null,
+   "hromada_uid": null,
+   "occupied": false,
+   "channels": [],
+   "links": []
+  },
+  {
+   "id": "sviatoshynskyi",
+   "name": "Святошинський",
+   "kind": "district",
+   "raion": "Святошинський район м. Києва",
+   "raion_uid": null,
+   "hromada_uid": null,
+   "occupied": false,
+   "channels": [],
+   "links": []
+  },
+  {
+   "id": "solomianskyi",
+   "name": "Солом'янський",
+   "kind": "district",
+   "raion": "Солом'янський район м. Києва",
+   "raion_uid": null,
+   "hromada_uid": null,
+   "occupied": false,
+   "channels": [],
+   "links": []
+  },
+  {
+   "id": "shevchenkivskyi",
+   "name": "Шевченківський",
+   "kind": "district",
+   "raion": "Шевченківський район м. Києва",
+   "raion_uid": null,
+   "hromada_uid": null,
+   "occupied": false,
+   "channels": [],
+   "links": []
+  }
+ ]
+}
