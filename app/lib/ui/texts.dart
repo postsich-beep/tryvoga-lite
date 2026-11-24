@@ -1,0 +1,133 @@
+/// Тексти інтерфейсу та форматування часу.
+///
+/// Назви типів тривог і рівнів — переклад кодів джерела, без власних оцінок.
+library;
+
+import '../api/client.dart';
+import '../api/models.dart';
+
+const appName = 'Чутки';
+
+/// Застереження з docs/legal.md.
+const disclaimerText =
+    '«Чутки» — неофіційний застосунок. Він не представляє жоден державний орган, '
+    'не є каналом оповіщення і не замінює сирени, державну систему екстрених '
+    'сповіщень та офіційний застосунок «Повітряна тривога». Дані можуть надходити '
+    'із затримкою. Почули сигнал тривоги — прямуйте до укриття.';
+
+/// Назва типу тривоги, як в офіційному застосунку «Повітряна тривога».
+String alertTypeLabel(String type) {
+  return switch (type) {
+    'air_raid' => 'Повітряна тривога',
+    'artillery_shelling' => 'Загроза артобстрілу',
+    'urban_fights' => 'Загроза вуличних боїв',
+    'chemical' => 'Хімічна загроза',
+    'nuclear' => 'Радіаційна загроза',
+    _ => 'Тривога',
+  };
+}
+
+String? levelLabel(String? level) {
+  return switch (level) {
+    'red' => 'Червоний рівень',
+    'yellow' => 'Жовтий рівень',
+    _ => null,
+  };
+}
+
+/// Що означає рівень. Формулювання розробників застосунку «Повітряна тривога»
+/// (Ajax Systems, 11 вересня 2026 року).
+String? levelMeaning(String? level) {
+  return switch (level) {
+    'red' => 'масована дронова, ракетна або ракетно-дронова загроза',
+    'yellow' => 'дронова небезпека',
+    _ => null,
+  };
+}
+
+String coverageLabel(Coverage coverage) {
+  return switch (coverage) {
+    Coverage.none => 'Тривог немає',
+    Coverage.partial => 'У частині області',
+    Coverage.active => 'В усій області',
+  };
+}
+
+String _two(int value) => value.toString().padLeft(2, '0');
+
+/// Час у поясі телефона: «18:53», а для іншого дня — «23.11 18:53».
+String formatMoment(DateTime moment, DateTime now) {
+  final local = moment.toLocal();
+  final today = now.toLocal();
+  final time = '${_two(local.hour)}:${_two(local.minute)}';
+  final sameDay =
+      local.year == today.year && local.month == today.month && local.day == today.day;
+  if (sameDay) {
+    return time;
+  }
+  final date = '${_two(local.day)}.${_two(local.month)}';
+  return local.year == today.year ? '$date $time' : '$date.${local.year} $time';
+}
+
+/// Час із секундами: для позначки «перевірено».
+String formatClock(DateTime moment) {
+  final local = moment.toLocal();
+  return '${_two(local.hour)}:${_two(local.minute)}:${_two(local.second)}';
+}
+
+/// Тривалість: «менше хвилини», «12 хв», «1 год 5 хв», «2 дн 3 год».
+String formatDuration(Duration duration) {
+  if (duration.inMinutes < 1) {
+    return 'менше хвилини';
+  }
+  if (duration.inHours < 1) {
+    return '${duration.inMinutes} хв';
+  }
+  if (duration.inDays < 1) {
+    final minutes = duration.inMinutes.remainder(60);
+    return minutes == 0
+        ? '${duration.inHours} год'
+        : '${duration.inHours} год $minutes хв';
+  }
+  final hours = duration.inHours.remainder(24);
+  return hours == 0 ? '${duration.inDays} дн' : '${duration.inDays} дн $hours год';
+}
+
+/// «з 18:53, триває 1 год 12 хв».
+String sinceLine(DateTime startedAt, DateTime now) {
+  final elapsed = now.difference(startedAt);
+  final since = 'з ${formatMoment(startedAt, now)}';
+  return elapsed.isNegative ? since : '$since, триває ${formatDuration(elapsed)}';
+}
+
+/// Заголовок і пояснення для стану, коли статусу немає.
+/// У кожному тексті прямо сказано, що статус невідомий: це не «відбій».
+({String title, String text}) errorTexts(ApiErrorKind kind) {
+  return switch (kind) {
+    ApiErrorKind.offline => (
+      title: 'Немає зв\'язку із сервером',
+      text:
+          'Статус тривоги невідомий. Перевірте інтернет. Якщо сервер щойно '
+          'запускається, дані з\'являться приблизно за хвилину. '
+          'Спроба повторюється автоматично.',
+    ),
+    ApiErrorKind.noData => (
+      title: 'Сервер ще не має свіжих даних',
+      text:
+          'Статус тривоги невідомий: джерело не відповідає або сервер щойно '
+          'запустився. Спроба повторюється автоматично.',
+    ),
+    ApiErrorKind.notCovered => (
+      title: 'Джерело не має даних про цей регіон',
+      text: 'Статус тривоги невідомий.',
+    ),
+    ApiErrorKind.notConfigured => (
+      title: 'Сервер не налаштовано',
+      text: 'Статус тривоги невідомий: на сервері не задано джерело даних.',
+    ),
+    ApiErrorKind.server || ApiErrorKind.badResponse => (
+      title: 'Помилка сервера',
+      text: 'Статус тривоги невідомий. Спроба повторюється автоматично.',
+    ),
+  };
+}

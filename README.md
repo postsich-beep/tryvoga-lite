@@ -49,6 +49,7 @@
 | [`backend/`](backend/) | Сервер на Python FastAPI: статус тривог, кеш, сповіщення |
 | [`docs/architecture.md`](docs/architecture.md) | Архітектура та ухвалені рішення |
 | [`docs/sources.md`](docs/sources.md) | Джерела даних: API і Telegram-канали |
+| [`docs/hosting.md`](docs/hosting.md) | Хостинг сервера: варіанти, ціни, розгортання |
 | [`docs/legal.md`](docs/legal.md) | Юридичні правила, фільтрація контенту, вимоги магазинів |
 
 ## Як запустити

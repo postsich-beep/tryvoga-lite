@@ -36,3 +36,24 @@ jobs:
         run: ruff check .
       - name: Запустити тести
         run: pytest -q
+
+  image:
+    name: Образ сервера
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - name: Зібрати образ
+        run: docker build -t chutky-backend backend
+      - name: Запустити й перевірити
+        run: |
+          set -eu
+          # Джерело без токена: сервер запускається, але назовні не звертається.
+          docker run -d --name chutky -p 8000:8000 -e ALERTS_SOURCE=alerts_in_ua chutky-backend
+          for i in $(seq 1 30); do
+            if curl -fsS http://127.0.0.1:8000/health > health.json; then break; fi
+            sleep 1
+          done
+          cat health.json
+          grep -q '"status":"not_configured"' health.json
+          test "$(docker exec chutky id -un)" = "chutky"
+          docker logs chutky

@@ -1,0 +1,104 @@
+name: app
+
+# Аналіз і тести застосунку на кожну зміну; з гілки main ще й збірка APK.
+# Готовий файл лежить у розділі Releases під позначкою test.
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - "app/**"
+      - ".github/workflows/app.yml"
+  pull_request:
+    paths:
+      - "app/**"
+      - ".github/workflows/app.yml"
+  workflow_dispatch:
+    inputs:
+      api_base_url:
+        description: "Адреса сервера для цієї збірки (порожньо — та, що записана в коді)"
+        required: false
+        default: ""
+
+permissions:
+  contents: read
+
+env:
+  FLUTTER_VERSION: "3.50.1"
+
+jobs:
+  test:
+    name: Аналіз і тести
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: app
+    steps:
+      - uses: actions/checkout@v7
+      - uses: subosito/flutter-action@v2
+        with:
+          flutter-version: ${{ env.FLUTTER_VERSION }}
+          channel: stable
+          cache: true
+      - name: Залежності
+        run: flutter pub get
+      - name: Аналіз
+        run: flutter analyze
+      - name: Тести
+        run: flutter test
+
+  apk:
+    name: Збірка APK
+    needs: test
+    if: github.event_name != 'pull_request'
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    defaults:
+      run:
+        working-directory: app
+    steps:
+      - uses: actions/checkout@v7
+      - uses: subosito/flutter-action@v2
+        with:
+          flutter-version: ${{ env.FLUTTER_VERSION }}
+          channel: stable
+          cache: true
+      # Тестові збірки підписуються ключем, який створюється під час першої збірки
+      # й зберігається в кеші цього репозиторію. Поки ключ той самий, нова версія
+      # встановлюється поверх старої. Для магазинів потрібен окремий ключ у секретах.
+      - name: Ключ підпису тестових збірок
+        uses: actions/cache@v6
+        with:
+          path: ~/.android/debug.keystore
+          key: chutky-test-signing-v1
+      - name: Зібрати APK
+        env:
+          API_BASE_URL: ${{ inputs.api_base_url }}
+          BUILD_NUMBER: ${{ github.run_number }}
+        run: |
+          set -eu
+          args=(--release --build-number="$BUILD_NUMBER")
+          if [ -n "${API_BASE_URL:-}" ]; then
+            args+=(--dart-define=API_BASE_URL="$API_BASE_URL")
+          fi
+          flutter build apk "${args[@]}"
+          cp build/app/outputs/flutter-apk/app-release.apk "$RUNNER_TEMP/chutky.apk"
+          ls -l "$RUNNER_TEMP/chutky.apk"
+      - uses: actions/upload-artifact@v7
+        with:
+          name: chutky-apk
+          path: ${{ runner.temp }}/chutky.apk
+          retention-days: 14
+      - name: Опублікувати тестову збірку
+        env:
+          GH_TOKEN: ${{ github.token }}
+          BUILD_NUMBER: ${{ github.run_number }}
+        run: |
+          set -eu
+          gh release delete test --yes --cleanup-tag || true
+          gh release create test "$RUNNER_TEMP/chutky.apk" \
+            --target "$GITHUB_SHA" \
+            --prerelease \
+            --title "Чутки: тестова збірка $BUILD_NUMBER" \
+            --notes "Тестова збірка для Android. Завантажте chutky.apk на телефон і відкрийте файл. Це неофіційний застосунок: він не замінює сирени та офіційний застосунок «Повітряна тривога»."

@@ -1,0 +1,126 @@
+import 'dart:async';
+
+import 'package:flutter/foundation.dart';
+
+import '../api/client.dart';
+import '../api/models.dart';
+import '../config.dart';
+
+/// Тримає статус регіону й оновлює його, поки застосунок відкрито.
+///
+/// Правило те саме, що на сервері: дані, які давно не підтверджувалися,
+/// спершу позначаються застарілими, а згодом не показуються взагалі.
+class RegionController extends ChangeNotifier {
+  RegionController({
+    required this.api,
+    required this.regionUid,
+    DateTime Function()? clock,
+    this.pollInterval = AppConfig.pollInterval,
+    this.retryInterval = AppConfig.retryInterval,
+    this.staleAfter = AppConfig.staleAfter,
+    this.maxAge = AppConfig.maxAge,
+  }) : _clock = clock ?? DateTime.now;
+
+  final RegionApi api;
+  final String regionUid;
+  final Duration pollInterval;
+  final Duration retryInterval;
+  final Duration staleAfter;
+  final Duration maxAge;
+  final DateTime Function() _clock;
+
+  RegionStatus? _status;
+  DateTime? _receivedAt;
+  ApiException? _error;
+  List<Channel> _channels = const [];
+  bool _channelsLoaded = false;
+  bool _refreshing = false;
+  bool _active = false;
+  bool _disposed = false;
+  Timer? _timer;
+
+  /// Останній отриманий статус або null, якщо його немає чи він надто старий.
+  RegionStatus? get status => _age == null || _age! > maxAge ? null : _status;
+
+  /// Коли застосунок востаннє отримав статус від сервера.
+  DateTime? get receivedAt => _receivedAt;
+
+  /// Помилка останньої спроби або null, якщо вона була успішною.
+  ApiException? get error => _error;
+
+  /// Статус показується, але міг змінитися: давно не було підтвердження.
+  bool get isStale {
+    final shown = status;
+    if (shown == null) {
+      return false;
+    }
+    return shown.source.stale || _error != null || _age! > staleAfter;
+  }
+
+  List<Channel> get channels => _channels;
+
+  Duration? get _age {
+    final receivedAt = _receivedAt;
+    return receivedAt == null ? null : _clock().difference(receivedAt);
+  }
+
+  /// Починає оновлення: одразу і далі за розкладом.
+  void start() {
+    if (_active || _disposed) {
+      return;
+    }
+    _active = true;
+    unawaited(refresh());
+  }
+
+  /// Зупиняє оновлення, коли застосунок згорнуто.
+  void stop() {
+    _active = false;
+    _timer?.cancel();
+    _timer = null;
+  }
+
+  /// Один запит до сервера. Після помилки попередні дані лишаються.
+  Future<void> refresh() async {
+    if (_refreshing || _disposed) {
+      return;
+    }
+    _refreshing = true;
+    _timer?.cancel();
+    try {
+      final fresh = await api.fetchRegion(regionUid);
+      _status = fresh;
+      _receivedAt = _clock();
+      _error = null;
+    } on ApiException catch (error) {
+      _error = error;
+    }
+    if (!_channelsLoaded) {
+      await _loadChannels();
+    }
+    _refreshing = false;
+    if (_disposed) {
+      return;
+    }
+    notifyListeners();
+    if (_active) {
+      _timer = Timer(_error == null ? pollInterval : retryInterval, refresh);
+    }
+  }
+
+  Future<void> _loadChannels() async {
+    try {
+      _channels = await api.fetchChannels(regionUid);
+      _channelsLoaded = true;
+    } on ApiException {
+      // Перелік каналів не залежить від статусу: спробуємо наступного разу.
+    }
+  }
+
+  @override
+  void dispose() {
+    _disposed = true;
+    stop();
+    super.dispose();
+  }
+}

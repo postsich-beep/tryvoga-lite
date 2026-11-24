@@ -1,0 +1,598 @@
+import 'package:material_ui/material_ui.dart';
+import 'package:url_launcher/url_launcher.dart';
+
+import '../api/client.dart';
+import '../api/models.dart';
+import '../state/region_controller.dart';
+import '../state/settings_controller.dart';
+import 'texts.dart';
+import 'theme.dart';
+
+typedef LinkOpener = Future<void> Function(String url);
+
+/// Відкриває посилання в Telegram або браузері. Лише вебадреси.
+Future<void> openExternally(String url) async {
+  final uri = Uri.tryParse(url);
+  if (uri == null || !(uri.isScheme('https') || uri.isScheme('http'))) {
+    return;
+  }
+  await launchUrl(uri, mode: LaunchMode.externalApplication);
+}
+
+/// Екран регіону: статус тривоги, де саме вона діє, канали й джерело даних.
+class RegionScreen extends StatefulWidget {
+  const RegionScreen({
+    super.key,
+    required this.api,
+    required this.settings,
+    required this.regionUid,
+    this.clock,
+    this.openLink = openExternally,
+  });
+
+  final RegionApi api;
+  final SettingsController settings;
+  final String regionUid;
+
+  /// Годинник для тестів.
+  final DateTime Function()? clock;
+  final LinkOpener openLink;
+
+  @override
+  State<RegionScreen> createState() => _RegionScreenState();
+}
+
+class _RegionScreenState extends State<RegionScreen> with WidgetsBindingObserver {
+  late final RegionController _controller;
+
+  @override
+  void initState() {
+    super.initState();
+    _controller = RegionController(
+      api: widget.api,
+      regionUid: widget.regionUid,
+      clock: widget.clock,
+    );
+    WidgetsBinding.instance.addObserver(this);
+    _controller.start();
+  }
+
+  @override
+  void didChangeAppLifecycleState(AppLifecycleState state) {
+    switch (state) {
+      case AppLifecycleState.resumed:
+        _controller.start();
+      case AppLifecycleState.paused:
+      case AppLifecycleState.hidden:
+      case AppLifecycleState.detached:
+        // Згорнутий застосунок сервер не опитує.
+        _controller.stop();
+      case AppLifecycleState.inactive:
+        break;
+    }
+  }
+
+  @override
+  void dispose() {
+    WidgetsBinding.instance.removeObserver(this);
+    _controller.dispose();
+    super.dispose();
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    return Scaffold(
+      appBar: AppBar(
+        title: const Text(appName),
+        actions: [ThemeMenu(settings: widget.settings)],
+      ),
+      body: ListenableBuilder(
+        listenable: Listenable.merge([_controller, widget.settings]),
+        builder: (context, _) {
+          return RefreshIndicator(
+            onRefresh: _controller.refresh,
+            child: ListView(
+              physics: const AlwaysScrollableScrollPhysics(),
+              padding: const EdgeInsets.fromLTRB(16, 8, 16, 24),
+              children: _sections(),
+            ),
+          );
+        },
+      ),
+    );
+  }
+
+  List<Widget> _sections() {
+    const gap = SizedBox(height: 12);
+    final now = (widget.clock ?? DateTime.now)();
+    final status = _controller.status;
+    final error = _controller.error;
+    final receivedAt = _controller.receivedAt;
+
+    final List<Widget> main;
+    if (status != null) {
+      main = [
+        if (_controller.isStale && receivedAt != null) ...[
+          _StaleBanner(receivedAt: receivedAt),
+          gap,
+        ],
+        _StatusCard(status: status, now: now),
+        if (status.alerts.isNotEmpty) ...[
+          gap,
+          _LocationsCard(alerts: status.alerts, now: now),
+        ],
+        if (status.threats.isNotEmpty || status.notes.isNotEmpty) ...[
+          gap,
+          _ThreatsCard(status: status),
+        ],
+      ];
+    } else if (error != null) {
+      main = [_UnknownCard(kind: error.kind)];
+    } else {
+      main = const [_Loading()];
+    }
+
+    return [
+      ...main,
+      gap,
+      if (_controller.channels.isNotEmpty) ...[
+        _ChannelsCard(
+          channels: _controller.channels,
+          settings: widget.settings,
+          openLink: widget.openLink,
+        ),
+        gap,
+      ],
+      _Footer(status: status, openLink: widget.openLink),
+    ];
+  }
+}
+
+/// Перемикач теми: системна, світла, темна.
+class ThemeMenu extends StatelessWidget {
+  const ThemeMenu({super.key, required this.settings});
+
+  final SettingsController settings;
+
+  @override
+  Widget build(BuildContext context) {
+    return ListenableBuilder(
+      listenable: settings,
+      builder: (context, _) {
+        return PopupMenuButton<ThemeMode>(
+          tooltip: 'Тема оформлення',
+          icon: Icon(switch (settings.themeMode) {
+            ThemeMode.light => Icons.light_mode_outlined,
+            ThemeMode.dark => Icons.dark_mode_outlined,
+            ThemeMode.system => Icons.brightness_auto_outlined,
+          }),
+          initialValue: settings.themeMode,
+          onSelected: settings.setThemeMode,
+          itemBuilder: (context) => const [
+            PopupMenuItem(value: ThemeMode.system, child: Text('Як у системі')),
+            PopupMenuItem(value: ThemeMode.light, child: Text('Світла тема')),
+            PopupMenuItem(value: ThemeMode.dark, child: Text('Темна тема')),
+          ],
+        );
+      },
+    );
+  }
+}
+
+class _Loading extends StatelessWidget {
+  const _Loading();
+
+  @override
+  Widget build(BuildContext context) {
+    return const Padding(
+      padding: EdgeInsets.symmetric(vertical: 48),
+      child: Column(
+        children: [
+          CircularProgressIndicator(),
+          SizedBox(height: 16),
+          Text('Отримуємо дані…'),
+        ],
+      ),
+    );
+  }
+}
+
+/// Статусу немає: помилка зв'язку або сервер без даних.
+class _UnknownCard extends StatelessWidget {
+  const _UnknownCard({required this.kind});
+
+  final ApiErrorKind kind;
+
+  @override
+  Widget build(BuildContext context) {
+    final texts = errorTexts(kind);
+    final theme = Theme.of(context);
+    return Card(
+      child: Padding(
+        padding: const EdgeInsets.all(20),
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            Row(
+              children: [
+                Icon(Icons.help_outline, size: 32, color: theme.colorScheme.onSurfaceVariant),
+                const SizedBox(width: 12),
+                Expanded(child: Text(texts.title, style: theme.textTheme.titleLarge)),
+              ],
+            ),
+            const SizedBox(height: 12),
+            Text(texts.text),
+          ],
+        ),
+      ),
+    );
+  }
+}
+
+class _StaleBanner extends StatelessWidget {
+  const _StaleBanner({required this.receivedAt});
+
+  final DateTime receivedAt;
+
+  @override
+  Widget build(BuildContext context) {
+    final scheme = Theme.of(context).colorScheme;
+    return Card(
+      color: scheme.tertiaryContainer,
+      child: Padding(
+        padding: const EdgeInsets.all(12),
+        child: Row(
+          children: [
+            Icon(Icons.schedule, color: scheme.onTertiaryContainer),
+            const SizedBox(width: 12),
+            Expanded(
+              child: Text(
+                'Дані можуть бути застарілими. '
+                'Останнє оновлення: ${formatClock(receivedAt)}.',
+                style: TextStyle(color: scheme.onTertiaryContainer),
+              ),
+            ),
+          ],
+        ),
+      ),
+    );
+  }
+}
+
+/// Головна картка: чи є тривога, де, якого рівня й відколи.
+class _StatusCard extends StatelessWidget {
+  const _StatusCard({required this.status, required this.now});
+
+  final RegionStatus status;
+  final DateTime now;
+
+  String get _headline {
+    if (status.coverage == Coverage.none) {
+      return coverageLabel(Coverage.none);
+    }
+    if (status.alertTypes.isEmpty || status.alertTypes.contains('air_raid')) {
+      return alertTypeLabel('air_raid');
+    }
+    return alertTypeLabel(status.alertTypes.first);
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final palette = statusPalette(context, status);
+    final text = Theme.of(context).textTheme;
+    final quiet = status.coverage == Coverage.none;
+    final level = levelLabel(status.alertLevel);
+    final meaning = levelMeaning(status.alertLevel);
+    final startedAt = status.startedAt;
+    final body = text.bodyLarge?.copyWith(color: palette.foreground);
+
+    return Card(
+      color: palette.background,
+      child: Padding(
+        padding: const EdgeInsets.all(20),
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            Text(
+              status.title,
+              style: text.titleMedium?.copyWith(color: palette.foreground),
+            ),
+            const SizedBox(height: 12),
+            Row(
+              children: [
+                Icon(
+                  quiet ? Icons.check_circle_outline : Icons.warning_amber_rounded,
+                  size: 40,
+                  color: palette.foreground,
+                ),
+                const SizedBox(width: 12),
+                Expanded(
+                  child: Text(
+                    _headline,
+                    style: text.headlineSmall?.copyWith(
+                      color: palette.foreground,
+                      fontWeight: FontWeight.w600,
+                    ),
+                  ),
+                ),
+              ],
+            ),
+            const SizedBox(height: 12),
+            if (quiet)
+              Text(
+                'За даними джерела станом на ${formatClock(status.source.checkedAt)}',
+                style: body,
+              )
+            else ...[
+              Text(
+                coverageLabel(status.coverage),
+                style: text.titleMedium?.copyWith(color: palette.foreground),
+              ),
+              if (level != null) ...[
+                const SizedBox(height: 4),
+                Text(meaning == null ? level : '$level: $meaning', style: body),
+              ],
+              if (startedAt != null) ...[
+                const SizedBox(height: 4),
+                Text(sinceLine(startedAt, now), style: body),
+              ],
+            ],
+          ],
+        ),
+      ),
+    );
+  }
+}
+
+class _CardTitle extends StatelessWidget {
+  const _CardTitle(this.title);
+
+  final String title;
+
+  @override
+  Widget build(BuildContext context) {
+    return Padding(
+      padding: const EdgeInsets.only(bottom: 8),
+      child: Text(title, style: Theme.of(context).textTheme.titleMedium),
+    );
+  }
+}
+
+/// Локації з чинною тривогою.
+class _LocationsCard extends StatelessWidget {
+  const _LocationsCard({required this.alerts, required this.now});
+
+  final List<AlertItem> alerts;
+  final DateTime now;
+
+  @override
+  Widget build(BuildContext context) {
+    return Card(
+      child: Padding(
+        padding: const EdgeInsets.all(16),
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            const _CardTitle('Де саме'),
+            for (final alert in alerts) _LocationRow(alert: alert, now: now),
+          ],
+        ),
+      ),
+    );
+  }
+}
+
+class _LocationRow extends StatelessWidget {
+  const _LocationRow({required this.alert, required this.now});
+
+  final AlertItem alert;
+  final DateTime now;
+
+  @override
+  Widget build(BuildContext context) {
+    final theme = Theme.of(context);
+    final palette = alertPalette(context, alert: true, level: alert.alertLevel);
+    final startedAt = alert.startedAt;
+    final details = [
+      alertTypeLabel(alert.alertType),
+      ?levelLabel(alert.alertLevel)?.toLowerCase(),
+      if (startedAt != null) 'з ${formatMoment(startedAt, now)}',
+    ].join(' · ');
+
+    return Padding(
+      padding: const EdgeInsets.symmetric(vertical: 6),
+      child: Row(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          Padding(
+            padding: const EdgeInsets.only(top: 4, right: 12),
+            child: Container(
+              width: 14,
+              height: 14,
+              decoration: BoxDecoration(
+                color: palette.background,
+                shape: BoxShape.circle,
+                border: Border.all(color: palette.foreground),
+              ),
+            ),
+          ),
+          Expanded(
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                Text(
+                  alert.locationTitle ?? 'Локацію не вказано',
+                  style: theme.textTheme.titleSmall,
+                ),
+                Text(
+                  details,
+                  style: theme.textTheme.bodySmall?.copyWith(
+                    color: theme.colorScheme.onSurfaceVariant,
+                  ),
+                ),
+              ],
+            ),
+          ),
+        ],
+      ),
+    );
+  }
+}
+
+/// Тип загрози й примітки, якщо джерело їх повідомляє. Формулювання джерела без змін.
+class _ThreatsCard extends StatelessWidget {
+  const _ThreatsCard({required this.status});
+
+  final RegionStatus status;
+
+  @override
+  Widget build(BuildContext context) {
+    final theme = Theme.of(context);
+    final muted = theme.textTheme.bodySmall?.copyWith(
+      color: theme.colorScheme.onSurfaceVariant,
+    );
+    return Card(
+      child: Padding(
+        padding: const EdgeInsets.all(16),
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            const _CardTitle('Загрози за даними джерела'),
+            for (final threat in status.threats)
+              Padding(
+                padding: const EdgeInsets.symmetric(vertical: 4),
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    Text(
+                      [threat.label, ?levelLabel(threat.level)?.toLowerCase()].join(' · '),
+                      style: theme.textTheme.titleSmall,
+                    ),
+                    for (final message in threat.sourceMessages) Text(message, style: muted),
+                  ],
+                ),
+              ),
+            for (final note in status.notes)
+              Padding(
+                padding: const EdgeInsets.symmetric(vertical: 4),
+                child: Text(note),
+              ),
+          ],
+        ),
+      ),
+    );
+  }
+}
+
+/// Telegram-канали регіону. Офіційні видно одразу, неофіційні вмикає користувач.
+class _ChannelsCard extends StatelessWidget {
+  const _ChannelsCard({
+    required this.channels,
+    required this.settings,
+    required this.openLink,
+  });
+
+  final List<Channel> channels;
+  final SettingsController settings;
+  final LinkOpener openLink;
+
+  @override
+  Widget build(BuildContext context) {
+    final theme = Theme.of(context);
+    final muted = theme.textTheme.bodySmall?.copyWith(
+      color: theme.colorScheme.onSurfaceVariant,
+    );
+    final showUnofficial = settings.showUnofficialChannels;
+    final visible = [
+      for (final channel in channels)
+        if (channel.official || showUnofficial) channel,
+    ];
+    final hasUnofficial = channels.any((channel) => !channel.official);
+
+    return Card(
+      child: Padding(
+        padding: const EdgeInsets.fromLTRB(16, 16, 16, 8),
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            const _CardTitle('Що пишуть канали'),
+            Text(
+              'Це повідомлення самих каналів, а не статус тривоги. '
+              'Канал відкривається в Telegram.',
+              style: muted,
+            ),
+            for (final channel in visible)
+              ListTile(
+                contentPadding: EdgeInsets.zero,
+                title: Text(channel.title),
+                subtitle: Text(
+                  channel.official
+                      ? channel.description
+                      : 'Неофіційний канал. ${channel.description}',
+                ),
+                trailing: const Icon(Icons.open_in_new, size: 20),
+                onTap: () => openLink(channel.url),
+              ),
+            if (hasUnofficial)
+              SwitchListTile(
+                contentPadding: EdgeInsets.zero,
+                title: const Text('Показувати неофіційні канали'),
+                subtitle: const Text('Їхні повідомлення не перевіряються'),
+                value: showUnofficial,
+                onChanged: settings.setShowUnofficialChannels,
+              ),
+          ],
+        ),
+      ),
+    );
+  }
+}
+
+/// Джерело статусу й застереження.
+class _Footer extends StatelessWidget {
+  const _Footer({required this.status, required this.openLink});
+
+  final RegionStatus? status;
+  final LinkOpener openLink;
+
+  @override
+  Widget build(BuildContext context) {
+    final theme = Theme.of(context);
+    final muted = theme.textTheme.bodySmall?.copyWith(
+      color: theme.colorScheme.onSurfaceVariant,
+    );
+    final status = this.status;
+    final sourceDisclaimer = status?.disclaimer;
+
+    return Padding(
+      padding: const EdgeInsets.symmetric(horizontal: 4),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          if (status != null) ...[
+            InkWell(
+              onTap: status.source.url.isEmpty ? null : () => openLink(status.source.url),
+              child: Padding(
+                padding: const EdgeInsets.symmetric(vertical: 4),
+                child: Text(
+                  'Джерело статусу: ${status.source.name}',
+                  style: muted?.copyWith(decoration: TextDecoration.underline),
+                ),
+              ),
+            ),
+            Text(
+              'Джерело підтвердило дані о ${formatClock(status.source.checkedAt)}',
+              style: muted,
+            ),
+            if (sourceDisclaimer != null) ...[
+              const SizedBox(height: 8),
+              Text(sourceDisclaimer, style: muted),
+            ],
+            const SizedBox(height: 12),
+          ],
+          Text(disclaimerText, style: muted),
+        ],
+      ),
+    );
+  }
+}

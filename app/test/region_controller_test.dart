@@ -1,0 +1,148 @@
+import 'package:chutky/api/client.dart';
+import 'package:chutky/api/models.dart';
+import 'package:chutky/state/region_controller.dart';
+import 'package:flutter_test/flutter_test.dart';
+
+import 'support.dart';
+
+void main() {
+  late DateTime now;
+  late FakeApi api;
+
+  RegionController controller() {
+    final created = RegionController(api: api, regionUid: '27', clock: () => now);
+    addTearDown(created.dispose);
+    return created;
+  }
+
+  setUp(() {
+    now = testNow;
+    api = FakeApi(
+      status: RegionStatus.fromJson(partialJson()),
+      channels: Channel.listFromJson(channelsJson()),
+    );
+  });
+
+  test('до першої відповіді статусу й помилки немає', () {
+    final c = controller();
+
+    expect(c.status, isNull);
+    expect(c.error, isNull);
+    expect(c.isStale, isFalse);
+  });
+
+  test('успішне оновлення дає статус і канали', () async {
+    final c = controller();
+    var notified = 0;
+    c.addListener(() => notified++);
+
+    await c.refresh();
+
+    expect(c.status?.coverage, Coverage.partial);
+    expect(c.error, isNull);
+    expect(c.isStale, isFalse);
+    expect(c.receivedAt, testNow);
+    expect(c.channels, hasLength(2));
+    expect(notified, 1);
+  });
+
+  test('помилка не стирає попередній статус, але позначає його застарілим', () async {
+    final c = controller();
+    await c.refresh();
+
+    api.error = const ApiException(ApiErrorKind.offline);
+    now = now.add(const Duration(seconds: 15));
+    await c.refresh();
+
+    expect(c.status?.coverage, Coverage.partial);
+    expect(c.error?.kind, ApiErrorKind.offline);
+    expect(c.isStale, isTrue);
+  });
+
+  test('успіх після помилки знімає позначку застарілих даних', () async {
+    final c = controller();
+    api.error = const ApiException(ApiErrorKind.noData);
+    await c.refresh();
+    expect(c.status, isNull);
+    expect(c.error?.kind, ApiErrorKind.noData);
+
+    api.error = null;
+    await c.refresh();
+
+    expect(c.status, isNotNull);
+    expect(c.error, isNull);
+    expect(c.isStale, isFalse);
+  });
+
+  test('без підтвердження статус спершу застарілий, а згодом не показується', () async {
+    final c = controller();
+    await c.refresh();
+
+    now = testNow.add(const Duration(seconds: 46));
+    expect(c.status, isNotNull);
+    expect(c.isStale, isTrue);
+
+    now = testNow.add(const Duration(minutes: 10, seconds: 1));
+    expect(c.status, isNull);
+    expect(c.isStale, isFalse);
+  });
+
+  test('позначка сервера про застарілі дані передається далі', () async {
+    api.status = RegionStatus.fromJson(quietJson(stale: true));
+    final c = controller();
+
+    await c.refresh();
+
+    expect(c.status?.coverage, Coverage.none);
+    expect(c.isStale, isTrue);
+  });
+
+  test('помилка каналів не заважає статусу, перелік запитується знову', () async {
+    final flaky = _FlakyChannelsApi(api);
+    final c = RegionController(api: flaky, regionUid: '27', clock: () => now);
+    addTearDown(c.dispose);
+
+    await c.refresh();
+    expect(c.status, isNotNull);
+    expect(c.channels, isEmpty);
+
+    await c.refresh();
+    expect(c.channels, hasLength(2));
+    expect(flaky.channelCalls, 2);
+
+    await c.refresh();
+    expect(flaky.channelCalls, 2);
+  });
+
+  test('після зупинки й знищення запитів більше немає', () async {
+    final c = RegionController(api: api, regionUid: '27', clock: () => now);
+    c.start();
+    await Future<void>.delayed(Duration.zero);
+    expect(api.regionCalls, 1);
+
+    c.stop();
+    c.dispose();
+    await c.refresh();
+
+    expect(api.regionCalls, 1);
+  });
+}
+
+class _FlakyChannelsApi implements RegionApi {
+  _FlakyChannelsApi(this._inner);
+
+  final FakeApi _inner;
+  int channelCalls = 0;
+
+  @override
+  Future<RegionStatus> fetchRegion(String uid) => _inner.fetchRegion(uid);
+
+  @override
+  Future<List<Channel>> fetchChannels(String uid) async {
+    channelCalls++;
+    if (channelCalls == 1) {
+      throw const ApiException(ApiErrorKind.offline);
+    }
+    return _inner.fetchChannels(uid);
+  }
+}
