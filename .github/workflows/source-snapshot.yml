@@ -33,6 +33,15 @@ jobs:
             sleep 3
           done
           date -u +%Y-%m-%dT%H:%M:%SZ > snapshot/fetched_at.txt
+      # Копія в журналі запуску (gzip + base64): її можна забрати там, де сховище
+      # артефактів недоступне. Розпакувати: base64 -d | gunzip.
+      - name: Надрукувати знімок у журнал
+        run: |
+          for file in snapshot/*; do
+            echo "=====BEGIN $(basename "$file")====="
+            gzip -9 -c "$file" | base64 -w 100
+            echo "=====END $(basename "$file")====="
+          done
       - uses: actions/upload-artifact@v7
         with:
           name: source-snapshot
