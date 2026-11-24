@@ -1,11 +1,15 @@
+import 'dart:async';
+
 import 'package:material_ui/material_ui.dart';
 import 'package:url_launcher/url_launcher.dart';
 
 import '../api/client.dart';
 import '../api/models.dart';
+import '../geo/oblast_geo.dart';
 import '../state/region_controller.dart';
 import '../state/settings_controller.dart';
 import 'channel_feed.dart';
+import 'oblast_map.dart';
 import 'texts.dart';
 import 'theme.dart';
 
@@ -22,7 +26,7 @@ Future<void> openExternally(String url) async {
 
 Widget defaultFeedBuilder(Channel channel) => ChannelFeedView(channel: channel);
 
-/// Екран регіону: статус тривоги, де саме вона діє, канали й джерело даних.
+/// Екран регіону: статус тривоги, карта області з тривогами, канали й джерело даних.
 class RegionScreen extends StatefulWidget {
   const RegionScreen({
     super.key,
@@ -32,6 +36,7 @@ class RegionScreen extends StatefulWidget {
     this.clock,
     this.openLink = openExternally,
     this.feedBuilder = defaultFeedBuilder,
+    this.oblastGeoLoader = OblastGeo.load,
   });
 
   final RegionApi api;
@@ -47,16 +52,22 @@ class RegionScreen extends StatefulWidget {
   /// Будує стрічку каналу. Тести підставляють власну: вебперегляд у них недоступний.
   final FeedBuilder feedBuilder;
 
+  /// Завантажує карту області з громадами.
+  final OblastGeoLoader oblastGeoLoader;
+
   @override
   State<RegionScreen> createState() => _RegionScreenState();
 }
 
 class _RegionScreenState extends State<RegionScreen> with WidgetsBindingObserver {
   late final RegionController _controller;
+  late final Future<OblastGeo> _oblastGeo;
 
   @override
   void initState() {
     super.initState();
+    // Помилку завантаження обробляє сам екран: без карти лишається перелік локацій.
+    _oblastGeo = widget.oblastGeoLoader(widget.regionUid)..ignore();
     _controller = RegionController(
       api: widget.api,
       regionUid: widget.regionUid,
@@ -126,10 +137,7 @@ class _RegionScreenState extends State<RegionScreen> with WidgetsBindingObserver
           gap,
         ],
         _StatusCard(status: status, now: now),
-        if (status.alerts.isNotEmpty) ...[
-          gap,
-          _LocationsCard(alerts: status.alerts, now: now),
-        ],
+        _Where(geo: _oblastGeo, alerts: status.alerts, now: now),
         if (status.threats.isNotEmpty || status.notes.isNotEmpty) ...[
           gap,
           _ThreatsCard(status: status),
@@ -367,7 +375,124 @@ class _CardTitle extends StatelessWidget {
   }
 }
 
-/// Локації з чинною тривогою.
+/// Де саме діє тривога: карта області, а якщо карти немає — перелік локацій.
+class _Where extends StatelessWidget {
+  const _Where({required this.geo, required this.alerts, required this.now});
+
+  final Future<OblastGeo> geo;
+  final List<AlertItem> alerts;
+  final DateTime now;
+
+  @override
+  Widget build(BuildContext context) {
+    return FutureBuilder<OblastGeo>(
+      future: geo,
+      builder: (context, snapshot) {
+        final data = snapshot.data;
+        final Widget child;
+        if (data != null) {
+          child = _OblastMapCard(geo: data, alerts: alerts, now: now);
+        } else if (snapshot.hasError && alerts.isNotEmpty) {
+          // Карти громад для цього регіону немає (місто, Крим).
+          child = _LocationsCard(alerts: alerts, now: now);
+        } else {
+          return const SizedBox.shrink();
+        }
+        return Padding(padding: const EdgeInsets.only(top: 12), child: child);
+      },
+    );
+  }
+}
+
+/// Невелика карта області: громади зафарбовано за рівнем тривоги.
+/// Натискання відкриває перелік локацій із часом початку тривоги.
+class _OblastMapCard extends StatelessWidget {
+  const _OblastMapCard({required this.geo, required this.alerts, required this.now});
+
+  final OblastGeo geo;
+  final List<AlertItem> alerts;
+  final DateTime now;
+
+  static String _title(AlertItem alert) => alert.locationTitle ?? 'локацію не вказано';
+
+  void _showList(BuildContext context) {
+    showModalBottomSheet<void>(
+      context: context,
+      isScrollControlled: true,
+      useSafeArea: true,
+      showDragHandle: true,
+      builder: (context) => ConstrainedBox(
+        constraints: BoxConstraints(maxHeight: MediaQuery.sizeOf(context).height * 0.7),
+        child: ListView(
+          shrinkWrap: true,
+          padding: const EdgeInsets.fromLTRB(20, 0, 20, 20),
+          children: [
+            const _CardTitle('Де саме'),
+            for (final alert in alerts) _LocationRow(alert: alert, now: now),
+          ],
+        ),
+      ),
+    );
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final theme = Theme.of(context);
+    final muted = theme.textTheme.bodySmall?.copyWith(
+      color: theme.colorScheme.onSurfaceVariant,
+    );
+    final onMap = OblastAlerts(geo, alerts);
+    final hasAlerts = alerts.isNotEmpty;
+
+    return Card(
+      clipBehavior: Clip.antiAlias,
+      child: InkWell(
+        onTap: hasAlerts ? () => _showList(context) : null,
+        child: Padding(
+          padding: const EdgeInsets.all(8),
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              Stack(
+                children: [
+                  Semantics(
+                    image: true,
+                    label: hasAlerts
+                        ? 'Карта області. Тривога: ${alerts.map(_title).join(', ')}'
+                        : 'Карта області',
+                    child: OblastMap(geo: geo, alerts: onMap),
+                  ),
+                  if (hasAlerts)
+                    Positioned(
+                      top: 0,
+                      right: 0,
+                      child: IconButton(
+                        tooltip: 'Перелік локацій',
+                        visualDensity: VisualDensity.compact,
+                        icon: const Icon(Icons.format_list_bulleted, size: 20),
+                        onPressed: () => _showList(context),
+                      ),
+                    ),
+                ],
+              ),
+              // Локації, для яких на карті немає фігури, названо словами.
+              if (onMap.offMap.isNotEmpty)
+                Padding(
+                  padding: const EdgeInsets.fromLTRB(8, 4, 8, 4),
+                  child: Text(
+                    'Не позначено на карті: ${onMap.offMap.map(_title).join(', ')}',
+                    style: muted,
+                  ),
+                ),
+            ],
+          ),
+        ),
+      ),
+    );
+  }
+}
+
+/// Перелік локацій із чинною тривогою: для регіонів без карти громад.
 class _LocationsCard extends StatelessWidget {
   const _LocationsCard({required this.alerts, required this.now});
 

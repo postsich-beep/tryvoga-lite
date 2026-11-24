@@ -3,6 +3,7 @@ import 'package:chutky/api/models.dart';
 import 'package:chutky/state/settings_controller.dart';
 import 'package:chutky/ui/logo.dart';
 import 'package:chutky/ui/map_screen.dart';
+import 'package:chutky/ui/oblast_map.dart';
 import 'package:chutky/ui/texts.dart';
 import 'package:chutky/ui/theme.dart';
 import 'package:flutter_map/flutter_map.dart';
@@ -33,6 +34,7 @@ void main() {
           clock: () => testNow,
           openLink: (url) async => opened.add(url),
           feedBuilder: (channel) => Text('стрічка ${channel.id}'),
+          oblastGeoLoader: loadTestOblastGeo,
         ),
       ),
     );
@@ -68,6 +70,7 @@ void main() {
     expect(api.regionUids, ['27']);
     expect(find.text('Тривог немає'), findsOneWidget);
     expect(find.text('Львівська область'), findsOneWidget);
+    expect(find.byType(OblastMap), findsOneWidget);
 
     // Після повернення карта знову оновлюється.
     final callsBefore = api.mapCalls;

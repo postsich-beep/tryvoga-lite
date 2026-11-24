@@ -4,69 +4,17 @@ import 'package:material_ui/material_ui.dart';
 import '../api/client.dart';
 import '../api/models.dart';
 import '../geo/geo_data.dart';
+import '../geo/oblast_geo.dart';
 import '../state/live_data.dart';
 import '../state/settings_controller.dart';
 import '../update/update_service.dart';
 import 'channel_feed.dart';
 import 'logo.dart';
 import 'map_labels.dart';
+import 'map_palette.dart';
 import 'region_screen.dart';
 import 'texts.dart';
 import 'update_banner.dart';
-
-/// Кольори карти: спокійний теплий фон, тонкі світлі межі без чорних контурів.
-/// Рівні тривоги мають однакове значення в обох темах.
-class MapPalette {
-  const MapPalette({
-    required this.background,
-    required this.calm,
-    required this.yellow,
-    required this.red,
-    required this.noData,
-    required this.raionBorder,
-    required this.oblastBorder,
-    required this.label,
-  });
-
-  factory MapPalette.of(BuildContext context) {
-    final dark = Theme.of(context).brightness == Brightness.dark;
-    return dark
-        ? const MapPalette(
-            background: Color(0xFF14171B),
-            calm: Color(0xFF2C3036),
-            yellow: Color(0xFFD9A62B),
-            red: Color(0xFFC0514A),
-            noData: Color(0xFF1B1F24),
-            raionBorder: Color(0xFF3B4048),
-            oblastBorder: Color(0xFF596069),
-            label: Color(0xFFB8BEC7),
-          )
-        : const MapPalette(
-            background: Color(0xFFECEEF2),
-            calm: Color(0xFFEFE6D8),
-            yellow: Color(0xFFFFCB52),
-            red: Color(0xFFE9756C),
-            noData: Color(0xFFF7F7F9),
-            raionBorder: Color(0xFFDCCFBA),
-            oblastBorder: Color(0xFFC2B299),
-            label: Color(0xFF6E6558),
-          );
-  }
-
-  /// Фон екрана під картою.
-  final Color background;
-  final Color calm;
-  final Color yellow;
-  final Color red;
-
-  /// Статус невідомий: фігура лишається без кольору.
-  final Color noData;
-  final Color raionBorder;
-  final Color oblastBorder;
-
-  /// Колір підпису на спокійному фоні.
-  final Color label;
-}
 
 /// Перший екран: карта України з тривогами по областях і районах.
 class MapScreen extends StatefulWidget {
@@ -78,6 +26,7 @@ class MapScreen extends StatefulWidget {
     this.clock,
     this.openLink = openExternally,
     this.feedBuilder = defaultFeedBuilder,
+    this.oblastGeoLoader = OblastGeo.load,
     this.updates,
   });
 
@@ -89,6 +38,9 @@ class MapScreen extends StatefulWidget {
 
   /// Межі регіонів. Якщо не задано, завантажуються з ресурсів застосунку.
   final GeoData? geo;
+
+  /// Завантажує карту області для екрана регіону.
+  final OblastGeoLoader oblastGeoLoader;
 
   /// Годинник для тестів.
   final DateTime Function()? clock;
@@ -165,6 +117,7 @@ class _MapScreenState extends State<MapScreen> with WidgetsBindingObserver {
           clock: widget.clock,
           openLink: widget.openLink,
           feedBuilder: widget.feedBuilder,
+          oblastGeoLoader: widget.oblastGeoLoader,
         ),
       ),
     );

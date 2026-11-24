@@ -1,7 +1,10 @@
 import 'package:chutky/api/client.dart';
 import 'package:chutky/api/models.dart';
+import 'package:chutky/geo/oblast_geo.dart';
 import 'package:chutky/state/settings_controller.dart';
 import 'package:chutky/ui/app.dart';
+import 'package:chutky/ui/map_palette.dart';
+import 'package:chutky/ui/oblast_map.dart';
 import 'package:chutky/ui/region_screen.dart';
 import 'package:chutky/ui/texts.dart';
 import 'package:chutky/ui/theme.dart';
@@ -21,7 +24,11 @@ void main() {
     opened = [];
   });
 
-  Future<void> show(WidgetTester tester, FakeApi api) async {
+  Future<void> show(
+    WidgetTester tester,
+    FakeApi api, {
+    OblastGeoLoader oblastGeoLoader = loadTestOblastGeo,
+  }) async {
     // Високий екран, щоб уся сторінка була побудована одразу.
     tester.view.physicalSize = const Size(1080, 5000);
     tester.view.devicePixelRatio = 1.0;
@@ -37,6 +44,7 @@ void main() {
           clock: () => testNow,
           openLink: (url) async => opened.add(url),
           feedBuilder: (channel) => Text('стрічка ${channel.id}'),
+          oblastGeoLoader: oblastGeoLoader,
         ),
       ),
     );
@@ -44,12 +52,27 @@ void main() {
     await tester.pump();
   }
 
+  /// Колір громади на карті області.
+  Color fillOf(WidgetTester tester, String title) {
+    final paint = tester.widget<CustomPaint>(
+      find.descendant(of: find.byType(OblastMap), matching: find.byType(CustomPaint)),
+    );
+    final painter = paint.painter! as OblastPainter;
+    return painter.fill(painter.geo.hromadas.firstWhere((h) => h.title == title));
+  }
+
+  const palette = MapPalette.light;
+
   testWidgets('тривог немає', (tester) async {
     await show(tester, FakeApi(status: RegionStatus.fromJson(quietJson())));
 
     expect(find.text('Львівська область'), findsOneWidget);
     expect(find.text('Тривог немає'), findsOneWidget);
     expect(find.text('Де саме'), findsNothing);
+    // Карта області є й без тривог: усі громади спокійного кольору, переліку немає.
+    expect(find.byType(OblastMap), findsOneWidget);
+    expect(fillOf(tester, 'Бібрська міська громада'), palette.calm);
+    expect(find.byTooltip('Перелік локацій'), findsNothing);
     expect(find.textContaining('застарілими'), findsNothing);
     expect(find.text(disclaimerText), findsOneWidget);
     expect(
@@ -66,16 +89,73 @@ void main() {
     expect(find.text('Жовтий рівень: дронова небезпека'), findsOneWidget);
     // Початок о 16:53:38 UTC, зараз 17:43:30 UTC.
     expect(find.textContaining('триває 49 хв'), findsOneWidget);
+    expect(find.text('Тривог немає'), findsNothing);
+
+    // Замість переліку — карта області: громади району з тривогою жовті, решта спокійні.
+    expect(find.text('Де саме'), findsNothing);
+    expect(fillOf(tester, 'Бібрська міська громада'), palette.yellow);
+    expect(fillOf(tester, 'Городоцька міська громада'), palette.yellow);
+    expect(fillOf(tester, 'Бориславська міська громада'), palette.calm);
+    expect(find.text('Львівський'), findsOneWidget);
+    expect(find.text('Дрогобицький'), findsOneWidget);
+    expect(find.textContaining('Не позначено на карті'), findsNothing);
+  });
+
+  testWidgets('перелік локацій відкривається з карти області', (tester) async {
+    await show(tester, FakeApi(status: RegionStatus.fromJson(partialJson())));
+
+    await tester.tap(find.byTooltip('Перелік локацій'));
+    await tester.pumpAndSettle();
+
     expect(find.text('Де саме'), findsOneWidget);
     expect(find.text('Львівський район'), findsOneWidget);
     expect(find.textContaining('Повітряна тривога · жовтий рівень'), findsOneWidget);
-    expect(find.text('Тривог немає'), findsNothing);
+  });
+
+  testWidgets('тривога в громаді зафарбовує лише цю громаду', (tester) async {
+    final json = partialJson()
+      ..['alerts'] = [
+        alertJson(uid: '867', title: 'Бориславська територіальна громада', type: 'hromada'),
+      ];
+    await show(tester, FakeApi(status: RegionStatus.fromJson(json)));
+
+    expect(fillOf(tester, 'Бориславська міська громада'), palette.red);
+    expect(fillOf(tester, 'Східницька селищна громада'), palette.calm);
+    expect(fillOf(tester, 'Бібрська міська громада'), palette.calm);
+  });
+
+  testWidgets('локацію, якої немає на карті, названо під картою', (tester) async {
+    final json = partialJson()
+      ..['alerts'] = [
+        alertJson(uid: '9001', title: 'Невідома громада', type: 'hromada'),
+      ];
+    await show(tester, FakeApi(status: RegionStatus.fromJson(json)));
+
+    expect(find.text('Не позначено на карті: Невідома громада'), findsOneWidget);
+    expect(fillOf(tester, 'Бібрська міська громада'), palette.calm);
+  });
+
+  testWidgets('без карти області лишається перелік локацій', (tester) async {
+    await show(
+      tester,
+      FakeApi(status: RegionStatus.fromJson(partialJson())),
+      oblastGeoLoader: (_) => Future.error(StateError('карти немає')),
+    );
+    await tester.pump();
+
+    expect(find.byType(OblastMap), findsNothing);
+    expect(find.text('Де саме'), findsOneWidget);
+    expect(find.text('Львівський район'), findsOneWidget);
+    expect(find.textContaining('Повітряна тривога · жовтий рівень'), findsOneWidget);
   });
 
   testWidgets('тривога в усій області із загрозами джерела', (tester) async {
     await show(tester, FakeApi(status: RegionStatus.fromJson(activeWithThreatsJson())));
 
     expect(find.text('В усій області'), findsOneWidget);
+    // Тривога на всю область: червоні всі громади, і та, якої джерело не знає.
+    expect(fillOf(tester, 'Бібрська міська громада'), palette.red);
+    expect(fillOf(tester, 'Східницька селищна громада'), palette.red);
     expect(find.textContaining('Червоний рівень: масована'), findsOneWidget);
     expect(find.text('Загрози за даними джерела'), findsOneWidget);
     expect(find.text('Балістичні ракети · червоний рівень'), findsOneWidget);

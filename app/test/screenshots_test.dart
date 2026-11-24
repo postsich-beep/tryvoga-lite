@@ -9,10 +9,12 @@ import 'dart:io';
 import 'package:chutky/api/client.dart';
 import 'package:chutky/api/models.dart';
 import 'package:chutky/geo/geo_data.dart';
+import 'package:chutky/geo/oblast_geo.dart';
 import 'package:chutky/state/settings_controller.dart';
 import 'package:chutky/ui/map_screen.dart';
 import 'package:chutky/ui/region_screen.dart';
 import 'package:chutky/ui/theme.dart';
+import 'package:flutter/foundation.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
@@ -92,6 +94,10 @@ void main() {
         regionUid: '27',
         clock: () => testNow,
         openLink: (_) async {},
+        // Справжня карта області з ресурсів застосунку.
+        oblastGeoLoader: (uid) => SynchronousFuture(
+          OblastGeo.fromJson(jsonDecode(File(OblastGeo.assetPath(uid)).readAsStringSync())),
+        ),
       ),
     );
   }
@@ -161,6 +167,33 @@ void main() {
       tester,
       name: 'partial_yellow_light',
       api: FakeApi(status: RegionStatus.fromJson(partialJson()), channels: channels),
+    );
+  });
+
+  // Жовтий рівень у Львівському районі, червоний у Дрогобицькій і Бродівській громадах.
+  RegionStatus hromadaAlerts() {
+    final json = partialJson();
+    (json['alerts'] as List).addAll([
+      alertJson(uid: '868', title: 'Дрогобицька територіальна громада', type: 'hromada'),
+      alertJson(uid: '872', title: 'Бродівська територіальна громада', type: 'hromada'),
+    ]);
+    return RegionStatus.fromJson(json);
+  }
+
+  testWidgets('район і окремі громади, світла тема', skip: skip != null, (tester) async {
+    await shoot(
+      tester,
+      name: 'hromadas_light',
+      api: FakeApi(status: hromadaAlerts(), channels: channels),
+    );
+  });
+
+  testWidgets('район і окремі громади, темна тема', skip: skip != null, (tester) async {
+    await shoot(
+      tester,
+      name: 'hromadas_dark',
+      api: FakeApi(status: hromadaAlerts(), channels: channels),
+      brightness: Brightness.dark,
     );
   });
 

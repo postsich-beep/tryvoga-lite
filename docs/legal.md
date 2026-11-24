@@ -110,10 +110,10 @@
 
 ## Дані карти
 
-Межі областей і районів узято з OpenStreetMap (ліцензія ODbL). Вимоги ліцензії:
+Межі областей, районів і громад узято з OpenStreetMap (ліцензія ODbL). Вимоги ліцензії:
 
 - у застосунку вказано «© учасники OpenStreetMap» (вікно «Позначення та джерела»);
-- файл меж поширюється на умовах ODbL: [app/assets/geo/README.md](../app/assets/geo/README.md).
+- файли меж поширюються на умовах ODbL: [app/assets/geo/README.md](../app/assets/geo/README.md).
 
 ## Персональні дані
 

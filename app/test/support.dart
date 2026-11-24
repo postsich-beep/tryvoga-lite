@@ -1,6 +1,8 @@
 import 'package:chutky/api/client.dart';
 import 'package:chutky/api/models.dart';
 import 'package:chutky/geo/geo_data.dart';
+import 'package:chutky/geo/oblast_geo.dart';
+import 'package:flutter/foundation.dart';
 
 /// Момент «зараз» у тестах: 24 листопада 2026 року, 17:43:30 UTC.
 final testNow = DateTime.utc(2026, 11, 24, 17, 43, 30);
@@ -182,6 +184,82 @@ Map<String, dynamic> mapJson({bool stale = false}) {
     ],
     'source': sourceJson(stale: stale),
     'disclaimer': null,
+  };
+}
+
+/// Тестова карта Львівської області: два райони по дві громади.
+/// Остання громада без ідентифікатора: джерело тривог такої не знає.
+Map<String, dynamic> oblastGeoJson() {
+  return {
+    'attribution': '© тестові дані',
+    'oblast': '27',
+    'bounds': [22.0, 48.0, 26.0, 50.0],
+    'raions': [
+      {
+        'uid': '90',
+        'title': 'Львівський район',
+        'label': [23.0, 49.0],
+        'rings': [_square(22, 48, 24, 50)],
+      },
+      {
+        'uid': '91',
+        'title': 'Дрогобицький район',
+        'label': [25.0, 49.0],
+        'rings': [_square(24, 48, 26, 50)],
+      },
+    ],
+    'hromadas': [
+      {
+        'uid': '833',
+        'raion': 0,
+        'title': 'Бібрська міська громада',
+        'rings': [_square(22, 48, 24, 49)],
+      },
+      {
+        'uid': '836',
+        'raion': 0,
+        'title': 'Городоцька міська громада',
+        'rings': [_square(22, 49, 24, 50)],
+      },
+      {
+        'uid': '867',
+        'raion': 1,
+        'title': 'Бориславська міська громада',
+        'rings': [_square(24, 48, 26, 49)],
+      },
+      {
+        'uid': null,
+        'raion': 1,
+        'title': 'Східницька селищна громада',
+        'rings': [_square(24, 49, 26, 50)],
+      },
+    ],
+  };
+}
+
+OblastGeo testOblastGeo() => OblastGeo.fromJson(oblastGeoJson());
+
+/// Завантажувач карти області для тестів: карта готова одразу.
+Future<OblastGeo> loadTestOblastGeo(String oblastUid) => SynchronousFuture(testOblastGeo());
+
+/// Тривога в локації, як її віддає сервер.
+Map<String, dynamic> alertJson({
+  required String? uid,
+  required String title,
+  required String type,
+  String? level = 'red',
+}) {
+  return {
+    'location_uid': uid,
+    'location_title': title,
+    'location_type': type,
+    'location_raion': null,
+    'alert_type': 'air_raid',
+    'alert_level': level,
+    'started_at': '2026-11-24T16:53:38Z',
+    'updated_at': '2026-11-24T16:53:38Z',
+    'notes': null,
+    'threats': <Object>[],
   };
 }
 
