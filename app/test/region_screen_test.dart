@@ -132,7 +132,7 @@ void main() {
     await tester.pumpAndSettle();
 
     expect(find.text('стрічка dczloda'), findsOneWidget);
-    expect(find.text('Офіційний канал · останні 5 дописів'), findsOneWidget);
+    expect(find.text('Офіційний канал · останні 10 дописів'), findsOneWidget);
     expect(find.textContaining('а не статус тривоги. Дописи показано'), findsOneWidget);
     // Назовні застосунок не переходить.
     expect(opened, isEmpty);
@@ -156,7 +156,7 @@ void main() {
     await tester.pumpAndSettle();
 
     expect(find.text('стрічка lvivtp'), findsOneWidget);
-    expect(find.text('Неофіційний канал · останні 5 дописів'), findsOneWidget);
+    expect(find.text('Неофіційний канал · останні 10 дописів'), findsOneWidget);
   });
 
   testWidgets('джерело статусу відкривається за посиланням', (tester) async {

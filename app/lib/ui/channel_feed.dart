@@ -4,7 +4,7 @@ import 'package:webview_flutter/webview_flutter.dart';
 import '../api/models.dart';
 
 /// Скільки останніх дописів каналу показувати.
-const feedPostCount = 5;
+const feedPostCount = 10;
 
 typedef FeedBuilder = Widget Function(Channel channel);
 

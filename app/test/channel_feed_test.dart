@@ -35,6 +35,6 @@ void main() {
     expect(feedScript, contains('.tgme_widget_message_wrap'));
     expect(feedScript, contains('.tgme_channel_download_telegram'));
     expect(feedScript, contains('.tgme_header'));
-    expect(feedPostCount, 5);
+    expect(feedPostCount, 10);
   });
 }
