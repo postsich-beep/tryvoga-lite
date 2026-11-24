@@ -64,4 +64,23 @@ void main() {
       expect(texts.text, contains('Статус тривоги невідомий'));
     }
   });
+
+  test('примітки про канали кажуть, чиї це повідомлення', () {
+    const channel = Channel(
+      id: 'vanek_nikolaev',
+      title: 'Николаевский Ванёк',
+      description: 'Моніторинг',
+      national: true,
+      url: 'https://t.me/vanek_nikolaev',
+      previewUrl: 'https://t.me/s/vanek_nikolaev',
+    );
+
+    expect(channelsNote, contains('Канали неофіційні'));
+    expect(channelsNote, contains('не статус тривоги'));
+    expect(
+      feedNote(channel),
+      startsWith('Джерело: Telegram-канал «Николаевский Ванёк» (t.me/vanek_nikolaev).'),
+    );
+    expect(feedNote(channel), contains('не інформація застосунку'));
+  });
 }

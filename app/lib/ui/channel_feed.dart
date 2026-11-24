@@ -2,6 +2,7 @@ import 'package:material_ui/material_ui.dart';
 import 'package:webview_flutter/webview_flutter.dart';
 
 import '../api/models.dart';
+import 'texts.dart';
 
 /// Скільки останніх дописів каналу показувати.
 const feedPostCount = 10;
@@ -67,7 +68,7 @@ Future<void> showChannelFeed(
   );
 }
 
-/// Вікно стрічки: назва каналу, його тип, дописи й нагадування, що це не статус тривоги.
+/// Вікно стрічки: назва каналу, дописи й примітка, чиї це повідомлення.
 class ChannelFeedSheet extends StatelessWidget {
   const ChannelFeedSheet({super.key, required this.channel, required this.feed});
 
@@ -80,7 +81,6 @@ class ChannelFeedSheet extends StatelessWidget {
     final muted = theme.textTheme.bodySmall?.copyWith(
       color: theme.colorScheme.onSurfaceVariant,
     );
-    final kind = channel.official ? 'Офіційний канал' : 'Неофіційний канал';
     return Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
@@ -93,7 +93,7 @@ class ChannelFeedSheet extends StatelessWidget {
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
                     Text(channel.title, style: theme.textTheme.titleMedium),
-                    Text('$kind · останні $feedPostCount дописів', style: muted),
+                    Text('Останні $feedPostCount дописів', style: muted),
                   ],
                 ),
               ),
@@ -110,11 +110,7 @@ class ChannelFeedSheet extends StatelessWidget {
         const Divider(height: 1),
         Padding(
           padding: const EdgeInsets.fromLTRB(20, 8, 20, 12),
-          child: Text(
-            'Це повідомлення каналу, а не статус тривоги. '
-            'Дописи показано зі сторінки Telegram без змін.',
-            style: muted,
-          ),
+          child: Text(feedNote(channel), style: muted?.copyWith(fontSize: 11)),
         ),
       ],
     );

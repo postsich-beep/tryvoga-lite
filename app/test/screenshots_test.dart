@@ -49,9 +49,8 @@ void main() {
     required String name,
     required Brightness brightness,
     required Widget Function(SettingsController settings) screen,
-    bool unofficial = false,
   }) async {
-    SharedPreferences.setMockInitialValues({'show_unofficial_channels': unofficial});
+    SharedPreferences.setMockInitialValues({});
     final settings = SettingsController();
     await settings.load();
 
@@ -82,13 +81,11 @@ void main() {
     required String name,
     required FakeApi api,
     Brightness brightness = Brightness.light,
-    bool unofficial = false,
   }) {
     return capture(
       tester,
       name: name,
       brightness: brightness,
-      unofficial: unofficial,
       screen: (settings) => RegionScreen(
         api: api,
         settings: settings,
@@ -164,7 +161,6 @@ void main() {
       tester,
       name: 'partial_yellow_light',
       api: FakeApi(status: RegionStatus.fromJson(partialJson()), channels: channels),
-      unofficial: true,
     );
   });
 

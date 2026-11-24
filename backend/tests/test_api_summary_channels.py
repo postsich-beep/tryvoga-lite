@@ -7,7 +7,8 @@ from tryvoga_backend.config import Settings
 from tryvoga_backend.main import create_app
 from tryvoga_backend.source import FetchResult
 
-SETTINGS = Settings(alerts_token=None)
+# Джерело без токена: сервер запускається, але назовні не звертається.
+SETTINGS = Settings(source="alerts_in_ua")
 
 
 def app_with_data(clock: FakeClock, *items: dict):
@@ -86,18 +87,17 @@ def test_channels_for_lviv(clock: FakeClock) -> None:
     body = response.json()
     assert body["region"] == {"uid": "27", "title": "Львівська область"}
     assert body["channels"][0] == {
-        "id": "dczloda",
-        "title": "Оповіщення ЦЗ",
-        "description": "Департамент цивільного захисту Львівської ОВА: початок і відбій тривоги",
-        "kind": "official",
+        "id": "lvivych_news",
+        "title": "Львівич | Новини",
+        "description": "Новини Львова й області",
+        "kind": "unofficial",
         "scope": "region",
         "default_enabled": True,
-        "url": "https://t.me/dczloda",
-        "preview_url": "https://t.me/s/dczloda",
+        "url": "https://t.me/lvivych_news",
+        "preview_url": "https://t.me/s/lvivych_news",
     }
-    unofficial = [c for c in body["channels"] if c["kind"] == "unofficial"]
-    assert unofficial
-    assert all(c["default_enabled"] is False for c in unofficial)
+    assert "vanek_nikolaev" in [c["id"] for c in body["channels"]]
+    assert all(c["kind"] == "unofficial" for c in body["channels"])
 
 
 def test_channels_work_without_token_or_data(clock: FakeClock) -> None:

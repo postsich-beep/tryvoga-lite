@@ -248,7 +248,7 @@ class ChannelOut(BaseModel):
     description: str
     kind: ChannelKind
     scope: ChannelScope
-    #: Офіційні канали показуються одразу, неофіційні вмикає користувач.
+    #: Чи показувати канал одразу. Зараз усі канали показуються без перемикача.
     default_enabled: bool
     url: str
     preview_url: str

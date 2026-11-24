@@ -214,7 +214,7 @@ alerts.in.ua дозволяє 8–10 запитів на хвилину з од�
 
 ### `GET /v1/regions/{uid}/channels`
 
-Telegram-канали регіону, а за ними загальнонаціональні. Офіційні йдуть першими.
+Telegram-канали регіону, а за ними загальнонаціональні. Усі канали неофіційні.
 Від джерела тривог не залежить: це статичний перелік із [`tryvoga_backend/channels.py`](tryvoga_backend/channels.py).
 
 ```json
@@ -222,14 +222,14 @@ Telegram-канали регіону, а за ними загальнонаці�
   "region": { "uid": "27", "title": "Львівська область" },
   "channels": [
     {
-      "id": "dczloda",
-      "title": "Оповіщення ЦЗ",
-      "description": "Департамент цивільного захисту Львівської ОВА: початок і відбій тривоги",
-      "kind": "official",
+      "id": "lvivych_news",
+      "title": "Львівич | Новини",
+      "description": "Новини Львова й області",
+      "kind": "unofficial",
       "scope": "region",
       "default_enabled": true,
-      "url": "https://t.me/dczloda",
-      "preview_url": "https://t.me/s/dczloda"
+      "url": "https://t.me/lvivych_news",
+      "preview_url": "https://t.me/s/lvivych_news"
     }
   ]
 }
@@ -237,9 +237,9 @@ Telegram-канали регіону, а за ними загальнонаці�
 
 | Поле | Значення |
 | --- | --- |
-| `kind` | `official` або `unofficial` |
+| `kind` | Зараз завжди `unofficial`: офіційних каналів у переліку немає |
 | `scope` | `region` — канал цього регіону; `national` — загальнонаціональний |
-| `default_enabled` | `true` лише для офіційних; неофіційні вмикає користувач |
+| `default_enabled` | Зараз завжди `true`: канали показуються без перемикача |
 | `preview_url` | Сторінка вебперегляду Telegram, яку застосунок відкриває на телефоні |
 
 Сервер дописи каналів не завантажує й не зберігає.

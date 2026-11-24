@@ -147,7 +147,6 @@ class _RegionScreenState extends State<RegionScreen> with WidgetsBindingObserver
       if (_controller.channels.isNotEmpty) ...[
         _ChannelsCard(
           channels: _controller.channels,
-          settings: widget.settings,
           onOpen: (channel) =>
               showChannelFeed(context, channel, feedBuilder: widget.feedBuilder),
         ),
@@ -494,17 +493,12 @@ class _ThreatsCard extends StatelessWidget {
   }
 }
 
-/// Telegram-канали регіону. Офіційні видно одразу, неофіційні вмикає користувач.
+/// Telegram-канали регіону: спершу місцеві, далі загальнонаціональні.
 /// Канал відкривається у вікні всередині застосунку, а не в Telegram.
 class _ChannelsCard extends StatelessWidget {
-  const _ChannelsCard({
-    required this.channels,
-    required this.settings,
-    required this.onOpen,
-  });
+  const _ChannelsCard({required this.channels, required this.onOpen});
 
   final List<Channel> channels;
-  final SettingsController settings;
 
   /// Відкриває стрічку каналу у вікні всередині застосунку.
   final ValueChanged<Channel> onOpen;
@@ -515,45 +509,25 @@ class _ChannelsCard extends StatelessWidget {
     final muted = theme.textTheme.bodySmall?.copyWith(
       color: theme.colorScheme.onSurfaceVariant,
     );
-    final showUnofficial = settings.showUnofficialChannels;
-    final visible = [
-      for (final channel in channels)
-        if (channel.official || showUnofficial) channel,
-    ];
-    final hasUnofficial = channels.any((channel) => !channel.official);
 
     return Card(
       child: Padding(
-        padding: const EdgeInsets.fromLTRB(16, 16, 16, 8),
+        padding: const EdgeInsets.fromLTRB(16, 16, 16, 12),
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
             const _CardTitle('Що пишуть канали'),
-            Text(
-              'Це повідомлення самих каналів, а не статус тривоги. '
-              'Натисніть на канал, щоб побачити останні дописи.',
-              style: muted,
-            ),
-            for (final channel in visible)
+            for (final channel in channels)
               ListTile(
                 contentPadding: EdgeInsets.zero,
+                dense: true,
                 title: Text(channel.title),
-                subtitle: Text(
-                  channel.official
-                      ? channel.description
-                      : 'Неофіційний канал. ${channel.description}',
-                ),
+                subtitle: Text(channel.description),
                 trailing: const Icon(Icons.chevron_right),
                 onTap: () => onOpen(channel),
               ),
-            if (hasUnofficial)
-              SwitchListTile(
-                contentPadding: EdgeInsets.zero,
-                title: const Text('Показувати неофіційні канали'),
-                subtitle: const Text('Їхні повідомлення не перевіряються'),
-                value: showUnofficial,
-                onChanged: settings.setShowUnofficialChannels,
-              ),
+            const SizedBox(height: 4),
+            Text(channelsNote, style: muted?.copyWith(fontSize: 11)),
           ],
         ),
       ),

@@ -72,11 +72,11 @@ void main() {
     final channels = Channel.listFromJson(channelsJson());
 
     expect(channels, hasLength(2));
-    expect(channels.first.title, 'Оповіщення ЦЗ');
-    expect(channels.first.official, isTrue);
+    expect(channels.first.title, 'Львівич | Новини');
     expect(channels.first.national, isFalse);
-    expect(channels.first.url, 'https://t.me/dczloda');
-    expect(channels.first.previewUrl, 'https://t.me/s/dczloda');
-    expect(channels.last.official, isFalse);
+    expect(channels.first.url, 'https://t.me/lvivych_news');
+    expect(channels.first.previewUrl, 'https://t.me/s/lvivych_news');
+    expect(channels.last.id, 'vanek_nikolaev');
+    expect(channels.last.national, isTrue);
   });
 }

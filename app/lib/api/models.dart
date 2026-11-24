@@ -260,7 +260,6 @@ class Channel {
     required this.id,
     required this.title,
     required this.description,
-    required this.official,
     required this.national,
     required this.url,
     required this.previewUrl,
@@ -271,7 +270,6 @@ class Channel {
       id: _string(json, 'id'),
       title: _string(json, 'title'),
       description: _string(json, 'description'),
-      official: _string(json, 'kind') == 'official',
       national: _string(json, 'scope') == 'national',
       url: _string(json, 'url'),
       previewUrl: _string(json, 'preview_url'),
@@ -289,9 +287,6 @@ class Channel {
   final String id;
   final String title;
   final String description;
-
-  /// Офіційний канал органу влади чи служби. Решту вмикає сам користувач.
-  final bool official;
 
   /// Загальнонаціональний канал, а не канал регіону.
   final bool national;

@@ -8,21 +8,21 @@ void main() {
   final channel = Channel.listFromJson(channelsJson()).first;
 
   test('у вікні стрічки відкривається лише сторінка цього каналу', () {
-    expect(isFeedUrl('https://t.me/s/dczloda', channel), isTrue);
-    expect(isFeedUrl('https://T.me/s/DCZLODA', channel), isTrue);
-    expect(isFeedUrl('https://t.me/s/dczloda?before=120', channel), isTrue);
+    expect(isFeedUrl('https://t.me/s/lvivych_news', channel), isTrue);
+    expect(isFeedUrl('https://T.me/s/LVIVYCH_NEWS', channel), isTrue);
+    expect(isFeedUrl('https://t.me/s/lvivych_news?before=120', channel), isTrue);
   });
 
   test('переходи за межі стрічки вимкнено', () {
     for (final url in [
-      'https://t.me/dczloda',
-      'https://t.me/s/lvivtp',
-      'https://t.me/dczloda/123',
-      'http://t.me/s/dczloda',
+      'https://t.me/lvivych_news',
+      'https://t.me/s/vanek_nikolaev',
+      'https://t.me/lvivych_news/123',
+      'http://t.me/s/lvivych_news',
       'https://telegram.org/dl',
-      'https://example.com/s/dczloda',
-      'tg://resolve?domain=dczloda',
-      'intent://resolve?domain=dczloda#Intent;scheme=tg;end',
+      'https://example.com/s/lvivych_news',
+      'tg://resolve?domain=lvivych_news',
+      'intent://resolve?domain=lvivych_news#Intent;scheme=tg;end',
       'не адреса',
       '',
     ]) {

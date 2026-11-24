@@ -4,16 +4,11 @@ import 'package:shared_preferences/shared_preferences.dart';
 /// Налаштування користувача, які зберігаються на телефоні.
 class SettingsController extends ChangeNotifier {
   static const _themeKey = 'theme_mode';
-  static const _unofficialKey = 'show_unofficial_channels';
 
   ThemeMode _themeMode = ThemeMode.system;
-  bool _showUnofficial = false;
 
   /// Світла, темна або системна тема.
   ThemeMode get themeMode => _themeMode;
-
-  /// Чи показувати неофіційні канали. За замовчуванням вимкнено.
-  bool get showUnofficialChannels => _showUnofficial;
 
   Future<void> load() async {
     final prefs = await SharedPreferences.getInstance();
@@ -22,7 +17,6 @@ class SettingsController extends ChangeNotifier {
       'dark' => ThemeMode.dark,
       _ => ThemeMode.system,
     };
-    _showUnofficial = prefs.getBool(_unofficialKey) ?? false;
     notifyListeners();
   }
 
@@ -34,15 +28,5 @@ class SettingsController extends ChangeNotifier {
     notifyListeners();
     final prefs = await SharedPreferences.getInstance();
     await prefs.setString(_themeKey, mode.name);
-  }
-
-  Future<void> setShowUnofficialChannels(bool value) async {
-    if (value == _showUnofficial) {
-      return;
-    }
-    _showUnofficial = value;
-    notifyListeners();
-    final prefs = await SharedPreferences.getInstance();
-    await prefs.setBool(_unofficialKey, value);
   }
 }

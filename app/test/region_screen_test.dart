@@ -101,7 +101,7 @@ void main() {
     expect(find.textContaining('Дані можуть бути застарілими'), findsOneWidget);
   });
 
-  testWidgets('неофіційні канали сховано, доки користувач їх не ввімкне', (tester) async {
+  testWidgets('канали видно одразу, без перемикача й позначок', (tester) async {
     final api = FakeApi(
       status: RegionStatus.fromJson(quietJson()),
       channels: Channel.listFromJson(channelsJson()),
@@ -109,16 +109,12 @@ void main() {
     await show(tester, api);
 
     expect(find.text('Що пишуть канали'), findsOneWidget);
-    expect(find.text('Оповіщення ЦЗ'), findsOneWidget);
-    expect(find.text('Типовий Львів'), findsNothing);
-
-    await tester.tap(find.text('Показувати неофіційні канали'));
-    await tester.pump();
-    await tester.pump();
-
-    expect(settings.showUnofficialChannels, isTrue);
-    expect(find.text('Типовий Львів'), findsOneWidget);
-    expect(find.textContaining('Неофіційний канал.'), findsOneWidget);
+    expect(find.text('Львівич | Новини'), findsOneWidget);
+    expect(find.text('Николаевский Ванёк'), findsOneWidget);
+    expect(find.byType(Switch), findsNothing);
+    expect(find.textContaining('Офіційний'), findsNothing);
+    // Застереження лишається, але дрібним текстом під переліком.
+    expect(find.text(channelsNote), findsOneWidget);
   });
 
   testWidgets('канал відкривається у вікні всередині застосунку', (tester) async {
@@ -128,35 +124,26 @@ void main() {
     );
     await show(tester, api);
 
-    await tester.tap(find.text('Оповіщення ЦЗ'));
+    await tester.ensureVisible(find.text('Николаевский Ванёк'));
+    await tester.tap(find.text('Николаевский Ванёк'));
     await tester.pumpAndSettle();
 
-    expect(find.text('стрічка dczloda'), findsOneWidget);
-    expect(find.text('Офіційний канал · останні 10 дописів'), findsOneWidget);
-    expect(find.textContaining('а не статус тривоги. Дописи показано'), findsOneWidget);
+    expect(find.text('стрічка vanek_nikolaev'), findsOneWidget);
+    expect(find.text('Останні 10 дописів'), findsOneWidget);
+    // Під стрічкою названо джерело: це дописи каналу, а не застосунку.
+    expect(
+      find.textContaining('Джерело: Telegram-канал «Николаевский Ванёк» (t.me/vanek_nikolaev)'),
+      findsOneWidget,
+    );
+    expect(find.textContaining('Це не інформація застосунку'), findsOneWidget);
     // Назовні застосунок не переходить.
     expect(opened, isEmpty);
 
     await tester.tap(find.byTooltip('Закрити'));
     await tester.pumpAndSettle();
 
-    expect(find.text('стрічка dczloda'), findsNothing);
+    expect(find.text('стрічка vanek_nikolaev'), findsNothing);
     expect(find.text('Що пишуть канали'), findsOneWidget);
-  });
-
-  testWidgets('неофіційний канал у вікні позначено як неофіційний', (tester) async {
-    await settings.setShowUnofficialChannels(true);
-    final api = FakeApi(
-      status: RegionStatus.fromJson(quietJson()),
-      channels: Channel.listFromJson(channelsJson()),
-    );
-    await show(tester, api);
-
-    await tester.tap(find.text('Типовий Львів'));
-    await tester.pumpAndSettle();
-
-    expect(find.text('стрічка lvivtp'), findsOneWidget);
-    expect(find.text('Неофіційний канал · останні 10 дописів'), findsOneWidget);
   });
 
   testWidgets('джерело статусу відкривається за посиланням', (tester) async {
