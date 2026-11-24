@@ -66,9 +66,11 @@ class _MapScreenState extends State<MapScreen> with WidgetsBindingObserver {
       clock: widget.clock,
     );
     WidgetsBinding.instance.addObserver(this);
+    widget.settings.addListener(_onSettings);
     _live.start();
     widget.updates?.check();
     _geo = widget.geo;
+    _hasFavorites = widget.settings.favorites.isNotEmpty;
     if (_geo == null) {
       GeoData.load().then((geo) {
         if (mounted) {
@@ -96,15 +98,26 @@ class _MapScreenState extends State<MapScreen> with WidgetsBindingObserver {
     }
   }
 
+  bool _hasFavorites = false;
+
+  /// Рядок «Моїх міст» займає місце над картою: карта вписується заново.
+  void _onSettings() {
+    final has = widget.settings.favorites.isNotEmpty;
+    if (has != _hasFavorites && mounted) {
+      setState(() => _hasFavorites = has);
+    }
+  }
+
   @override
   void dispose() {
+    widget.settings.removeListener(_onSettings);
     WidgetsBinding.instance.removeObserver(this);
     _live.dispose();
     _mapController.dispose();
     super.dispose();
   }
 
-  Future<void> _openRegion(String oblastUid) async {
+  Future<void> _openRegion(String oblastUid, {String? placeId}) async {
     // Поки відкрито екран області, карту у фоні не оновлюємо.
     _regionOpen = true;
     _live.stop();
@@ -118,6 +131,7 @@ class _MapScreenState extends State<MapScreen> with WidgetsBindingObserver {
           openLink: widget.openLink,
           feedBuilder: widget.feedBuilder,
           oblastGeoLoader: widget.oblastGeoLoader,
+          initialPlaceId: placeId,
         ),
       ),
     );
@@ -142,6 +156,9 @@ class _MapScreenState extends State<MapScreen> with WidgetsBindingObserver {
   /// Місце, зайняте заголовком і нижньою смугою поверх карти.
   static const _mapInsets = EdgeInsets.fromLTRB(12, 112, 12, 104);
 
+  /// Висота рядка «Моїх міст» під заголовком.
+  static const _favoritesHeight = 48.0;
+
   @override
   Widget build(BuildContext context) {
     final palette = MapPalette.of(context);
@@ -164,7 +181,9 @@ class _MapScreenState extends State<MapScreen> with WidgetsBindingObserver {
                     east: geo.east,
                     north: geo.north,
                     size: constraints.biggest,
-                    padding: _mapInsets,
+                    padding: _hasFavorites
+                        ? _mapInsets.copyWith(top: _mapInsets.top + _favoritesHeight)
+                        : _mapInsets,
                   );
             return ListenableBuilder(
               listenable: _live,
@@ -177,7 +196,7 @@ class _MapScreenState extends State<MapScreen> with WidgetsBindingObserver {
                           ? const Center(child: CircularProgressIndicator())
                           : _UkraineMap(
                               // Після зміни розміру екрана карта вписується заново.
-                              key: ValueKey(constraints.biggest),
+                              key: ValueKey((constraints.biggest, _hasFavorites)),
                               geo: geo,
                               status: status,
                               fit: fit,
@@ -203,6 +222,16 @@ class _MapScreenState extends State<MapScreen> with WidgetsBindingObserver {
                               onRefresh: _live.refresh,
                             ),
                             if (updates != null) UpdateBanner(updates: updates),
+                            ListenableBuilder(
+                              listenable: widget.settings,
+                              builder: (context, _) => widget.settings.favorites.isEmpty
+                                  ? const SizedBox.shrink()
+                                  : FavoritesBar(
+                                      favorites: widget.settings.favorites,
+                                      status: status,
+                                      onOpen: (f) => _openRegion(f.oblastUid, placeId: f.placeId),
+                                    ),
+                            ),
                           ],
                         ),
                       ),
@@ -245,6 +274,102 @@ class _MapScreenState extends State<MapScreen> with WidgetsBindingObserver {
             );
           },
         ),
+      ),
+    );
+  }
+}
+
+/// Рівень тривоги для міста з «Моїх міст» за даними карти: громада, район, область.
+/// null — тривоги немає; «unknown» — даних про область немає.
+String? favoriteLevel(MapStatus status, FavoritePlace place) {
+  final oblast = status.oblasts.where((o) => o.uid == place.oblastUid).firstOrNull;
+  if (oblast == null || oblast.coverage == null) {
+    return 'unknown';
+  }
+  String? level;
+  void take(String? value) {
+    if (value != 'yellow' || level == null) {
+      level = value == 'yellow' ? 'yellow' : 'red';
+    }
+  }
+
+  if (oblast.coverage == Coverage.active) {
+    take(oblast.alertLevel);
+  }
+  for (final area in status.areas) {
+    if (area.oblastUid != place.oblastUid) {
+      continue;
+    }
+    final hit = switch (area.type) {
+      'oblast' => true,
+      'raion' => area.uid == place.raionUid,
+      'hromada' || 'city' => area.uid == place.hromadaUid || area.uid == place.oblastUid,
+      _ => false,
+    };
+    if (hit) {
+      take(area.alertLevel);
+    }
+  }
+  return level;
+}
+
+/// «Мої міста» на головному екрані: статус кожного міста одним натисканням.
+class FavoritesBar extends StatelessWidget {
+  const FavoritesBar({
+    super.key,
+    required this.favorites,
+    required this.status,
+    required this.onOpen,
+  });
+
+  final List<FavoritePlace> favorites;
+  final MapStatus? status;
+  final ValueChanged<FavoritePlace> onOpen;
+
+  @override
+  Widget build(BuildContext context) {
+    final palette = MapPalette.of(context);
+    final theme = Theme.of(context);
+    return SizedBox(
+      height: _MapScreenState._favoritesHeight,
+      child: ListView(
+        scrollDirection: Axis.horizontal,
+        padding: const EdgeInsets.fromLTRB(12, 4, 12, 4),
+        children: [
+          for (final place in favorites)
+            Padding(
+              padding: const EdgeInsets.only(right: 8),
+              child: Builder(
+                builder: (context) {
+                  final status = this.status;
+                  final level = status == null ? 'unknown' : favoriteLevel(status, place);
+                  final (Color? dot, String words) = switch (level) {
+                    'red' => (palette.red, 'тривога'),
+                    'yellow' => (palette.yellow, 'тривога, жовтий рівень'),
+                    'unknown' => (null, 'статус невідомий'),
+                    _ => (null, 'тривоги немає'),
+                  };
+                  return Semantics(
+                    label: '${place.name}: $words',
+                    excludeSemantics: true,
+                    button: true,
+                    child: OutlinedButton.icon(
+                      key: Key('favorite-${place.oblastUid}-${place.placeId}'),
+                      onPressed: () => onOpen(place),
+                      icon: dot == null
+                          ? Icon(
+                              level == 'unknown' ? Icons.help_outline : Icons.check_circle_outline,
+                              size: 16,
+                              color: theme.colorScheme.onSurfaceVariant,
+                            )
+                          : Icon(Icons.circle, size: 12, color: dot),
+                      label: Text(place.name),
+                    ),
+                  );
+                },
+              ),
+            ),
+        ],
       ),
     );
   }

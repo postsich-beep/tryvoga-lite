@@ -40,6 +40,7 @@ class RegionScreen extends StatefulWidget {
     this.openLink = openExternally,
     this.feedBuilder = defaultFeedBuilder,
     this.oblastGeoLoader = OblastGeo.load,
+    this.initialPlaceId,
   });
 
   final RegionApi api;
@@ -57,6 +58,9 @@ class RegionScreen extends StatefulWidget {
 
   /// Завантажує карту області з громадами.
   final OblastGeoLoader oblastGeoLoader;
+
+  /// Місто, екран якого відкрити одразу, щойно завантажиться база міст («Мої міста»).
+  final String? initialPlaceId;
 
   @override
   State<RegionScreen> createState() => _RegionScreenState();
@@ -77,7 +81,28 @@ class _RegionScreenState extends State<RegionScreen> with WidgetsBindingObserver
       clock: widget.clock,
     );
     WidgetsBinding.instance.addObserver(this);
+    _controller.addListener(_openInitialPlace);
     _controller.start();
+  }
+
+  bool _initialPlaceOpened = false;
+
+  /// Відкриває місто з «Моїх міст», щойно база міст готова. Лише один раз.
+  void _openInitialPlace() {
+    final id = widget.initialPlaceId;
+    final places = _controller.places;
+    if (_initialPlaceOpened || id == null || places == null) {
+      return;
+    }
+    _initialPlaceOpened = true;
+    final place = places.places.where((p) => p.id == id).firstOrNull;
+    if (place != null) {
+      WidgetsBinding.instance.addPostFrameCallback((_) {
+        if (mounted) {
+          _openPlace(places, place);
+        }
+      });
+    }
   }
 
   @override
@@ -98,6 +123,7 @@ class _RegionScreenState extends State<RegionScreen> with WidgetsBindingObserver
   @override
   void dispose() {
     WidgetsBinding.instance.removeObserver(this);
+    _controller.removeListener(_openInitialPlace);
     _controller.dispose();
     super.dispose();
   }

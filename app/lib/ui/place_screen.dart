@@ -44,7 +44,10 @@ class PlaceScreen extends StatelessWidget {
     return Scaffold(
       appBar: AppBar(
         title: Text(place.name),
-        actions: [ThemeMenu(settings: settings)],
+        actions: [
+          FavoriteButton(settings: settings, places: places, place: place),
+          ThemeMenu(settings: settings),
+        ],
       ),
       body: ListenableBuilder(
         listenable: controller,
@@ -137,6 +140,61 @@ class PlaceScreen extends StatelessWidget {
         child: Text(disclaimerText, style: muted),
       ),
     ];
+  }
+}
+
+/// Зірочка «Мої міста»: місто з'являється на головному екрані зі своїм статусом.
+class FavoriteButton extends StatelessWidget {
+  const FavoriteButton({
+    super.key,
+    required this.settings,
+    required this.places,
+    required this.place,
+  });
+
+  final SettingsController settings;
+  final RegionPlaces places;
+  final Place place;
+
+  Future<void> _toggle(BuildContext context) async {
+    final messenger = ScaffoldMessenger.of(context);
+    final wasFavorite = settings.isFavorite(places.uid, place.id);
+    final done = await settings.toggleFavorite(
+      FavoritePlace(
+        oblastUid: places.uid,
+        placeId: place.id,
+        name: place.name,
+        raionUid: place.raionUid,
+        hromadaUid: place.hromadaUid,
+      ),
+    );
+    messenger.showSnackBar(
+      SnackBar(
+        content: Text(
+          !done
+              ? 'У «Моїх містах» уже ${SettingsController.maxFavorites} міст'
+              : wasFavorite
+              ? 'Прибрано з «Моїх міст»'
+              : 'Додано до «Моїх міст» на головному екрані',
+        ),
+      ),
+    );
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    return ListenableBuilder(
+      listenable: settings,
+      builder: (context, _) {
+        final on = settings.isFavorite(places.uid, place.id);
+        return IconButton(
+          tooltip: on ? 'Прибрати з «Моїх міст»' : 'Додати до «Моїх міст»',
+          isSelected: on,
+          icon: Icon(on ? Icons.star : Icons.star_border),
+          onPressed: () => _toggle(context),
+        );
+      },
+    );
   }
 }
 
