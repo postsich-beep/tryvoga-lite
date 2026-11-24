@@ -25,6 +25,11 @@ on:
 permissions:
   contents: read
 
+# Новіша збірка скасовує попередню: у Releases завжди лежить остання.
+concurrency:
+  group: app-${{ github.ref }}
+  cancel-in-progress: true
+
 env:
   FLUTTER_VERSION: "3.50.1"
 
