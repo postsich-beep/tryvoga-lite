@@ -2,15 +2,13 @@ from __future__ import annotations
 
 import asyncio
 from collections.abc import Callable
-from datetime import timedelta
 
 import httpx2
 import pytest
-from conftest import LAST_MODIFIED, FakeClock, raw_alert
+from conftest import LAST_MODIFIED, raw_alert
 
 from tryvoga_backend.source import (
     AlertsInUaSource,
-    DemoSource,
     SourceAuthError,
     SourceForbidden,
     SourceRateLimited,
@@ -126,18 +124,3 @@ def test_network_failure_is_unavailable() -> None:
 def test_unexpected_body_is_unavailable_not_all_clear(response: httpx2.Response) -> None:
     with pytest.raises(SourceUnavailable):
         fetch(make_source(lambda request: response))
-
-
-def test_demo_source_marks_alerts_as_recent(clock: FakeClock) -> None:
-    source = DemoSource(clock=clock)
-
-    result = asyncio.run(source.fetch(None))
-
-    assert source.demo is True
-    assert result.not_modified is False
-    assert "ДЕМО" in (result.disclaimer or "")
-    titles = {a.location_title for a in result.alerts}
-    assert "Львівський район" in titles
-    for alert in result.alerts:
-        assert alert.started_at == clock() - timedelta(minutes=12)
-        assert "Демонстраційні" in (alert.notes or "")

@@ -42,7 +42,6 @@ def test_region_status_for_lviv(clock: FakeClock) -> None:
         "checked_at": "2026-11-24T15:30:00Z",
         "changed_at": "2026-11-24T15:30:00Z",
         "stale": False,
-        "demo": False,
     }
     (alert,) = body["alerts"]
     assert alert["location_title"] == "Львівський район"
@@ -127,7 +126,6 @@ def test_server_without_token_reports_not_configured(clock: FakeClock) -> None:
     assert health == {
         "status": "not_configured",
         "source": None,
-        "demo": False,
         "checked_at": None,
         "last_error": None,
     }
@@ -153,30 +151,3 @@ def test_poller_starts_with_app_and_closes_source(clock: FakeClock) -> None:
     assert response.json()["status"] == "active"
     assert response.json()["alert_level"] == "red"
     assert source.closed is True
-
-
-def test_demo_mode_is_clearly_marked(clock: FakeClock) -> None:
-    app = create_app(Settings(demo=True), clock=clock)
-
-    with TestClient(app) as client:
-        deadline = time.monotonic() + 5
-        response = client.get("/v1/regions/27")
-        while response.status_code != 200 and time.monotonic() < deadline:
-            time.sleep(0.02)
-            response = client.get("/v1/regions/27")
-        health = client.get("/health").json()
-
-    assert response.status_code == 200
-    body = response.json()
-    assert body["status"] == "partial"
-    assert body["source"]["demo"] is True
-    assert body["source"]["name"] == "demo"
-    assert "ДЕМО" in body["disclaimer"]
-    assert health["demo"] is True
-
-
-def test_token_wins_over_forgotten_demo_flag(clock: FakeClock) -> None:
-    app = create_app(Settings(alerts_token="t", demo=True), start_poller=False, clock=clock)  # noqa: S106
-
-    assert app.state.store.demo is False
-    assert app.state.store.source_name == "alerts.in.ua"

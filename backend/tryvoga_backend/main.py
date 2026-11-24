@@ -12,10 +12,12 @@ from datetime import datetime
 from fastapi import FastAPI, HTTPException, Response
 
 from . import __version__
+from .channels import channels_for
 from .config import Settings
-from .models import Health, RegionStatus
+from .models import Health, RegionChannels, RegionRef, RegionStatus
 from .poller import Poller, utcnow
-from .source import AlertsInUaSource, AlertSource, DemoSource
+from .regions import OBLASTS
+from .source import AlertsInUaSource, AlertSource
 from .store import AlertStore, NoData, UnknownRegion
 
 log = logging.getLogger("tryvoga")
@@ -28,17 +30,11 @@ DESCRIPTION = (
 
 def _build_source(settings: Settings) -> AlertSource | None:
     if settings.alerts_token:
-        if settings.demo:
-            # Справжні дані важливіші: забутий прапорець не повинен підмінити їх вигаданими.
-            log.warning("TRYVOGA_DEMO проігноровано, бо задано ALERTS_IN_UA_TOKEN")
         return AlertsInUaSource(
             settings.alerts_token,
             settings.alerts_base_url,
             timeout=settings.request_timeout,
         )
-    if settings.demo:
-        log.warning("УВІМКНЕНО ДЕМО-РЕЖИМ: сервер віддає вигадані дані, а не справжні тривоги")
-        return DemoSource()
     log.error("ALERTS_IN_UA_TOKEN не задано: сервер працює, але статусу тривог не віддає")
     return None
 
@@ -57,7 +53,6 @@ def create_app(
     store = AlertStore(
         source_name=active_source.name if active_source else None,
         source_url=active_source.url if active_source else None,
-        demo=bool(active_source and active_source.demo),
         stale_after=settings.stale_after,
         max_age=settings.max_age,
     )
@@ -112,6 +107,22 @@ def create_app(
         # Статус тривоги не можна показувати з кешу проміжних вузлів.
         response.headers["Cache-Control"] = "no-store"
         return status
+
+    @app.get(
+        "/v1/regions/{uid}/channels",
+        response_model=RegionChannels,
+        summary="Telegram-канали регіону для показу через вебперегляд Telegram",
+    )
+    def region_channels(uid: str, response: Response) -> RegionChannels:
+        title = OBLASTS.get(uid)
+        if title is None:
+            raise HTTPException(
+                status_code=404,
+                detail={"code": "unknown_region", "message": "Невідомий регіон."},
+            )
+        # Перелік змінюється лише разом із кодом сервера, тому його можна кешувати.
+        response.headers["Cache-Control"] = "public, max-age=3600"
+        return RegionChannels(region=RegionRef(uid=uid, title=title), channels=channels_for(uid))
 
     return app
 

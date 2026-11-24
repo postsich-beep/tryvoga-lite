@@ -1,0 +1,35 @@
+name: live-check
+
+# Ручна перевірка живого API alerts.in.ua: один запит із токеном із секретів репозиторію.
+# Токен не друкується й не потрапляє в код. Запуск: Actions → live-check → Run workflow.
+
+on:
+  workflow_dispatch:
+    inputs:
+      region:
+        description: "Регіон: 27 — Львівська область, 31 — м. Київ"
+        required: false
+        default: "27"
+
+permissions:
+  contents: read
+
+jobs:
+  check:
+    name: Перевірка живого API
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: backend
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v7
+        with:
+          python-version: "3.13"
+      - name: Встановити сервер
+        run: pip install -e .
+      - name: Запит до alerts.in.ua
+        env:
+          ALERTS_IN_UA_TOKEN: ${{ secrets.ALERTS_IN_UA_TOKEN }}
+          REGION: ${{ inputs.region }}
+        run: python -m tryvoga_backend.check "$REGION"

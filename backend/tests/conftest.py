@@ -74,7 +74,6 @@ class ScriptedSource:
 
     name = "alerts.in.ua"
     url = "https://alerts.in.ua"
-    demo = False
 
     def __init__(self, *steps: FetchResult | Exception) -> None:
         self._steps = list(steps)

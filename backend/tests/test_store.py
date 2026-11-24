@@ -13,7 +13,6 @@ def make_store(**overrides: object) -> AlertStore:
     params: dict = {
         "source_name": "alerts.in.ua",
         "source_url": "https://alerts.in.ua",
-        "demo": False,
         "stale_after": 30.0,
         "max_age": 600.0,
     }
@@ -138,7 +137,6 @@ def test_source_info_and_disclaimer(clock: FakeClock) -> None:
     assert status.source.checked_at == clock()
     assert status.source.changed_at == datetime(2026, 11, 24, 15, 30, tzinfo=UTC)
     assert status.source.stale is False
-    assert status.source.demo is False
     assert status.disclaimer == "Застереження"
 
 

@@ -13,8 +13,6 @@ log = logging.getLogger("tryvoga.config")
 # Інтервал, менший за 8 секунд, наближає нас до блокування токена, тому не дозволяється.
 MIN_POLL_INTERVAL = 8.0
 
-_TRUE = {"1", "true", "yes", "on"}
-
 
 def _number(env: Mapping[str, str], name: str, default: float) -> float:
     raw = env.get(name, "").strip()
@@ -37,7 +35,6 @@ class Settings:
 
     alerts_token: str | None = None
     alerts_base_url: str = "https://api.alerts.in.ua"
-    demo: bool = False
     #: Як часто опитувати джерело, секунди.
     poll_interval: float = 10.0
     #: Після скількох секунд без підтвердження дані позначаються застарілими.
@@ -54,7 +51,6 @@ class Settings:
     def from_env(cls, env: Mapping[str, str] | None = None) -> Settings:
         env = os.environ if env is None else env
         token = env.get("ALERTS_IN_UA_TOKEN", "").strip() or None
-        demo = env.get("TRYVOGA_DEMO", "").strip().lower() in _TRUE
 
         poll_interval = _number(env, "POLL_INTERVAL_SECONDS", cls.poll_interval)
         if poll_interval < MIN_POLL_INTERVAL:
@@ -68,7 +64,6 @@ class Settings:
         return cls(
             alerts_token=token,
             alerts_base_url=env.get("ALERTS_IN_UA_BASE_URL", "").strip() or cls.alerts_base_url,
-            demo=demo,
             poll_interval=poll_interval,
             stale_after=_number(env, "STALE_AFTER_SECONDS", cls.stale_after),
             max_age=_number(env, "MAX_AGE_SECONDS", cls.max_age),

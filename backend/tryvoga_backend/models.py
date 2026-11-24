@@ -154,8 +154,30 @@ class SourceInfo(BaseModel):
     changed_at: datetime | None
     #: True, якщо підтвердження давно не було: статус може бути неактуальним.
     stale: bool
-    #: True, якщо це демонстраційні дані, а не справжні.
-    demo: bool
+
+
+class ThreatSummary(BaseModel):
+    """Один тип загрози в межах регіону, зібраний з усіх чинних тривог."""
+
+    threat_type: str
+    #: Назва типу загрози українською: переклад коду з API, без власних оцінок.
+    label: str
+    level: str | None
+    started_at: datetime | None
+    #: Де джерело повідомило про цю загрозу.
+    locations: list[str]
+    #: Формулювання джерела без змін.
+    source_messages: list[str]
+
+
+class RegionSummary(BaseModel):
+    """Коротке зведення по регіону, складене лише з даних джерела."""
+
+    threats: list[ThreatSummary]
+    #: Локації з чинною тривогою в межах регіону.
+    locations: list[str]
+    #: Примітки джерела до тривог.
+    notes: list[str]
 
 
 RegionState = Literal["none", "partial", "active"]
@@ -168,9 +190,33 @@ class RegionStatus(BaseModel):
     alert_level: str | None
     alert_types: list[str]
     started_at: datetime | None
+    summary: RegionSummary
     alerts: list[AlertOut]
     source: SourceInfo
     disclaimer: str | None
+
+
+ChannelKind = Literal["official", "unofficial"]
+ChannelScope = Literal["region", "national"]
+
+
+class ChannelOut(BaseModel):
+    """Telegram-канал, який застосунок може показати через вебперегляд Telegram."""
+
+    id: str
+    title: str
+    description: str
+    kind: ChannelKind
+    scope: ChannelScope
+    #: Офіційні канали показуються одразу, неофіційні вмикає користувач.
+    default_enabled: bool
+    url: str
+    preview_url: str
+
+
+class RegionChannels(BaseModel):
+    region: RegionRef
+    channels: list[ChannelOut]
 
 
 class ErrorInfo(BaseModel):
@@ -181,6 +227,5 @@ class ErrorInfo(BaseModel):
 class Health(BaseModel):
     status: Literal["ok", "stale", "no_data", "not_configured"]
     source: str | None
-    demo: bool
     checked_at: datetime | None
     last_error: ErrorInfo | None

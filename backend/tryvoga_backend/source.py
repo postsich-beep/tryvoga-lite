@@ -1,12 +1,8 @@
-"""Джерела даних про тривоги: справжнє (alerts.in.ua) і демонстраційне."""
+"""Джерело даних про тривоги: публічний API alerts.in.ua."""
 
 from __future__ import annotations
 
-import json
-from collections.abc import Callable
 from dataclasses import dataclass
-from datetime import UTC, datetime, timedelta
-from pathlib import Path
 from typing import Protocol
 
 import httpx2
@@ -60,7 +56,6 @@ class FetchResult:
 class AlertSource(Protocol):
     name: str
     url: str
-    demo: bool
 
     async def fetch(self, if_modified_since: str | None) -> FetchResult: ...
 
@@ -76,7 +71,6 @@ class AlertsInUaSource:
 
     name = "alerts.in.ua"
     url = "https://alerts.in.ua"
-    demo = False
 
     def __init__(
         self,
@@ -140,58 +134,4 @@ class AlertsInUaSource:
             alerts=alerts,
             last_modified=response.headers.get("Last-Modified"),
             disclaimer=disclaimer if isinstance(disclaimer, str) else None,
-        )
-
-
-DEMO_FILE = Path(__file__).parent / "demo" / "active.json"
-
-
-class DemoSource:
-    """Вигадані дані для перевірки сервера й застосунку без токена.
-
-    Вмикається лише явно, змінною TRYVOGA_DEMO=1. Кожна відповідь сервера
-    в цьому режимі позначена як демонстраційна.
-    """
-
-    name = "demo"
-    url = "https://github.com/postsich-beep/tryvoga-lite"
-    demo = True
-
-    def __init__(
-        self,
-        path: Path = DEMO_FILE,
-        clock: Callable[[], datetime] = lambda: datetime.now(UTC),
-    ) -> None:
-        self._path = path
-        self._clock = clock
-
-    async def aclose(self) -> None:
-        return None
-
-    async def fetch(self, if_modified_since: str | None) -> FetchResult:
-        try:
-            payload = json.loads(self._path.read_text(encoding="utf-8"))
-            alerts = parse_alerts(payload)
-        except (OSError, ValueError) as exc:
-            raise SourceUnavailable("демонстраційний файл не читається") from exc
-
-        # Тривога «почалася» 12 хвилин тому, щоб тривалість на екрані була правдоподібною.
-        started = self._clock() - timedelta(minutes=12)
-        shifted = tuple(
-            alert.model_copy(
-                update={
-                    "started_at": started,
-                    "updated_at": started,
-                    "threats": [
-                        threat.model_copy(update={"started_at": started})
-                        for threat in alert.threats
-                    ],
-                }
-            )
-            for alert in alerts
-        )
-        return FetchResult(
-            not_modified=False,
-            alerts=shifted,
-            disclaimer="ДЕМО. Це вигадані дані, а не справжній статус тривог.",
         )

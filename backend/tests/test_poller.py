@@ -34,7 +34,6 @@ def make(
     store = AlertStore(
         source_name=source.name,
         source_url=source.url,
-        demo=False,
         stale_after=30.0,
         max_age=600.0,
     )
@@ -113,7 +112,6 @@ def test_run_survives_unexpected_errors(clock: FakeClock) -> None:
     store = AlertStore(
         source_name=source.name,
         source_url=source.url,
-        demo=False,
         stale_after=30.0,
         max_age=600.0,
     )

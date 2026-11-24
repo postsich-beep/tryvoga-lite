@@ -18,8 +18,7 @@ from .models import (
     ThreatOut,
 )
 from .regions import OBLASTS
-
-_LEVEL_RANK = {"red": 2, "yellow": 1}
+from .threats import highest_level, safe_text, summarize, visible_threats
 
 
 class NoData(Exception):
@@ -58,13 +57,6 @@ def _parse_http_date(value: str | None) -> datetime | None:
     return parsed.astimezone(UTC)
 
 
-def _highest_level(alerts: list[Alert]) -> str | None:
-    levels = [a.alert_level for a in alerts if a.alert_level]
-    if not levels:
-        return None
-    return max(levels, key=lambda level: _LEVEL_RANK.get(level, 0))
-
-
 def _alert_out(alert: Alert) -> AlertOut:
     return AlertOut(
         location_uid=alert.location_uid,
@@ -75,15 +67,15 @@ def _alert_out(alert: Alert) -> AlertOut:
         alert_level=alert.alert_level,
         started_at=alert.started_at,
         updated_at=alert.updated_at,
-        notes=alert.notes,
+        notes=safe_text(alert.notes),
         threats=[
             ThreatOut(
                 threat_type=t.threat_type,
                 level=t.level,
                 started_at=t.started_at,
-                source_message=t.source_message,
+                source_message=safe_text(t.source_message),
             )
-            for t in alert.threats
+            for t in visible_threats(alert)
         ],
     )
 
@@ -100,13 +92,11 @@ class AlertStore:
         *,
         source_name: str | None,
         source_url: str | None,
-        demo: bool,
         stale_after: float,
         max_age: float,
     ) -> None:
         self.source_name = source_name
         self.source_url = source_url
-        self.demo = demo
         self._stale_after = stale_after
         self._max_age = max_age
         self._snapshot: Snapshot | None = None
@@ -189,9 +179,10 @@ class AlertStore:
         return RegionStatus(
             region=RegionRef(uid=uid, title=title),
             status=status,
-            alert_level=_highest_level(defining),
+            alert_level=highest_level(a.alert_level for a in defining),
             alert_types=sorted({a.alert_type for a in in_region}),
             started_at=min(started) if started else None,
+            summary=summarize(in_region),
             alerts=[_alert_out(a) for a in in_region],
             source=SourceInfo(
                 name=self.source_name,
@@ -199,7 +190,6 @@ class AlertStore:
                 checked_at=snap.checked_at,
                 changed_at=snap.changed_at,
                 stale=age > self._stale_after,
-                demo=self.demo,
             ),
             disclaimer=snap.disclaimer,
         )
@@ -217,7 +207,6 @@ class AlertStore:
         return Health(
             status=status,
             source=self.source_name,
-            demo=self.demo,
             checked_at=self._snapshot.checked_at if self._snapshot else None,
             last_error=self._last_error,
         )
