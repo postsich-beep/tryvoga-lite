@@ -68,10 +68,22 @@ PlaceStatus placeStatus(RegionStatus status, Place place) {
   for (final alert in status.alerts) {
     switch (alert.locationType) {
       case 'oblast':
-      case 'city':
         oblast.add(alert);
+      case 'city':
+        // Тип «city» має і регіон-місто (Київ), і окремі міста в області (Харків,
+        // Запоріжжя). Тривога в місті області стосується лише цього міста.
+        if (alert.locationUid != null && alert.locationUid == place.hromadaUid) {
+          hromada.add(alert);
+        } else if (alert.locationUid == status.uid) {
+          oblast.add(alert);
+        }
       case 'raion':
-        if (place.raion != null && alert.locationTitle == place.raion) {
+        final raionUid = place.raionUid;
+        final sameRaion = raionUid != null
+            ? alert.locationUid == raionUid
+            // Без ідентифікатора району — за назвою: зайва тривога безпечніша за пропущену.
+            : place.raion != null && alert.locationTitle == place.raion;
+        if (sameRaion) {
           raion.add(alert);
         }
       case 'hromada':
@@ -98,7 +110,9 @@ PlaceStatus placeStatus(RegionStatus status, Place place) {
   return PlaceStatus(
     alerts: alerts,
     scope: scope,
-    reliable: place.hromadaUid != null || status.coverage == Coverage.none,
+    // «Тривоги немає» можна сказати, лише якщо відомі і громада, і район міста.
+    reliable:
+        (place.hromadaUid != null && place.raionUid != null) || status.coverage == Coverage.none,
     regionHasAlerts: status.coverage != Coverage.none,
   );
 }

@@ -228,15 +228,42 @@ class Builder:
         return out
 
     @staticmethod
-    def hromadas(uid: str) -> dict[str, str]:
-        """Назва громади → її ідентифікатор у джерелі тривог (з карт застосунку)."""
+    def hromadas(uid: str) -> dict[str, tuple[str | None, str | None, str]]:
+        """Назва громади → (її ідентифікатор, ідентифікатор району, назва району) з карт
+        застосунку. Ідентифікатори — ті самі, що в джерелі тривог."""
         path = ROOT / "app" / "assets" / "geo" / "hromadas" / f"{uid}.json"
         if not path.exists():
             return {}
         data = json.loads(path.read_text(encoding="utf-8"))
-        return {
-            norm_hromada(h["title"]): str(h["uid"]) for h in data["hromadas"] if h.get("uid")
-        }
+        raions = data["raions"]
+        out = {}
+        for h in data["hromadas"]:
+            raion = raions[h["raion"]]
+            out[norm_hromada(h["title"])] = (
+                str(h["uid"]) if h.get("uid") else None,
+                str(raion["uid"]) if raion.get("uid") else None,
+                raion["title"],
+            )
+        return out
+
+    @staticmethod
+    def locate(hromadas: dict, city: dict) -> dict:
+        """Громада й район міста за назвою громади з дослідження, а якщо її немає —
+        за назвою міста («Дрогобич» → «Дрогобицька міська громада» шукається серед
+        громад, назва яких починається з кореня назви міста)."""
+        found = hromadas.get(norm_hromada(city.get("hromada") or ""))
+        if found is None:
+            name = (city.get("name") or "").lower().replace("’", "'")
+            stem = name[: max(4, len(name) - 2)]
+            matches = [
+                v for k, v in hromadas.items()
+                if k.startswith(stem) and " міська " in f" {k} "
+            ]
+            found = matches[0] if len(matches) == 1 else None
+        if found is None:
+            return {"raion": city.get("raion"), "raion_uid": None, "hromada_uid": None}
+        hromada_uid, raion_uid, raion_title = found
+        return {"raion": raion_title, "raion_uid": raion_uid, "hromada_uid": hromada_uid}
 
     def region(self, raw: dict, official_extra: list[dict]) -> dict:
         uid = str(raw["uid"])
@@ -261,8 +288,7 @@ class Builder:
                 "name": name,
                 "kind": {"oblast_center": "oblast_center"}.get(city.get("kind"),
                                                               "district" if uid == "31" else "city"),
-                "raion": city.get("raion"),
-                "hromada_uid": hromadas.get(norm_hromada(city.get("hromada") or "")),
+                **self.locate(hromadas, city),
                 "occupied": bool(city.get("occupied", False)),
                 "channels": channels,
                 "links": self.dedupe_links(c_links),

@@ -276,6 +276,7 @@ class PlaceTile extends StatelessWidget {
         child: Center(
           child: result != null && result.alert
               ? Semantics(
+                  key: Key('place-alert-${place.id}'),
                   label: 'тривога',
                   child: Container(
                     width: 10,

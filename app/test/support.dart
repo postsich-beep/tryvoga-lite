@@ -420,6 +420,7 @@ Map<String, dynamic> placesJson() {
         'name': 'Львів',
         'kind': 'oblast_center',
         'raion': 'Львівський район',
+        'raion_uid': '90',
         'hromada_uid': '836',
         'occupied': false,
         'channels': [
@@ -435,6 +436,7 @@ Map<String, dynamic> placesJson() {
         'name': 'Борислав',
         'kind': 'city',
         'raion': 'Дрогобицький район',
+        'raion_uid': '91',
         'hromada_uid': '867',
         'occupied': false,
         'channels': [channelJson('boryslav_news', subscribers: 12000, title: 'Борислав новини')],
@@ -445,6 +447,7 @@ Map<String, dynamic> placesJson() {
         'name': 'Східниця',
         'kind': 'city',
         'raion': 'Дрогобицький район',
+        'raion_uid': '91',
         'hromada_uid': null,
         'occupied': false,
         'channels': <Object>[],

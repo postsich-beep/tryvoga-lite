@@ -101,6 +101,13 @@ class RegionController extends ChangeNotifier {
     } on ApiException catch (error) {
       _error = error;
     }
+    if (_disposed) {
+      return;
+    }
+    // Статус показується одразу, не чекаючи переліку міст і каналів.
+    if (!_placesLoaded || (_places == null && !_channelsLoaded)) {
+      notifyListeners();
+    }
     if (!_placesLoaded) {
       await _loadPlaces();
     }

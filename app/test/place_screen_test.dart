@@ -153,7 +153,8 @@ void main() {
       ];
     await show(tester, apiWith(status: status));
 
-    expect(find.bySemanticsLabel('тривога'), findsOneWidget);
+    expect(find.byKey(const Key('place-alert-boryslav')), findsOneWidget);
+    expect(find.byKey(const Key('place-alert-lviv')), findsNothing);
 
     await openCity(tester, 'Борислав');
 
@@ -196,10 +197,11 @@ void main() {
     await tester.pumpAndSettle();
 
     expect(find.text('Яворів'), findsOneWidget);
+    final inPicker = find.byType(PlacePicker);
     await tester.enterText(find.byType(TextField), 'стрийськ');
     await tester.pumpAndSettle();
-    expect(find.text('Стрий'), findsOneWidget);
-    expect(find.text('Яворів'), findsNothing);
+    expect(find.descendant(of: inPicker, matching: find.text('Стрий')), findsOneWidget);
+    expect(find.descendant(of: inPicker, matching: find.text('Яворів')), findsNothing);
 
     await tester.enterText(find.byType(TextField), 'ххх');
     await tester.pumpAndSettle();
@@ -207,7 +209,7 @@ void main() {
 
     await tester.enterText(find.byType(TextField), 'стрий');
     await tester.pumpAndSettle();
-    await tester.tap(find.text('Стрий'));
+    await tester.tap(find.descendant(of: inPicker, matching: find.text('Стрий')));
     await tester.pumpAndSettle();
     expect(find.text('Що кажуть у місті'), findsOneWidget);
   });

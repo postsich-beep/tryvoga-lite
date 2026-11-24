@@ -292,6 +292,8 @@ class PlaceOut(BaseModel):
     name: str
     kind: PlaceKind
     raion: str | None
+    #: Район у дереві джерела тривог: за ним, а не за назвою, застосунок шукає тривогу району.
+    raion_uid: str | None = None
     #: Громада в дереві джерела тривог: за нею застосунок показує статус саме цього міста.
     hromada_uid: str | None = None
     occupied: bool

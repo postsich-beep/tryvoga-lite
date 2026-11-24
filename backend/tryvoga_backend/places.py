@@ -137,6 +137,7 @@ def parse_region(uid: str, data: dict[str, Any]) -> _Region:
                 name=str(_req(raw, "name", pwhere)),
                 kind=kind,
                 raion=raw.get("raion"),
+                raion_uid=raw.get("raion_uid"),
                 hromada_uid=raw.get("hromada_uid"),
                 occupied=bool(raw.get("occupied", False)),
                 channels=channels,

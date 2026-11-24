@@ -366,6 +366,7 @@ class Place {
     required this.name,
     required this.kind,
     required this.raion,
+    required this.raionUid,
     required this.hromadaUid,
     required this.occupied,
     required this.channels,
@@ -378,6 +379,7 @@ class Place {
       name: _string(json, 'name'),
       kind: _string(json, 'kind'),
       raion: _stringOrNull(json, 'raion'),
+      raionUid: _stringOrNull(json, 'raion_uid'),
       hromadaUid: _stringOrNull(json, 'hromada_uid'),
       occupied: _bool(json, 'occupied'),
       channels: _channels(json['channels'], 'channels'),
@@ -391,6 +393,9 @@ class Place {
   /// oblast_center, city або district.
   final String kind;
   final String? raion;
+
+  /// Район міста в джерелі тривог.
+  final String? raionUid;
 
   /// Громада міста в джерелі тривог. Без неї статус міста — це статус району й області.
   final String? hromadaUid;
