@@ -1,14 +1,17 @@
 import 'package:flutter_map/flutter_map.dart';
+import 'package:latlong2/latlong.dart' show LatLng;
 import 'package:material_ui/material_ui.dart';
 
 import '../api/client.dart';
 import '../api/models.dart';
 import '../geo/geo_data.dart';
 import '../geo/oblast_geo.dart';
+import '../location/locator.dart';
 import '../state/live_data.dart';
 import '../state/settings_controller.dart';
 import '../update/update_service.dart';
 import 'channel_feed.dart';
+import 'location_dot.dart';
 import 'logo.dart';
 import 'map_labels.dart';
 import 'map_palette.dart';
@@ -28,10 +31,14 @@ class MapScreen extends StatefulWidget {
     this.feedBuilder = defaultFeedBuilder,
     this.oblastGeoLoader = OblastGeo.load,
     this.updates,
+    this.locator,
   });
 
   final RegionApi api;
   final SettingsController settings;
+
+  /// Геолокація для кнопки «Де я». null — кнопки немає.
+  final Locator? locator;
 
   /// Самооновлення тестових збірок. null там, де його немає.
   final UpdateService? updates;
@@ -56,6 +63,10 @@ class _MapScreenState extends State<MapScreen> with WidgetsBindingObserver {
   final _mapController = MapController();
   GeoData? _geo;
   bool _regionOpen = false;
+
+  /// Де телефон, за останнім натисканням «Де я». Зберігається лише на цьому екрані.
+  LatLng? _myPoint;
+  bool _locating = false;
 
   @override
   void initState() {
@@ -105,6 +116,7 @@ class _MapScreenState extends State<MapScreen> with WidgetsBindingObserver {
   }
 
   Future<void> _openRegion(String oblastUid) async {
+    final myPoint = _myPoint;
     // Поки відкрито екран області, карту у фоні не оновлюємо.
     _regionOpen = true;
     _live.stop();
@@ -118,6 +130,8 @@ class _MapScreenState extends State<MapScreen> with WidgetsBindingObserver {
           openLink: widget.openLink,
           feedBuilder: widget.feedBuilder,
           oblastGeoLoader: widget.oblastGeoLoader,
+          // Позначка «ви тут» потрібна лише на карті своєї області.
+          myPoint: myPoint != null && _geo?.oblastAt(myPoint) == oblastUid ? myPoint : null,
         ),
       ),
     );
@@ -125,6 +139,54 @@ class _MapScreenState extends State<MapScreen> with WidgetsBindingObserver {
     if (mounted) {
       _live.start();
     }
+  }
+
+  /// Кнопка «Де я»: знаходить область за місцем телефона й відкриває її.
+  /// Область визначається на телефоні; координати серверу не передаються.
+  Future<void> _locate() async {
+    final locator = widget.locator;
+    final geo = _geo;
+    if (locator == null || geo == null || _locating) {
+      return;
+    }
+    setState(() => _locating = true);
+    final result = await locator.locate();
+    if (!mounted) {
+      return;
+    }
+    setState(() => _locating = false);
+
+    final point = result.point;
+    if (point == null) {
+      final failure = result.failure ?? LocateFailure.unavailable;
+      final fixable = failure == LocateFailure.deniedForever || failure == LocateFailure.serviceOff;
+      _say(locateFailureText(failure), settingsFor: fixable ? failure : null);
+      return;
+    }
+    final oblastUid = geo.oblastAt(point);
+    if (oblastUid == null) {
+      _say(outsideMapText);
+      return;
+    }
+    setState(() => _myPoint = point);
+    await _openRegion(oblastUid);
+  }
+
+  void _say(String text, {LocateFailure? settingsFor}) {
+    final locator = widget.locator;
+    ScaffoldMessenger.of(context)
+      ..hideCurrentSnackBar()
+      ..showSnackBar(
+        SnackBar(
+          content: Text(text),
+          action: settingsFor == null || locator == null
+              ? null
+              : SnackBarAction(
+                  label: 'Налаштування',
+                  onPressed: () => locator.openSettings(settingsFor),
+                ),
+        ),
+      );
   }
 
   void _showInfo(MapStatus? status) {
@@ -135,6 +197,7 @@ class _MapScreenState extends State<MapScreen> with WidgetsBindingObserver {
         status: status,
         attribution: _geo?.attribution ?? '',
         openLink: widget.openLink,
+        hasLocation: widget.locator != null,
       ),
     );
   }
@@ -183,6 +246,7 @@ class _MapScreenState extends State<MapScreen> with WidgetsBindingObserver {
                               fit: fit,
                               controller: _mapController,
                               onOblastTap: _openRegion,
+                              myPoint: _myPoint,
                             ),
                     ),
                     Positioned(
@@ -224,6 +288,17 @@ class _MapScreenState extends State<MapScreen> with WidgetsBindingObserver {
                                     tooltip: 'Показати всю карту',
                                     icon: const Icon(Icons.zoom_out_map),
                                     onPressed: () => _mapController.move(fit.center, fit.zoom),
+                                  ),
+                                if (fit != null && widget.locator != null)
+                                  IconButton(
+                                    tooltip: 'Де я',
+                                    icon: _locating
+                                        ? const SizedBox.square(
+                                            dimension: 20,
+                                            child: CircularProgressIndicator(strokeWidth: 2),
+                                          )
+                                        : const Icon(Icons.my_location),
+                                    onPressed: _locating ? null : _locate,
                                   ),
                                 const Spacer(),
                                 IconButton(
@@ -412,6 +487,7 @@ class _UkraineMap extends StatelessWidget {
     required this.fit,
     required this.controller,
     required this.onOblastTap,
+    this.myPoint,
   });
 
   final GeoData geo;
@@ -419,6 +495,9 @@ class _UkraineMap extends StatelessWidget {
   final MapFit fit;
   final MapController controller;
   final ValueChanged<String> onOblastTap;
+
+  /// Де телефон, якщо користувач натискав «Де я».
+  final LatLng? myPoint;
 
   /// Стан фігури. Без даних фігура лишається без кольору: це не «тривог немає».
   _Paint _paint(GeoShape shape) {
@@ -513,6 +592,17 @@ class _UkraineMap extends StatelessWidget {
           fill: (shape) => _fill(palette, shape),
           alerted: _alerted,
         ),
+        if (myPoint case final point?)
+          MarkerLayer(
+            markers: [
+              Marker(
+                point: point,
+                width: MyLocationDot.size,
+                height: MyLocationDot.size,
+                child: const MyLocationDot(),
+              ),
+            ],
+          ),
       ],
     );
   }
@@ -601,11 +691,19 @@ enum _Paint { noData, calm, yellow, red }
 
 /// Позначення кольорів, джерела даних і повне застереження.
 class _InfoSheet extends StatelessWidget {
-  const _InfoSheet({required this.status, required this.attribution, required this.openLink});
+  const _InfoSheet({
+    required this.status,
+    required this.attribution,
+    required this.openLink,
+    required this.hasLocation,
+  });
 
   final MapStatus? status;
   final String attribution;
   final LinkOpener openLink;
+
+  /// Чи є в застосунку кнопка «Де я»: тоді пояснюємо, що відбувається з координатами.
+  final bool hasLocation;
 
   @override
   Widget build(BuildContext context) {
@@ -667,6 +765,12 @@ class _InfoSheet extends StatelessWidget {
                 ),
               ),
             if (attribution.isNotEmpty) Text('Межі регіонів: $attribution'),
+            if (hasLocation) ...[
+              const SizedBox(height: 12),
+              Text('Геолокація', style: theme.textTheme.titleMedium),
+              const SizedBox(height: 4),
+              const Text(locationNote),
+            ],
             if (sourceDisclaimer != null) ...[
               const SizedBox(height: 8),
               Text(sourceDisclaimer, style: muted),

@@ -2,6 +2,7 @@ import 'package:material_ui/material_ui.dart';
 
 import '../api/client.dart';
 import '../geo/geo_data.dart';
+import '../location/locator.dart';
 import '../state/settings_controller.dart';
 import '../update/update_service.dart';
 import 'map_screen.dart';
@@ -15,6 +16,7 @@ class ChutkyApp extends StatelessWidget {
     required this.api,
     this.geo,
     this.updates,
+    this.locator,
   });
 
   final SettingsController settings;
@@ -27,6 +29,9 @@ class ChutkyApp extends StatelessWidget {
 
   /// Самооновлення тестових збірок.
   final UpdateService? updates;
+
+  /// Геолокація для кнопки «Де я».
+  final Locator? locator;
 
   @override
   Widget build(BuildContext context) {
@@ -42,7 +47,13 @@ class ChutkyApp extends StatelessWidget {
           themeMode: settings.themeMode,
           home: api == null
               ? const MissingServerScreen()
-              : MapScreen(api: api, settings: settings, geo: geo, updates: updates),
+              : MapScreen(
+                  api: api,
+                  settings: settings,
+                  geo: geo,
+                  updates: updates,
+                  locator: locator,
+                ),
         );
       },
     );

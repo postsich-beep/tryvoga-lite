@@ -1,6 +1,8 @@
 import 'package:chutky/api/client.dart';
 import 'package:chutky/api/models.dart';
+import 'package:chutky/location/locator.dart';
 import 'package:chutky/state/settings_controller.dart';
+import 'package:chutky/ui/location_dot.dart';
 import 'package:chutky/ui/logo.dart';
 import 'package:chutky/ui/map_screen.dart';
 import 'package:chutky/ui/oblast_map.dart';
@@ -8,6 +10,7 @@ import 'package:chutky/ui/texts.dart';
 import 'package:chutky/ui/theme.dart';
 import 'package:flutter_map/flutter_map.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:latlong2/latlong.dart' show LatLng;
 import 'package:material_ui/material_ui.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
@@ -23,7 +26,7 @@ void main() {
     opened = [];
   });
 
-  Future<void> show(WidgetTester tester, FakeApi api) async {
+  Future<void> show(WidgetTester tester, FakeApi api, {Locator? locator}) async {
     await tester.pumpWidget(
       MaterialApp(
         theme: buildTheme(Brightness.light),
@@ -35,6 +38,7 @@ void main() {
           openLink: (url) async => opened.add(url),
           feedBuilder: (channel) => Text('стрічка ${channel.id}'),
           oblastGeoLoader: loadTestOblastGeo,
+          locator: locator,
         ),
       ),
     );
@@ -130,5 +134,118 @@ void main() {
     await tester.pump();
 
     expect(api.mapCalls, 2);
+  });
+
+  group('кнопка «Де я»', () {
+    FakeApi api() => FakeApi(
+      map: MapStatus.fromJson(mapJson()),
+      status: RegionStatus.fromJson(quietJson()),
+    );
+
+    testWidgets('без геолокації кнопки немає', (tester) async {
+      await show(tester, api());
+
+      expect(find.byTooltip('Де я'), findsNothing);
+    });
+
+    testWidgets('відкриває область, у якій перебуває телефон', (tester) async {
+      final fake = api();
+      // Точка в Бібрській громаді Львівської області.
+      final locator = FakeLocator(const LocateResult.found(LatLng(48.5, 23)));
+      await show(tester, fake, locator: locator);
+
+      await tester.tap(find.byTooltip('Де я'));
+      await tester.pump();
+      await tester.pumpAndSettle();
+
+      expect(locator.calls, 1);
+      // Серверу відома лише область: координати лишаються на телефоні.
+      expect(fake.regionUids, ['27']);
+      expect(find.text('Львівська область'), findsOneWidget);
+      expect(find.text('Ви приблизно тут: Бібрська міська громада'), findsOneWidget);
+      // Позначка на карті області й у рядку під нею.
+      expect(find.byType(MyLocationDot), findsNWidgets(2));
+
+      await tester.pageBack();
+      await tester.pumpAndSettle();
+
+      // Після повернення позначка лишається на карті країни.
+      expect(find.byType(MyLocationDot), findsOneWidget);
+    });
+
+    testWidgets('область, відкрита натисканням на карту, позначки не має', (tester) async {
+      final fake = api();
+      // Телефон у Київській області, а користувач відкриває Львівську.
+      final locator = FakeLocator(const LocateResult.found(LatLng(49.5, 31)));
+      await show(tester, fake, locator: locator);
+
+      await tester.tap(find.byTooltip('Де я'));
+      await tester.pump();
+      await tester.pumpAndSettle();
+      expect(fake.regionUids, ['14']);
+      await tester.pageBack();
+      await tester.pumpAndSettle();
+
+      await tester.tapAt(tester.getCenter(find.byType(FlutterMap)));
+      await tester.pump(const Duration(milliseconds: 500));
+      await tester.pumpAndSettle();
+
+      expect(fake.regionUids, ['14', '27']);
+      expect(find.byType(MyLocationDot), findsNothing);
+      expect(find.textContaining('Ви приблизно тут'), findsNothing);
+    });
+
+    testWidgets('без дозволу пояснює, що область можна вибрати на карті', (tester) async {
+      final fake = api();
+      final locator = FakeLocator(const LocateResult.failed(LocateFailure.denied));
+      await show(tester, fake, locator: locator);
+
+      await tester.tap(find.byTooltip('Де я'));
+      await tester.pump();
+      await tester.pump();
+
+      expect(find.text(locateFailureText(LocateFailure.denied)), findsOneWidget);
+      expect(find.text('Налаштування'), findsNothing);
+      expect(fake.regionUids, isEmpty);
+      expect(find.byType(MyLocationDot), findsNothing);
+    });
+
+    testWidgets('якщо доступ заборонено, пропонує відкрити налаштування', (tester) async {
+      final locator = FakeLocator(const LocateResult.failed(LocateFailure.deniedForever));
+      await show(tester, api(), locator: locator);
+
+      await tester.tap(find.byTooltip('Де я'));
+      await tester.pump();
+      await tester.pumpAndSettle();
+
+      expect(find.text(locateFailureText(LocateFailure.deniedForever)), findsOneWidget);
+      await tester.tap(find.text('Налаштування'));
+      await tester.pump();
+
+      expect(locator.settingsOpened, [LocateFailure.deniedForever]);
+    });
+
+    testWidgets('місце поза картою України не відкриває жодної області', (tester) async {
+      final fake = api();
+      final locator = FakeLocator(const LocateResult.found(LatLng(40, 10)));
+      await show(tester, fake, locator: locator);
+
+      await tester.tap(find.byTooltip('Де я'));
+      await tester.pump();
+      await tester.pump();
+
+      expect(find.text(outsideMapText), findsOneWidget);
+      expect(fake.regionUids, isEmpty);
+      expect(find.byType(MyLocationDot), findsNothing);
+    });
+
+    testWidgets('вікно позначень пояснює, що координати не передаються', (tester) async {
+      await show(tester, api(), locator: FakeLocator(const LocateResult.failed(LocateFailure.denied)));
+
+      await tester.tap(find.byTooltip('Позначення та джерела'));
+      await tester.pumpAndSettle();
+
+      expect(find.text(locationNote), findsOneWidget);
+    });
   });
 }

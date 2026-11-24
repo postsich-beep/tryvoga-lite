@@ -1,5 +1,6 @@
 import 'package:chutky/api/client.dart';
 import 'package:chutky/api/models.dart';
+import 'package:chutky/location/locator.dart';
 import 'package:chutky/ui/texts.dart';
 import 'package:flutter_test/flutter_test.dart';
 
@@ -63,6 +64,16 @@ void main() {
       expect(texts.title, isNotEmpty);
       expect(texts.text, contains('Статус тривоги невідомий'));
     }
+  });
+
+  test('кожна невдача геолокації має пояснення, і жодне не схоже на статус тривоги', () {
+    for (final failure in LocateFailure.values) {
+      final text = locateFailureText(failure);
+
+      expect(text, isNotEmpty);
+      expect(text.toLowerCase(), isNot(contains('тривог')));
+    }
+    expect(locationNote, contains('Координати нікуди не передаються'));
   });
 
   test('коротка назва локації для підпису біля карти', () {

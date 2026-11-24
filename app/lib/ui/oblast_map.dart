@@ -6,6 +6,7 @@ import 'package:material_ui/material_ui.dart';
 
 import '../api/models.dart';
 import '../geo/oblast_geo.dart';
+import 'location_dot.dart';
 import 'map_labels.dart';
 import 'map_palette.dart';
 
@@ -94,10 +95,14 @@ class OblastMap extends StatelessWidget {
     required this.geo,
     required this.alerts,
     this.maxHeight = 200,
+    this.myPoint,
   });
 
   final OblastGeo geo;
   final OblastAlerts alerts;
+
+  /// Де телефон, якщо користувач натискав «Де я».
+  final LatLng? myPoint;
 
   /// Карта лишається невисокою, щоб під нею одразу було видно канали.
   final double maxHeight;
@@ -124,6 +129,8 @@ class OblastMap extends StatelessWidget {
         final size = Size(width, height);
         final projection = OblastProjection.fit(geo, size, padding: _padding);
         final bounds = Offset.zero & size;
+        final myPoint = this.myPoint;
+        final me = myPoint == null ? null : projection.point(myPoint);
 
         final labels = placeLabels<OblastRaion>(
           [
@@ -176,6 +183,12 @@ class OblastMap extends StatelessWidget {
                       ),
                     ),
                   ),
+              if (me != null && bounds.contains(me))
+                Positioned(
+                  left: me.dx - MyLocationDot.size / 2,
+                  top: me.dy - MyLocationDot.size / 2,
+                  child: const MyLocationDot(),
+                ),
             ],
           ),
         );

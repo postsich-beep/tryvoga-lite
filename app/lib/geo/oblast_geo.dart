@@ -46,6 +46,29 @@ class Hromada {
   /// Усі контури громади, зовнішні й внутрішні. Фігура зафарбовується за правилом
   /// парності: громада всередині іншої громади лишається видимою.
   final List<List<LatLng>> rings;
+
+  /// Чи лежить точка в громаді. Те саме правило парності: точка у внутрішньому
+  /// контурі належить іншій громаді.
+  bool contains(LatLng point) {
+    var inside = false;
+    for (final ring in rings) {
+      for (var i = 0, j = ring.length - 1; i < ring.length; j = i++) {
+        final a = ring[i];
+        final b = ring[j];
+        if ((a.latitude > point.latitude) != (b.latitude > point.latitude)) {
+          final x =
+              (b.longitude - a.longitude) *
+                  (point.latitude - a.latitude) /
+                  (b.latitude - a.latitude) +
+              a.longitude;
+          if (point.longitude < x) {
+            inside = !inside;
+          }
+        }
+      }
+    }
+    return inside;
+  }
 }
 
 typedef OblastGeoLoader = Future<OblastGeo> Function(String oblastUid);
@@ -101,6 +124,17 @@ class OblastGeo {
   final String oblastUid;
   final List<OblastRaion> raions;
   final List<Hromada> hromadas;
+
+  /// Громада, у яку потрапляє точка, або null, якщо точка поза областю.
+  Hromada? hromadaAt(LatLng point) {
+    for (final hromada in hromadas) {
+      if (hromada.contains(point)) {
+        return hromada;
+      }
+    }
+    return null;
+  }
+
   final double south;
   final double west;
   final double north;

@@ -4,6 +4,7 @@ import 'dart:math' as math;
 
 import 'package:chutky/geo/oblast_geo.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:latlong2/latlong.dart';
 
 import 'support.dart';
 
@@ -23,6 +24,42 @@ void main() {
     // Громада, якої джерело тривог не знає, лишається на карті без ідентифікатора.
     expect(geo.hromadas.last.uid, isNull);
     expect(geo.hromadas.last.raionUid, '91');
+  });
+
+  test('знаходить громаду за точкою', () {
+    final geo = testOblastGeo();
+
+    expect(geo.hromadaAt(const LatLng(48.5, 23))?.title, 'Бібрська міська громада');
+    expect(geo.hromadaAt(const LatLng(49.5, 25))?.title, 'Східницька селищна громада');
+    // Точка поза областю.
+    expect(geo.hromadaAt(const LatLng(49, 31)), isNull);
+  });
+
+  test('точка у внутрішньому контурі належить громаді всередині, а не довколишній', () {
+    final json = oblastGeoJson();
+    json['hromadas'] = [
+      {
+        'uid': '1',
+        'raion': 0,
+        'title': 'Довколишня громада',
+        'rings': [
+          [22.0, 48.0, 26.0, 48.0, 26.0, 50.0, 22.0, 50.0, 22.0, 48.0],
+          [23.0, 48.5, 25.0, 48.5, 25.0, 49.5, 23.0, 49.5, 23.0, 48.5],
+        ],
+      },
+      {
+        'uid': '2',
+        'raion': 0,
+        'title': 'Місто всередині',
+        'rings': [
+          [23.0, 48.5, 25.0, 48.5, 25.0, 49.5, 23.0, 49.5, 23.0, 48.5],
+        ],
+      },
+    ];
+    final geo = OblastGeo.fromJson(json);
+
+    expect(geo.hromadaAt(const LatLng(49, 24))?.title, 'Місто всередині');
+    expect(geo.hromadaAt(const LatLng(48.2, 22.5))?.title, 'Довколишня громада');
   });
 
   test('неочікуваний формат — помилка, а не порожня карта', () {

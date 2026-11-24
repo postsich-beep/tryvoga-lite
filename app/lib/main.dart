@@ -3,6 +3,7 @@ import 'package:material_ui/material_ui.dart';
 
 import 'api/client.dart';
 import 'config.dart';
+import 'location/locator.dart';
 import 'state/settings_controller.dart';
 import 'ui/app.dart';
 import 'update/update_service.dart';
@@ -18,5 +19,7 @@ Future<void> main() async {
   final updates = selfUpdateEnabled && defaultTargetPlatform == TargetPlatform.android
       ? UpdateService(platform: const MethodChannelUpdatePlatform())
       : null;
-  runApp(ChutkyApp(settings: settings, api: api, updates: updates));
+  runApp(
+    ChutkyApp(settings: settings, api: api, updates: updates, locator: const DeviceLocator()),
+  );
 }

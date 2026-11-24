@@ -2,6 +2,7 @@ import 'package:chutky/api/client.dart';
 import 'package:chutky/api/models.dart';
 import 'package:chutky/geo/geo_data.dart';
 import 'package:chutky/geo/oblast_geo.dart';
+import 'package:chutky/location/locator.dart';
 import 'package:flutter/foundation.dart';
 
 /// Момент «зараз» у тестах: 24 листопада 2026 року, 17:43:30 UTC.
@@ -316,6 +317,26 @@ GeoData testGeo() {
 }
 
 /// Сервер у тестах: віддає заготовлений статус або помилку.
+/// Геолокація для тестів: повертає задану відповідь і запам'ятовує звернення.
+class FakeLocator implements Locator {
+  FakeLocator(this.result);
+
+  LocateResult result;
+  int calls = 0;
+  final List<LocateFailure> settingsOpened = [];
+
+  @override
+  Future<LocateResult> locate() async {
+    calls++;
+    return result;
+  }
+
+  @override
+  Future<void> openSettings(LocateFailure failure) async {
+    settingsOpened.add(failure);
+  }
+}
+
 class FakeApi implements RegionApi {
   FakeApi({this.status, this.error, this.channels = const [], this.map, this.mapError});
 
