@@ -1,0 +1,27 @@
+name: telegram-channels
+
+# Ручна перевірка каналів перед додаванням до переліку сервера: назва, кількість
+# підписників і чи показує канал дописи у вебперегляді. Дописи не зберігаються.
+
+on:
+  workflow_dispatch:
+    inputs:
+      channels:
+        description: "Канали через пробіл (без @)"
+        required: true
+
+permissions:
+  contents: read
+
+jobs:
+  check:
+    name: Перевірка каналів
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - name: Канали
+        env:
+          CHANNELS: ${{ inputs.channels }}
+        run: |
+          # shellcheck disable=SC2086
+          tools/feed/check_channels.sh $CHANNELS
