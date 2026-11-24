@@ -1,6 +1,6 @@
 /// Налаштування збірки застосунку.
 abstract final class AppConfig {
-  /// Адреса сервера «Чутки». Значення за замовчуванням записане тут;
+  /// Адреса сервера «Відбій». Значення за замовчуванням записане тут;
   /// для окремої збірки його можна замінити:
   /// `--dart-define=API_BASE_URL=https://...`.
   static const String apiBaseUrl = String.fromEnvironment(

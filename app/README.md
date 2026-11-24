@@ -1,4 +1,4 @@
-# app — мобільний застосунок «Чутки»
+# app — мобільний застосунок «Відбій»
 
 Flutter, один код для Android та iOS. Ідентифікатор: `io.github.postsichbeep.chutky`.
 

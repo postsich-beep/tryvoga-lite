@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Значок застосунку «Чутки»: вухо, що прислухається.
+"""Значок застосунку «Відбій»: хвиля сигналу затихає й переходить у позначку.
 
 Геометрія знака задана тут один раз. Скрипт записує:
   - docs/logo.svg — значок для описів;
@@ -24,33 +24,30 @@ RES = ROOT / "app/android/app/src/main/res"
 IOS_ICONS = ROOT / "app/ios/Runner/Assets.xcassets/AppIcon.appiconset"
 
 BACKGROUND = "#234A6E"
-EAR = "#FFFFFF"
+CHECK = "#FFFFFF"
 WAVE = "#FFCB52"
-STROKE = 6.5
 
-# Знак у полі 108 × 108: зовнішній завиток вуха, внутрішній завиток, дві звукові хвилі.
+# Знак у полі 108 × 108: (колір, товщина лінії, контур).
+# Хвиля сигналу з двох півхвиль, що слабшають; її наступний змах — уже позначка.
 PATHS = [
-    (
-        EAR,
-        "M46 50 C46 35 55 27 65 27 C76 27 83 36 83 47 C83 59 73 62 71 72 "
-        "C69.5 79.5 64 84 57.5 82.5 C53 81.4 50.5 78 50 74",
-    ),
-    (EAR, "M55.5 51 C55.5 43.5 60 39 65.5 39 C70.5 39 73.5 43 73.5 47.5"),
-    (WAVE, "M36 42 A14 14 0 0 0 36 62"),
-    (WAVE, "M27 34 A25 25 0 0 0 27 70"),
+    (WAVE, 6.5, "M27 57 C32.04 33.88 35.96 33.88 41 57 C45.14 71.28 48.36 71.28 52.5 57"),
+    (CHECK, 7, "M52.5 57 L61 65.5 L80.5 43"),
 ]
 #: Центр знака в полі.
-CENTER = (55.0, 54.5)
+CENTER = (53.75, 53.7)
 #: Масштаб знака у видимому квадраті 72 × 72 і в адаптивному значку (безпечна зона 66).
 PLATE_SCALE = 0.86
-ADAPTIVE_SCALE = 0.68
+ADAPTIVE_SCALE = 0.74
 
 ANDROID_LEGACY = {"mdpi": 48, "hdpi": 72, "xhdpi": 96, "xxhdpi": 144, "xxxhdpi": 192}
 
 
 def mark_svg() -> str:
-    style = f'fill="none" stroke-width="{STROKE}" stroke-linecap="round" stroke-linejoin="round"'
-    return "".join(f'<path d="{d}" stroke="{color}" {style}/>' for color, d in PATHS)
+    style = 'fill="none" stroke-linecap="round" stroke-linejoin="round"'
+    return "".join(
+        f'<path d="{d}" stroke="{color}" stroke-width="{width}" {style}/>'
+        for color, width, d in PATHS
+    )
 
 
 def icon_svg(size: int, shape: str) -> str:
@@ -83,8 +80,8 @@ def android_foreground() -> str:
             android:strokeColor="{color}"
             android:strokeLineCap="round"
             android:strokeLineJoin="round"
-            android:strokeWidth="{STROKE}" />"""
-        for color, d in PATHS
+            android:strokeWidth="{width}" />"""
+        for color, width, d in PATHS
     )
     return f"""<?xml version="1.0" encoding="utf-8"?>
 <!-- Створено tools/logo/make_logo.py. Не редагувати вручну. -->

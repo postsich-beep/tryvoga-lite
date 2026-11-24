@@ -1,4 +1,4 @@
-# Розгортання сервера «Чутки» на Render (render.com): New → Blueprint → цей репозиторій.
+# Розгортання сервера «Відбій» на Render (render.com): New → Blueprint → цей репозиторій.
 # Подробиці та інші варіанти хостингу: docs/hosting.md.
 services:
   - type: web

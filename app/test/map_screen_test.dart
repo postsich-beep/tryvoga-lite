@@ -115,7 +115,7 @@ void main() {
   testWidgets('у заголовку є знак застосунку, а на карті — кнопка «вся карта»', (tester) async {
     await show(tester, FakeApi(map: MapStatus.fromJson(mapJson())));
 
-    expect(find.byType(ChutkyMark), findsOneWidget);
+    expect(find.byType(AppMark), findsOneWidget);
     await tester.tap(find.byTooltip('Показати всю карту'));
     await tester.pump();
 

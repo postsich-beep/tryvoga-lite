@@ -5,7 +5,7 @@ build-backend = "setuptools.build_meta"
 [project]
 name = "tryvoga-backend"
 version = "0.1.0"
-description = "Сервер застосунку «Чутки»: статус повітряних тривог із джерела"
+description = "Сервер застосунку «Відбій»: статус повітряних тривог із джерела"
 readme = "README.md"
 requires-python = ">=3.11"
 license = "MIT"

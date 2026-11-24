@@ -44,7 +44,7 @@ abstract interface class RegionApi {
   Future<List<Channel>> fetchChannels(String uid);
 }
 
-/// Клієнт сервера «Чутки». Застосунок звертається лише до нього:
+/// Клієнт сервера «Відбій». Застосунок звертається лише до нього:
 /// ключів сторонніх API у застосунку немає.
 class ApiClient implements RegionApi {
   ApiClient({

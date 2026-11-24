@@ -1,4 +1,4 @@
-"""HTTP-інтерфейс сервера застосунку «Чутки»."""
+"""HTTP-інтерфейс сервера застосунку «Відбій»."""
 
 from __future__ import annotations
 
@@ -24,7 +24,7 @@ from .store import AlertStore, NoData, RegionNotCovered, UnknownRegion
 log = logging.getLogger("tryvoga")
 
 DESCRIPTION = (
-    "Неофіційний сервер застосунку «Чутки». Не є каналом оповіщення "
+    "Неофіційний сервер застосунку «Відбій». Не є каналом оповіщення "
     "і не замінює сирени та офіційний застосунок «Повітряна тривога»."
 )
 
@@ -66,7 +66,7 @@ def create_app(
                 await active_source.aclose()
 
     app = FastAPI(
-        title="Чутки",
+        title="Відбій",
         version=__version__,
         description=DESCRIPTION,
         lifespan=lifespan,

@@ -308,7 +308,7 @@ class _Header extends StatelessWidget {
         children: [
           Row(
             children: [
-              const ChutkyMark(size: 40),
+              const AppMark(size: 40),
               const SizedBox(width: 12),
               Expanded(
                 child: Column(

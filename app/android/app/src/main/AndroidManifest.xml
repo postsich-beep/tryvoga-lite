@@ -1,11 +1,11 @@
 <manifest xmlns:android="http://schemas.android.com/apk/res/android">
-    <!-- Застосунок звертається лише до сервера «Чутки». -->
+    <!-- Застосунок звертається лише до власного сервера. -->
     <uses-permission android:name="android.permission.INTERNET"/>
     <!-- Тестові збірки оновлюються самі: застосунок завантажує нову версію
          й відкриває системне встановлення. Для збірки в магазини дозвіл прибрати. -->
     <uses-permission android:name="android.permission.REQUEST_INSTALL_PACKAGES"/>
     <application
-        android:label="Чутки"
+        android:label="Відбій"
         android:name="${applicationName}"
         android:icon="@mipmap/ic_launcher">
         <activity

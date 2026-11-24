@@ -112,5 +112,5 @@ jobs:
           gh release create test "$RUNNER_TEMP/chutky.apk" "$RUNNER_TEMP/version.json" \
             --target "$GITHUB_SHA" \
             --prerelease \
-            --title "Чутки: тестова збірка $BUILD_NUMBER" \
+            --title "Відбій: тестова збірка $BUILD_NUMBER" \
             --notes "Тестова збірка для Android. Завантажте chutky.apk на телефон і відкрийте файл. Це неофіційний застосунок: він не замінює сирени та офіційний застосунок «Повітряна тривога»."
