@@ -299,7 +299,7 @@
     "url": "https://pravdatutnews.com/"
    },
    {
-    "title": "Телеканал НТА (сайт; Telegram не знайдено)",
+    "title": "Телеканал НТА",
     "kind": "media_site",
     "url": "https://nta.ua/"
    },
@@ -555,12 +555,12 @@
    ],
    "links": [
     {
-     "title": "Медіа Дрогобиччина (сайт)",
+     "title": "Медіа Дрогобиччина",
      "kind": "media_site",
      "url": "https://drogmedia.net.ua"
     },
     {
-     "title": "Варто — Галицькі Новини (сайт)",
+     "title": "Варто — Галицькі Новини",
      "kind": "media_site",
      "url": "https://vartonews.com.ua"
     }
