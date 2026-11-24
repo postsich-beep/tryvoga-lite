@@ -1,0 +1,31 @@
+name: telegram-markup
+
+# Ручна перевірка розмітки вебперегляду Telegram (t.me/s/<канал>): застосунок показує
+# цю сторінку у вбудованому вікні й ховає зайве за назвами класів. Перевірка друкує
+# лише назви класів і їхню кількість, вміст дописів не зберігається.
+
+on:
+  workflow_dispatch:
+    inputs:
+      channel:
+        description: "Канал"
+        required: false
+        default: "dczloda"
+
+permissions:
+  contents: read
+
+jobs:
+  check:
+    name: Розмітка вебперегляду
+    runs-on: ubuntu-latest
+    steps:
+      - name: Класи сторінки
+        env:
+          CHANNEL: ${{ inputs.channel }}
+        run: |
+          code=$(curl -sS -m 30 -A "Mozilla/5.0 (Linux; Android 14) AppleWebKit/537.36 Chrome/130 Mobile Safari/537.36" -o page.html -w '%{http_code}' "https://t.me/s/$CHANNEL")
+          echo "HTTP $code, $(wc -c < page.html) байтів"
+          grep -o 'class="[^"]*"' page.html | tr ' ' '\n' | sed 's/class="//; s/"//' | grep -E '^(tgme|tme|js-)' | sort | uniq -c | sort -rn | head -n 70
+          echo "--- структура верхнього рівня"
+          grep -o '<\(section\|main\|header\|footer\|div\) class="tgme[^"]*"' page.html | sort | uniq -c | sort -rn | head -n 30
