@@ -1,0 +1,42 @@
+{
+  "alerts": [
+    {
+      "id": 1,
+      "location_title": "Львівський район",
+      "location_type": "raion",
+      "started_at": "2026-01-01T00:00:00.000Z",
+      "finished_at": null,
+      "updated_at": "2026-01-01T00:00:00.000Z",
+      "alert_type": "air_raid",
+      "location_uid": "demo-lviv-raion",
+      "location_oblast": "Львівська область",
+      "location_oblast_uid": "27",
+      "location_raion": "Львівський район",
+      "notes": "Демонстраційні дані",
+      "alert_level": "red",
+      "threats": [
+        {
+          "threat_type": "drones",
+          "level": "red",
+          "started_at": "2026-01-01T00:00:00.000Z",
+          "source_message": "Демонстраційні дані: загроза БпЛА"
+        }
+      ]
+    },
+    {
+      "id": 2,
+      "location_title": "Харківська область",
+      "location_type": "oblast",
+      "started_at": "2026-01-01T00:00:00.000Z",
+      "finished_at": null,
+      "updated_at": "2026-01-01T00:00:00.000Z",
+      "alert_type": "air_raid",
+      "location_uid": "22",
+      "location_oblast": "Харківська область",
+      "location_oblast_uid": "22",
+      "notes": "Демонстраційні дані",
+      "alert_level": "red"
+    }
+  ],
+  "disclaimer": "ДЕМО. Це вигадані дані, а не справжній статус тривог."
+}
