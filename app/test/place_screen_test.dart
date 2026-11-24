@@ -69,8 +69,10 @@ void main() {
     expect(find.text('обласний центр · 2 канали'), findsOneWidget);
     expect(find.text('1 канал'), findsOneWidget);
     expect(find.text('канали області'), findsOneWidget);
-    // Канали області тепер із бази: обласні, далі загальнонаціональні.
-    expect(find.text('Що пишуть канали'), findsOneWidget);
+    // Канали області тепер із бази: окремо обласні й загальнонаціональні.
+    expect(find.text('Що пишуть канали'), findsNothing);
+    expect(find.text('Канали області'), findsOneWidget);
+    expect(find.text('Вся Україна'), findsOneWidget);
     expect(find.text('Львівська ОВА'), findsOneWidget);
     expect(find.text('Николаевский Ванёк'), findsOneWidget);
   });
@@ -229,5 +231,22 @@ void main() {
     await tester.tap(find.text('Показати ще 2'));
     await tester.pumpAndSettle();
     expect(find.text('Обласний 3'), findsOneWidget);
+  });
+
+  testWidgets('довгий перелік офіційних каналів згорнуто до чотирьох', (tester) async {
+    final json = placesJson();
+    final oblast = (json['oblast'] as Map<String, dynamic>)['channels'] as List<Object?>;
+    for (var i = 0; i < 4; i++) {
+      oblast.add(channelJson('official_$i', kind: 'official', scope: 'region',
+          category: 'official', title: 'Офіційний $i'));
+    }
+    await show(tester, apiWith(places: json));
+    await openCity(tester, 'Львів');
+
+    expect(find.text('Офіційний 3'), findsNothing);
+    await tester.ensureVisible(find.text('Показати ще 2'));
+    await tester.tap(find.text('Показати ще 2'));
+    await tester.pumpAndSettle();
+    expect(find.text('Офіційний 3'), findsOneWidget);
   });
 }

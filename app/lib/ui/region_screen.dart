@@ -164,16 +164,35 @@ class _RegionScreenState extends State<RegionScreen> with WidgetsBindingObserver
         ),
         gap,
       ],
-      if (_controller.channels.isNotEmpty) ...[
-        _ChannelsCard(
-          channels: _controller.channels,
-          onOpen: (channel) =>
-              showChannelFeed(context, channel, feedBuilder: widget.feedBuilder),
+      if (places != null) ...[
+        // База міст: канали області й країни окремо, довгі переліки згорнуто.
+        ChannelSection(
+          title: 'Канали області',
+          channels: places.oblastChannels,
+          onOpen: _openChannel,
+          limit: regionChannelLimit,
+          empty: 'Каналів області в базі ще немає.',
         ),
+        gap,
+        if (places.national.isNotEmpty) ...[
+          ChannelSection(
+            title: 'Вся Україна',
+            channels: places.national,
+            onOpen: _openChannel,
+            limit: placeSecondaryLimit,
+          ),
+          gap,
+        ],
+      ] else if (_controller.channels.isNotEmpty) ...[
+        _ChannelsCard(channels: _controller.channels, onOpen: _openChannel),
         gap,
       ],
       _Footer(status: status, openLink: widget.openLink),
     ];
+  }
+
+  void _openChannel(Channel channel) {
+    showChannelFeed(context, channel, feedBuilder: widget.feedBuilder);
   }
 
   void _openPlace(RegionPlaces places, Place place) {
@@ -192,6 +211,9 @@ class _RegionScreenState extends State<RegionScreen> with WidgetsBindingObserver
     );
   }
 }
+
+/// Скільки каналів області показувати до кнопки «Показати ще».
+const regionChannelLimit = 6;
 
 /// Скільки міст показувати в картці області до кнопки «Усі міста».
 const placesCardLimit = 6;

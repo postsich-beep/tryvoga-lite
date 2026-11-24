@@ -12,6 +12,9 @@ import 'theme.dart';
 /// Скільки каналів області й країни показувати на екрані міста до кнопки «ще».
 const placeSecondaryLimit = 3;
 
+/// Скільки офіційних каналів показувати до кнопки «ще»: спершу міські, далі обласні.
+const placeOfficialLimit = 4;
+
 /// Екран міста: статус тривоги для міста, його канали, офіційні джерела,
 /// далі канали області й загальнонаціональні.
 ///
@@ -86,7 +89,12 @@ class PlaceScreen extends StatelessWidget {
       _PlaceStatusCard(controller: controller, place: place, now: now),
       gap,
       if (official.isNotEmpty) ...[
-        ChannelSection(title: 'Офіційно', channels: official, onOpen: open),
+        ChannelSection(
+          title: 'Офіційно',
+          channels: official,
+          onOpen: open,
+          limit: placeOfficialLimit,
+        ),
         gap,
       ],
       ChannelSection(
