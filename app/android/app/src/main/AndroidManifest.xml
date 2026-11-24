@@ -1,6 +1,9 @@
 <manifest xmlns:android="http://schemas.android.com/apk/res/android">
     <!-- Застосунок звертається лише до сервера «Чутки». -->
     <uses-permission android:name="android.permission.INTERNET"/>
+    <!-- Тестові збірки оновлюються самі: застосунок завантажує нову версію
+         й відкриває системне встановлення. Для збірки в магазини дозвіл прибрати. -->
+    <uses-permission android:name="android.permission.REQUEST_INSTALL_PACKAGES"/>
     <application
         android:label="Чутки"
         android:name="${applicationName}"
@@ -27,6 +30,12 @@
                 <category android:name="android.intent.category.LAUNCHER"/>
             </intent-filter>
         </activity>
+        <!-- Віддає завантажене оновлення системному встановлювачу. -->
+        <provider
+            android:name=".ApkProvider"
+            android:authorities="${applicationId}.apk"
+            android:exported="false"
+            android:grantUriPermissions="true" />
         <!-- Don't delete the meta-data below.
              This is used by the Flutter tool to generate GeneratedPluginRegistrant.java -->
         <meta-data

@@ -39,7 +39,12 @@ const feedScript =
   for (var m = 0; m < more.length; m++) { more[m].remove(); }
   var posts = document.querySelectorAll('.tgme_widget_message_wrap');
   for (var i = 0; i < posts.length - $feedPostCount; i++) { posts[i].remove(); }
-  window.scrollTo(0, 0);
+  // Найновіший допис угорі. Сторінка Telegram сама прокручується до кінця,
+  // тому повертаємо її на початок ще кілька разів.
+  var toTop = function () { window.scrollTo(0, 0); };
+  toTop();
+  setTimeout(toTop, 300);
+  setTimeout(toTop, 1200);
 })();
 ''';
 

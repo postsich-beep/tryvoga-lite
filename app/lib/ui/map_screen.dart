@@ -6,11 +6,13 @@ import '../api/models.dart';
 import '../geo/geo_data.dart';
 import '../state/live_data.dart';
 import '../state/settings_controller.dart';
+import '../update/update_service.dart';
 import 'channel_feed.dart';
 import 'logo.dart';
 import 'map_labels.dart';
 import 'region_screen.dart';
 import 'texts.dart';
+import 'update_banner.dart';
 
 /// Кольори карти: спокійний теплий фон, тонкі світлі межі без чорних контурів.
 /// Рівні тривоги мають однакове значення в обох темах.
@@ -76,10 +78,14 @@ class MapScreen extends StatefulWidget {
     this.clock,
     this.openLink = openExternally,
     this.feedBuilder = defaultFeedBuilder,
+    this.updates,
   });
 
   final RegionApi api;
   final SettingsController settings;
+
+  /// Самооновлення тестових збірок. null там, де його немає.
+  final UpdateService? updates;
 
   /// Межі регіонів. Якщо не задано, завантажуються з ресурсів застосунку.
   final GeoData? geo;
@@ -109,6 +115,7 @@ class _MapScreenState extends State<MapScreen> with WidgetsBindingObserver {
     );
     WidgetsBinding.instance.addObserver(this);
     _live.start();
+    widget.updates?.check();
     _geo = widget.geo;
     if (_geo == null) {
       GeoData.load().then((geo) {
@@ -126,6 +133,7 @@ class _MapScreenState extends State<MapScreen> with WidgetsBindingObserver {
         if (!_regionOpen) {
           _live.start();
         }
+        widget.updates?.onResumed();
       case AppLifecycleState.paused:
       case AppLifecycleState.hidden:
       case AppLifecycleState.detached:
@@ -184,6 +192,7 @@ class _MapScreenState extends State<MapScreen> with WidgetsBindingObserver {
   @override
   Widget build(BuildContext context) {
     final palette = MapPalette.of(context);
+    final updates = widget.updates;
     // Заголовок і нижня смуга лежать поверх карти на напівпрозорому тлі.
     final veil = palette.background.withValues(alpha: 0.82);
     return Scaffold(
@@ -229,12 +238,19 @@ class _MapScreenState extends State<MapScreen> with WidgetsBindingObserver {
                       right: 0,
                       child: ColoredBox(
                         color: veil,
-                        child: _Header(
-                          status: status,
-                          error: _live.error,
-                          stale: _live.isStale,
-                          receivedAt: _live.receivedAt,
-                          onRefresh: _live.refresh,
+                        child: Column(
+                          mainAxisSize: MainAxisSize.min,
+                          crossAxisAlignment: CrossAxisAlignment.stretch,
+                          children: [
+                            _Header(
+                              status: status,
+                              error: _live.error,
+                              stale: _live.isStale,
+                              receivedAt: _live.receivedAt,
+                              onRefresh: _live.refresh,
+                            ),
+                            if (updates != null) UpdateBanner(updates: updates),
+                          ],
                         ),
                       ),
                     ),

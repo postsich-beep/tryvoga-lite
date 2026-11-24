@@ -93,6 +93,10 @@ jobs:
           flutter build apk "${args[@]}"
           cp build/app/outputs/flutter-apk/app-release.apk "$RUNNER_TEMP/chutky.apk"
           ls -l "$RUNNER_TEMP/chutky.apk"
+          # Файл версії: за ним встановлений застосунок дізнається про нову збірку.
+          name=$(sed -n 's/^version: *\([0-9.]*\).*/\1/p' pubspec.yaml)
+          printf '{"code": %s, "name": "%s+%s"}\n' "$BUILD_NUMBER" "$name" "$BUILD_NUMBER" > "$RUNNER_TEMP/version.json"
+          cat "$RUNNER_TEMP/version.json"
       - uses: actions/upload-artifact@v7
         with:
           name: chutky-apk
@@ -105,7 +109,7 @@ jobs:
         run: |
           set -eu
           gh release delete test --yes --cleanup-tag || true
-          gh release create test "$RUNNER_TEMP/chutky.apk" \
+          gh release create test "$RUNNER_TEMP/chutky.apk" "$RUNNER_TEMP/version.json" \
             --target "$GITHUB_SHA" \
             --prerelease \
             --title "Чутки: тестова збірка $BUILD_NUMBER" \
