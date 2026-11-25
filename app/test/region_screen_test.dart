@@ -138,10 +138,11 @@ void main() {
       ];
     await show(tester, FakeApi(status: RegionStatus.fromJson(json)));
 
+    // Карта вища, ніж раніше (260): поруч уміщається десять назв.
     expect(find.text('Громада 1'), findsOneWidget);
-    expect(find.text('Громада 7'), findsOneWidget);
-    expect(find.text('Громада 8'), findsNothing);
-    expect(find.text('ще 5'), findsOneWidget);
+    expect(find.text('Громада 10'), findsOneWidget);
+    expect(find.text('Громада 11'), findsNothing);
+    expect(find.text('ще 2'), findsOneWidget);
 
     await tester.tap(find.byTooltip('Перелік локацій'));
     await tester.pumpAndSettle();
