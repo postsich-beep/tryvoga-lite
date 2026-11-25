@@ -18,6 +18,7 @@ import 'map_palette.dart';
 import 'region_screen.dart';
 import 'texts.dart';
 import 'update_banner.dart';
+import 'update_dialog.dart';
 
 /// Перший екран: карта України з тривогами по областях і районах.
 class MapScreen extends StatefulWidget {
@@ -84,6 +85,7 @@ class _MapScreenState extends State<MapScreen> with WidgetsBindingObserver {
     widget.settings.addListener(_onSettings);
     _live.addListener(_loadHromadaShapes);
     _live.start();
+    widget.updates?.addListener(_offerUpdate);
     widget.updates?.check();
     _geo = widget.geo;
     _hasFavorites = widget.settings.favorites.isNotEmpty;
@@ -151,8 +153,31 @@ class _MapScreenState extends State<MapScreen> with WidgetsBindingObserver {
     }
   }
 
+  /// Збірка, про яку вже питали в цьому запуску: «Пізніше» не повторюється
+  /// щоразу, а смужка з кнопкою «Оновити» лишається на карті.
+  int? _offeredCode;
+
+  /// Нова збірка — одразу вікно з пропозицією оновитися.
+  void _offerUpdate() {
+    final updates = widget.updates;
+    if (updates == null || updates.stage != UpdateStage.available) {
+      return;
+    }
+    final code = updates.newCode;
+    if (code == null || code == _offeredCode) {
+      return;
+    }
+    _offeredCode = code;
+    WidgetsBinding.instance.addPostFrameCallback((_) {
+      if (mounted && updates.stage == UpdateStage.available) {
+        UpdateDialog.show(context, updates);
+      }
+    });
+  }
+
   @override
   void dispose() {
+    widget.updates?.removeListener(_offerUpdate);
     widget.settings.removeListener(_onSettings);
     WidgetsBinding.instance.removeObserver(this);
     _live.removeListener(_loadHromadaShapes);

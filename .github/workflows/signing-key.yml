@@ -1,0 +1,26 @@
+name: signing-key
+
+# Тестові збірки підписуються ключем із кешу GitHub Actions (app.yml). Кеш, до якого
+# не зверталися сім днів, GitHub видаляє, а з іншим ключем Android не встановить
+# оновлення поверх уже встановленого застосунку. Тому ключ читається кожні три дні.
+# Якщо його вже немає, запуск завершується помилкою, і власник отримує лист.
+
+on:
+  schedule:
+    - cron: "23 4 */3 * *"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  keep:
+    name: Ключ підпису живий
+    runs-on: ubuntu-latest
+    steps:
+      - name: Прочитати ключ із кешу
+        uses: actions/cache/restore@v6
+        with:
+          path: ~/.android/debug.keystore
+          key: chutky-test-signing-v1
+          fail-on-cache-miss: true
