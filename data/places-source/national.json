@@ -28,5 +28,10 @@
   "handle": "lachentyt",
   "title": "Лачен пише",
   "type": "news"
+ },
+ {
+  "handle": "povitryanatrivogaaa",
+  "type": "monitoring",
+  "title": "Карта повітряних тривог"
  }
 ]

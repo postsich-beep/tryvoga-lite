@@ -15,6 +15,39 @@
     "score": 73
    },
    {
+    "handle": "alarm_chernivtsi",
+    "title": "Радар Буковина ○ Чернівці • Повітряна ⚠️ тривога • Сирена",
+    "category": "monitoring",
+    "subscribers": 15800,
+    "language": "uk",
+    "media_id": null,
+    "last_post": "2026-11-23T02:34:27+00:00",
+    "score": 70,
+    "rank": 1
+   },
+   {
+    "handle": "sirena_chernivtsi",
+    "title": "Сирени Буковина",
+    "category": "monitoring",
+    "subscribers": 13000,
+    "language": "uk",
+    "media_id": null,
+    "last_post": "2026-11-23T02:35:15+00:00",
+    "score": 70,
+    "rank": 2
+   },
+   {
+    "handle": "radar_chernivtsi",
+    "title": "Чернівці Онлайн | Буковина",
+    "category": "news",
+    "subscribers": 32500,
+    "language": "uk",
+    "media_id": null,
+    "last_post": "2026-11-24T19:38:34+00:00",
+    "score": 73,
+    "rank": 3
+   },
+   {
     "handle": "suspilne_chernivtsi",
     "title": "Суспільне Чернівці",
     "category": "media",
@@ -23,7 +56,7 @@
     "media_id": null,
     "last_post": "2026-11-24T19:13:17+00:00",
     "score": 71,
-    "rank": 1
+    "rank": 4
    },
    {
     "handle": "molbuk",
@@ -34,7 +67,7 @@
     "media_id": null,
     "last_post": "2026-11-24T20:40:14+00:00",
     "score": 70,
-    "rank": 2
+    "rank": 5
    },
    {
     "handle": "shpalta_media",
@@ -45,7 +78,7 @@
     "media_id": null,
     "last_post": "2026-11-24T19:14:17+00:00",
     "score": 61,
-    "rank": 3
+    "rank": 6
    }
   ],
   "links": [

@@ -15,6 +15,17 @@
     "score": 62
    },
    {
+    "handle": "kramatorsk_news",
+    "title": "Типовий Краматорськ",
+    "category": "news",
+    "subscribers": 139000,
+    "language": "uk",
+    "media_id": null,
+    "last_post": "2026-11-24T18:10:44+00:00",
+    "score": 79,
+    "rank": 1
+   },
+   {
     "handle": "vchasnoua",
     "title": "Вчасно |Донбас| Війна |Україна",
     "category": "media",
@@ -23,7 +34,7 @@
     "media_id": null,
     "last_post": "2026-11-24T21:18:37+00:00",
     "score": 69,
-    "rank": 1
+    "rank": 2
    },
    {
     "handle": "suspilnedonbas",
@@ -34,7 +45,7 @@
     "media_id": null,
     "last_post": "2026-11-24T20:48:44+00:00",
     "score": 68,
-    "rank": 2
+    "rank": 3
    }
   ],
   "links": [

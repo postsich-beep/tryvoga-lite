@@ -46,6 +46,28 @@
     "rank": 1
    },
    {
+    "handle": "ppo_kiev",
+    "title": "ППО - Київ🇺🇦Тривога",
+    "category": "monitoring",
+    "subscribers": 178000,
+    "language": "uk",
+    "media_id": null,
+    "last_post": "2026-11-25T06:48:49+00:00",
+    "score": 85,
+    "rank": 2
+   },
+   {
+    "handle": "kiev24",
+    "title": "Київ Головне",
+    "category": "news",
+    "subscribers": 469000,
+    "language": "uk",
+    "media_id": null,
+    "last_post": "2026-11-25T07:14:18+00:00",
+    "score": 89,
+    "rank": 3
+   },
+   {
     "handle": "kievreal1",
     "title": "Реальний Київ | Украина",
     "category": "news",
@@ -54,7 +76,7 @@
     "media_id": null,
     "last_post": "2026-11-24T21:20:35+00:00",
     "score": 87,
-    "rank": 2
+    "rank": 4
    },
    {
     "handle": "kyivoperat",
@@ -65,7 +87,18 @@
     "media_id": null,
     "last_post": "2026-11-24T21:07:30+00:00",
     "score": 83,
-    "rank": 3
+    "rank": 5
+   },
+   {
+    "handle": "sirena_kyiv",
+    "title": "Сирени Київщина",
+    "category": "monitoring",
+    "subscribers": 5330,
+    "language": "uk",
+    "media_id": null,
+    "last_post": "2026-11-25T07:08:47+00:00",
+    "score": 71,
+    "rank": 6
    },
    {
     "handle": "suspilne_kyiv",
@@ -76,7 +109,7 @@
     "media_id": null,
     "last_post": "2026-11-24T21:35:45+00:00",
     "score": 68,
-    "rank": 4
+    "rank": 7
    }
   ],
   "links": [

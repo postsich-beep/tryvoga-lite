@@ -1,0 +1,274 @@
+{
+ "3": [
+  {
+   "handle": "khmelnytskyi_insider",
+   "type": "news"
+  }
+ ],
+ "4": [
+  {
+   "handle": "vinnytsia_insider",
+   "type": "news"
+  },
+  {
+   "handle": "ppo_vinnytsia",
+   "type": "monitoring"
+  }
+ ],
+ "5": [
+  {
+   "handle": "rivne_radar",
+   "type": "monitoring"
+  },
+  {
+   "handle": "rivne_insider",
+   "type": "news"
+  },
+  {
+   "handle": "truexarivne",
+   "type": "news"
+  }
+ ],
+ "8": [
+  {
+   "handle": "volyn_news",
+   "type": "news"
+  },
+  {
+   "handle": "lutsk_monitor",
+   "type": "monitoring"
+  },
+  {
+   "handle": "lutsk_insider",
+   "type": "news"
+  }
+ ],
+ "9": [
+  {
+   "handle": "dnepr_realno",
+   "type": "news"
+  },
+  {
+   "handle": "dnepr_ppo",
+   "type": "monitoring"
+  },
+  {
+   "handle": "dnipromonitor",
+   "type": "news"
+  },
+  {
+   "handle": "dnipro_insider",
+   "type": "news"
+  },
+  {
+   "handle": "live_dnepr",
+   "type": "monitoring"
+  },
+  {
+   "handle": "ppo_dnipro",
+   "type": "monitoring"
+  },
+  {
+   "handle": "typical_dnepr",
+   "type": "news"
+  }
+ ],
+ "10": [
+  {
+   "handle": "zhytomyr_realno",
+   "type": "news"
+  },
+  {
+   "handle": "zhytomyr_operativ",
+   "type": "news"
+  },
+  {
+   "handle": "zhitomir_info",
+   "type": "news"
+  },
+  {
+   "handle": "ppo_zhytomyr",
+   "type": "monitoring"
+  }
+ ],
+ "11": [
+  {
+   "handle": "uzhhorod_insider",
+   "type": "news"
+  }
+ ],
+ "12": [
+  {
+   "handle": "zaporozhye_insider",
+   "type": "news"
+  },
+  {
+   "handle": "zaporozhyenews",
+   "type": "media"
+  }
+ ],
+ "13": [
+  {
+   "handle": "truexafrankivsk",
+   "type": "news"
+  }
+ ],
+ "14": [
+  {
+   "handle": "sirena_kyiv",
+   "type": "monitoring"
+  },
+  {
+   "handle": "ppo_kiev",
+   "type": "monitoring"
+  },
+  {
+   "handle": "kiev24",
+   "type": "news"
+  }
+ ],
+ "15": [
+  {
+   "handle": "kropyvnytskyi_insider",
+   "type": "news"
+  },
+  {
+   "handle": "ppo_kropyvnytskyi",
+   "type": "monitoring"
+  }
+ ],
+ "17": [
+  {
+   "handle": "vanek_nikolaev",
+   "type": "monitoring"
+  },
+  {
+   "handle": "truexanikolaev",
+   "type": "news"
+  }
+ ],
+ "18": [
+  {
+   "handle": "odessa_online",
+   "type": "media"
+  }
+ ],
+ "19": [
+  {
+   "handle": "sirena_kremenchuk",
+   "type": "monitoring"
+  },
+  {
+   "handle": "ppo_poltava",
+   "type": "monitoring"
+  },
+  {
+   "handle": "poltava_insider",
+   "type": "news"
+  },
+  {
+   "handle": "typical_poltava",
+   "type": "news"
+  },
+  {
+   "handle": "kremenchuk_insider",
+   "type": "news"
+  },
+  {
+   "handle": "poltava_monitor",
+   "type": "monitoring"
+  }
+ ],
+ "20": [
+  {
+   "handle": "sumy_insider",
+   "type": "news"
+  }
+ ],
+ "21": [
+  {
+   "handle": "truexaternopil",
+   "type": "news"
+  }
+ ],
+ "22": [
+  {
+   "handle": "kharkiv_insider",
+   "type": "news"
+  },
+  {
+   "handle": "kharkov_now",
+   "type": "news"
+  }
+ ],
+ "23": [
+  {
+   "handle": "kherson_monitoring",
+   "type": "monitoring"
+  },
+  {
+   "handle": "kherson_insider",
+   "type": "news"
+  }
+ ],
+ "24": [
+  {
+   "handle": "typical_cherkasy",
+   "type": "news"
+  }
+ ],
+ "25": [
+  {
+   "handle": "chernihiv_insider",
+   "type": "news"
+  }
+ ],
+ "26": [
+  {
+   "handle": "radar_chernivtsi",
+   "type": "news"
+  },
+  {
+   "handle": "alarm_chernivtsi",
+   "type": "monitoring"
+  },
+  {
+   "handle": "sirena_chernivtsi",
+   "type": "monitoring"
+  }
+ ],
+ "27": [
+  {
+   "handle": "lviv_insider",
+   "type": "news"
+  }
+ ],
+ "28": [
+  {
+   "handle": "kramatorsk_news",
+   "type": "news"
+  }
+ ],
+ "31": [
+  {
+   "handle": "ppo_kiev",
+   "type": "monitoring"
+  },
+  {
+   "handle": "kiev24",
+   "type": "news"
+  },
+  {
+   "handle": "kiev_insider",
+   "type": "news"
+  },
+  {
+   "handle": "monitor_kiev",
+   "type": "monitoring"
+  },
+  {
+   "handle": "monitoring_kyiv",
+   "type": "monitoring"
+  }
+ ]
+}

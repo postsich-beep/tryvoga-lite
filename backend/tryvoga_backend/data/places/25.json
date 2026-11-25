@@ -92,6 +92,17 @@
     "rank": 7
    },
    {
+    "handle": "chernihiv_insider",
+    "title": "Чернігів ⚡️Новини",
+    "category": "news",
+    "subscribers": 23100,
+    "language": "uk",
+    "media_id": null,
+    "last_post": "2026-11-24T20:47:08+00:00",
+    "score": 72,
+    "rank": 8
+   },
+   {
     "handle": "lovechernihiv",
     "title": "Love Chernihiv | Новини Чернігів",
     "category": "city_life",
@@ -100,7 +111,7 @@
     "media_id": null,
     "last_post": "2026-11-24T23:09:51+00:00",
     "score": 75,
-    "rank": 8
+    "rank": 9
    }
   ],
   "links": [

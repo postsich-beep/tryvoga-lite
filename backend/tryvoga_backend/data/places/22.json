@@ -122,6 +122,17 @@
     "rank": 7
    },
    {
+    "handle": "kharkiv_insider",
+    "title": "Харків⚡️Новини",
+    "category": "news",
+    "subscribers": 28900,
+    "language": "uk",
+    "media_id": null,
+    "last_post": "2026-11-24T20:20:02+00:00",
+    "score": 73,
+    "rank": 8
+   },
+   {
     "handle": "kharkov_media",
     "title": "Харьков INFO | 24/7 Свет | Графики",
     "category": "city_life",
@@ -130,7 +141,7 @@
     "media_id": null,
     "last_post": "2026-11-24T23:20:31+00:00",
     "score": 77,
-    "rank": 8
+    "rank": 9
    },
    {
     "handle": "suspilne_kharkiv",
@@ -141,7 +152,7 @@
     "media_id": null,
     "last_post": "2026-11-24T21:24:56+00:00",
     "score": 78,
-    "rank": 9
+    "rank": 10
    },
    {
     "handle": "dumka_media",
@@ -151,8 +162,7 @@
     "language": "uk",
     "media_id": null,
     "last_post": "2026-11-24T18:45:36+00:00",
-    "score": 69,
-    "rank": 10
+    "score": 69
    },
    {
     "handle": "nakipelovo",
@@ -203,6 +213,16 @@
     "media_id": null,
     "last_post": "2026-11-24T18:28:20+00:00",
     "score": 65
+   },
+   {
+    "handle": "kharkov_now",
+    "title": "Харьков ✙ NOW",
+    "category": "news",
+    "subscribers": 20900,
+    "language": "uk",
+    "media_id": null,
+    "last_post": "2026-11-16T22:11:46+00:00",
+    "score": 57
    },
    {
     "handle": "sq_news",

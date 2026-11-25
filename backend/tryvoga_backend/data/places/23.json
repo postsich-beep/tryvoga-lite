@@ -15,6 +15,28 @@
     "score": 71
    },
    {
+    "handle": "kherson_monitoring",
+    "title": "Херсонщина Моніторинг",
+    "category": "monitoring",
+    "subscribers": 69700,
+    "language": "uk",
+    "media_id": null,
+    "last_post": "2026-11-25T07:29:46+00:00",
+    "score": 81,
+    "rank": 1
+   },
+   {
+    "handle": "kherson_insider",
+    "title": "Херсон ⚡️Новини",
+    "category": "news",
+    "subscribers": 10400,
+    "language": "uk",
+    "media_id": null,
+    "last_post": "2026-11-24T20:47:07+00:00",
+    "score": 69,
+    "rank": 2
+   },
+   {
     "handle": "suspilnekherson",
     "title": "Суспільне Херсон",
     "category": "media",
@@ -23,7 +45,7 @@
     "media_id": null,
     "last_post": "2026-11-24T20:11:05+00:00",
     "score": 74,
-    "rank": 1
+    "rank": 3
    },
    {
     "handle": "mostks",
@@ -34,7 +56,7 @@
     "media_id": null,
     "last_post": "2026-11-24T18:34:57+00:00",
     "score": 72,
-    "rank": 2
+    "rank": 4
    },
    {
     "handle": "khersonsuspilne",
@@ -44,8 +66,7 @@
     "language": "uk",
     "media_id": null,
     "last_post": "2026-11-24T20:00:05+00:00",
-    "score": 64,
-    "rank": 3
+    "score": 64
    }
   ],
   "links": [

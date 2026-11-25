@@ -47,8 +47,24 @@ TOP_SIZE = 10
 TOP_BONUS = {"monitoring": 15, "news": 8, "city_life": 2, "media": 0}
 
 
+#: У топі канал російською мовою поступається україномовному (рішення щодо них — за
+#: власником; див. «Рішення» в документі консиліуму).
+TOP_LANGUAGE = {"ru": -10, "mixed": -5}
+
+
 def usefulness(channel: dict) -> float:
-    return (channel.get("score") or 0) + TOP_BONUS.get(channel["category"], 0)
+    return (
+        (channel.get("score") or 0)
+        + TOP_BONUS.get(channel["category"], 0)
+        + TOP_LANGUAGE.get(channel.get("language") or "", 0)
+    )
+
+
+def title_key(title: str) -> str:
+    """Назва без емодзі, розділових знаків і регістру: дві копії одного каналу в топі
+    (наприклад, «Типові Черкаси» і «Типові Черкаси 🇺🇦 Україна») — одна."""
+    words = re.findall(r"[\w']+", title.lower())
+    return " ".join(words[:2])
 
 
 #: Загальнонаціональні офіційні канали: лише органи влади, перевірені вручну.
@@ -388,8 +404,16 @@ class Builder:
             if place["kind"] == "oblast_center":
                 pool += [c for c in place["channels"] if c["category"] != "official"]
         pool = self.dedupe(sorted(pool, key=usefulness, reverse=True))
-        ranked = [{**c, "rank": i} for i, c in enumerate(pool[:TOP_SIZE], 1)]
-        return official + ranked + pool[TOP_SIZE:]
+        top, rest, titles = [], [], set()
+        for channel in pool:
+            key = title_key(channel["title"])
+            if len(top) < TOP_SIZE and key not in titles:
+                titles.add(key)
+                top.append(channel)
+            else:
+                rest.append(channel)
+        ranked = [{**c, "rank": i} for i, c in enumerate(top, 1)]
+        return official + ranked + rest
 
 
 def main() -> int:

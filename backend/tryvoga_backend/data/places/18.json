@@ -48,6 +48,17 @@
     "rank": 3
    },
    {
+    "handle": "odessa_online",
+    "title": "Odesa.online – новини Одеси",
+    "category": "media",
+    "subscribers": 17200,
+    "language": "uk",
+    "media_id": null,
+    "last_post": "2026-11-25T06:58:58+00:00",
+    "score": 76,
+    "rank": 4
+   },
+   {
     "handle": "suspilneodesa",
     "title": "Суспільне Одеса",
     "category": "media",
@@ -56,7 +67,7 @@
     "media_id": null,
     "last_post": "2026-11-24T20:00:54+00:00",
     "score": 75,
-    "rank": 4
+    "rank": 5
    },
    {
     "handle": "odessa_typical",
@@ -67,7 +78,7 @@
     "media_id": null,
     "last_post": "2026-11-24T23:19:53+00:00",
     "score": 69,
-    "rank": 5
+    "rank": 6
    },
    {
     "handle": "OdessaDumskayaNet",
@@ -78,7 +89,7 @@
     "media_id": null,
     "last_post": "2026-11-24T20:16:13+00:00",
     "score": 66,
-    "rank": 6
+    "rank": 7
    }
   ],
   "links": [

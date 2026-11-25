@@ -1,5 +1,5 @@
 {
- "kept": 396,
+ "kept": 453,
  "rejected_by_reason": {
   "too_small": 5,
   "silent": 66,
@@ -13,57 +13,57 @@
   "3": {
    "places": 9,
    "places_with_channels": 5,
-   "channels": 12
+   "channels": 16
   },
   "4": {
    "places": 10,
    "places_with_channels": 3,
-   "channels": 15
+   "channels": 26
   },
   "5": {
    "places": 7,
    "places_with_channels": 1,
-   "channels": 8
+   "channels": 13
   },
   "8": {
    "places": 6,
    "places_with_channels": 1,
-   "channels": 5
+   "channels": 8
   },
   "9": {
    "places": 14,
    "places_with_channels": 3,
-   "channels": 11
+   "channels": 19
   },
   "10": {
    "places": 8,
    "places_with_channels": 5,
-   "channels": 17
+   "channels": 29
   },
   "11": {
    "places": 8,
    "places_with_channels": 0,
-   "channels": 2
+   "channels": 3
   },
   "12": {
    "places": 10,
    "places_with_channels": 3,
-   "channels": 7
+   "channels": 11
   },
   "13": {
    "places": 9,
    "places_with_channels": 2,
-   "channels": 5
+   "channels": 8
   },
   "14": {
    "places": 16,
    "places_with_channels": 12,
-   "channels": 23
+   "channels": 26
   },
   "15": {
    "places": 6,
    "places_with_channels": 3,
-   "channels": 16
+   "channels": 23
   },
   "16": {
    "places": 8,
@@ -73,62 +73,62 @@
   "17": {
    "places": 7,
    "places_with_channels": 1,
-   "channels": 2
+   "channels": 5
   },
   "18": {
    "places": 13,
    "places_with_channels": 6,
-   "channels": 16
+   "channels": 18
   },
   "19": {
    "places": 7,
    "places_with_channels": 5,
-   "channels": 29
+   "channels": 40
   },
   "20": {
    "places": 12,
    "places_with_channels": 8,
-   "channels": 27
+   "channels": 37
   },
   "21": {
    "places": 7,
    "places_with_channels": 1,
-   "channels": 5
+   "channels": 8
   },
   "22": {
    "places": 13,
    "places_with_channels": 10,
-   "channels": 40
+   "channels": 49
   },
   "23": {
    "places": 8,
    "places_with_channels": 1,
-   "channels": 5
+   "channels": 7
   },
   "24": {
    "places": 9,
    "places_with_channels": 4,
-   "channels": 22
+   "channels": 24
   },
   "25": {
    "places": 9,
    "places_with_channels": 5,
-   "channels": 16
+   "channels": 23
   },
   "26": {
    "places": 9,
    "places_with_channels": 1,
-   "channels": 5
+   "channels": 8
   },
   "27": {
    "places": 14,
    "places_with_channels": 9,
-   "channels": 37
+   "channels": 40
   },
   "28": {
    "places": 15,
    "places_with_channels": 1,
-   "channels": 4
+   "channels": 5
   },
   "29": {
    "places": 1,
@@ -143,7 +143,7 @@
   "31": {
    "places": 10,
    "places_with_channels": 3,
-   "channels": 21
+   "channels": 26
   }
  },
  "rejected": [

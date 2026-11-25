@@ -19,7 +19,8 @@
     "subscribers": 185000,
     "media_id": null,
     "language": "uk",
-    "score": 80
+    "score": 80,
+    "rank": null
    },
    {
     "id": "kozytskyy_maksym_official",
@@ -34,7 +35,8 @@
     "subscribers": 134000,
     "media_id": null,
     "language": "uk",
-    "score": 79
+    "score": 79,
+    "rank": null
    },
    {
     "id": "dczloda",
@@ -49,7 +51,8 @@
     "subscribers": 344000,
     "media_id": null,
     "language": "uk",
-    "score": 75
+    "score": 75,
+    "rank": null
    },
    {
     "id": "people_of_action",
@@ -64,7 +67,8 @@
     "subscribers": 22400,
     "media_id": null,
     "language": "uk",
-    "score": 72
+    "score": 72,
+    "rank": null
    },
    {
     "id": "lvivpatrolpolice",
@@ -79,7 +83,8 @@
     "subscribers": 3500,
     "media_id": null,
     "language": "uk",
-    "score": 64
+    "score": 64,
+    "rank": null
    },
    {
     "id": "dsns_lviv",
@@ -94,7 +99,8 @@
     "subscribers": 1480,
     "media_id": null,
     "language": "uk",
-    "score": 61
+    "score": 61,
+    "rank": null
    },
    {
     "id": "lvivtruexa",
@@ -109,7 +115,8 @@
     "subscribers": 348000,
     "media_id": "R40-07085",
     "language": "uk",
-    "score": 91
+    "score": 91,
+    "rank": 1
    },
    {
     "id": "lvivych_news",
@@ -124,7 +131,8 @@
     "subscribers": 464000,
     "media_id": null,
     "language": "uk",
-    "score": 84
+    "score": 84,
+    "rank": 2
    },
    {
     "id": "lvivtp",
@@ -139,7 +147,8 @@
     "subscribers": 243000,
     "media_id": null,
     "language": "uk",
-    "score": 81
+    "score": 81,
+    "rank": 3
    },
    {
     "id": "lviv_realno",
@@ -154,37 +163,24 @@
     "subscribers": 166000,
     "media_id": null,
     "language": "uk",
-    "score": 80
+    "score": 80,
+    "rank": 4
    },
    {
-    "id": "Lv1256",
-    "title": "Так люблю той Львів",
+    "id": "lvivVScoronavirus",
+    "title": "Львів. Оперативно",
     "description": "",
     "kind": "unofficial",
     "scope": "region",
     "default_enabled": true,
-    "url": "https://t.me/Lv1256",
-    "preview_url": "https://t.me/s/Lv1256",
-    "category": "city_life",
-    "subscribers": 135000,
+    "url": "https://t.me/lvivVScoronavirus",
+    "preview_url": "https://t.me/s/lvivVScoronavirus",
+    "category": "monitoring",
+    "subscribers": 27100,
     "media_id": null,
     "language": "uk",
-    "score": 79
-   },
-   {
-    "id": "zaxidnet",
-    "title": "ZAXID.NET",
-    "description": "",
-    "kind": "unofficial",
-    "scope": "region",
-    "default_enabled": true,
-    "url": "https://t.me/zaxidnet",
-    "preview_url": "https://t.me/s/zaxidnet",
-    "category": "media",
-    "subscribers": 14100,
-    "media_id": "R40-07267",
-    "language": "uk",
-    "score": 78
+    "score": 73,
+    "rank": 5
    },
    {
     "id": "lvivOff",
@@ -199,22 +195,8 @@
     "subscribers": 87100,
     "media_id": null,
     "language": "uk",
-    "score": 77
-   },
-   {
-    "id": "suspilnelviv",
-    "title": "Суспільне Львів",
-    "description": "",
-    "kind": "unofficial",
-    "scope": "region",
-    "default_enabled": true,
-    "url": "https://t.me/suspilnelviv",
-    "preview_url": "https://t.me/s/suspilnelviv",
-    "category": "media",
-    "subscribers": 71700,
-    "media_id": null,
-    "language": "uk",
-    "score": 77
+    "score": 77,
+    "rank": 6
    },
    {
     "id": "lviv_lmbrg",
@@ -229,7 +211,88 @@
     "subscribers": 68000,
     "media_id": null,
     "language": "uk",
-    "score": 76
+    "score": 76,
+    "rank": 7
+   },
+   {
+    "id": "Lv1256",
+    "title": "Так люблю той Львів",
+    "description": "",
+    "kind": "unofficial",
+    "scope": "region",
+    "default_enabled": true,
+    "url": "https://t.me/Lv1256",
+    "preview_url": "https://t.me/s/Lv1256",
+    "category": "city_life",
+    "subscribers": 135000,
+    "media_id": null,
+    "language": "uk",
+    "score": 79,
+    "rank": 8
+   },
+   {
+    "id": "zaxidnet",
+    "title": "ZAXID.NET",
+    "description": "",
+    "kind": "unofficial",
+    "scope": "region",
+    "default_enabled": true,
+    "url": "https://t.me/zaxidnet",
+    "preview_url": "https://t.me/s/zaxidnet",
+    "category": "media",
+    "subscribers": 14100,
+    "media_id": "R40-07267",
+    "language": "uk",
+    "score": 78,
+    "rank": 9
+   },
+   {
+    "id": "suspilnelviv",
+    "title": "Суспільне Львів",
+    "description": "",
+    "kind": "unofficial",
+    "scope": "region",
+    "default_enabled": true,
+    "url": "https://t.me/suspilnelviv",
+    "preview_url": "https://t.me/s/suspilnelviv",
+    "category": "media",
+    "subscribers": 71700,
+    "media_id": null,
+    "language": "uk",
+    "score": 77,
+    "rank": 10
+   },
+   {
+    "id": "varta1",
+    "title": "VARTA1 Львів Львівщина",
+    "description": "",
+    "kind": "unofficial",
+    "scope": "region",
+    "default_enabled": true,
+    "url": "https://t.me/varta1",
+    "preview_url": "https://t.me/s/varta1",
+    "category": "media",
+    "subscribers": 57500,
+    "media_id": null,
+    "language": "uk",
+    "score": 76,
+    "rank": null
+   },
+   {
+    "id": "lviv_insider",
+    "title": "Львів ⚡️Новини",
+    "description": "",
+    "kind": "unofficial",
+    "scope": "region",
+    "default_enabled": true,
+    "url": "https://t.me/lviv_insider",
+    "preview_url": "https://t.me/s/lviv_insider",
+    "category": "news",
+    "subscribers": 54400,
+    "media_id": null,
+    "language": "uk",
+    "score": 75,
+    "rank": null
    },
    {
     "id": "lvivmedia",
@@ -244,7 +307,8 @@
     "subscribers": 14100,
     "media_id": null,
     "language": "uk",
-    "score": 70
+    "score": 70,
+    "rank": null
    },
    {
     "id": "portallviv",
@@ -259,7 +323,8 @@
     "subscribers": 2970,
     "media_id": null,
     "language": "uk",
-    "score": 64
+    "score": 64,
+    "rank": null
    },
    {
     "id": "zahid_golovne",
@@ -274,7 +339,8 @@
     "subscribers": 2620,
     "media_id": null,
     "language": "uk",
-    "score": 63
+    "score": 63,
+    "rank": null
    }
   ],
   "links": [
@@ -333,7 +399,8 @@
      "subscribers": 86100,
      "media_id": null,
      "language": "uk",
-     "score": 77
+     "score": 77,
+     "rank": null
     },
     {
      "id": "lviv_adm",
@@ -348,7 +415,8 @@
      "subscribers": 7240,
      "media_id": null,
      "language": "uk",
-     "score": 67
+     "score": 67,
+     "rank": null
     },
     {
      "id": "lvivych_news",
@@ -363,7 +431,8 @@
      "subscribers": 464000,
      "media_id": null,
      "language": "uk",
-     "score": 84
+     "score": 84,
+     "rank": null
     },
     {
      "id": "lvivtp",
@@ -378,7 +447,8 @@
      "subscribers": 243000,
      "media_id": null,
      "language": "uk",
-     "score": 81
+     "score": 81,
+     "rank": null
     },
     {
      "id": "Lv1256",
@@ -393,7 +463,8 @@
      "subscribers": 135000,
      "media_id": null,
      "language": "uk",
-     "score": 79
+     "score": 79,
+     "rank": null
     },
     {
      "id": "varta1",
@@ -408,7 +479,8 @@
      "subscribers": 57500,
      "media_id": null,
      "language": "uk",
-     "score": 76
+     "score": 76,
+     "rank": null
     },
     {
      "id": "lvivVScoronavirus",
@@ -423,7 +495,8 @@
      "subscribers": 27100,
      "media_id": null,
      "language": "uk",
-     "score": 73
+     "score": 73,
+     "rank": null
     }
    ],
    "links": [
@@ -461,7 +534,8 @@
      "subscribers": 8110,
      "media_id": null,
      "language": "uk",
-     "score": 68
+     "score": 68,
+     "rank": null
     }
    ],
    "links": [
@@ -505,7 +579,8 @@
      "subscribers": 8810,
      "media_id": null,
      "language": "uk",
-     "score": 68
+     "score": 68,
+     "rank": null
     },
     {
      "id": "drohobych_nez",
@@ -520,7 +595,8 @@
      "subscribers": 3860,
      "media_id": null,
      "language": "uk",
-     "score": 65
+     "score": 65,
+     "rank": null
     },
     {
      "id": "Vartonews",
@@ -535,7 +611,8 @@
      "subscribers": 2360,
      "media_id": null,
      "language": "uk",
-     "score": 55
+     "score": 55,
+     "rank": null
     },
     {
      "id": "drogmedia",
@@ -550,7 +627,8 @@
      "subscribers": 385,
      "media_id": null,
      "language": null,
-     "score": 50
+     "score": 50,
+     "rank": null
     }
    ],
    "links": [
@@ -588,7 +666,8 @@
      "subscribers": 25300,
      "media_id": null,
      "language": "uk",
-     "score": 72
+     "score": 72,
+     "rank": null
     }
    ],
    "links": []
@@ -626,7 +705,8 @@
      "subscribers": 1150,
      "media_id": null,
      "language": "uk",
-     "score": 60
+     "score": 60,
+     "rank": null
     }
    ],
    "links": []
@@ -675,7 +755,8 @@
      "subscribers": 6380,
      "media_id": null,
      "language": "uk",
-     "score": 67
+     "score": 67,
+     "rank": null
     }
    ],
    "links": []
@@ -702,7 +783,8 @@
      "subscribers": 11800,
      "media_id": null,
      "language": "uk",
-     "score": 69
+     "score": 69,
+     "rank": null
     },
     {
      "id": "stryi_info",
@@ -717,7 +799,8 @@
      "subscribers": 26200,
      "media_id": null,
      "language": "uk",
-     "score": 73
+     "score": 73,
+     "rank": null
     }
    ],
    "links": []
@@ -744,7 +827,8 @@
      "subscribers": 13000,
      "media_id": null,
      "language": "uk",
-     "score": 70
+     "score": 70,
+     "rank": null
     }
    ],
    "links": []
@@ -771,7 +855,8 @@
      "subscribers": 37100,
      "media_id": null,
      "language": "uk",
-     "score": 74
+     "score": 74,
+     "rank": null
     }
    ],
    "links": []
@@ -802,7 +887,8 @@
    "subscribers": 937000,
    "media_id": null,
    "language": "uk",
-   "score": 87
+   "score": 87,
+   "rank": null
   },
   {
    "id": "truexanewsua",
@@ -817,7 +903,24 @@
    "subscribers": 3170000,
    "media_id": "R40-06805",
    "language": "uk",
-   "score": 95
+   "score": 95,
+   "rank": null
+  },
+  {
+   "id": "povitryanatrivogaaa",
+   "title": "Карта повітряних тривог ‼️ Вибухи ‼️ Ракети",
+   "description": "",
+   "kind": "unofficial",
+   "scope": "national",
+   "default_enabled": true,
+   "url": "https://t.me/povitryanatrivogaaa",
+   "preview_url": "https://t.me/s/povitryanatrivogaaa",
+   "category": "monitoring",
+   "subscribers": 729000,
+   "media_id": null,
+   "language": "uk",
+   "score": 91,
+   "rank": null
   },
   {
    "id": "vanek_nikolaev",
@@ -832,7 +935,8 @@
    "subscribers": 2560000,
    "media_id": null,
    "language": "uk",
-   "score": 87
+   "score": 87,
+   "rank": null
   },
   {
    "id": "lachentyt",
@@ -847,7 +951,8 @@
    "subscribers": 1570000,
    "media_id": null,
    "language": "uk",
-   "score": 87
+   "score": 87,
+   "rank": null
   },
   {
    "id": "eRadarrua",
@@ -862,7 +967,8 @@
    "subscribers": 411000,
    "media_id": null,
    "language": "uk",
-   "score": 83
+   "score": 83,
+   "rank": null
   },
   {
    "id": "war_monitor",
@@ -877,7 +983,8 @@
    "subscribers": 955000,
    "media_id": null,
    "language": "uk",
-   "score": 79
+   "score": 79,
+   "rank": null
   }
  ],
  "note": "Неофіційні канали — це те, що «кажуть»: їхні повідомлення ніхто не перевіряє, і вони не є статусом тривоги. Офіційні канали й сайти позначено окремо."

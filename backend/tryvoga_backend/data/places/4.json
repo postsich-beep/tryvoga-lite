@@ -47,6 +47,17 @@
     "rank": 2
    },
    {
+    "handle": "ppo_vinnytsia",
+    "title": "ППО - Вінниця🇺🇦Тривога",
+    "category": "monitoring",
+    "subscribers": 12900,
+    "language": "uk",
+    "media_id": null,
+    "last_post": "2026-11-25T07:05:04+00:00",
+    "score": 75,
+    "rank": 3
+   },
+   {
     "handle": "vinnitsia1",
     "title": "Вінниця ІНФО 24/7 ⚡️ Новини Світло Вінниччина",
     "category": "news",
@@ -55,7 +66,7 @@
     "media_id": null,
     "last_post": "2026-11-24T21:23:18+00:00",
     "score": 78,
-    "rank": 3
+    "rank": 4
    },
    {
     "handle": "times_vinnytsia",
@@ -66,7 +77,7 @@
     "media_id": null,
     "last_post": "2026-11-24T20:59:58+00:00",
     "score": 76,
-    "rank": 4
+    "rank": 5
    },
    {
     "handle": "moment_vinnytsia",
@@ -77,7 +88,7 @@
     "media_id": null,
     "last_post": "2026-11-24T18:04:22+00:00",
     "score": 76,
-    "rank": 5
+    "rank": 6
    },
    {
     "handle": "tvoya_vinnytsia",
@@ -88,7 +99,7 @@
     "media_id": null,
     "last_post": "2026-11-24T20:32:51+00:00",
     "score": 76,
-    "rank": 6
+    "rank": 7
    },
    {
     "handle": "vinnitsa_info",
@@ -99,7 +110,7 @@
     "media_id": "R40-03203",
     "last_post": "2026-11-24T17:08:09+00:00",
     "score": 83,
-    "rank": 7
+    "rank": 8
    },
    {
     "handle": "vinnitsa_vinnistya",
@@ -110,7 +121,18 @@
     "media_id": null,
     "last_post": "2026-11-24T20:04:42+00:00",
     "score": 75,
-    "rank": 8
+    "rank": 9
+   },
+   {
+    "handle": "vinnytsia_insider",
+    "title": "Вінниця⚡️Новини",
+    "category": "news",
+    "subscribers": 25100,
+    "language": "uk",
+    "media_id": null,
+    "last_post": "2026-11-24T20:47:09+00:00",
+    "score": 72,
+    "rank": 10
    },
    {
     "handle": "suspilne_vinnytsia",
@@ -120,8 +142,7 @@
     "language": "uk",
     "media_id": null,
     "last_post": "2026-11-24T19:28:17+00:00",
-    "score": 77,
-    "rank": 9
+    "score": 77
    },
    {
     "handle": "vn20minut",
@@ -131,8 +152,7 @@
     "language": "uk",
     "media_id": null,
     "last_post": "2026-11-24T20:02:02+00:00",
-    "score": 76,
-    "rank": 10
+    "score": 76
    }
   ],
   "links": [

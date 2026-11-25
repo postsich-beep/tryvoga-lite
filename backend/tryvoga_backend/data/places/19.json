@@ -46,6 +46,17 @@
     "rank": 1
    },
    {
+    "handle": "sirena_kremenchuk",
+    "title": "СИРЕНА Кременчук",
+    "category": "monitoring",
+    "subscribers": 73500,
+    "language": "uk",
+    "media_id": null,
+    "last_post": "2026-11-25T02:40:49+00:00",
+    "score": 82,
+    "rank": 2
+   },
+   {
     "handle": "ZhenyokSay",
     "title": "Женьок Вещає",
     "category": "monitoring",
@@ -54,7 +65,7 @@
     "media_id": null,
     "last_post": "2026-11-24T23:17:13+00:00",
     "score": 80,
-    "rank": 2
+    "rank": 3
    },
    {
     "handle": "region_poltava_syrena",
@@ -65,7 +76,51 @@
     "media_id": null,
     "last_post": "2026-11-24T23:38:01+00:00",
     "score": 80,
-    "rank": 3
+    "rank": 4
+   },
+   {
+    "handle": "ppo_poltava",
+    "title": "ППО Полтавщина: Нічні мисливці",
+    "category": "monitoring",
+    "subscribers": 34300,
+    "language": "uk",
+    "media_id": null,
+    "last_post": "2026-11-25T07:03:01+00:00",
+    "score": 79,
+    "rank": 5
+   },
+   {
+    "handle": "poltava_monitor",
+    "title": "Страж Полтавщини",
+    "category": "monitoring",
+    "subscribers": 4760,
+    "language": "uk",
+    "media_id": null,
+    "last_post": "2026-11-25T06:12:56+00:00",
+    "score": 71,
+    "rank": 6
+   },
+   {
+    "handle": "typical_poltava",
+    "title": "Типова Полтавщина",
+    "category": "news",
+    "subscribers": 16700,
+    "language": "uk",
+    "media_id": null,
+    "last_post": "2026-11-25T02:40:48+00:00",
+    "score": 76,
+    "rank": 7
+   },
+   {
+    "handle": "kremenchuk_insider",
+    "title": "Кременчук ⚡️ Новини",
+    "category": "news",
+    "subscribers": 11300,
+    "language": "uk",
+    "media_id": null,
+    "last_post": "2026-11-24T20:47:08+00:00",
+    "score": 69,
+    "rank": 8
    },
    {
     "handle": "suspilnepoltava",
@@ -76,7 +131,7 @@
     "media_id": null,
     "last_post": "2026-11-24T19:04:45+00:00",
     "score": 76,
-    "rank": 4
+    "rank": 9
    },
    {
     "handle": "poltava_to",
@@ -87,7 +142,17 @@
     "media_id": null,
     "last_post": "2026-11-24T17:48:07+00:00",
     "score": 71,
-    "rank": 5
+    "rank": 10
+   },
+   {
+    "handle": "poltava_insider",
+    "title": "Полтава ⚡️Новини",
+    "category": "news",
+    "subscribers": 21800,
+    "language": "uk",
+    "media_id": null,
+    "last_post": "2026-11-24T20:56:40+00:00",
+    "score": 72
    },
    {
     "handle": "pl_zmist",
@@ -97,8 +162,7 @@
     "language": "uk",
     "media_id": null,
     "last_post": "2026-11-24T16:25:35+00:00",
-    "score": 68,
-    "rank": 6
+    "score": 68
    },
    {
     "handle": "polltava0532ua",
@@ -108,8 +172,7 @@
     "language": "uk",
     "media_id": null,
     "last_post": "2026-11-24T23:37:27+00:00",
-    "score": 68,
-    "rank": 7
+    "score": 68
    },
    {
     "handle": "poltavawave",
@@ -119,8 +182,7 @@
     "language": "uk",
     "media_id": null,
     "last_post": "2026-11-24T13:58:01+00:00",
-    "score": 63,
-    "rank": 8
+    "score": 63
    },
    {
     "handle": "poltavanovosti",
@@ -130,8 +192,7 @@
     "language": "uk",
     "media_id": null,
     "last_post": "2026-11-20T11:02:37+00:00",
-    "score": 54,
-    "rank": 9
+    "score": 54
    }
   ],
   "links": [

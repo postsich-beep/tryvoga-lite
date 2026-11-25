@@ -47,6 +47,17 @@
     "rank": 2
    },
    {
+    "handle": "ppo_kropyvnytskyi",
+    "title": "ППО - Кропивницький🇺🇦Тривога",
+    "category": "monitoring",
+    "subscribers": 4900,
+    "language": "uk",
+    "media_id": null,
+    "last_post": "2026-11-25T06:57:19+00:00",
+    "score": 71,
+    "rank": 3
+   },
+   {
     "handle": "k_pravda",
     "title": "Кіровоградська Правда",
     "category": "media",
@@ -55,7 +66,18 @@
     "media_id": "R40-07429",
     "last_post": "2026-11-24T19:54:05+00:00",
     "score": 83,
-    "rank": 3
+    "rank": 4
+   },
+   {
+    "handle": "kropyvnytskyi_insider",
+    "title": "Кропивницький ⚡️Новини",
+    "category": "news",
+    "subscribers": 22100,
+    "language": "uk",
+    "media_id": null,
+    "last_post": "2026-11-24T20:47:08+00:00",
+    "score": 72,
+    "rank": 5
    },
    {
     "handle": "kroppolice2",
@@ -66,7 +88,7 @@
     "media_id": null,
     "last_post": "2026-11-24T16:04:14+00:00",
     "score": 69,
-    "rank": 4
+    "rank": 6
    },
    {
     "handle": "suspilnekropyvnytskyi",
@@ -77,7 +99,7 @@
     "media_id": null,
     "last_post": "2026-11-24T19:59:09+00:00",
     "score": 75,
-    "rank": 5
+    "rank": 7
    },
    {
     "handle": "kypurnet",
@@ -88,7 +110,7 @@
     "media_id": null,
     "last_post": "2026-11-24T20:45:51+00:00",
     "score": 61,
-    "rank": 6
+    "rank": 8
    },
    {
     "handle": "mykrop1",
@@ -99,7 +121,7 @@
     "media_id": null,
     "last_post": "2026-11-24T19:44:57+00:00",
     "score": 60,
-    "rank": 7
+    "rank": 9
    },
    {
     "handle": "gre4kainfo",
@@ -110,7 +132,7 @@
     "media_id": null,
     "last_post": "2026-11-24T15:00:22+00:00",
     "score": 64,
-    "rank": 8
+    "rank": 10
    },
    {
     "handle": "kirovogradnovyny",
@@ -120,8 +142,7 @@
     "language": "uk",
     "media_id": null,
     "last_post": "2026-11-22T06:17:19+00:00",
-    "score": 56,
-    "rank": 9
+    "score": 56
    }
   ],
   "links": [

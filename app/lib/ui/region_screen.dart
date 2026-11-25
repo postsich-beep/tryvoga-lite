@@ -223,6 +223,9 @@ class _RegionScreenState extends State<RegionScreen> with WidgetsBindingObserver
     // стрічкою внизу.
     final unofficial = [...?places?.oblastChannels.where((c) => !c.official)];
     final official = [...?places?.oblastChannels.where((c) => c.official)];
+    // Канал із топу області (Ванёк на Миколаївщині) у «Вся Україна» не повторюється.
+    final inTop = {for (final c in unofficial) c.id.toLowerCase()};
+    final national = [...?places?.national.where((c) => !inTop.contains(c.id.toLowerCase()))];
     return [
       ...main,
       gap,
@@ -245,10 +248,10 @@ class _RegionScreenState extends State<RegionScreen> with WidgetsBindingObserver
           empty: 'Неофіційних каналів області в базі ще немає.',
         ),
         gap,
-        if (places.national.isNotEmpty) ...[
+        if (national.isNotEmpty) ...[
           ChannelSection(
             title: 'Вся Україна',
-            channels: places.national,
+            channels: national,
             onOpen: _openChannel,
             limit: placeSecondaryLimit,
           ),
