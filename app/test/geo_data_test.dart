@@ -11,6 +11,13 @@ void main() {
   group('умовна карта', () {
     final geo = testGeo();
 
+    test('сусідні області мають різні відтінки, більша — основний', () {
+      expect(geo.oblastBorders['27'], {'14': 2});
+      expect(geo.shadeOf('27'), 0);
+      expect(geo.shadeOf('14'), isNot(0));
+      expect(geo.shadeOf('99'), 0);
+    });
+
     test('точка потрапляє у свою область', () {
       expect(geo.oblastAt(const LatLng(49.5, 24)), '27');
       expect(geo.oblastAt(const LatLng(49.5, 28)), '27');
@@ -57,6 +64,38 @@ void main() {
       expect(geo.oblasts, hasLength(27));
       expect(geo.raions.where((raion) => raion.oblastUid == '27'), hasLength(7));
       expect(geo.attribution, contains('OpenStreetMap'));
+    });
+
+    test('сусіди з довгою спільною межею мають різні відтінки', () {
+      final shades = geo.oblastShades;
+      expect(shades.keys.toSet(), {for (final oblast in geo.oblasts) oblast.oblastUid});
+      expect(shades.values.toSet(), {0, 1, 2});
+      geo.oblastBorders.forEach((uid, neighbours) {
+        neighbours.forEach((other, length) {
+          if (length >= 25) {
+            expect(shades[uid], isNot(shades[other]), reason: 'межа $uid і $other');
+          }
+        });
+      });
+      // Схід, де тривоги найчастіше: Харківщина, Донеччина, Луганщина,
+      // Дніпропетровщина, Запоріжжя.
+      for (final (a, b) in [
+        ('22', '28'),
+        ('28', '16'),
+        ('22', '16'),
+        ('9', '28'),
+        ('9', '12'),
+        ('12', '28'),
+        ('9', '22'),
+      ]) {
+        expect(geo.oblastBorders[a], contains(b));
+        expect(shades[a], isNot(shades[b]), reason: 'межа $a і $b');
+      }
+    });
+
+    test('Київ усередині Київської області має інший відтінок', () {
+      expect(geo.oblastBorders['31'], contains('14'));
+      expect(geo.shadeOf('31'), isNot(geo.shadeOf('14')));
     });
 
     test('міста потрапляють у свої області', () {

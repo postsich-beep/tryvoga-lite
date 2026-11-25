@@ -678,14 +678,14 @@ class _UkraineMap extends StatelessWidget {
   /// Завантажені карти областей: з них беруться фігури громад із тривогою.
   final Map<String, OblastGeo> oblastGeos;
 
-  /// Громади й міста з власною тривогою та їхній колір. Громада бере найвищий
-  /// рівень: свій, свого району чи області, тому не «знижує» колір довкола себе.
-  List<(Hromada, _Paint)> _alertedHromadas() {
+  /// Громади й міста з власною тривогою, їхній рівень і область. Громада бере
+  /// найвищий рівень: свій, свого району чи області, тому не «знижує» колір довкола себе.
+  List<(Hromada, _Paint, String)> _alertedHromadas() {
     final status = this.status;
     if (status == null) {
       return const [];
     }
-    final result = <(Hromada, _Paint)>[];
+    final result = <(Hromada, _Paint, String)>[];
     for (final area in status.areas) {
       final hromada = oblastGeos[area.oblastUid]?.hromadaByUid(area.uid);
       if (hromada == null) {
@@ -701,7 +701,7 @@ class _UkraineMap extends StatelessWidget {
           paint = _levelPaint(wider);
         }
       }
-      result.add((hromada, paint));
+      result.add((hromada, paint, area.oblastUid));
     }
     return result;
   }
@@ -711,12 +711,23 @@ class _UkraineMap extends StatelessWidget {
     return area.alertLevel == 'yellow' ? _Paint.yellow : _Paint.red;
   }
 
-  Color _color(MapPalette palette, _Paint paint) {
+  /// Колір рівня у відтінку області: сусідні області одного рівня різняться відтінком.
+  Color _color(MapPalette palette, _Paint paint, String oblastUid) {
+    final shade = geo.shadeOf(oblastUid);
     return switch (paint) {
       _Paint.noData => palette.noData,
-      _Paint.calm => palette.calm,
-      _Paint.yellow => palette.yellow,
-      _Paint.red => palette.red,
+      _Paint.calm => palette.calmShades[shade],
+      _Paint.yellow => palette.yellowShades[shade],
+      _Paint.red => palette.redShades[shade],
+    };
+  }
+
+  /// Колір підпису, що читається на фігурі.
+  Color _textColor(MapPalette palette, GeoShape shape) {
+    return switch (_paint(shape)) {
+      _Paint.red => palette.onRedShades[geo.shadeOf(shape.oblastUid)],
+      _Paint.yellow => const Color(0xFF4A3900),
+      _Paint.calm || _Paint.noData => palette.label,
     };
   }
 
@@ -748,7 +759,9 @@ class _UkraineMap extends StatelessWidget {
     return _paint(shape).index >= _Paint.yellow.index;
   }
 
-  Color _fill(MapPalette palette, GeoShape shape) => _color(palette, _paint(shape));
+  Color _fill(MapPalette palette, GeoShape shape) {
+    return _color(palette, _paint(shape), shape.oblastUid);
+  }
 
   @override
   Widget build(BuildContext context) {
@@ -759,26 +772,27 @@ class _UkraineMap extends StatelessWidget {
           Polygon(
             points: ring,
             color: _fill(palette, raion),
-            borderColor: palette.raionBorder,
-            borderStrokeWidth: 0.6,
+            borderColor: palette.shadedRaionBorder,
+            borderStrokeWidth: 0.5,
           ),
       // Громади й міста з власною тривогою — поверх районів.
-      for (final (hromada, paint) in _alertedHromadas())
+      for (final (hromada, paint, oblastUid) in _alertedHromadas())
         for (final part in hromada.parts)
           Polygon(
             points: part.outer,
             holePointsList: part.holes,
-            color: _color(palette, paint),
-            borderColor: palette.raionBorder,
-            borderStrokeWidth: 0.6,
+            color: _color(palette, paint, oblastUid),
+            borderColor: palette.shadedRaionBorder,
+            borderStrokeWidth: 0.5,
           ),
+      // Межі областей — світла щілина між відтінками.
       for (final oblast in geo.oblasts)
         for (final ring in oblast.rings)
           Polygon(
             points: ring,
             color: oblast.solid ? _fill(palette, oblast) : null,
-            borderColor: palette.oblastBorder,
-            borderStrokeWidth: 1,
+            borderColor: palette.shadedOblastBorder,
+            borderStrokeWidth: 1.2,
           ),
     ];
 
@@ -811,8 +825,7 @@ class _UkraineMap extends StatelessWidget {
         PolygonLayer(polygons: polygons, simplificationTolerance: 0),
         _Labels(
           geo: geo,
-          palette: palette,
-          fill: (shape) => _fill(palette, shape),
+          textColor: (shape) => _textColor(palette, shape),
           alerted: _alerted,
         ),
         if (myPoint case final point?)
@@ -836,14 +849,12 @@ class _UkraineMap extends StatelessWidget {
 class _Labels extends StatelessWidget {
   const _Labels({
     required this.geo,
-    required this.palette,
-    required this.fill,
+    required this.textColor,
     required this.alerted,
   });
 
   final GeoData geo;
-  final MapPalette palette;
-  final Color Function(GeoShape shape) fill;
+  final Color Function(GeoShape shape) textColor;
   final bool Function(GeoShape shape) alerted;
 
   static const _raionZoom = 7.2;
@@ -889,24 +900,13 @@ class _Labels extends StatelessWidget {
                   fontSize: fontSize,
                   fontWeight: showRaions ? FontWeight.w400 : FontWeight.w500,
                   height: 1.1,
-                  color: _textColor(fill(label.value)),
+                  color: textColor(label.value),
                 ),
               ),
             ),
           ),
       ],
     );
-  }
-
-  /// На фігурі з тривогою колір тексту добирається до фону.
-  Color _textColor(Color background) {
-    if (background == palette.red) {
-      return Colors.white;
-    }
-    if (background == palette.yellow) {
-      return const Color(0xFF4A3900);
-    }
-    return palette.label;
   }
 }
 
@@ -973,6 +973,13 @@ class _InfoSheet extends StatelessWidget {
             legend(palette.yellow, 'Жовтий рівень: ${levelMeaning('yellow')}'),
             legend(palette.calm, 'Тривог немає'),
             legend(palette.noData, 'Статус невідомий: даних немає'),
+            const SizedBox(height: 4),
+            Text(
+              'Сусідні області мають різні відтінки одного кольору, щоб межу між ними '
+              'було видно. Темніший відтінок не означає вищого рівня.',
+              key: const Key('map-shades-note'),
+              style: muted,
+            ),
             const SizedBox(height: 12),
             Text('Джерела', style: theme.textTheme.titleMedium),
             const SizedBox(height: 4),

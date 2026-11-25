@@ -151,13 +151,14 @@ void main() {
       };
     }
 
-    List<Polygon> polygonsOf(WidgetTester tester, Color color) {
+    /// Фігури, зафарбовані будь-яким відтінком рівня.
+    List<Polygon> polygonsOf(WidgetTester tester, List<Color> shades) {
       final layer = tester.widget<PolygonLayer>(
         find.byWidgetPredicate((widget) => widget is PolygonLayer),
       );
       return [
         for (final polygon in layer.polygons)
-          if (polygon.color == color) polygon,
+          if (shades.contains(polygon.color)) polygon,
       ];
     }
 
@@ -167,11 +168,11 @@ void main() {
       json['areas'] = [...json['areas'] as List<Object?>, hromadaArea('867', '27', 'red')];
       await show(tester, FakeApi(map: MapStatus.fromJson(json)));
 
-      final red = polygonsOf(tester, MapPalette.light.red);
+      final red = polygonsOf(tester, MapPalette.light.redShades);
       expect(red, hasLength(1));
       expect(red.single.points.first, const LatLng(48, 24));
       // Район довкола неї лишається спокійним.
-      expect(polygonsOf(tester, MapPalette.light.calm), isNotEmpty);
+      expect(polygonsOf(tester, MapPalette.light.calmShades), isNotEmpty);
     });
 
     testWidgets('громада не знижує рівень свого району', (tester) async {
@@ -185,8 +186,8 @@ void main() {
       await show(tester, FakeApi(map: MapStatus.fromJson(json)));
 
       // Район і громада в ньому — обоє червоні; жовтим лишається лише Вишгородський район.
-      expect(polygonsOf(tester, MapPalette.light.red), hasLength(2));
-      expect(polygonsOf(tester, MapPalette.light.yellow), hasLength(1));
+      expect(polygonsOf(tester, MapPalette.light.redShades), hasLength(2));
+      expect(polygonsOf(tester, MapPalette.light.yellowShades), hasLength(1));
     });
 
     testWidgets('громаду, якої немає на карті області, карта країни просто не малює', (
@@ -196,8 +197,52 @@ void main() {
       json['areas'] = [...json['areas'] as List<Object?>, hromadaArea('9001', '27', 'red')];
       await show(tester, FakeApi(map: MapStatus.fromJson(json)));
 
-      expect(polygonsOf(tester, MapPalette.light.red), isEmpty);
+      expect(polygonsOf(tester, MapPalette.light.redShades), isEmpty);
     });
+  });
+
+  testWidgets('сусідні області з тривогою різняться відтінком червоного', (tester) async {
+    Map<String, dynamic> whole(String uid, String title) => {
+      'uid': uid,
+      'title': title,
+      'type': 'oblast',
+      'oblast_uid': uid,
+      'raion': null,
+      'alert_level': 'red',
+      'alert_types': ['air_raid'],
+      'started_at': '2026-11-24T16:53:38Z',
+    };
+    final json = mapJson();
+    json['oblasts'] = [
+      for (final oblast in json['oblasts'] as List<Object?>)
+        if (oblast is Map<String, dynamic> && (oblast['uid'] == '27' || oblast['uid'] == '14'))
+          {
+            ...oblast,
+            'status': 'active',
+            'alert_level': 'red',
+            'started_at': '2026-11-24T16:53:38Z',
+          }
+        else
+          oblast,
+    ];
+    json['areas'] = [whole('27', 'Львівська область'), whole('14', 'Київська область')];
+    await show(tester, FakeApi(map: MapStatus.fromJson(json)));
+
+    final layer = tester.widget<PolygonLayer>(
+      find.byWidgetPredicate((widget) => widget is PolygonLayer),
+    );
+    Color? fillAt(LatLng first) {
+      return layer.polygons
+          .firstWhere((polygon) => polygon.color != null && polygon.points.first == first)
+          .color;
+    }
+
+    // Львівський район і Вишгородський район лежать по різні боки межі областей.
+    final lviv = fillAt(const LatLng(48, 22));
+    final kyiv = fillAt(const LatLng(48, 30));
+    expect(MapPalette.light.redShades, contains(lviv));
+    expect(MapPalette.light.redShades, contains(kyiv));
+    expect(lviv, isNot(kyiv));
   });
 
   group('кнопка «Де я»', () {

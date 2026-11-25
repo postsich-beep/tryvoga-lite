@@ -136,6 +136,164 @@ class GeoData {
   final double east;
   final String attribution;
 
+  /// Скільки відтінків має кожен рівень на карті країни.
+  static const shadeCount = 3;
+
+  /// Сусідні області: для кожної — сусіди й довжина спільної межі в точках контуру.
+  /// Межі в файлі карти спільні, тож сусіди мають однакові точки. Місто всередині
+  /// області без спільних точок (Київ) вважається сусідом області довкола.
+  late final Map<String, Map<String, int>> oblastBorders = _oblastBorders();
+
+  /// Відтінок кожної області, від 0 до [shadeCount] − 1: сусіди з довгою спільною
+  /// межею мають різні відтінки, тож області однакового рівня не зливаються.
+  /// Відтінок 0 займає найбільшу площу — це основний колір рівня.
+  late final Map<String, int> oblastShades = _oblastShades();
+
+  /// Відтінок області; невідома область має основний.
+  int shadeOf(String oblastUid) => oblastShades[oblastUid] ?? 0;
+
+  Map<String, Map<String, int>> _oblastBorders() {
+    final owners = <(double, double), List<int>>{};
+    for (var index = 0; index < oblasts.length; index++) {
+      for (final ring in oblasts[index].rings) {
+        for (final point in ring) {
+          final list = owners.putIfAbsent((point.latitude, point.longitude), () => []);
+          if (list.isEmpty || list.last != index) {
+            list.add(index);
+          }
+        }
+      }
+    }
+    final shared = <(int, int), int>{};
+    for (final list in owners.values) {
+      final unique = list.toSet().toList()..sort();
+      for (var i = 0; i < unique.length; i++) {
+        for (var j = i + 1; j < unique.length; j++) {
+          final pair = (unique[i], unique[j]);
+          shared[pair] = (shared[pair] ?? 0) + 1;
+        }
+      }
+    }
+    final borders = {for (final oblast in oblasts) oblast.oblastUid: <String, int>{}};
+    void link(int a, int b, int length) {
+      borders[oblasts[a].oblastUid]![oblasts[b].oblastUid] = length;
+      borders[oblasts[b].oblastUid]![oblasts[a].oblastUid] = length;
+    }
+
+    shared.forEach((pair, length) {
+      // Одна спільна точка — це дотик кутами, а не межа.
+      if (length >= 2) {
+        link(pair.$1, pair.$2, length);
+      }
+    });
+    for (var index = 0; index < oblasts.length; index++) {
+      final city = oblasts[index];
+      if (!city.solid || borders[city.oblastUid]!.isNotEmpty) {
+        continue;
+      }
+      for (var other = 0; other < oblasts.length; other++) {
+        if (other != index && oblasts[other].contains(city.label)) {
+          link(index, other, 1);
+        }
+      }
+    }
+    return borders;
+  }
+
+  /// Розфарбовування сусідів у [shadeCount] відтінки. Областей кілька десятків,
+  /// тож перебір із відсіканням швидко знаходить варіант, де однаковий відтінок
+  /// мають лише сусіди з найкоротшими межами (на всій карті країни без цього не
+  /// обійтися: довкола Дніпропетровської області непарне кільце сусідів).
+  Map<String, int> _oblastShades() {
+    final count = oblasts.length;
+    final index = {for (var i = 0; i < count; i++) oblasts[i].oblastUid: i};
+    final weights = [
+      for (final oblast in oblasts)
+        {
+          for (final entry in oblastBorders[oblast.oblastUid]!.entries)
+            if (index[entry.key] case final other?) other: entry.value,
+        },
+    ];
+    int total(int node) => weights[node].values.fold(0, (sum, length) => sum + length);
+    final order = List<int>.generate(count, (i) => i)
+      ..sort((a, b) {
+        final byLength = total(b).compareTo(total(a));
+        return byLength != 0 ? byLength : a.compareTo(b);
+      });
+    int conflict(List<int> colours, int node, int colour) {
+      var sum = 0;
+      weights[node].forEach((other, length) {
+        if (colours[other] == colour) {
+          sum += length;
+        }
+      });
+      return sum;
+    }
+
+    // Жадібний варіант — відправна точка для перебору.
+    final greedy = List<int>.filled(count, -1);
+    var bestCost = 0;
+    for (final node in order) {
+      var bestColour = 0;
+      var bestConflict = conflict(greedy, node, 0);
+      for (var colour = 1; colour < shadeCount; colour++) {
+        final value = conflict(greedy, node, colour);
+        if (value < bestConflict) {
+          bestColour = colour;
+          bestConflict = value;
+        }
+      }
+      greedy[node] = bestColour;
+      bestCost += bestConflict;
+    }
+    var best = greedy;
+    final colours = List<int>.filled(count, -1);
+    var steps = 0;
+    const stepLimit = 500000;
+    void search(int depth, int cost) {
+      if (cost >= bestCost || steps >= stepLimit) {
+        return;
+      }
+      steps++;
+      if (depth == order.length) {
+        bestCost = cost;
+        best = List.of(colours);
+        return;
+      }
+      final node = order[depth];
+      // Перша область завжди має колір 0: інакше той самий варіант перебирався б тричі.
+      final limit = depth == 0 ? 1 : shadeCount;
+      for (var colour = 0; colour < limit; colour++) {
+        colours[node] = colour;
+        search(depth + 1, cost + conflict(colours, node, colour));
+      }
+      colours[node] = -1;
+    }
+
+    if (count > 0) {
+      search(0, 0);
+    }
+
+    // Найбільша за площею група отримує основний колір, далі — темніший і світліший.
+    final area = List<double>.filled(shadeCount, 0);
+    final first = List<int>.filled(shadeCount, count);
+    for (var node = 0; node < count; node++) {
+      area[best[node]] += oblasts[node].extent;
+      if (node < first[best[node]]) {
+        first[best[node]] = node;
+      }
+    }
+    final ranked = List<int>.generate(shadeCount, (i) => i)
+      ..sort((a, b) {
+        final byArea = area[b].compareTo(area[a]);
+        return byArea != 0 ? byArea : first[a].compareTo(first[b]);
+      });
+    final shadeOfColour = {for (var shade = 0; shade < shadeCount; shade++) ranked[shade]: shade};
+    return {
+      for (var node = 0; node < count; node++) oblasts[node].oblastUid: shadeOfColour[best[node]]!,
+    };
+  }
+
   /// Область, у яку потрапляє точка, або null, якщо точка поза картою.
   String? oblastAt(LatLng point) {
     // Спершу міста, які лежать усередині областей (Київ у Київській області).
