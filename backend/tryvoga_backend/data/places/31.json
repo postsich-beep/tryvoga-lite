@@ -25,36 +25,6 @@
     "score": 81
    },
    {
-    "handle": "suspilne_kyiv",
-    "title": "Суспільне Київ",
-    "category": "media",
-    "subscribers": 8530,
-    "language": "uk",
-    "media_id": null,
-    "last_post": "2026-11-24T21:35:45+00:00",
-    "score": 68
-   },
-   {
-    "handle": "kyivtv",
-    "title": "КИЇВ24 | ТЕРМІНОВО",
-    "category": "media",
-    "subscribers": 10600,
-    "language": "uk",
-    "media_id": null,
-    "last_post": "2026-11-24T21:14:21+00:00",
-    "score": 69
-   },
-   {
-    "handle": "vgorodeukr",
-    "title": "Vgorode.ua | Київ",
-    "category": "media",
-    "subscribers": 1980,
-    "language": "uk",
-    "media_id": null,
-    "last_post": "2026-11-24T20:19:31+00:00",
-    "score": 62
-   },
-   {
     "handle": "gunpKyiv",
     "title": "Поліція Києва",
     "category": "official",
@@ -85,6 +55,116 @@
     "score": 65
    },
    {
+    "handle": "truexakyiv",
+    "title": "Труха⚡️Київ",
+    "category": "news",
+    "subscribers": 980000,
+    "language": "uk",
+    "media_id": "R40-07068",
+    "last_post": "2026-11-24T20:59:56+00:00",
+    "score": 95,
+    "rank": 1
+   },
+   {
+    "handle": "kievreal1",
+    "title": "Реальний Київ | Украина",
+    "category": "news",
+    "subscribers": 1550000,
+    "language": "uk",
+    "media_id": null,
+    "last_post": "2026-11-24T21:20:35+00:00",
+    "score": 87,
+    "rank": 2
+   },
+   {
+    "handle": "kievinfo_kyiv",
+    "title": "Київ ІНФО | Новини Україна",
+    "category": "news",
+    "subscribers": 1260000,
+    "language": "uk",
+    "media_id": null,
+    "last_post": "2026-11-24T20:43:43+00:00",
+    "score": 87,
+    "rank": 3
+   },
+   {
+    "handle": "kyivoperat",
+    "title": "Київ Оперативний | Kyiv Operative",
+    "category": "news",
+    "subscribers": 338000,
+    "language": "uk",
+    "media_id": null,
+    "last_post": "2026-11-24T21:07:30+00:00",
+    "score": 83,
+    "rank": 4
+   },
+   {
+    "handle": "praviy_bereg_kiev",
+    "title": "Правый Берег Киева",
+    "category": "news",
+    "subscribers": 141000,
+    "language": "uk",
+    "media_id": null,
+    "last_post": "2026-11-24T21:05:52+00:00",
+    "score": 79,
+    "rank": 5
+   },
+   {
+    "handle": "kyivsegodna",
+    "title": "Київ Сьогодні",
+    "category": "news",
+    "subscribers": 50600,
+    "language": "uk",
+    "media_id": null,
+    "last_post": "2026-11-24T20:47:08+00:00",
+    "score": 75,
+    "rank": 6
+   },
+   {
+    "handle": "kyiv_live",
+    "title": "Київ LIVE | Новини Києва",
+    "category": "news",
+    "subscribers": 48500,
+    "language": "uk",
+    "media_id": null,
+    "last_post": "2026-11-24T15:08:41+00:00",
+    "score": 75,
+    "rank": 7
+   },
+   {
+    "handle": "hmarochos",
+    "title": "Хмарочос",
+    "category": "media",
+    "subscribers": 15500,
+    "language": "uk",
+    "media_id": null,
+    "last_post": "2026-11-24T17:55:10+00:00",
+    "score": 70,
+    "rank": 8
+   },
+   {
+    "handle": "kyivtv",
+    "title": "КИЇВ24 | ТЕРМІНОВО",
+    "category": "media",
+    "subscribers": 10600,
+    "language": "uk",
+    "media_id": null,
+    "last_post": "2026-11-24T21:14:21+00:00",
+    "score": 69,
+    "rank": 9
+   },
+   {
+    "handle": "suspilne_kyiv",
+    "title": "Суспільне Київ",
+    "category": "media",
+    "subscribers": 8530,
+    "language": "uk",
+    "media_id": null,
+    "last_post": "2026-11-24T21:35:45+00:00",
+    "score": 68,
+    "rank": 10
+   },
+   {
     "handle": "kyivvlada",
     "title": "КиївВлада",
     "category": "media",
@@ -95,84 +175,14 @@
     "score": 67
    },
    {
-    "handle": "hmarochos",
-    "title": "Хмарочос",
+    "handle": "vgorodeukr",
+    "title": "Vgorode.ua | Київ",
     "category": "media",
-    "subscribers": 15500,
+    "subscribers": 1980,
     "language": "uk",
     "media_id": null,
-    "last_post": "2026-11-24T17:55:10+00:00",
-    "score": 70
-   },
-   {
-    "handle": "kievreal1",
-    "title": "Реальний Київ | Украина",
-    "category": "news",
-    "subscribers": 1550000,
-    "language": "uk",
-    "media_id": null,
-    "last_post": "2026-11-24T21:20:35+00:00",
-    "score": 87
-   },
-   {
-    "handle": "kievinfo_kyiv",
-    "title": "Київ ІНФО | Новини Україна",
-    "category": "news",
-    "subscribers": 1260000,
-    "language": "uk",
-    "media_id": null,
-    "last_post": "2026-11-24T20:43:43+00:00",
-    "score": 87
-   },
-   {
-    "handle": "truexakyiv",
-    "title": "Труха⚡️Київ",
-    "category": "news",
-    "subscribers": 980000,
-    "language": "uk",
-    "media_id": "R40-07068",
-    "last_post": "2026-11-24T20:59:56+00:00",
-    "score": 95
-   },
-   {
-    "handle": "kyivoperat",
-    "title": "Київ Оперативний | Kyiv Operative",
-    "category": "news",
-    "subscribers": 338000,
-    "language": "uk",
-    "media_id": null,
-    "last_post": "2026-11-24T21:07:30+00:00",
-    "score": 83
-   },
-   {
-    "handle": "kyivsegodna",
-    "title": "Київ Сьогодні",
-    "category": "news",
-    "subscribers": 50600,
-    "language": "uk",
-    "media_id": null,
-    "last_post": "2026-11-24T20:47:08+00:00",
-    "score": 75
-   },
-   {
-    "handle": "kyiv_live",
-    "title": "Київ LIVE | Новини Києва",
-    "category": "news",
-    "subscribers": 48500,
-    "language": "uk",
-    "media_id": null,
-    "last_post": "2026-11-24T15:08:41+00:00",
-    "score": 75
-   },
-   {
-    "handle": "praviy_bereg_kiev",
-    "title": "Правый Берег Киева",
-    "category": "news",
-    "subscribers": 141000,
-    "language": "uk",
-    "media_id": null,
-    "last_post": "2026-11-24T21:05:52+00:00",
-    "score": 79
+    "last_post": "2026-11-24T20:19:31+00:00",
+    "score": 62
    }
   ],
   "links": [

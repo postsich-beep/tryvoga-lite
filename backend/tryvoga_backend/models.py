@@ -262,6 +262,9 @@ class ChannelOut(BaseModel):
     language: str | None = None
     #: Рейтинг 0–100 за формулою з docs/places.md; за ним сортуються канали.
     score: int | None = None
+    #: Місце в топ-10 неофіційних каналів області (1 — перше). Топ складено за
+    #: корисністю під час тривоги: моніторингові й оперативні канали — вище.
+    rank: int | None = None
 
 
 class RegionChannels(BaseModel):

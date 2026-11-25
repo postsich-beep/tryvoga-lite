@@ -15,16 +15,6 @@
     "score": 70
    },
    {
-    "handle": "suspilnezhytomyr",
-    "title": "Суспільне Житомир",
-    "category": "media",
-    "subscribers": 47000,
-    "language": "uk",
-    "media_id": null,
-    "last_post": "2026-11-24T17:58:16+00:00",
-    "score": 75
-   },
-   {
     "handle": "dsns_zhytomyr",
     "title": "Головне управління ДСНС України у Житомирській області",
     "category": "official",
@@ -33,6 +23,105 @@
     "media_id": null,
     "last_post": "2026-11-24T18:02:34+00:00",
     "score": 62
+   },
+   {
+    "handle": "truexazhitomir",
+    "title": "Труха⚡️Житомир",
+    "category": "news",
+    "subscribers": 166000,
+    "language": "uk",
+    "media_id": "R40-07073",
+    "last_post": "2026-11-24T20:17:25+00:00",
+    "score": 88,
+    "rank": 1
+   },
+   {
+    "handle": "zhitomir",
+    "title": "Новини Житомира | pzhytomyr",
+    "category": "news",
+    "subscribers": 115000,
+    "language": "uk",
+    "media_id": null,
+    "last_post": "2026-11-24T19:09:01+00:00",
+    "score": 78,
+    "rank": 2
+   },
+   {
+    "handle": "zhytomyr",
+    "title": "Новини Житомира | pzhytomyr",
+    "category": "news",
+    "subscribers": 115000,
+    "language": "uk",
+    "media_id": null,
+    "last_post": "2026-11-24T19:09:01+00:00",
+    "score": 78,
+    "rank": 3
+   },
+   {
+    "handle": "times_zhytomyr",
+    "title": "Житомир | Times",
+    "category": "news",
+    "subscribers": 63500,
+    "language": "uk",
+    "media_id": null,
+    "last_post": "2026-11-24T20:01:03+00:00",
+    "score": 76,
+    "rank": 4
+   },
+   {
+    "handle": "Angry_Pol",
+    "title": "Злі Полісяни Житомир",
+    "category": "news",
+    "subscribers": 63800,
+    "language": "uk",
+    "media_id": null,
+    "last_post": "2026-11-24T23:35:57+00:00",
+    "score": 76,
+    "rank": 5
+   },
+   {
+    "handle": "zhytomyr_informue",
+    "title": "Житомир Інформує",
+    "category": "news",
+    "subscribers": 71000,
+    "language": "uk",
+    "media_id": null,
+    "last_post": "2026-11-24T19:45:18+00:00",
+    "score": 76,
+    "rank": 6
+   },
+   {
+    "handle": "zhitomir_24",
+    "title": "Житомир24",
+    "category": "news",
+    "subscribers": 28500,
+    "language": "uk",
+    "media_id": null,
+    "last_post": "2026-11-24T19:39:20+00:00",
+    "score": 73,
+    "rank": 7
+   },
+   {
+    "handle": "zhytomir_info",
+    "title": "Житомир.info",
+    "category": "media",
+    "subscribers": 102000,
+    "language": "uk",
+    "media_id": null,
+    "last_post": "2026-11-24T19:07:38+00:00",
+    "score": 78,
+    "rank": 8
+   },
+   {
+    "handle": "suspilnezhytomyr",
+    "title": "Суспільне Житомир",
+    "category": "media",
+    "subscribers": 47000,
+    "language": "uk",
+    "media_id": null,
+    "last_post": "2026-11-24T17:58:16+00:00",
+    "score": 75,
+    "rank": 9
    }
   ],
   "links": [

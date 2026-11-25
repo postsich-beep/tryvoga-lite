@@ -5,16 +5,6 @@
  "oblast": {
   "channels": [
    {
-    "handle": "suspilnekropyvnytskyi",
-    "title": "Суспільне Кропивницький",
-    "category": "media",
-    "subscribers": 47200,
-    "language": "uk",
-    "media_id": null,
-    "last_post": "2026-11-24T19:59:09+00:00",
-    "score": 75
-   },
-   {
     "handle": "kirovogradskaODA",
     "title": "Андрій Райкович/ Кіровоградська ОДА (ОВА)",
     "category": "official",
@@ -35,24 +25,15 @@
     "score": 66
    },
    {
-    "handle": "k_pravda",
-    "title": "Кіровоградська Правда",
-    "category": "media",
-    "subscribers": 50100,
+    "handle": "truexakropivnicky",
+    "title": "Труха⚡️Кропивницький",
+    "category": "news",
+    "subscribers": 205000,
     "language": "uk",
-    "media_id": "R40-07429",
-    "last_post": "2026-11-24T19:54:05+00:00",
-    "score": 83
-   },
-   {
-    "handle": "gre4kainfo",
-    "title": "Gre4ka.info",
-    "category": "media",
-    "subscribers": 3090,
-    "language": "uk",
-    "media_id": null,
-    "last_post": "2026-11-24T15:00:22+00:00",
-    "score": 64
+    "media_id": "R40-07074",
+    "last_post": "2026-11-24T20:08:01+00:00",
+    "score": 89,
+    "rank": 1
    },
    {
     "handle": "SvitloKropyvnytskyiMisto",
@@ -62,7 +43,85 @@
     "language": "uk",
     "media_id": null,
     "last_post": "2026-11-24T19:52:55+00:00",
-    "score": 78
+    "score": 78,
+    "rank": 2
+   },
+   {
+    "handle": "k_pravda",
+    "title": "Кіровоградська Правда",
+    "category": "media",
+    "subscribers": 50100,
+    "language": "uk",
+    "media_id": "R40-07429",
+    "last_post": "2026-11-24T19:54:05+00:00",
+    "score": 83,
+    "rank": 3
+   },
+   {
+    "handle": "kroppolice2",
+    "title": "KROP.POLICE | КРОПИВНИЦЬКИЙ 🔍 НОВИНИ",
+    "category": "news",
+    "subscribers": 10500,
+    "language": "uk",
+    "media_id": null,
+    "last_post": "2026-11-24T16:04:14+00:00",
+    "score": 69,
+    "rank": 4
+   },
+   {
+    "handle": "suspilnekropyvnytskyi",
+    "title": "Суспільне Кропивницький",
+    "category": "media",
+    "subscribers": 47200,
+    "language": "uk",
+    "media_id": null,
+    "last_post": "2026-11-24T19:59:09+00:00",
+    "score": 75,
+    "rank": 5
+   },
+   {
+    "handle": "kypurnet",
+    "title": "Без купюр Кропивницький",
+    "category": "news",
+    "subscribers": 1490,
+    "language": "uk",
+    "media_id": null,
+    "last_post": "2026-11-24T20:45:51+00:00",
+    "score": 61,
+    "rank": 6
+   },
+   {
+    "handle": "mykrop1",
+    "title": "Мій Кропивницький | новини | Україна | Кропивницький",
+    "category": "news",
+    "subscribers": 1220,
+    "language": "uk",
+    "media_id": null,
+    "last_post": "2026-11-24T19:44:57+00:00",
+    "score": 60,
+    "rank": 7
+   },
+   {
+    "handle": "gre4kainfo",
+    "title": "Gre4ka.info",
+    "category": "media",
+    "subscribers": 3090,
+    "language": "uk",
+    "media_id": null,
+    "last_post": "2026-11-24T15:00:22+00:00",
+    "score": 64,
+    "rank": 8
+   },
+   {
+    "handle": "kirovogradnovyny",
+    "title": "Новини Кіровограда / Кропивницький",
+    "category": "news",
+    "subscribers": 2670,
+    "language": "uk",
+    "media_id": null,
+    "last_post": "2026-11-22T06:17:19+00:00",
+    "score": 56,
+    "rank": 9
    }
   ],
   "links": [

@@ -25,16 +25,6 @@
     "score": 71
    },
    {
-    "handle": "suspilne_kyiv",
-    "title": "Суспільне Київ",
-    "category": "media",
-    "subscribers": 8530,
-    "language": "uk",
-    "media_id": null,
-    "last_post": "2026-11-24T21:35:45+00:00",
-    "score": 68
-   },
-   {
     "handle": "kyivregionpolice",
     "title": "ПОЛІЦІЯ КИЇВЩИНИ",
     "category": "official",
@@ -45,16 +35,6 @@
     "score": 64
    },
    {
-    "handle": "kievreal1",
-    "title": "Реальний Київ | Украина",
-    "category": "news",
-    "subscribers": 1550000,
-    "language": "uk",
-    "media_id": null,
-    "last_post": "2026-11-24T21:20:35+00:00",
-    "score": 87
-   },
-   {
     "handle": "truexakyiv",
     "title": "Труха⚡️Київ",
     "category": "news",
@@ -62,7 +42,19 @@
     "language": "uk",
     "media_id": "R40-07068",
     "last_post": "2026-11-24T20:59:56+00:00",
-    "score": 95
+    "score": 95,
+    "rank": 1
+   },
+   {
+    "handle": "kievreal1",
+    "title": "Реальний Київ | Украина",
+    "category": "news",
+    "subscribers": 1550000,
+    "language": "uk",
+    "media_id": null,
+    "last_post": "2026-11-24T21:20:35+00:00",
+    "score": 87,
+    "rank": 2
    },
    {
     "handle": "kyivoperat",
@@ -72,7 +64,19 @@
     "language": "uk",
     "media_id": null,
     "last_post": "2026-11-24T21:07:30+00:00",
-    "score": 83
+    "score": 83,
+    "rank": 3
+   },
+   {
+    "handle": "suspilne_kyiv",
+    "title": "Суспільне Київ",
+    "category": "media",
+    "subscribers": 8530,
+    "language": "uk",
+    "media_id": null,
+    "last_post": "2026-11-24T21:35:45+00:00",
+    "score": 68,
+    "rank": 4
    }
   ],
   "links": [

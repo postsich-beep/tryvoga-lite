@@ -40,6 +40,17 @@ SPAM_TITLE = re.compile(
     r"|барахолк|ставк|\bbet\b|1xbet|work zone",
     re.IGNORECASE,
 )
+#: Скільки неофіційних каналів області в топі.
+TOP_SIZE = 10
+#: Надбавка до рейтингу для топу області: під час тривоги найкорисніші ті, хто
+#: швидко пише про загрози й вибухи, — моніторингові й оперативні новинні канали.
+TOP_BONUS = {"monitoring": 15, "news": 8, "city_life": 2, "media": 0}
+
+
+def usefulness(channel: dict) -> float:
+    return (channel.get("score") or 0) + TOP_BONUS.get(channel["category"], 0)
+
+
 #: Загальнонаціональні офіційні канали: лише органи влади, перевірені вручну.
 NATIONAL_OFFICIAL = frozenset({"kpszsu"})
 #: Нецензурні назви й хендли: правила магазинів про неприйнятний вміст і довіра до застосунку.
@@ -159,6 +170,11 @@ class Builder:
         }
         self.rejected: list[dict] = []
         self.kept = 0
+        # Канали, знайдені для топу області окремо (25.11.2026): {uid: [{handle, type}]}.
+        top_extra = SOURCE / "top_extra.json"
+        self.top_extra: dict[str, list[dict]] = (
+            json.loads(top_extra.read_text(encoding="utf-8")) if top_extra.exists() else {}
+        )
 
     def reject(self, where: str, handle: str, reason: str) -> None:
         self.rejected.append({"where": where, "handle": handle, "reason": reason})
@@ -324,7 +340,11 @@ class Builder:
         where = f"{uid} {raw.get('name')}"
         hromadas = self.hromadas(uid)
         o_channels, o_links = self.resources(list(raw.get("official", [])) + official_extra, where)
-        oblast_channels = self.dedupe(o_channels + self.unofficial(raw.get("oblast_channels"), where))
+        oblast_channels = self.dedupe(
+            o_channels
+            + self.unofficial(raw.get("oblast_channels"), where)
+            + self.unofficial(self.top_extra.get(uid, []), f"{where} / топ")
+        )
         places, ids = [], set()
         for city in raw.get("cities", []):
             name = city.get("name", "").strip()
@@ -353,9 +373,23 @@ class Builder:
             "uid": uid,
             "title": raw.get("name"),
             "checked_at": self.today.isoformat(),
-            "oblast": {"channels": oblast_channels, "links": self.dedupe_links(o_links)},
+            "oblast": {"channels": self.top(oblast_channels, places), "links": self.dedupe_links(o_links)},
             "places": places,
         }
+
+    def top(self, oblast_channels: list[dict], places: list[dict]) -> list[dict]:
+        """Топ-10 неофіційних каналів області з місцем у ньому.
+
+        До кандидатів, крім каналів області, входять канали обласного центру: вони
+        фактично пишуть про всю область. Офіційні йдуть окремо, як були."""
+        official = [c for c in oblast_channels if c["category"] == "official"]
+        pool = [c for c in oblast_channels if c["category"] != "official"]
+        for place in places:
+            if place["kind"] == "oblast_center":
+                pool += [c for c in place["channels"] if c["category"] != "official"]
+        pool = self.dedupe(sorted(pool, key=usefulness, reverse=True))
+        ranked = [{**c, "rank": i} for i, c in enumerate(pool[:TOP_SIZE], 1)]
+        return official + ranked + pool[TOP_SIZE:]
 
 
 def main() -> int:

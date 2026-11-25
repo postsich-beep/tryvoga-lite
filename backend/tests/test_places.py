@@ -263,3 +263,42 @@ def test_every_place_points_to_its_own_hromada_and_raion() -> None:
             if not any(title.startswith(v[:3]) for v in _name_variants(place.name)):
                 problems.append(f"{uid} {place.name}: чужа громада «{hromada['title']}»")
     assert problems == []
+
+
+def test_top_channels_go_first_by_rank_and_rank_is_checked() -> None:
+    data = sample()
+    data["oblast"]["channels"] = [
+        {"handle": "big_news", "title": "Великі новини", "category": "news", "score": 95},
+        {
+            "handle": "fast_monitor",
+            "title": "Швидкий моніторинг",
+            "category": "monitoring",
+            "score": 70,
+            "rank": 1,
+        },
+        {
+            "handle": "second_top",
+            "title": "Другий у топі",
+            "category": "news",
+            "score": 60,
+            "rank": 2,
+        },
+    ]
+    region = parse_region("27", data)
+    assert [c.id for c in region.oblast.channels] == ["fast_monitor", "second_top", "big_news"]
+    assert region.oblast.channels[0].rank == 1
+
+    data["oblast"]["channels"][1]["rank"] = 11
+    with pytest.raises(PlacesDataError, match="місце в топі"):
+        parse_region("27", data)
+
+
+def test_every_region_has_a_ranked_top() -> None:
+    """Топ області: місця 1..N без пропусків, лише неофіційні канали, не більше десяти."""
+    for uid in OBLASTS:
+        region = places_for(uid)
+        assert region is not None
+        ranks = [c.rank for c in region.oblast.channels if c.rank is not None]
+        assert ranks == list(range(1, len(ranks) + 1)), uid
+        assert len(ranks) <= 10
+        assert all(c.kind == "unofficial" for c in region.oblast.channels if c.rank), uid

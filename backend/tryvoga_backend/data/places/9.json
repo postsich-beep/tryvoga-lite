@@ -15,14 +15,15 @@
     "score": 75
    },
    {
-    "handle": "suspilnednipro",
-    "title": "Суспільне Дніпро",
-    "category": "media",
-    "subscribers": 23700,
+    "handle": "dnipro_alerts",
+    "title": "Дніпро Alerts",
+    "category": "monitoring",
+    "subscribers": 809000,
     "language": "uk",
     "media_id": null,
-    "last_post": "2026-11-24T20:54:37+00:00",
-    "score": 72
+    "last_post": "2026-11-24T23:34:35+00:00",
+    "score": 86,
+    "rank": 1
    },
    {
     "handle": "truexadnepr",
@@ -32,7 +33,8 @@
     "language": "uk",
     "media_id": "R40-07072",
     "last_post": "2026-11-24T23:39:01+00:00",
-    "score": 91
+    "score": 91,
+    "rank": 2
    },
    {
     "handle": "sirena_dp",
@@ -42,7 +44,8 @@
     "language": "uk",
     "media_id": null,
     "last_post": "2026-11-24T23:39:22+00:00",
-    "score": 81
+    "score": 81,
+    "rank": 3
    },
    {
     "handle": "dnepr_operativ",
@@ -52,7 +55,19 @@
     "language": "uk",
     "media_id": null,
     "last_post": "2026-11-24T23:38:54+00:00",
-    "score": 82
+    "score": 82,
+    "rank": 4
+   },
+   {
+    "handle": "suspilnednipro",
+    "title": "Суспільне Дніпро",
+    "category": "media",
+    "subscribers": 23700,
+    "language": "uk",
+    "media_id": null,
+    "last_post": "2026-11-24T20:54:37+00:00",
+    "score": 72,
+    "rank": 5
    }
   ],
   "links": [

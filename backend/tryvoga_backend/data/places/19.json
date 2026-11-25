@@ -5,16 +5,6 @@
  "oblast": {
   "channels": [
    {
-    "handle": "suspilnepoltava",
-    "title": "Суспільне Полтава",
-    "category": "media",
-    "subscribers": 55800,
-    "language": "uk",
-    "media_id": null,
-    "last_post": "2026-11-24T19:04:45+00:00",
-    "score": 76
-   },
-   {
     "handle": "poltavskaOVA",
     "title": "Віталій Дяківнич | Полтавська ОВА",
     "category": "official",
@@ -35,16 +25,6 @@
     "score": 64
    },
    {
-    "handle": "poltava_to",
-    "title": "Полтавщина",
-    "category": "media",
-    "subscribers": 19000,
-    "language": "uk",
-    "media_id": null,
-    "last_post": "2026-11-24T17:48:07+00:00",
-    "score": 71
-   },
-   {
     "handle": "police_polt_obl",
     "title": "Поліція Полтавщини",
     "category": "official",
@@ -55,6 +35,17 @@
     "score": 65
    },
    {
+    "handle": "truexapoltava",
+    "title": "Труха⚡️Полтава",
+    "category": "news",
+    "subscribers": 313000,
+    "language": "uk",
+    "media_id": "R40-07066",
+    "last_post": "2026-11-24T23:37:32+00:00",
+    "score": 90,
+    "rank": 1
+   },
+   {
     "handle": "ZhenyokSay",
     "title": "Женьок Вещає",
     "category": "monitoring",
@@ -62,7 +53,8 @@
     "language": "uk",
     "media_id": null,
     "last_post": "2026-11-24T23:17:13+00:00",
-    "score": 80
+    "score": 80,
+    "rank": 2
    },
    {
     "handle": "region_poltava_syrena",
@@ -72,7 +64,74 @@
     "language": "uk",
     "media_id": null,
     "last_post": "2026-11-24T23:38:01+00:00",
-    "score": 80
+    "score": 80,
+    "rank": 3
+   },
+   {
+    "handle": "suspilnepoltava",
+    "title": "Суспільне Полтава",
+    "category": "media",
+    "subscribers": 55800,
+    "language": "uk",
+    "media_id": null,
+    "last_post": "2026-11-24T19:04:45+00:00",
+    "score": 76,
+    "rank": 4
+   },
+   {
+    "handle": "poltava_to",
+    "title": "Полтавщина",
+    "category": "media",
+    "subscribers": 19000,
+    "language": "uk",
+    "media_id": null,
+    "last_post": "2026-11-24T17:48:07+00:00",
+    "score": 71,
+    "rank": 5
+   },
+   {
+    "handle": "pl_zmist",
+    "title": "Зміст. Полтава",
+    "category": "media",
+    "subscribers": 8100,
+    "language": "uk",
+    "media_id": null,
+    "last_post": "2026-11-24T16:25:35+00:00",
+    "score": 68,
+    "rank": 6
+   },
+   {
+    "handle": "polltava0532ua",
+    "title": "Сайт міста Полтава 0532.ua",
+    "category": "media",
+    "subscribers": 7530,
+    "language": "uk",
+    "media_id": null,
+    "last_post": "2026-11-24T23:37:27+00:00",
+    "score": 68,
+    "rank": 7
+   },
+   {
+    "handle": "poltavawave",
+    "title": "Полтавська хвиля",
+    "category": "media",
+    "subscribers": 2290,
+    "language": "uk",
+    "media_id": null,
+    "last_post": "2026-11-24T13:58:01+00:00",
+    "score": 63,
+    "rank": 8
+   },
+   {
+    "handle": "poltavanovosti",
+    "title": "Новини Полтава / Полтавские Новости",
+    "category": "news",
+    "subscribers": 1490,
+    "language": "uk",
+    "media_id": null,
+    "last_post": "2026-11-20T11:02:37+00:00",
+    "score": 54,
+    "rank": 9
    }
   ],
   "links": [

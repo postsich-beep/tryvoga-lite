@@ -5,6 +5,17 @@
  "oblast": {
   "channels": [
    {
+    "handle": "nikvesti",
+    "title": "МикВісті",
+    "category": "media",
+    "subscribers": 45400,
+    "language": "uk",
+    "media_id": null,
+    "last_post": "2026-11-24T21:55:41+00:00",
+    "score": 75,
+    "rank": 1
+   },
+   {
     "handle": "suspilnemykolaiv",
     "title": "Суспільне Миколаїв",
     "category": "media",
@@ -12,7 +23,8 @@
     "language": "uk",
     "media_id": null,
     "last_post": "2026-11-24T20:02:49+00:00",
-    "score": 74
+    "score": 74,
+    "rank": 2
    }
   ],
   "links": [

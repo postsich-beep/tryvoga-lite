@@ -33,6 +33,9 @@ LINK_KINDS = {
 }
 PLACE_KINDS = {"oblast_center", "city", "district"}
 
+#: Скільки неофіційних каналів області в топі.
+TOP_SIZE = 10
+
 #: Джерела, з якими збігаються ідентифікатори громад і районів у базі. Вони взяті з
 #: дерева регіонів офіційного API «Повітряна тривога» (і його дзеркала). В alerts.in.ua
 #: ідентифікатори інші: з ним сервер не віддає їх зовсім, і застосунок не скаже
@@ -96,7 +99,16 @@ def _channel(data: dict[str, Any], scope: str, where: str) -> ChannelOut:
         media_id=data.get("media_id"),
         language=data.get("language"),
         score=data.get("score"),
+        rank=_rank(data.get("rank"), where),
     )
+
+
+def _rank(value: Any, where: str) -> int | None:
+    if value is None:
+        return None
+    if not isinstance(value, int) or isinstance(value, bool) or not 1 <= value <= TOP_SIZE:
+        raise PlacesDataError(f"{where}: місце в топі має бути від 1 до {TOP_SIZE}, а не {value!r}")
+    return value
 
 
 def _link(data: dict[str, Any], where: str) -> LinkOut:
@@ -110,10 +122,16 @@ def _link(data: dict[str, Any], where: str) -> LinkOut:
 
 
 def _sorted(channels: list[ChannelOut]) -> list[ChannelOut]:
-    """Офіційні канали перші, далі за рейтингом, за рівного — за підписниками."""
+    """Офіційні канали перші, далі топ області за місцем, решта — за рейтингом,
+    за рівного — за підписниками."""
     return sorted(
         channels,
-        key=lambda c: (c.kind != "official", -(c.score or 0), -(c.subscribers or 0)),
+        key=lambda c: (
+            c.kind != "official",
+            c.rank or TOP_SIZE + 1,
+            -(c.score or 0),
+            -(c.subscribers or 0),
+        ),
     )
 
 

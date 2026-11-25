@@ -15,16 +15,6 @@
     "score": 71
    },
    {
-    "handle": "suspilneternopil",
-    "title": "Суспільне Тернопіль",
-    "category": "media",
-    "subscribers": 10700,
-    "language": "uk",
-    "media_id": null,
-    "last_post": "2026-11-24T20:55:29+00:00",
-    "score": 69
-   },
-   {
     "handle": "dsns_ternopil",
     "title": "ДСНС ТЕРНОПІЛЬ",
     "category": "official",
@@ -33,6 +23,39 @@
     "media_id": null,
     "last_post": "2026-11-24T12:52:54+00:00",
     "score": 60
+   },
+   {
+    "handle": "ternopiltruexa",
+    "title": "Тернопіль⚡️Труха",
+    "category": "news",
+    "subscribers": 169000,
+    "language": "uk",
+    "media_id": "R40-07086",
+    "last_post": "2026-11-24T19:58:01+00:00",
+    "score": 88,
+    "rank": 1
+   },
+   {
+    "handle": "ternopil_golovne",
+    "title": "Тернопіль Головне",
+    "category": "news",
+    "subscribers": 55300,
+    "language": "uk",
+    "media_id": null,
+    "last_post": "2026-11-24T20:35:55+00:00",
+    "score": 75,
+    "rank": 2
+   },
+   {
+    "handle": "suspilneternopil",
+    "title": "Суспільне Тернопіль",
+    "category": "media",
+    "subscribers": 10700,
+    "language": "uk",
+    "media_id": null,
+    "last_post": "2026-11-24T20:55:29+00:00",
+    "score": 69,
+    "rank": 3
    }
   ],
   "links": [

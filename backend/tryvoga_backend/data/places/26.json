@@ -5,16 +5,6 @@
  "oblast": {
   "channels": [
    {
-    "handle": "suspilne_chernivtsi",
-    "title": "Суспільне Чернівці",
-    "category": "media",
-    "subscribers": 18800,
-    "language": "uk",
-    "media_id": null,
-    "last_post": "2026-11-24T19:13:17+00:00",
-    "score": 71
-   },
-   {
     "handle": "chernivetskaODA",
     "title": "Руслан Осипенко / Чернівецька ОВА",
     "category": "official",
@@ -25,6 +15,17 @@
     "score": 73
    },
    {
+    "handle": "suspilne_chernivtsi",
+    "title": "Суспільне Чернівці",
+    "category": "media",
+    "subscribers": 18800,
+    "language": "uk",
+    "media_id": null,
+    "last_post": "2026-11-24T19:13:17+00:00",
+    "score": 71,
+    "rank": 1
+   },
+   {
     "handle": "molbuk",
     "title": "Молодий буковинець",
     "category": "media",
@@ -32,7 +33,8 @@
     "language": "uk",
     "media_id": null,
     "last_post": "2026-11-24T20:40:14+00:00",
-    "score": 70
+    "score": 70,
+    "rank": 2
    },
    {
     "handle": "shpalta_media",
@@ -42,7 +44,8 @@
     "language": "uk",
     "media_id": null,
     "last_post": "2026-11-24T19:14:17+00:00",
-    "score": 61
+    "score": 61,
+    "rank": 3
    }
   ],
   "links": [

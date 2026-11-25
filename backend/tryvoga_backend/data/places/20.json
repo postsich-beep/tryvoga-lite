@@ -35,6 +35,136 @@
     "score": 66
    },
    {
+    "handle": "sumyregion",
+    "title": "Sumyregion",
+    "category": "monitoring",
+    "subscribers": 192000,
+    "language": "uk",
+    "media_id": null,
+    "last_post": "2026-11-24T22:56:19+00:00",
+    "score": 80,
+    "rank": 1
+   },
+   {
+    "handle": "sumyliketop",
+    "title": "SUMYLIKE TG",
+    "category": "monitoring",
+    "subscribers": 162000,
+    "language": "uk",
+    "media_id": null,
+    "last_post": "2026-11-24T23:18:40+00:00",
+    "score": 80,
+    "rank": 2
+   },
+   {
+    "handle": "ZhenyokSay",
+    "title": "Женьок Вещає",
+    "category": "monitoring",
+    "subscribers": 158000,
+    "language": "uk",
+    "media_id": null,
+    "last_post": "2026-11-24T23:17:13+00:00",
+    "score": 80,
+    "rank": 3
+   },
+   {
+    "handle": "sumitruexa",
+    "title": "Труха⚡️Суми",
+    "category": "news",
+    "subscribers": 118000,
+    "language": "uk",
+    "media_id": "R40-07070",
+    "last_post": "2026-11-24T21:54:23+00:00",
+    "score": 86,
+    "rank": 4
+   },
+   {
+    "handle": "surenasumy",
+    "title": "Тривога. Сумська область",
+    "category": "monitoring",
+    "subscribers": 85400,
+    "language": "uk",
+    "media_id": null,
+    "last_post": "2026-11-24T23:09:21+00:00",
+    "score": 77,
+    "rank": 5
+   },
+   {
+    "handle": "sumy_sumy1",
+    "title": "Сумы | Суми",
+    "category": "news",
+    "subscribers": 85600,
+    "language": "uk",
+    "media_id": null,
+    "last_post": "2026-11-24T22:01:40+00:00",
+    "score": 77,
+    "rank": 6
+   },
+   {
+    "handle": "news_sumy24",
+    "title": "News Sumy",
+    "category": "news",
+    "subscribers": 69800,
+    "language": "uk",
+    "media_id": null,
+    "last_post": "2026-11-24T19:48:39+00:00",
+    "score": 76,
+    "rank": 7
+   },
+   {
+    "handle": "ppo_symu",
+    "title": "ППО - Суми🇺🇦Тривога",
+    "category": "monitoring",
+    "subscribers": 12200,
+    "language": "uk",
+    "media_id": null,
+    "last_post": "2026-11-24T22:03:44+00:00",
+    "score": 69,
+    "rank": 8
+   },
+   {
+    "handle": "inshadumka",
+    "title": "ІНША ДУМКА",
+    "category": "news",
+    "subscribers": 50700,
+    "language": "uk",
+    "media_id": null,
+    "last_post": "2026-11-24T21:51:18+00:00",
+    "score": 75,
+    "rank": 9
+   },
+   {
+    "handle": "times_sumy",
+    "title": "Суми | Times",
+    "category": "news",
+    "subscribers": 52100,
+    "language": "uk",
+    "media_id": null,
+    "last_post": "2026-11-24T22:43:52+00:00",
+    "score": 75,
+    "rank": 10
+   },
+   {
+    "handle": "sumygo",
+    "title": "СУМИ / SUMY GO",
+    "category": "city_life",
+    "subscribers": 193000,
+    "language": "uk",
+    "media_id": null,
+    "last_post": "2026-11-24T22:56:20+00:00",
+    "score": 80
+   },
+   {
+    "handle": "sumypost",
+    "title": "Новини Суми | @sumypost",
+    "category": "news",
+    "subscribers": 22100,
+    "language": "uk",
+    "media_id": null,
+    "last_post": "2026-11-24T22:56:20+00:00",
+    "score": 72
+   },
+   {
     "handle": "suspilnesumy",
     "title": "Суспільне Суми",
     "category": "media",
@@ -45,54 +175,24 @@
     "score": 79
    },
    {
-    "handle": "sumyregion",
-    "title": "Sumyregion",
-    "category": "monitoring",
-    "subscribers": 192000,
+    "handle": "kordonmedia",
+    "title": "Кордон.Медіа",
+    "category": "media",
+    "subscribers": 44900,
     "language": "uk",
     "media_id": null,
-    "last_post": "2026-11-24T22:56:19+00:00",
-    "score": 80
-   },
-   {
-    "handle": "sumyliketop",
-    "title": "SUMYLIKE TG",
-    "category": "monitoring",
-    "subscribers": 162000,
-    "language": "uk",
-    "media_id": null,
-    "last_post": "2026-11-24T23:18:40+00:00",
-    "score": 80
-   },
-   {
-    "handle": "ZhenyokSay",
-    "title": "Женьок Вещає",
-    "category": "monitoring",
-    "subscribers": 158000,
-    "language": "uk",
-    "media_id": null,
-    "last_post": "2026-11-24T23:17:13+00:00",
-    "score": 80
-   },
-   {
-    "handle": "surenasumy",
-    "title": "Тривога. Сумська область",
-    "category": "monitoring",
-    "subscribers": 85400,
-    "language": "uk",
-    "media_id": null,
-    "last_post": "2026-11-24T23:09:21+00:00",
-    "score": 77
-   },
-   {
-    "handle": "inshadumka",
-    "title": "ІНША ДУМКА",
-    "category": "news",
-    "subscribers": 50700,
-    "language": "uk",
-    "media_id": null,
-    "last_post": "2026-11-24T21:51:18+00:00",
+    "last_post": "2026-11-24T18:48:57+00:00",
     "score": 75
+   },
+   {
+    "handle": "SumyInside",
+    "title": "SUMY INSIDE | Суми Інсайд",
+    "category": "news",
+    "subscribers": 5610,
+    "language": "uk",
+    "media_id": null,
+    "last_post": "2026-11-24T23:09:22+00:00",
+    "score": 66
    }
   ],
   "links": [

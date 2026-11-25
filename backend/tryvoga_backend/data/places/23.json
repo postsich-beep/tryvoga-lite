@@ -22,17 +22,8 @@
     "language": "uk",
     "media_id": null,
     "last_post": "2026-11-24T20:11:05+00:00",
-    "score": 74
-   },
-   {
-    "handle": "khersonsuspilne",
-    "title": "Суспільне Херсон",
-    "category": "media",
-    "subscribers": 2920,
-    "language": "uk",
-    "media_id": null,
-    "last_post": "2026-11-24T20:00:05+00:00",
-    "score": 64
+    "score": 74,
+    "rank": 1
    },
    {
     "handle": "mostks",
@@ -42,7 +33,19 @@
     "language": "uk",
     "media_id": null,
     "last_post": "2026-11-24T18:34:57+00:00",
-    "score": 72
+    "score": 72,
+    "rank": 2
+   },
+   {
+    "handle": "khersonsuspilne",
+    "title": "Суспільне Херсон",
+    "category": "media",
+    "subscribers": 2920,
+    "language": "uk",
+    "media_id": null,
+    "last_post": "2026-11-24T20:00:05+00:00",
+    "score": 64,
+    "rank": 3
    }
   ],
   "links": [

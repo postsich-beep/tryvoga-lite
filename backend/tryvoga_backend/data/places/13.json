@@ -15,6 +15,17 @@
     "score": 72
    },
    {
+    "handle": "chesnyy_if",
+    "title": "Чесний з Івано-Франківська",
+    "category": "news",
+    "subscribers": 72800,
+    "language": "uk",
+    "media_id": null,
+    "last_post": "2026-11-24T22:22:47+00:00",
+    "score": 77,
+    "rank": 1
+   },
+   {
     "handle": "suspilneivano_frankivsk",
     "title": "Суспільне Івано-Франківськ",
     "category": "media",
@@ -22,7 +33,19 @@
     "language": "uk",
     "media_id": null,
     "last_post": "2026-11-24T21:08:34+00:00",
-    "score": 72
+    "score": 72,
+    "rank": 2
+   },
+   {
+    "handle": "firtka_if",
+    "title": "Агенція новин «Фіртка»",
+    "category": "media",
+    "subscribers": 2960,
+    "language": "uk",
+    "media_id": null,
+    "last_post": "2026-11-24T19:02:47+00:00",
+    "score": 64,
+    "rank": 3
    }
   ],
   "links": [

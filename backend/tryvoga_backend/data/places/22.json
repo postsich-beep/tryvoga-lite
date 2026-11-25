@@ -15,16 +15,6 @@
     "score": 77
    },
    {
-    "handle": "suspilne_kharkiv",
-    "title": "Суспільне Харків",
-    "category": "media",
-    "subscribers": 111000,
-    "language": "uk",
-    "media_id": null,
-    "last_post": "2026-11-24T21:24:56+00:00",
-    "score": 78
-   },
-   {
     "handle": "slidstvo_police_kharkiv",
     "title": "Воєнні злочини в Харківській області",
     "category": "official",
@@ -33,16 +23,6 @@
     "media_id": null,
     "last_post": "2026-11-24T15:33:02+00:00",
     "score": 61
-   },
-   {
-    "handle": "redpost_kh",
-    "title": "Редпост. Новини Харкова",
-    "category": "media",
-    "subscribers": 3730,
-    "language": "uk",
-    "media_id": null,
-    "last_post": "2026-11-24T18:15:15+00:00",
-    "score": 65
    },
    {
     "handle": "kharkivoda",
@@ -65,6 +45,126 @@
     "score": 66
    },
    {
+    "handle": "truexakharkiv",
+    "title": "Труха⚡️Харків | Новини",
+    "category": "news",
+    "subscribers": 589000,
+    "language": "uk",
+    "media_id": "R40-07067",
+    "last_post": "2026-11-24T22:44:52+00:00",
+    "score": 93,
+    "rank": 1
+   },
+   {
+    "handle": "monitor1654",
+    "title": "monitor 1654 | Харків",
+    "category": "monitoring",
+    "subscribers": 245000,
+    "language": "uk",
+    "media_id": null,
+    "last_post": "2026-11-24T23:29:35+00:00",
+    "score": 81,
+    "rank": 2
+   },
+   {
+    "handle": "tlknewsua",
+    "title": "TLk News",
+    "category": "monitoring",
+    "subscribers": 643000,
+    "language": null,
+    "media_id": null,
+    "last_post": "2026-11-24T23:29:17+00:00",
+    "score": 79,
+    "rank": 3
+   },
+   {
+    "handle": "kharkivlife",
+    "title": "Харьков life | Харків",
+    "category": "news",
+    "subscribers": 666000,
+    "language": "uk",
+    "media_id": null,
+    "last_post": "2026-11-24T23:29:00+00:00",
+    "score": 85,
+    "rank": 4
+   },
+   {
+    "handle": "kharkiv_1654",
+    "title": "Харків 1654 | Місто-герой",
+    "category": "news",
+    "subscribers": 243000,
+    "language": "uk",
+    "media_id": null,
+    "last_post": "2026-11-24T21:02:19+00:00",
+    "score": 81,
+    "rank": 5
+   },
+   {
+    "handle": "hs_kharkiv",
+    "title": "ХС | Харків 🇺🇦 Харьков",
+    "category": "news",
+    "subscribers": 178000,
+    "language": "uk",
+    "media_id": null,
+    "last_post": "2026-11-24T18:47:01+00:00",
+    "score": 80,
+    "rank": 6
+   },
+   {
+    "handle": "ha_golovne",
+    "title": "Харків Головне",
+    "category": "news",
+    "subscribers": 55200,
+    "language": "uk",
+    "media_id": null,
+    "last_post": "2026-11-24T23:16:13+00:00",
+    "score": 75,
+    "rank": 7
+   },
+   {
+    "handle": "kharkov_media",
+    "title": "Харьков INFO | 24/7 Свет | Графики",
+    "category": "city_life",
+    "subscribers": 86600,
+    "language": "uk",
+    "media_id": null,
+    "last_post": "2026-11-24T23:20:31+00:00",
+    "score": 77,
+    "rank": 8
+   },
+   {
+    "handle": "suspilne_kharkiv",
+    "title": "Суспільне Харків",
+    "category": "media",
+    "subscribers": 111000,
+    "language": "uk",
+    "media_id": null,
+    "last_post": "2026-11-24T21:24:56+00:00",
+    "score": 78,
+    "rank": 9
+   },
+   {
+    "handle": "dumka_media",
+    "title": "Думка. Новини Харкова",
+    "category": "media",
+    "subscribers": 10600,
+    "language": "uk",
+    "media_id": null,
+    "last_post": "2026-11-24T18:45:36+00:00",
+    "score": 69,
+    "rank": 10
+   },
+   {
+    "handle": "nakipelovo",
+    "title": "Накипіло. Харків",
+    "category": "media",
+    "subscribers": 10600,
+    "language": "uk",
+    "media_id": null,
+    "last_post": "2026-11-24T17:15:02+00:00",
+    "score": 69
+   },
+   {
     "handle": "gwaramedia",
     "title": "Ґвара | Новини Харків та область | Гвара",
     "category": "media",
@@ -75,54 +175,24 @@
     "score": 67
    },
    {
-    "handle": "dumka_media",
-    "title": "Думка. Новини Харкова",
+    "handle": "mykharkov_info",
+    "title": "Мій Харків",
     "category": "media",
-    "subscribers": 10600,
+    "subscribers": 5290,
     "language": "uk",
     "media_id": null,
-    "last_post": "2026-11-24T18:45:36+00:00",
-    "score": 69
+    "last_post": "2026-11-24T17:05:33+00:00",
+    "score": 66
    },
    {
-    "handle": "kharkivlife",
-    "title": "Харьков life | Харків",
-    "category": "news",
-    "subscribers": 666000,
+    "handle": "redpost_kh",
+    "title": "Редпост. Новини Харкова",
+    "category": "media",
+    "subscribers": 3730,
     "language": "uk",
     "media_id": null,
-    "last_post": "2026-11-24T23:29:00+00:00",
-    "score": 85
-   },
-   {
-    "handle": "tlknewsua",
-    "title": "TLk News",
-    "category": "monitoring",
-    "subscribers": 643000,
-    "language": null,
-    "media_id": null,
-    "last_post": "2026-11-24T23:29:17+00:00",
-    "score": 79
-   },
-   {
-    "handle": "truexakharkiv",
-    "title": "Труха⚡️Харків | Новини",
-    "category": "news",
-    "subscribers": 589000,
-    "language": "uk",
-    "media_id": "R40-07067",
-    "last_post": "2026-11-24T22:44:52+00:00",
-    "score": 93
-   },
-   {
-    "handle": "kharkiv_1654",
-    "title": "Харків 1654 | Місто-герой",
-    "category": "news",
-    "subscribers": 243000,
-    "language": "uk",
-    "media_id": null,
-    "last_post": "2026-11-24T21:02:19+00:00",
-    "score": 81
+    "last_post": "2026-11-24T18:15:15+00:00",
+    "score": 65
    },
    {
     "handle": "SlobKray",
@@ -133,6 +203,16 @@
     "media_id": null,
     "last_post": "2026-11-24T18:28:20+00:00",
     "score": 65
+   },
+   {
+    "handle": "sq_news",
+    "title": "Новини Status Quo",
+    "category": "media",
+    "subscribers": 2310,
+    "language": "uk",
+    "media_id": null,
+    "last_post": "2026-11-24T23:06:12+00:00",
+    "score": 63
    }
   ],
   "links": [

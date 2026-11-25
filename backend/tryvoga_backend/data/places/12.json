@@ -15,16 +15,6 @@
     "score": 74
    },
    {
-    "handle": "suspilnezaporizhzhya",
-    "title": "Суспільне Запоріжжя",
-    "category": "media",
-    "subscribers": 33000,
-    "language": "uk",
-    "media_id": null,
-    "last_post": "2026-11-24T21:46:16+00:00",
-    "score": 73
-   },
-   {
     "handle": "ivan_fedorov_zp",
     "title": "Іван Федоров | Рада Оборони Запорізької обл.",
     "category": "official",
@@ -33,6 +23,39 @@
     "media_id": null,
     "last_post": "2026-11-24T14:03:45+00:00",
     "score": 75
+   },
+   {
+    "handle": "suspilnezaporizhzhya",
+    "title": "Суспільне Запоріжжя",
+    "category": "media",
+    "subscribers": 33000,
+    "language": "uk",
+    "media_id": null,
+    "last_post": "2026-11-24T21:46:16+00:00",
+    "score": 73,
+    "rank": 1
+   },
+   {
+    "handle": "ZapoLife",
+    "title": "Запоріжжя Online 🇺🇦 Новини _ Новости Запорожье",
+    "category": "news",
+    "subscribers": 3960,
+    "language": "uk",
+    "media_id": null,
+    "last_post": "2026-11-24T19:16:11+00:00",
+    "score": 65,
+    "rank": 2
+   },
+   {
+    "handle": "informzp1",
+    "title": "INFORM.ZP 🇺🇦 Новини Запоріжжя | Новости Запорожье",
+    "category": "media",
+    "subscribers": 10300,
+    "language": "uk",
+    "media_id": null,
+    "last_post": "2026-11-24T23:30:05+00:00",
+    "score": 69,
+    "rank": 3
    }
   ],
   "links": [

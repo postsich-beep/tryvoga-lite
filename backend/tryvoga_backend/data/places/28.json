@@ -15,16 +15,6 @@
     "score": 62
    },
    {
-    "handle": "suspilnedonbas",
-    "title": "Суспільне Донбас",
-    "category": "media",
-    "subscribers": 8910,
-    "language": "uk",
-    "media_id": null,
-    "last_post": "2026-11-24T20:48:44+00:00",
-    "score": 68
-   },
-   {
     "handle": "vchasnoua",
     "title": "Вчасно |Донбас| Війна |Україна",
     "category": "media",
@@ -32,7 +22,19 @@
     "language": "uk",
     "media_id": null,
     "last_post": "2026-11-24T21:18:37+00:00",
-    "score": 69
+    "score": 69,
+    "rank": 1
+   },
+   {
+    "handle": "suspilnedonbas",
+    "title": "Суспільне Донбас",
+    "category": "media",
+    "subscribers": 8910,
+    "language": "uk",
+    "media_id": null,
+    "last_post": "2026-11-24T20:48:44+00:00",
+    "score": 68,
+    "rank": 2
    }
   ],
   "links": [
