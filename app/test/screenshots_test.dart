@@ -309,11 +309,9 @@ void main() {
   testWidgets('екран Львова: тривога невідомого типу — «застосунок не знає»', skip: skip != null, (
     tester,
   ) async {
+    // Єдина тривога в області — у місцевості нового, невідомого застосунку типу.
     final json = partialJson();
-    json['alerts'] = [
-      ...json['alerts'] as List<Object?>,
-      alertJson(uid: '99999', title: 'Нова місцевість', type: 'unknown'),
-    ];
+    json['alerts'] = [alertJson(uid: '99999', title: 'Нова місцевість', type: 'unknown')];
     await shootPlace(
       tester,
       name: 'place_unknown_light',
