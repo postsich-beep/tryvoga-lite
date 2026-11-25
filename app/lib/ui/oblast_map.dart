@@ -80,6 +80,15 @@ class OblastProjection {
   /// Точка на екрані.
   Offset point(LatLng point) => worldPixel(point, zoom) - _origin;
 
+  /// Місце на карті під точкою екрана: обернена проєкція Меркатора.
+  LatLng latLngAt(Offset screen) {
+    final world = screen + _origin;
+    final scale = 256 * math.pow(2, zoom).toDouble();
+    final k = (0.5 - world.dy / scale) * 4 * math.pi;
+    final sin = (math.exp(k) - 1) / (math.exp(k) + 1);
+    return LatLng(math.asin(sin) * 180 / math.pi, world.dx / scale * 360 - 180);
+  }
+
   /// Ширина області, поділена на її висоту.
   static double aspect(OblastGeo geo) {
     final topLeft = worldPixel(LatLng(geo.north, geo.west), 0);
@@ -96,7 +105,15 @@ class OblastMap extends StatelessWidget {
     required this.alerts,
     this.maxHeight = 200,
     this.myPoint,
+    this.onHromadaTap,
+    this.selectedUid,
   });
+
+  /// Натискання на громаду. null — карта лише показує.
+  final ValueChanged<Hromada>? onHromadaTap;
+
+  /// Громада, обведена на карті (вибрана на повноекранній карті).
+  final String? selectedUid;
 
   final OblastGeo geo;
   final OblastAlerts alerts;
@@ -147,7 +164,8 @@ class OblastMap extends StatelessWidget {
           fontSize: _fontSize,
         );
 
-        return SizedBox(
+        final onTap = onHromadaTap;
+        final map = SizedBox(
           width: width,
           height: height,
           child: Stack(
@@ -160,6 +178,7 @@ class OblastMap extends StatelessWidget {
                     alerts: alerts,
                     projection: projection,
                     palette: palette,
+                    selectedUid: selectedUid,
                   ),
                 ),
               ),
@@ -191,6 +210,19 @@ class OblastMap extends StatelessWidget {
                 ),
             ],
           ),
+        );
+        if (onTap == null) {
+          return map;
+        }
+        return GestureDetector(
+          behavior: HitTestBehavior.opaque,
+          onTapUp: (details) {
+            final hromada = geo.hromadaAt(projection.latLngAt(details.localPosition));
+            if (hromada != null) {
+              onTap(hromada);
+            }
+          },
+          child: map,
         );
       },
     );
@@ -229,12 +261,14 @@ class OblastPainter extends CustomPainter {
     required this.alerts,
     required this.projection,
     required this.palette,
+    this.selectedUid,
   });
 
   final OblastGeo geo;
   final OblastAlerts alerts;
   final OblastProjection projection;
   final MapPalette palette;
+  final String? selectedUid;
 
   /// Колір заливки громади.
   Color fill(Hromada hromada) {
@@ -277,6 +311,21 @@ class OblastPainter extends CustomPainter {
     for (final raion in geo.raions) {
       canvas.drawPath(_path(raion.rings), raionBorder);
     }
+    final selected = selectedUid;
+    if (selected != null) {
+      for (var i = 0; i < paths.length; i++) {
+        if (geo.hromadas[i].uid == selected) {
+          canvas.drawPath(
+            paths[i],
+            Paint()
+              ..style = PaintingStyle.stroke
+              ..strokeWidth = 2.5
+              ..strokeJoin = StrokeJoin.round
+              ..color = palette.label,
+          );
+        }
+      }
+    }
   }
 
   @override
@@ -284,6 +333,7 @@ class OblastPainter extends CustomPainter {
     return oldDelegate.geo != geo ||
         oldDelegate.alerts != alerts ||
         oldDelegate.palette != palette ||
-        oldDelegate.projection != projection;
+        oldDelegate.projection != projection ||
+        oldDelegate.selectedUid != selectedUid;
   }
 }

@@ -93,7 +93,16 @@ class ChannelFeedSheet extends StatelessWidget {
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
                     Text(channel.title, style: theme.textTheme.titleMedium),
-                    Text('Останні $feedPostCount дописів', style: muted),
+                    // Чий це канал — одразу видно: людина лишається в застосунку,
+                    // але знає, хто пише.
+                    Text(
+                      [
+                        channel.official ? 'Офіційний канал' : 'Telegram-канал @${channel.id}',
+                        if (channel.subscribers case final count?) subscribersLabel(count),
+                        'останні $feedPostCount дописів',
+                      ].join(' · '),
+                      style: muted,
+                    ),
                   ],
                 ),
               ),

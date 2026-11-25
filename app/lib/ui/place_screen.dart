@@ -9,14 +9,18 @@ import 'region_screen.dart';
 import 'texts.dart';
 import 'theme.dart';
 
-/// Скільки каналів області й країни показувати на екрані міста до кнопки «ще».
+/// Скільки каналів країни показувати на екрані міста до кнопки «ще».
 const placeSecondaryLimit = 3;
+
+/// Скільки неофіційних каналів області показувати на екрані міста до кнопки «ще».
+const placeOblastLimit = 5;
 
 /// Скільки офіційних каналів показувати до кнопки «ще»: спершу міські, далі обласні.
 const placeOfficialLimit = 4;
 
-/// Екран міста: статус тривоги для міста, його канали, офіційні джерела,
-/// далі канали області й загальнонаціональні.
+/// Екран міста чи громади: статус тривоги саме тут, неофіційні канали міста й
+/// області (там новини найшвидші), загальнонаціональні, а внизу — офіційні.
+/// Усе відкривається всередині застосунку: посилань назовні екран не має.
 ///
 /// Статус бере в контролера екрана області: окремих запитів до сервера екран не робить.
 class PlaceScreen extends StatelessWidget {
@@ -78,7 +82,7 @@ class PlaceScreen extends StatelessWidget {
     final city = once(place.channels.where((c) => !c.official));
     final oblast = once(places.oblastChannels.where((c) => !c.official));
     final national = once(places.national);
-    final links = [...place.links, ...places.oblastLinks];
+    final hromada = place.kind == 'hromada';
 
     void open(Channel channel) => showChannelFeed(context, channel, feedBuilder: feedBuilder);
 
@@ -96,29 +100,24 @@ class PlaceScreen extends StatelessWidget {
       ),
       _PlaceStatusCard(controller: controller, place: place, now: now),
       gap,
-      if (official.isNotEmpty) ...[
+      // У громади без окремих каналів одразу йдуть канали області.
+      if (!hromada || city.isNotEmpty) ...[
         ChannelSection(
-          title: 'Офіційно',
-          channels: official,
+          key: const Key('place-city-channels'),
+          title: hromada ? 'Що кажуть у громаді' : 'Що кажуть у місті',
+          channels: city,
           onOpen: open,
-          limit: placeOfficialLimit,
+          empty: 'Окремих каналів міста в базі ще немає. Нижче — канали області.',
         ),
         gap,
       ],
-      ChannelSection(
-        key: const Key('place-city-channels'),
-        title: 'Що кажуть у місті',
-        channels: city,
-        onOpen: open,
-        empty: 'Окремих каналів міста в базі ще немає. Нижче — канали області.',
-      ),
-      gap,
       if (oblast.isNotEmpty) ...[
         ChannelSection(
+          key: const Key('place-oblast-channels'),
           title: 'Що кажуть в області',
           channels: oblast,
           onOpen: open,
-          limit: placeSecondaryLimit,
+          limit: hromada && city.isEmpty ? 10 : placeOblastLimit,
         ),
         gap,
       ],
@@ -131,8 +130,14 @@ class PlaceScreen extends StatelessWidget {
         ),
         gap,
       ],
-      if (links.isNotEmpty) ...[
-        _LinksCard(links: links, openLink: openLink),
+      if (official.isNotEmpty) ...[
+        ChannelSection(
+          key: const Key('place-official'),
+          title: 'Офіційні новини',
+          channels: official,
+          onOpen: open,
+          limit: placeOfficialLimit,
+        ),
         gap,
       ],
       Padding(
@@ -229,28 +234,33 @@ class _PlaceStatusCard extends StatelessWidget {
     }
 
     final result = placeStatus(status, place);
+    // Для громади без міста в базі — «громади», не «міста».
+    final of = place.kind == 'hromada' ? 'громади' : 'міста';
     final String headline;
     final String? details;
     if (result.alert) {
       headline = alertTypeLabel(result.alerts.first.alertType);
       details = switch (result.scope!) {
         PlaceAlertScope.oblast => 'В усій області',
-        PlaceAlertScope.raion => 'У районі міста: ${place.raion}',
-        PlaceAlertScope.hromada => 'У громаді міста',
+        PlaceAlertScope.raion => 'У районі $of: ${place.raion}',
+        PlaceAlertScope.hromada => 'У громаді $of',
       };
     } else if (result.reliable) {
-      headline = place.hromadaUid != null ? 'У громаді міста тривоги немає' : 'Тривог немає';
+      headline = place.hromadaUid != null
+          ? (place.kind == 'hromada' ? 'У громаді тривоги немає' : 'У громаді міста тривоги немає')
+          : 'Тривог немає';
       details = result.regionHasAlerts ? 'В інших частинах області тривога є' : null;
     } else {
       // Громаду міста не встановлено, а в області тривога: не вгадуємо.
       headline = 'Тривога в частині області';
-      details = 'Чи стосується вона міста, застосунок не знає: дивіться карту області.';
+      details = 'Чи стосується вона $of, застосунок не знає: дивіться карту області.';
     }
     final palette = alertPalette(context, alert: result.alert, level: result.level);
     final startedAt = result.startedAt;
     // «Не знаю» не має виглядати як «спокійно»: інший значок і рамка.
     final unknown = !result.alert && !result.reliable;
-    final body = text.bodyLarge?.copyWith(color: palette.foreground);
+    final body = text.bodyMedium?.copyWith(color: palette.foreground);
+    final level = levelLabel(result.level);
 
     return Card(
       key: const Key('place-status'),
@@ -261,8 +271,9 @@ class _PlaceStatusCard extends StatelessWidget {
               side: BorderSide(color: Theme.of(context).colorScheme.outline, width: 1.5),
             )
           : null,
+      margin: EdgeInsets.zero,
       child: Padding(
-        padding: const EdgeInsets.all(16),
+        padding: const EdgeInsets.fromLTRB(14, 10, 14, 10),
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
@@ -289,14 +300,14 @@ class _PlaceStatusCard extends StatelessWidget {
                         ? 'place-status-unknown'
                         : 'place-status-quiet',
                   ),
-                  size: 32,
+                  size: 26,
                   color: palette.foreground,
                 ),
                 const SizedBox(width: 12),
                 Expanded(
                   child: Text(
                     headline,
-                    style: text.titleLarge?.copyWith(
+                    style: text.titleMedium?.copyWith(
                       color: palette.foreground,
                       fontWeight: FontWeight.w600,
                     ),
@@ -304,19 +315,15 @@ class _PlaceStatusCard extends StatelessWidget {
                 ),
               ],
             ),
-            if (details != null) ...[const SizedBox(height: 8), Text(details, style: body)],
-            if (result.alert && levelLabel(result.level) != null) ...[
-              const SizedBox(height: 4),
+            if (details != null) ...[const SizedBox(height: 4), Text(details, style: body)],
+            if (result.alert && (level != null || startedAt != null)) ...[
+              const SizedBox(height: 2),
               Text(
-                [levelLabel(result.level)!, ?levelMeaning(result.level)].join(': '),
+                [?level, if (startedAt != null) sinceLine(startedAt, now)].join(' · '),
                 style: body,
               ),
             ],
-            if (result.alert && startedAt != null) ...[
-              const SizedBox(height: 4),
-              Text(sinceLine(startedAt, now), style: body),
-            ],
-            const SizedBox(height: 4),
+            const SizedBox(height: 2),
             Text(
               'За даними джерела станом на ${formatClock(status.source.checkedAt)}',
               style: text.bodySmall?.copyWith(color: palette.foreground),
@@ -417,37 +424,4 @@ String channelSubtitle(Channel channel) {
     if (subscribers == null && !channel.official && channel.description.isNotEmpty)
       channel.description,
   ].join(' · ');
-}
-
-/// Сайти органів влади й медіа. Відкриваються в браузері.
-class _LinksCard extends StatelessWidget {
-  const _LinksCard({required this.links, required this.openLink});
-
-  final List<PlaceLink> links;
-  final LinkOpener openLink;
-
-  @override
-  Widget build(BuildContext context) {
-    final theme = Theme.of(context);
-    return Card(
-      child: Padding(
-        padding: const EdgeInsets.fromLTRB(16, 16, 16, 8),
-        child: Column(
-          crossAxisAlignment: CrossAxisAlignment.start,
-          children: [
-            Text('Сайти: влада й медіа', style: theme.textTheme.titleMedium),
-            const SizedBox(height: 4),
-            for (final link in links)
-              ListTile(
-                contentPadding: EdgeInsets.zero,
-                title: Text(link.title),
-                subtitle: Text('${linkKindLabel(link.kind)} · ${Uri.tryParse(link.url)?.host ?? ''}'),
-                trailing: const Icon(Icons.open_in_new, size: 20),
-                onTap: () => openLink(link.url),
-              ),
-          ],
-        ),
-      ),
-    );
-  }
 }

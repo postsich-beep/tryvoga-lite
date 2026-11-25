@@ -1,6 +1,8 @@
 import 'package:material_ui/material_ui.dart';
 
-/// Знак «Відбій»: хвиля сигналу затихає, і її наступний змах — уже позначка.
+import 'logo_shape.dart';
+
+/// Знак «Відбій»: жовта мапа України й біла галочка — по всій країні відбій.
 /// Та сама геометрія, що у значку застосунку (tools/logo/make_logo.py),
 /// у полі 108 × 108.
 class AppMark extends StatelessWidget {
@@ -10,7 +12,7 @@ class AppMark extends StatelessWidget {
 
   static const background = Color(0xFF234A6E);
   static const check = Color(0xFFFFFFFF);
-  static const wave = Color(0xFFFFCB52);
+  static const map = Color(0xFFFFCB52);
 
   @override
   Widget build(BuildContext context) {
@@ -36,10 +38,20 @@ class _MarkPainter extends CustomPainter {
     );
     canvas.drawRRect(plate, Paint()..color = AppMark.background);
 
-    // Знак трохи зменшено й поставлено по центру, як у значку застосунку.
-    canvas.translate(54, 54);
-    canvas.scale(0.86);
-    canvas.translate(-53.75, -53.7);
+    final ukraine = Path()..moveTo(logoUkraine[0], logoUkraine[1]);
+    for (var i = 2; i + 1 < logoUkraine.length; i += 2) {
+      ukraine.lineTo(logoUkraine[i], logoUkraine[i + 1]);
+    }
+    ukraine.close();
+    canvas.drawPath(ukraine, Paint()..color = AppMark.map);
+    canvas.drawPath(
+      ukraine,
+      Paint()
+        ..color = AppMark.map
+        ..style = PaintingStyle.stroke
+        ..strokeWidth = 1.5
+        ..strokeJoin = StrokeJoin.round,
+    );
 
     Paint stroke(Color color, double width) => Paint()
       ..color = color
@@ -48,18 +60,12 @@ class _MarkPainter extends CustomPainter {
       ..strokeCap = StrokeCap.round
       ..strokeJoin = StrokeJoin.round;
 
-    // Дві півхвилі, що слабшають.
-    final wave = Path()
-      ..moveTo(27, 57)
-      ..cubicTo(32.04, 33.88, 35.96, 33.88, 41, 57)
-      ..cubicTo(45.14, 71.28, 48.36, 71.28, 52.5, 57);
-    // Позначка починається там, де закінчується хвиля.
+    // Галочка з широкою облямівкою кольору тла: вона відділяє її від мапи.
     final check = Path()
-      ..moveTo(52.5, 57)
-      ..lineTo(61, 65.5)
-      ..lineTo(80.5, 43);
-
-    canvas.drawPath(wave, stroke(AppMark.wave, 6.5));
+      ..moveTo(43, 54.5)
+      ..lineTo(51.5, 63)
+      ..lineTo(68, 43);
+    canvas.drawPath(check, stroke(AppMark.background, 13));
     canvas.drawPath(check, stroke(AppMark.check, 7));
     canvas.restore();
   }

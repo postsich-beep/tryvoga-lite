@@ -66,8 +66,9 @@ void main() {
   testWidgets('тривог немає', (tester) async {
     await show(tester, FakeApi(status: RegionStatus.fromJson(quietJson())));
 
-    expect(find.text('Львівська область'), findsOneWidget);
+    // Невелика плашка: заголовок і рядок із назвою області.
     expect(find.text('Тривог немає'), findsOneWidget);
+    expect(find.textContaining('Львівська область · станом на'), findsOneWidget);
     expect(find.text('Де саме'), findsNothing);
     // Карта області є й без тривог: усі громади спокійного кольору, переліку немає.
     expect(find.byType(OblastMap), findsOneWidget);
@@ -84,9 +85,9 @@ void main() {
   testWidgets('тривога в частині області з рівнем і тривалістю', (tester) async {
     await show(tester, FakeApi(status: RegionStatus.fromJson(partialJson())));
 
-    expect(find.text('Повітряна тривога'), findsOneWidget);
-    expect(find.text('У частині області'), findsOneWidget);
-    expect(find.text('Жовтий рівень: дронова небезпека'), findsOneWidget);
+    // Невелика плашка: «Повітряна тривога · жовта», під нею область, зона й час.
+    expect(find.text('Повітряна тривога · жовта'), findsOneWidget);
+    expect(find.textContaining('Львівська область · у частині області'), findsOneWidget);
     // Початок о 16:53:38 UTC, зараз 17:43:30 UTC.
     expect(find.textContaining('триває 49 хв'), findsOneWidget);
     expect(find.text('Тривог немає'), findsNothing);
@@ -176,11 +177,11 @@ void main() {
   testWidgets('тривога в усій області із загрозами джерела', (tester) async {
     await show(tester, FakeApi(status: RegionStatus.fromJson(activeWithThreatsJson())));
 
-    expect(find.text('В усій області'), findsOneWidget);
+    expect(find.textContaining('· в усій області'), findsOneWidget);
     // Тривога на всю область: червоні всі громади, і та, якої джерело не знає.
     expect(fillOf(tester, 'Бібрська міська громада'), palette.red);
     expect(fillOf(tester, 'Східницька селищна громада'), palette.red);
-    expect(find.textContaining('Червоний рівень: масована'), findsOneWidget);
+    expect(find.textContaining('· червона'), findsOneWidget);
     expect(find.text('Загрози за даними джерела'), findsOneWidget);
     expect(find.text('Балістичні ракети · червоний рівень'), findsOneWidget);
     expect(find.text('Загроза балістики'), findsOneWidget);
@@ -233,7 +234,8 @@ void main() {
     await tester.pumpAndSettle();
 
     expect(find.text('стрічка vanek_nikolaev'), findsOneWidget);
-    expect(find.text('Останні 10 дописів'), findsOneWidget);
+    // Видно, чий це канал: людина лишається в застосунку, але знає, хто пише.
+    expect(find.text('Telegram-канал @vanek_nikolaev · останні 10 дописів'), findsOneWidget);
     // Під стрічкою названо джерело: це дописи каналу, а не застосунку.
     expect(
       find.textContaining('Джерело: Telegram-канал «Николаевский Ванёк» (t.me/vanek_nikolaev)'),

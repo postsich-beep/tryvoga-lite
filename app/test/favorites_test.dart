@@ -149,8 +149,8 @@ void main() {
     await tester.tapAt(tester.getCenter(find.byType(FlutterMap)));
     await tester.pump(const Duration(milliseconds: 500));
     await tester.pumpAndSettle();
-    await tester.ensureVisible(find.text('Львів'));
-    await tester.tap(find.text('Львів'));
+    // Місто відкривається натисканням на його громаду на карті області.
+    await tester.tapAt(hromadaCenter(tester, 'Львівська міська громада'));
     await tester.pumpAndSettle();
     expect(find.byType(PlaceScreen), findsOneWidget);
     await tester.tap(find.byTooltip('Додати до «Моїх міст»'));

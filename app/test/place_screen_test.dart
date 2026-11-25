@@ -1,5 +1,9 @@
 import 'package:chutky/api/models.dart';
+import 'package:chutky/geo/oblast_geo.dart';
 import 'package:chutky/state/settings_controller.dart';
+import 'package:chutky/ui/oblast_map.dart';
+import 'package:chutky/ui/oblast_map_page.dart';
+import 'package:chutky/ui/place_screen.dart';
 import 'package:chutky/ui/region_screen.dart';
 import 'package:chutky/ui/theme.dart';
 import 'package:flutter_test/flutter_test.dart';
@@ -18,7 +22,12 @@ void main() {
     opened = [];
   });
 
-  Future<void> show(WidgetTester tester, FakeApi api) async {
+  Future<void> show(
+    WidgetTester tester,
+    FakeApi api, {
+    String? initialPlaceId,
+    OblastGeoLoader oblastGeoLoader = loadTestOblastGeo,
+  }) async {
     tester.view.physicalSize = const Size(1080, 5000);
     tester.view.devicePixelRatio = 1.0;
     addTearDown(tester.view.reset);
@@ -33,12 +42,16 @@ void main() {
           clock: () => testNow,
           openLink: (url) async => opened.add(url),
           feedBuilder: (channel) => Text('стрічка ${channel.id}'),
-          oblastGeoLoader: loadTestOblastGeo,
+          oblastGeoLoader: oblastGeoLoader,
+          initialPlaceId: initialPlaceId,
         ),
       ),
     );
     await tester.pump();
     await tester.pump();
+    if (initialPlaceId != null) {
+      await tester.pumpAndSettle();
+    }
   }
 
   FakeApi apiWith({Map<String, dynamic>? status, Map<String, dynamic>? places}) {
@@ -49,32 +62,94 @@ void main() {
     );
   }
 
-  Future<void> openCity(WidgetTester tester, String name) async {
-    await tester.ensureVisible(find.text(name));
-    await tester.tap(find.text(name));
-    await tester.pumpAndSettle();
-  }
-
-  testWidgets('екран області показує міста, обласний центр перший', (tester) async {
+  testWidgets('екран області: без переліку міст, неофіційні вгорі, офіційні внизу', (tester) async {
     await show(tester, apiWith());
 
-    expect(find.text('Міста'), findsOneWidget);
-    final names = tester
-        .widgetList<ListTile>(find.byType(PlaceTile).evaluate().isEmpty
-            ? find.byType(ListTile)
-            : find.descendant(of: find.byType(PlaceTile), matching: find.byType(ListTile)))
-        .map((tile) => (tile.title! as Text).data)
-        .toList();
-    expect(names, ['Львів', 'Борислав', 'Східниця']);
-    expect(find.text('обласний центр · 2 канали'), findsOneWidget);
-    expect(find.text('1 канал'), findsOneWidget);
-    expect(find.text('канали області'), findsOneWidget);
-    // Канали області тепер із бази: окремо обласні й загальнонаціональні.
+    // Міста й села відкриваються з карти області: окремий перелік не потрібен.
+    expect(find.text('Міста'), findsNothing);
+    expect(find.byType(OblastMap), findsOneWidget);
     expect(find.text('Що пишуть канали'), findsNothing);
-    expect(find.text('Канали області'), findsOneWidget);
+    expect(find.text('Що кажуть в області'), findsOneWidget);
     expect(find.text('Вся Україна'), findsOneWidget);
-    expect(find.text('Львівська ОВА'), findsOneWidget);
+    expect(find.text('Офіційні новини'), findsOneWidget);
+    expect(find.text('Львівич'), findsOneWidget);
     expect(find.text('Николаевский Ванёк'), findsOneWidget);
+    expect(find.text('Львівська ОВА'), findsOneWidget);
+    double top(Key key) => tester.getTopLeft(find.byKey(key)).dy;
+    expect(top(const Key('region-unofficial')), lessThan(top(const Key('region-official'))));
+    expect(
+      tester.getTopLeft(find.text('Вся Україна')).dy,
+      lessThan(top(const Key('region-official'))),
+    );
+  });
+
+  testWidgets('натискання на громаду міста відкриває екран цього міста', (tester) async {
+    await show(tester, apiWith());
+
+    await tester.tapAt(hromadaCenter(tester, 'Львівська міська громада'));
+    await tester.pumpAndSettle();
+
+    expect(find.byType(PlaceScreen), findsOneWidget);
+    expect(find.text('Що кажуть у місті'), findsOneWidget);
+    expect(find.text('Типовий Львів'), findsOneWidget);
+  });
+
+  testWidgets('громада без міста в базі має свій екран: статус і канали області', (tester) async {
+    await show(tester, apiWith());
+
+    await tester.tapAt(hromadaCenter(tester, 'Бібрська міська громада'));
+    await tester.pumpAndSettle();
+
+    expect(find.byType(PlaceScreen), findsOneWidget);
+    expect(find.text('Бібрська міська громада'), findsOneWidget);
+    expect(find.text('Львівська область · Львівський район'), findsOneWidget);
+    expect(find.text('У громаді тривоги немає'), findsOneWidget);
+    // Окремих каналів немає: одразу канали області, без порожнього розділу.
+    expect(find.byKey(const Key('place-city-channels')), findsNothing);
+    expect(find.text('Що кажуть в області'), findsOneWidget);
+    expect(find.text('Львівич'), findsOneWidget);
+
+    // Громаду можна додати до «Моїх міст» і відкрити знову з головного екрана.
+    await tester.tap(find.byTooltip('Додати до «Моїх міст»'));
+    await tester.pump();
+    expect(settings.isFavorite('27', 'h-833'), isTrue);
+  });
+
+  testWidgets('громада з «Моїх міст» відкривається одразу', (tester) async {
+    await show(tester, apiWith(), initialPlaceId: 'h-833');
+
+    expect(find.byType(PlaceScreen), findsOneWidget);
+    expect(find.text('Бібрська міська громада'), findsOneWidget);
+  });
+
+  testWidgets('тривога в районі: екран громади каже про район громади', (tester) async {
+    await show(tester, apiWith(status: partialJson()));
+
+    await tester.tapAt(hromadaCenter(tester, 'Бібрська міська громада'));
+    await tester.pumpAndSettle();
+
+    expect(find.text('Повітряна тривога'), findsOneWidget);
+    expect(find.text('У районі громади: Львівський район'), findsOneWidget);
+  });
+
+  testWidgets('карта на весь екран: вибір громади й перехід на її екран', (tester) async {
+    await show(tester, apiWith(status: partialJson()));
+
+    await tester.tap(find.byKey(const Key('oblast-map-expand')));
+    await tester.pumpAndSettle();
+    expect(find.byType(OblastMapPage), findsOneWidget);
+    expect(find.textContaining('Збільште карту'), findsOneWidget);
+
+    await tester.tapAt(hromadaCenter(tester, 'Бориславська міська громада'));
+    await tester.pump();
+    expect(find.text('Бориславська міська громада'), findsOneWidget);
+    expect(find.text('Тривоги немає · Дрогобицький район'), findsOneWidget);
+
+    await tester.tap(find.byKey(const Key('oblast-map-open')));
+    await tester.pumpAndSettle();
+    // У базі є місто з цією громадою — відкривається екран міста.
+    expect(find.byType(PlaceScreen), findsOneWidget);
+    expect(find.text('Борислав новини'), findsOneWidget);
   });
 
   testWidgets('старий сервер без бази міст: лише перелік каналів', (tester) async {
@@ -88,38 +163,37 @@ void main() {
     expect(find.text('Львівич | Новини'), findsOneWidget);
   });
 
-  testWidgets('екран міста: офіційні першими, далі канали міста, області й країни', (tester) async {
-    await show(tester, apiWith());
-    await openCity(tester, 'Львів');
+  testWidgets('екран міста: неофіційні канали міста, області й країни, офіційні внизу', (
+    tester,
+  ) async {
+    await show(tester, apiWith(), initialPlaceId: 'lviv');
 
     expect(find.text('Львівська область · Львівський район'), findsOneWidget);
     expect(find.text('У громаді міста тривоги немає'), findsOneWidget);
-    expect(find.text('Офіційно'), findsOneWidget);
     expect(find.text('Що кажуть у місті'), findsOneWidget);
     expect(find.text('Що кажуть в області'), findsOneWidget);
     expect(find.text('Вся Україна'), findsOneWidget);
-    expect(find.text('Сайти: влада й медіа'), findsOneWidget);
+    expect(find.text('Офіційні новини'), findsOneWidget);
+    // Посилань назовні немає: сайти не показуються.
+    expect(find.text('Сайти: влада й медіа'), findsNothing);
 
     final titles = tester
         .widgetList<ListTile>(find.byType(ListTile))
         .map((tile) => (tile.title! as Text).data)
         .toList();
     expect(titles, [
-      'Львівська міська рада',
-      'Львівська ОВА',
       'Типовий Львів',
       'Львівич',
       'Николаевский Ванёк',
       'Львівська міська рада',
-      'Суспільне Львів',
+      'Львівська ОВА',
     ]);
     expect(find.text('Офіційний канал'), findsNWidgets(2));
     expect(find.text('243 тис. підписників'), findsOneWidget);
   });
 
   testWidgets('канал міста відкривається у вікні стрічки', (tester) async {
-    await show(tester, apiWith());
-    await openCity(tester, 'Львів');
+    await show(tester, apiWith(), initialPlaceId: 'lviv');
 
     await tester.tap(find.text('Типовий Львів'));
     await tester.pumpAndSettle();
@@ -128,37 +202,27 @@ void main() {
     expect(opened, isEmpty);
   });
 
-  testWidgets('сайт відкривається в браузері', (tester) async {
-    await show(tester, apiWith());
-    await openCity(tester, 'Львів');
+  testWidgets('екран міста не веде назовні: сайтів немає', (tester) async {
+    await show(tester, apiWith(), initialPlaceId: 'lviv');
 
-    await tester.ensureVisible(find.text('Суспільне Львів'));
-    await tester.tap(find.text('Суспільне Львів'));
-    await tester.pump();
-
-    expect(opened, ['https://suspilne.media/lviv/']);
+    expect(find.text('Суспільне Львів'), findsNothing);
+    expect(opened, isEmpty);
   });
 
   testWidgets('місто без своїх каналів пояснює, що нижче канали області', (tester) async {
-    await show(tester, apiWith());
-    await openCity(tester, 'Східниця');
+    await show(tester, apiWith(), initialPlaceId: 'skhidnytsia');
 
     expect(find.textContaining('Окремих каналів міста в базі ще немає'), findsOneWidget);
     expect(find.text('Львівич'), findsOneWidget);
   });
 
-  testWidgets('тривога в громаді міста: червона картка й крапка в переліку', (tester) async {
+  testWidgets('тривога в громаді міста: червона картка', (tester) async {
     final status = partialJson()
       ..['alert_level'] = 'red'
       ..['alerts'] = [
         alertJson(uid: '867', title: 'Бориславська міська громада', type: 'hromada'),
       ];
-    await show(tester, apiWith(status: status));
-
-    expect(find.byKey(const Key('place-alert-boryslav')), findsOneWidget);
-    expect(find.byKey(const Key('place-alert-lviv')), findsNothing);
-
-    await openCity(tester, 'Борислав');
+    await show(tester, apiWith(status: status), initialPlaceId: 'boryslav');
 
     expect(find.text('Повітряна тривога'), findsOneWidget);
     expect(find.text('У громаді міста'), findsOneWidget);
@@ -169,12 +233,7 @@ void main() {
       ..['alerts'] = [
         alertJson(uid: '867', title: 'Бориславська міська громада', type: 'hromada'),
       ];
-    await show(tester, apiWith(status: status));
-    // У переліку — порожнє коло «статус невідомий», а не порожнє місце, як у спокійних міст.
-    expect(find.byKey(const Key('place-unknown-skhidnytsia')), findsOneWidget);
-    expect(find.byKey(const Key('place-unknown-lviv')), findsNothing);
-
-    await openCity(tester, 'Східниця');
+    await show(tester, apiWith(status: status), initialPlaceId: 'skhidnytsia');
 
     expect(find.text('Тривога в частині області'), findsOneWidget);
     expect(find.textContaining('застосунок не знає'), findsOneWidget);
@@ -191,13 +250,12 @@ void main() {
       ...lvivJson['channels'] as List,
       channelJson('lvivych_news', subscribers: 464000, title: 'Львівич'),
     ];
-    await show(tester, apiWith(places: json));
-    await openCity(tester, 'Львів');
+    await show(tester, apiWith(places: json), initialPlaceId: 'lviv');
 
     expect(find.text('Львівич'), findsOneWidget);
   });
 
-  testWidgets('довгий перелік міст: кнопка «Усі міста» і пошук', (tester) async {
+  testWidgets('без карти громад — перелік міст: кнопка «Усі міста» і пошук', (tester) async {
     final json = placesJson();
     final list = json['places'] as List<Object?>;
     for (final name in ['Самбір', 'Стрий', 'Трускавець', 'Червоноград', 'Яворів']) {
@@ -212,8 +270,15 @@ void main() {
         'links': <Object>[],
       });
     }
-    await show(tester, apiWith(places: json));
+    await show(
+      tester,
+      apiWith(places: json),
+      oblastGeoLoader: (_) => Future.error(StateError('карти немає')),
+    );
+    await tester.pump();
 
+    // Крапка біля міста з тривогою й порожнє коло для невідомого — лише в переліку.
+    expect(find.text('Міста'), findsOneWidget);
     expect(find.text('Яворів'), findsNothing);
     await tester.tap(find.text('Усі міста · 8'));
     await tester.pumpAndSettle();
@@ -239,18 +304,17 @@ void main() {
   testWidgets('«Показати ще» розгортає канали області', (tester) async {
     final json = placesJson();
     final oblast = (json['oblast'] as Map<String, dynamic>)['channels'] as List<Object?>;
-    for (var i = 0; i < 4; i++) {
+    for (var i = 0; i < 6; i++) {
       oblast.add(channelJson('oblast_extra_$i', scope: 'region', title: 'Обласний $i'));
     }
-    await show(tester, apiWith(places: json));
-    await openCity(tester, 'Борислав');
+    await show(tester, apiWith(places: json), initialPlaceId: 'boryslav');
 
     expect(find.text('Показати ще 2'), findsOneWidget);
-    expect(find.text('Обласний 3'), findsNothing);
+    expect(find.text('Обласний 5'), findsNothing);
     await tester.ensureVisible(find.text('Показати ще 2'));
     await tester.tap(find.text('Показати ще 2'));
     await tester.pumpAndSettle();
-    expect(find.text('Обласний 3'), findsOneWidget);
+    expect(find.text('Обласний 5'), findsOneWidget);
   });
 
   testWidgets('довгий перелік офіційних каналів згорнуто до чотирьох', (tester) async {
@@ -260,8 +324,7 @@ void main() {
       oblast.add(channelJson('official_$i', kind: 'official', scope: 'region',
           category: 'official', title: 'Офіційний $i'));
     }
-    await show(tester, apiWith(places: json));
-    await openCity(tester, 'Львів');
+    await show(tester, apiWith(places: json), initialPlaceId: 'lviv');
 
     expect(find.text('Офіційний 3'), findsNothing);
     await tester.ensureVisible(find.text('Показати ще 2'));

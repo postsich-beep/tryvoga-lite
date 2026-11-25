@@ -3,7 +3,10 @@ import 'package:chutky/api/models.dart';
 import 'package:chutky/geo/geo_data.dart';
 import 'package:chutky/geo/oblast_geo.dart';
 import 'package:chutky/location/locator.dart';
+import 'package:chutky/ui/oblast_map.dart';
 import 'package:flutter/foundation.dart';
+import 'package:flutter_test/flutter_test.dart';
+import 'package:latlong2/latlong.dart' show LatLng;
 
 /// Момент «зараз» у тестах: 24 листопада 2026 року, 17:43:30 UTC.
 final testNow = DateTime.utc(2026, 11, 24, 17, 43, 30);
@@ -481,4 +484,16 @@ Map<String, dynamic> placesJson() {
     ],
     'note': 'Неофіційні канали — це те, що «кажуть».',
   };
+}
+
+
+/// Точка на екрані посередині громади на видимій карті області (тестова карта).
+Offset hromadaCenter(WidgetTester tester, String title) {
+  final map = find.byType(OblastMap).first;
+  final geo = testOblastGeo();
+  final ring = geo.hromadas.firstWhere((h) => h.title == title).rings.first;
+  final lat = ring.map((p) => p.latitude).reduce((a, b) => a + b) / ring.length;
+  final lon = ring.map((p) => p.longitude).reduce((a, b) => a + b) / ring.length;
+  final projection = OblastProjection.fit(geo, tester.getSize(map));
+  return tester.getTopLeft(map) + projection.point(LatLng(lat, lon));
 }
