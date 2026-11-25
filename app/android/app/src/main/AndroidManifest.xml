@@ -1,6 +1,9 @@
 <manifest xmlns:android="http://schemas.android.com/apk/res/android">
     <!-- Застосунок звертається лише до власного сервера. -->
     <uses-permission android:name="android.permission.INTERNET"/>
+    <!-- Кнопка «Де я»: приблизне місце, щоб знайти свою область на карті.
+         Координати лишаються на телефоні й серверу не передаються. -->
+    <uses-permission android:name="android.permission.ACCESS_COARSE_LOCATION"/>
     <!-- Тестові збірки оновлюються самі: застосунок завантажує нову версію
          й відкриває системне встановлення. Для збірки в магазини дозвіл прибрати. -->
     <uses-permission android:name="android.permission.REQUEST_INSTALL_PACKAGES"/>

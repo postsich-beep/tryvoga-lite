@@ -1,14 +1,17 @@
 import 'package:flutter_map/flutter_map.dart';
+import 'package:latlong2/latlong.dart' show LatLng;
 import 'package:material_ui/material_ui.dart';
 
 import '../api/client.dart';
 import '../api/models.dart';
 import '../geo/geo_data.dart';
 import '../geo/oblast_geo.dart';
+import '../location/locator.dart';
 import '../state/live_data.dart';
 import '../state/settings_controller.dart';
 import '../update/update_service.dart';
 import 'channel_feed.dart';
+import 'location_dot.dart';
 import 'logo.dart';
 import 'map_labels.dart';
 import 'map_palette.dart';
@@ -28,10 +31,14 @@ class MapScreen extends StatefulWidget {
     this.feedBuilder = defaultFeedBuilder,
     this.oblastGeoLoader = OblastGeo.load,
     this.updates,
+    this.locator,
   });
 
   final RegionApi api;
   final SettingsController settings;
+
+  /// Геолокація для кнопки «Де я». null — кнопки немає.
+  final Locator? locator;
 
   /// Самооновлення тестових збірок. null там, де його немає.
   final UpdateService? updates;
@@ -57,6 +64,14 @@ class _MapScreenState extends State<MapScreen> with WidgetsBindingObserver {
   GeoData? _geo;
   bool _regionOpen = false;
 
+  /// Де телефон, за останнім натисканням «Де я». Зберігається лише на цьому екрані.
+  LatLng? _myPoint;
+  bool _locating = false;
+
+  /// Карти областей, де тривога є в окремих громадах: щоб намалювати саме ці громади.
+  final Map<String, OblastGeo> _oblastGeos = {};
+  final Set<String> _oblastGeosAsked = {};
+
   @override
   void initState() {
     super.initState();
@@ -67,6 +82,7 @@ class _MapScreenState extends State<MapScreen> with WidgetsBindingObserver {
     );
     WidgetsBinding.instance.addObserver(this);
     widget.settings.addListener(_onSettings);
+    _live.addListener(_loadHromadaShapes);
     _live.start();
     widget.updates?.check();
     _geo = widget.geo;
@@ -108,16 +124,45 @@ class _MapScreenState extends State<MapScreen> with WidgetsBindingObserver {
     }
   }
 
+  /// Тривогу в окремій громаді чи місті карта країни показує фігурою цієї громади.
+  /// Фігури лежать у файлах областей; завантажуються лише ті області, де вони потрібні.
+  void _loadHromadaShapes() {
+    final status = _live.value;
+    if (status == null) {
+      return;
+    }
+    for (final area in status.areas) {
+      final local = area.type == 'hromada' || area.type == 'city';
+      // Місто-область (Київ) малюється цілою фігурою, окремої громади в нього немає.
+      if (!local || area.uid == area.oblastUid || !_oblastGeosAsked.add(area.oblastUid)) {
+        continue;
+      }
+      final oblastUid = area.oblastUid;
+      widget.oblastGeoLoader(oblastUid).then(
+        (geo) {
+          if (mounted) {
+            setState(() => _oblastGeos[oblastUid] = geo);
+          }
+        },
+        onError: (Object _) {
+          // Карти області немає: тривогу в громаді видно на екрані області.
+        },
+      );
+    }
+  }
+
   @override
   void dispose() {
     widget.settings.removeListener(_onSettings);
     WidgetsBinding.instance.removeObserver(this);
+    _live.removeListener(_loadHromadaShapes);
     _live.dispose();
     _mapController.dispose();
     super.dispose();
   }
 
   Future<void> _openRegion(String oblastUid, {String? placeId}) async {
+    final myPoint = _myPoint;
     // Поки відкрито екран області, карту у фоні не оновлюємо.
     _regionOpen = true;
     _live.stop();
@@ -132,6 +177,8 @@ class _MapScreenState extends State<MapScreen> with WidgetsBindingObserver {
           feedBuilder: widget.feedBuilder,
           oblastGeoLoader: widget.oblastGeoLoader,
           initialPlaceId: placeId,
+          // Позначка «ви тут» потрібна лише на карті своєї області.
+          myPoint: myPoint != null && _geo?.oblastAt(myPoint) == oblastUid ? myPoint : null,
         ),
       ),
     );
@@ -139,6 +186,54 @@ class _MapScreenState extends State<MapScreen> with WidgetsBindingObserver {
     if (mounted) {
       _live.start();
     }
+  }
+
+  /// Кнопка «Де я»: знаходить область за місцем телефона й відкриває її.
+  /// Область визначається на телефоні; координати серверу не передаються.
+  Future<void> _locate() async {
+    final locator = widget.locator;
+    final geo = _geo;
+    if (locator == null || geo == null || _locating) {
+      return;
+    }
+    setState(() => _locating = true);
+    final result = await locator.locate();
+    if (!mounted) {
+      return;
+    }
+    setState(() => _locating = false);
+
+    final point = result.point;
+    if (point == null) {
+      final failure = result.failure ?? LocateFailure.unavailable;
+      final fixable = failure == LocateFailure.deniedForever || failure == LocateFailure.serviceOff;
+      _say(locateFailureText(failure), settingsFor: fixable ? failure : null);
+      return;
+    }
+    final oblastUid = geo.oblastAt(point);
+    if (oblastUid == null) {
+      _say(outsideMapText);
+      return;
+    }
+    setState(() => _myPoint = point);
+    await _openRegion(oblastUid);
+  }
+
+  void _say(String text, {LocateFailure? settingsFor}) {
+    final locator = widget.locator;
+    ScaffoldMessenger.of(context)
+      ..hideCurrentSnackBar()
+      ..showSnackBar(
+        SnackBar(
+          content: Text(text),
+          action: settingsFor == null || locator == null
+              ? null
+              : SnackBarAction(
+                  label: 'Налаштування',
+                  onPressed: () => locator.openSettings(settingsFor),
+                ),
+        ),
+      );
   }
 
   void _showInfo(MapStatus? status) {
@@ -149,6 +244,7 @@ class _MapScreenState extends State<MapScreen> with WidgetsBindingObserver {
         status: status,
         attribution: _geo?.attribution ?? '',
         openLink: widget.openLink,
+        hasLocation: widget.locator != null,
       ),
     );
   }
@@ -202,6 +298,8 @@ class _MapScreenState extends State<MapScreen> with WidgetsBindingObserver {
                               fit: fit,
                               controller: _mapController,
                               onOblastTap: _openRegion,
+                              myPoint: _myPoint,
+                              oblastGeos: _oblastGeos,
                             ),
                     ),
                     Positioned(
@@ -253,6 +351,17 @@ class _MapScreenState extends State<MapScreen> with WidgetsBindingObserver {
                                     tooltip: 'Показати всю карту',
                                     icon: const Icon(Icons.zoom_out_map),
                                     onPressed: () => _mapController.move(fit.center, fit.zoom),
+                                  ),
+                                if (fit != null && widget.locator != null)
+                                  IconButton(
+                                    tooltip: 'Де я',
+                                    icon: _locating
+                                        ? const SizedBox.square(
+                                            dimension: 20,
+                                            child: CircularProgressIndicator(strokeWidth: 2),
+                                          )
+                                        : const Icon(Icons.my_location),
+                                    onPressed: _locating ? null : _locate,
                                   ),
                                 const Spacer(),
                                 IconButton(
@@ -553,6 +662,8 @@ class _UkraineMap extends StatelessWidget {
     required this.fit,
     required this.controller,
     required this.onOblastTap,
+    this.myPoint,
+    this.oblastGeos = const {},
   });
 
   final GeoData geo;
@@ -560,6 +671,54 @@ class _UkraineMap extends StatelessWidget {
   final MapFit fit;
   final MapController controller;
   final ValueChanged<String> onOblastTap;
+
+  /// Де телефон, якщо користувач натискав «Де я».
+  final LatLng? myPoint;
+
+  /// Завантажені карти областей: з них беруться фігури громад із тривогою.
+  final Map<String, OblastGeo> oblastGeos;
+
+  /// Громади й міста з власною тривогою та їхній колір. Громада бере найвищий
+  /// рівень: свій, свого району чи області, тому не «знижує» колір довкола себе.
+  List<(Hromada, _Paint)> _alertedHromadas() {
+    final status = this.status;
+    if (status == null) {
+      return const [];
+    }
+    final result = <(Hromada, _Paint)>[];
+    for (final area in status.areas) {
+      final hromada = oblastGeos[area.oblastUid]?.hromadaByUid(area.uid);
+      if (hromada == null) {
+        continue;
+      }
+      var paint = _levelPaint(area);
+      final raionUid = hromada.raionUid;
+      for (final wider in [
+        if (raionUid != null) status.area(raionUid),
+        status.area(area.oblastUid),
+      ]) {
+        if (wider != null && _levelPaint(wider).index > paint.index) {
+          paint = _levelPaint(wider);
+        }
+      }
+      result.add((hromada, paint));
+    }
+    return result;
+  }
+
+  /// Тривога без зазначеного рівня показується червоним.
+  static _Paint _levelPaint(MapArea area) {
+    return area.alertLevel == 'yellow' ? _Paint.yellow : _Paint.red;
+  }
+
+  Color _color(MapPalette palette, _Paint paint) {
+    return switch (paint) {
+      _Paint.noData => palette.noData,
+      _Paint.calm => palette.calm,
+      _Paint.yellow => palette.yellow,
+      _Paint.red => palette.red,
+    };
+  }
 
   /// Стан фігури. Без даних фігура лишається без кольору: це не «тривог немає».
   _Paint _paint(GeoShape shape) {
@@ -577,8 +736,7 @@ class _UkraineMap extends StatelessWidget {
     if (area == null) {
       return _Paint.calm;
     }
-    // Тривога без зазначеного рівня показується червоним.
-    return area.alertLevel == 'yellow' ? _Paint.yellow : _Paint.red;
+    return _levelPaint(area);
   }
 
   /// Чи є в регіоні тривога. Для області досить тривоги в будь-якій її частині.
@@ -590,14 +748,7 @@ class _UkraineMap extends StatelessWidget {
     return _paint(shape).index >= _Paint.yellow.index;
   }
 
-  Color _fill(MapPalette palette, GeoShape shape) {
-    return switch (_paint(shape)) {
-      _Paint.noData => palette.noData,
-      _Paint.calm => palette.calm,
-      _Paint.yellow => palette.yellow,
-      _Paint.red => palette.red,
-    };
-  }
+  Color _fill(MapPalette palette, GeoShape shape) => _color(palette, _paint(shape));
 
   @override
   Widget build(BuildContext context) {
@@ -608,6 +759,16 @@ class _UkraineMap extends StatelessWidget {
           Polygon(
             points: ring,
             color: _fill(palette, raion),
+            borderColor: palette.raionBorder,
+            borderStrokeWidth: 0.6,
+          ),
+      // Громади й міста з власною тривогою — поверх районів.
+      for (final (hromada, paint) in _alertedHromadas())
+        for (final part in hromada.parts)
+          Polygon(
+            points: part.outer,
+            holePointsList: part.holes,
+            color: _color(palette, paint),
             borderColor: palette.raionBorder,
             borderStrokeWidth: 0.6,
           ),
@@ -654,6 +815,17 @@ class _UkraineMap extends StatelessWidget {
           fill: (shape) => _fill(palette, shape),
           alerted: _alerted,
         ),
+        if (myPoint case final point?)
+          MarkerLayer(
+            markers: [
+              Marker(
+                point: point,
+                width: MyLocationDot.size,
+                height: MyLocationDot.size,
+                child: const MyLocationDot(),
+              ),
+            ],
+          ),
       ],
     );
   }
@@ -742,11 +914,19 @@ enum _Paint { noData, calm, yellow, red }
 
 /// Позначення кольорів, джерела даних і повне застереження.
 class _InfoSheet extends StatelessWidget {
-  const _InfoSheet({required this.status, required this.attribution, required this.openLink});
+  const _InfoSheet({
+    required this.status,
+    required this.attribution,
+    required this.openLink,
+    required this.hasLocation,
+  });
 
   final MapStatus? status;
   final String attribution;
   final LinkOpener openLink;
+
+  /// Чи є в застосунку кнопка «Де я»: тоді пояснюємо, що відбувається з координатами.
+  final bool hasLocation;
 
   @override
   Widget build(BuildContext context) {
@@ -808,6 +988,12 @@ class _InfoSheet extends StatelessWidget {
                 ),
               ),
             if (attribution.isNotEmpty) Text('Межі регіонів: $attribution'),
+            if (hasLocation) ...[
+              const SizedBox(height: 12),
+              Text('Геолокація', style: theme.textTheme.titleMedium),
+              const SizedBox(height: 4),
+              const Text(locationNote),
+            ],
             if (sourceDisclaimer != null) ...[
               const SizedBox(height: 8),
               Text(sourceDisclaimer, style: muted),

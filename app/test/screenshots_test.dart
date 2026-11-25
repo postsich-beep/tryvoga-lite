@@ -10,6 +10,7 @@ import 'package:chutky/api/client.dart';
 import 'package:chutky/api/models.dart';
 import 'package:chutky/geo/geo_data.dart';
 import 'package:chutky/geo/oblast_geo.dart';
+import 'package:chutky/location/locator.dart';
 import 'package:chutky/state/region_controller.dart';
 import 'package:chutky/state/settings_controller.dart';
 import 'package:chutky/ui/map_screen.dart';
@@ -19,6 +20,7 @@ import 'package:chutky/ui/theme.dart';
 import 'package:flutter/foundation.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:latlong2/latlong.dart' show LatLng;
 import 'package:material_ui/material_ui.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
@@ -81,26 +83,32 @@ void main() {
     await expectLater(find.byKey(key), matchesGoldenFile('screenshots/$name.png'));
   }
 
+  // Справжня карта області з ресурсів застосунку.
+  Future<OblastGeo> realOblastGeo(String uid) {
+    return SynchronousFuture(
+      OblastGeo.fromJson(jsonDecode(File(OblastGeo.assetPath(uid)).readAsStringSync())),
+    );
+  }
+
   Future<void> shoot(
     WidgetTester tester, {
     required String name,
     required FakeApi api,
     Brightness brightness = Brightness.light,
+    LatLng? myPoint,
   }) {
     return capture(
       tester,
       name: name,
       brightness: brightness,
       screen: (settings) => RegionScreen(
+        myPoint: myPoint,
         api: api,
         settings: settings,
         regionUid: '27',
         clock: () => testNow,
         openLink: (_) async {},
-        // Справжня карта області з ресурсів застосунку.
-        oblastGeoLoader: (uid) => SynchronousFuture(
-          OblastGeo.fromJson(jsonDecode(File(OblastGeo.assetPath(uid)).readAsStringSync())),
-        ),
+        oblastGeoLoader: realOblastGeo,
       ),
     );
   }
@@ -125,6 +133,9 @@ void main() {
         geo: geo,
         clock: () => testNow,
         openLink: (_) async {},
+        // Кнопка «Де я» видима; сама геолокація на знімку не потрібна.
+        locator: FakeLocator(const LocateResult.failed(LocateFailure.denied)),
+        oblastGeoLoader: realOblastGeo,
       ),
     );
   }
@@ -218,6 +229,8 @@ void main() {
       tester,
       name: 'hromadas_light',
       api: FakeApi(status: hromadaAlerts(), channels: channels),
+      // Телефон у Львові: позначка на карті й назва громади під нею.
+      myPoint: const LatLng(49.84, 24.03),
     );
   });
 

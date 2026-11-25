@@ -1,5 +1,6 @@
 import 'dart:async';
 
+import 'package:latlong2/latlong.dart' show LatLng;
 import 'package:material_ui/material_ui.dart';
 import 'package:url_launcher/url_launcher.dart';
 
@@ -10,6 +11,7 @@ import '../state/place_status.dart';
 import '../state/region_controller.dart';
 import '../state/settings_controller.dart';
 import 'channel_feed.dart';
+import 'location_dot.dart';
 import 'map_palette.dart';
 import 'oblast_map.dart';
 import 'place_screen.dart';
@@ -41,6 +43,7 @@ class RegionScreen extends StatefulWidget {
     this.feedBuilder = defaultFeedBuilder,
     this.oblastGeoLoader = OblastGeo.load,
     this.initialPlaceId,
+    this.myPoint,
   });
 
   final RegionApi api;
@@ -61,6 +64,9 @@ class RegionScreen extends StatefulWidget {
 
   /// Місто, екран якого відкрити одразу, щойно завантажиться база міст («Мої міста»).
   final String? initialPlaceId;
+
+  /// Де телефон, якщо екран відкрито кнопкою «Де я». Лише для позначки на карті.
+  final LatLng? myPoint;
 
   @override
   State<RegionScreen> createState() => _RegionScreenState();
@@ -166,7 +172,7 @@ class _RegionScreenState extends State<RegionScreen> with WidgetsBindingObserver
           gap,
         ],
         _StatusCard(status: status, now: now),
-        _Where(geo: _oblastGeo, alerts: status.alerts, now: now),
+        _Where(geo: _oblastGeo, alerts: status.alerts, now: now, myPoint: widget.myPoint),
         if (status.threats.isNotEmpty || status.notes.isNotEmpty) ...[
           gap,
           _ThreatsCard(status: status),
@@ -634,11 +640,12 @@ class _CardTitle extends StatelessWidget {
 
 /// Де саме діє тривога: карта області, а якщо карти немає — перелік локацій.
 class _Where extends StatelessWidget {
-  const _Where({required this.geo, required this.alerts, required this.now});
+  const _Where({required this.geo, required this.alerts, required this.now, this.myPoint});
 
   final Future<OblastGeo> geo;
   final List<AlertItem> alerts;
   final DateTime now;
+  final LatLng? myPoint;
 
   @override
   Widget build(BuildContext context) {
@@ -648,7 +655,7 @@ class _Where extends StatelessWidget {
         final data = snapshot.data;
         final Widget child;
         if (data != null) {
-          child = _OblastMapCard(geo: data, alerts: alerts, now: now);
+          child = _OblastMapCard(geo: data, alerts: alerts, now: now, myPoint: myPoint);
         } else if (snapshot.hasError && alerts.isNotEmpty) {
           // Карти громад для цього регіону немає (місто, Крим).
           child = _LocationsCard(alerts: alerts, now: now);
@@ -664,11 +671,17 @@ class _Where extends StatelessWidget {
 /// Невелика карта області: громади зафарбовано за рівнем тривоги.
 /// Натискання відкриває перелік локацій із часом початку тривоги.
 class _OblastMapCard extends StatelessWidget {
-  const _OblastMapCard({required this.geo, required this.alerts, required this.now});
+  const _OblastMapCard({
+    required this.geo,
+    required this.alerts,
+    required this.now,
+    this.myPoint,
+  });
 
   final OblastGeo geo;
   final List<AlertItem> alerts;
   final DateTime now;
+  final LatLng? myPoint;
 
   static String _title(AlertItem alert) => alert.locationTitle ?? 'локацію не вказано';
 
@@ -700,6 +713,9 @@ class _OblastMapCard extends StatelessWidget {
     );
     final onMap = OblastAlerts(geo, alerts);
     final hasAlerts = alerts.isNotEmpty;
+    final myPoint = this.myPoint;
+    // Місце приблизне: біля межі громад телефон може показати сусідню.
+    final myHromada = myPoint == null ? null : geo.hromadaAt(myPoint);
 
     return Card(
       clipBehavior: Clip.antiAlias,
@@ -724,7 +740,7 @@ class _OblastMapCard extends StatelessWidget {
                     child: SizedBox(
                       width: beside ? size.width : full,
                       height: size.height,
-                      child: OblastMap(geo: geo, alerts: onMap),
+                      child: OblastMap(geo: geo, alerts: onMap, myPoint: myPoint),
                     ),
                   );
                   return Stack(
@@ -759,6 +775,19 @@ class _OblastMapCard extends StatelessWidget {
                   );
                 },
               ),
+              if (myHromada != null)
+                Padding(
+                  padding: const EdgeInsets.fromLTRB(8, 6, 8, 2),
+                  child: Row(
+                    children: [
+                      const ExcludeSemantics(child: MyLocationDot()),
+                      const SizedBox(width: 8),
+                      Expanded(
+                        child: Text('Ви приблизно тут: ${myHromada.title}', style: muted),
+                      ),
+                    ],
+                  ),
+                ),
               // Локації, для яких на карті немає фігури, названо словами.
               if (onMap.offMap.isNotEmpty)
                 Padding(

@@ -296,23 +296,28 @@ def flat_ring(coords) -> list[float]:
     return flat
 
 
-def rings_of(geometry, *, holes: bool) -> list[list[float]]:
-    """Контури фігури плоским списком [довгота, широта, ...].
+def rings_of(geometry, *, holes: bool) -> tuple[list[list[float]], list[int]]:
+    """Контури фігури плоским списком [довгота, широта, ...] і номери внутрішніх контурів.
 
-    З [holes] до списку входять і внутрішні контури: фігура зафарбовується
-    за правилом парності, тому громада всередині іншої громади лишається видимою.
+    З [holes] до списку входять і внутрішні контури: вони йдуть одразу за своїм
+    зовнішнім. Громада всередині іншої громади — це внутрішній контур довколишньої.
     """
     parts = list(geometry.geoms) if geometry.geom_type == "MultiPolygon" else [geometry]
     rings: list[list[float]] = []
+    inner: list[int] = []
     for part in sorted(parts, key=lambda p: -p.area):
         if part.geom_type != "Polygon" or part.is_empty:
             continue
-        contours = [part.exterior, *part.interiors] if holes else [part.exterior]
-        for contour in contours:
+        outer = flat_ring(part.exterior.coords)
+        if len(outer) < 8:
+            continue
+        rings.append(outer)
+        for contour in part.interiors if holes else []:
             flat = flat_ring(contour.coords)
             if len(flat) >= 8:
+                inner.append(len(rings))
                 rings.append(flat)
-    return rings
+    return rings, inner
 
 
 def label_of(geometry) -> list[float]:
@@ -337,7 +342,7 @@ def oblast_file(oblast: str, raions: list[Raion]) -> dict:
                 "uid": raion.uid,
                 "title": raion.title,
                 "label": label_of(outline),
-                "rings": rings_of(outline, holes=False),
+                "rings": rings_of(outline, holes=False)[0],
             }
         )
         west, south, east, north = outline.bounds
@@ -348,14 +353,16 @@ def oblast_file(oblast: str, raions: list[Raion]) -> dict:
             max(bounds[3], north),
         ]
         for hromada in sorted(raion.hromadas, key=lambda h: (h.title, h.katotth)):
-            out_hromadas.append(
-                {
-                    "uid": hromada.uid,
-                    "raion": index,
-                    "title": hromada.title,
-                    "rings": rings_of(hromada.geometry, holes=True),
-                }
-            )
+            rings, inner = rings_of(hromada.geometry, holes=True)
+            item = {
+                "uid": hromada.uid,
+                "raion": index,
+                "title": hromada.title,
+                "rings": rings,
+            }
+            if inner:
+                item["holes"] = inner
+            out_hromadas.append(item)
     return {
         "attribution": ATTRIBUTION,
         "oblast": oblast,
