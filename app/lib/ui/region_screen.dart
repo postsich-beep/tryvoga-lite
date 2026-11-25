@@ -335,6 +335,23 @@ class PlaceTile extends StatelessWidget {
                     ),
                   ),
                 )
+              : result != null && !result.reliable
+              // Тривога в частині області, а чи в місті — невідомо: порожнє коло, не «спокійно».
+              ? Semantics(
+                  key: Key('place-unknown-${place.id}'),
+                  label: 'статус невідомий',
+                  child: Container(
+                    width: 10,
+                    height: 10,
+                    decoration: BoxDecoration(
+                      shape: BoxShape.circle,
+                      border: Border.all(
+                        color: Theme.of(context).colorScheme.onSurfaceVariant,
+                        width: 1.5,
+                      ),
+                    ),
+                  ),
+                )
               : null,
         ),
       ),

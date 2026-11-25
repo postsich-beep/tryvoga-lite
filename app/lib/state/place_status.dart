@@ -65,6 +65,9 @@ PlaceStatus placeStatus(RegionStatus status, Place place) {
   final oblast = <AlertItem>[];
   final raion = <AlertItem>[];
   final hromada = <AlertItem>[];
+  // Тривога, яку не вдалося віднести ні до міста, ні до інших частин області
+  // (новий тип місцевості): після неї «тривоги немає» сказати не можна.
+  var unplaced = false;
   for (final alert in status.alerts) {
     switch (alert.locationType) {
       case 'oblast':
@@ -90,6 +93,8 @@ PlaceStatus placeStatus(RegionStatus status, Place place) {
         if (place.hromadaUid != null && alert.locationUid == place.hromadaUid) {
           hromada.add(alert);
         }
+      default:
+        unplaced = true;
     }
   }
   final PlaceAlertScope? scope;
@@ -110,9 +115,11 @@ PlaceStatus placeStatus(RegionStatus status, Place place) {
   return PlaceStatus(
     alerts: alerts,
     scope: scope,
-    // «Тривоги немає» можна сказати, лише якщо відомі і громада, і район міста.
+    // «Тривоги немає» можна сказати, лише якщо відомі і громада, і район міста,
+    // а кожну тривогу області вдалося віднести до певної місцевості.
     reliable:
-        (place.hromadaUid != null && place.raionUid != null) || status.coverage == Coverage.none,
+        (!unplaced && place.hromadaUid != null && place.raionUid != null) ||
+        status.coverage == Coverage.none,
     regionHasAlerts: status.coverage != Coverage.none,
   );
 }

@@ -45,16 +45,6 @@
     "score": 81
    },
    {
-    "handle": "xydessa",
-    "title": "Хуевая Одесса",
-    "category": "news",
-    "subscribers": 944000,
-    "language": "uk",
-    "media_id": null,
-    "last_post": "2026-11-24T22:25:55+00:00",
-    "score": 87
-   },
-   {
     "handle": "our_odessa",
     "title": "Новости Одесса | Одеса",
     "category": "news",
@@ -124,16 +114,6 @@
      "score": 77
     },
     {
-     "handle": "xydessa_live",
-     "title": "XYDESSA LIVE",
-     "category": "monitoring",
-     "subscribers": 584000,
-     "language": "ru",
-     "media_id": null,
-     "last_post": "2026-11-24T21:56:18+00:00",
-     "score": 73
-    },
-    {
      "handle": "odessa_typical",
      "title": "Типичная Одесса",
      "category": "city_life",
@@ -152,16 +132,6 @@
      "media_id": null,
      "last_post": "2026-11-24T20:16:13+00:00",
      "score": 66
-    },
-    {
-     "handle": "odessa_inform",
-     "title": "ОДЕССА ИНФО LIVE - радар Одеса",
-     "category": "monitoring",
-     "subscribers": 376000,
-     "language": "mixed",
-     "media_id": null,
-     "last_post": "2026-11-24T23:19:50+00:00",
-     "score": 77
     }
    ],
    "links": []

@@ -67,12 +67,17 @@ class PlaceScreen extends StatelessWidget {
     final muted = theme.textTheme.bodySmall?.copyWith(color: theme.colorScheme.onSurfaceVariant);
     final now = (clock ?? DateTime.now)();
 
-    final official = [
+    // Кожен канал показано один раз: найближчий до міста розділ забирає його першим.
+    final shown = <String>{};
+    List<Channel> once(Iterable<Channel> channels) =>
+        [for (final c in channels) if (shown.add(c.id.toLowerCase())) c];
+    final official = once([
       ...place.channels.where((c) => c.official),
       ...places.oblastChannels.where((c) => c.official),
-    ];
-    final city = place.channels.where((c) => !c.official).toList();
-    final oblast = places.oblastChannels.where((c) => !c.official).toList();
+    ]);
+    final city = once(place.channels.where((c) => !c.official));
+    final oblast = once(places.oblastChannels.where((c) => !c.official));
+    final national = once(places.national);
     final links = [...place.links, ...places.oblastLinks];
 
     void open(Channel channel) => showChannelFeed(context, channel, feedBuilder: feedBuilder);
@@ -117,10 +122,10 @@ class PlaceScreen extends StatelessWidget {
         ),
         gap,
       ],
-      if (places.national.isNotEmpty) ...[
+      if (national.isNotEmpty) ...[
         ChannelSection(
           title: 'Вся Україна',
-          channels: places.national,
+          channels: national,
           onOpen: open,
           limit: placeSecondaryLimit,
         ),
@@ -243,11 +248,19 @@ class _PlaceStatusCard extends StatelessWidget {
     }
     final palette = alertPalette(context, alert: result.alert, level: result.level);
     final startedAt = result.startedAt;
+    // «Не знаю» не має виглядати як «спокійно»: інший значок і рамка.
+    final unknown = !result.alert && !result.reliable;
     final body = text.bodyLarge?.copyWith(color: palette.foreground);
 
     return Card(
       key: const Key('place-status'),
       color: palette.background,
+      shape: unknown
+          ? RoundedRectangleBorder(
+              borderRadius: BorderRadius.circular(12),
+              side: BorderSide(color: Theme.of(context).colorScheme.outline, width: 1.5),
+            )
+          : null,
       child: Padding(
         padding: const EdgeInsets.all(16),
         child: Column(
@@ -264,7 +277,18 @@ class _PlaceStatusCard extends StatelessWidget {
             Row(
               children: [
                 Icon(
-                  result.alert ? Icons.warning_amber_rounded : Icons.check_circle_outline,
+                  result.alert
+                      ? Icons.warning_amber_rounded
+                      : unknown
+                      ? Icons.help_outline
+                      : Icons.check_circle_outline,
+                  key: Key(
+                    result.alert
+                        ? 'place-status-alert'
+                        : unknown
+                        ? 'place-status-unknown'
+                        : 'place-status-quiet',
+                  ),
                   size: 32,
                   color: palette.foreground,
                 ),
@@ -386,7 +410,9 @@ String channelSubtitle(Channel channel) {
     if (channel.official) 'Офіційний канал',
     if (subscribers != null) subscribersLabel(subscribers),
     if (!channel.official && channel.category == 'media') 'медіа',
-    if (channel.mediaId != null) 'зареєстроване медіа',
+    // Ідентифікатор канал указує сам в описі; реєстр Нацради не перевірено, тому без
+    // слова «зареєстроване».
+    if (channel.mediaId != null) 'ідентифікатор ${channel.mediaId}',
     if (channel.language == 'ru') 'рос. мовою',
     if (subscribers == null && !channel.official && channel.description.isNotEmpty)
       channel.description,

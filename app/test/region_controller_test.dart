@@ -134,16 +134,31 @@ void main() {
     expect(api.placesCalls, 1);
   });
 
-  test('старий сервер без бази міст: лишається перелік каналів, повторів немає', () async {
+  test('старий сервер без бази міст: лишається перелік каналів, після кількох відмов повторів немає', () async {
+    final c = RegionController(api: api, regionUid: '27', clock: () => now);
+    addTearDown(c.dispose);
+
+    for (var i = 0; i < RegionController.placesAttempts + 2; i++) {
+      await c.refresh();
+    }
+
+    expect(c.places, isNull);
+    expect(c.channels, hasLength(2));
+    expect(api.placesCalls, RegionController.placesAttempts);
+  });
+
+  test('тимчасова відмова сервера: база міст приходить з наступним оновленням', () async {
     final c = RegionController(api: api, regionUid: '27', clock: () => now);
     addTearDown(c.dispose);
 
     await c.refresh();
+    expect(c.places, isNull);
+
+    api.places = RegionPlaces.fromJson(placesJson());
     await c.refresh();
 
-    expect(c.places, isNull);
-    expect(c.channels, hasLength(2));
-    expect(api.placesCalls, 1);
+    expect(c.places?.places, isNotEmpty);
+    expect(api.placesCalls, 2);
   });
 
   test('після зупинки й знищення запитів більше немає', () async {

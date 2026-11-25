@@ -15,7 +15,7 @@ from . import __version__
 from .channels import channels_for
 from .config import Settings
 from .models import Health, MapStatus, RegionChannels, RegionPlaces, RegionRef, RegionStatus
-from .places import places_for
+from .places import AREA_ID_SOURCES, places_for
 from .poller import Poller, utcnow
 from .regions import OBLASTS
 from .selection import build_source
@@ -150,7 +150,7 @@ def create_app(
         summary="Міста області з їхніми Telegram-каналами й офіційними джерелами",
     )
     def region_places(uid: str, response: Response) -> RegionPlaces:
-        places = places_for(uid)
+        places = places_for(uid, area_ids=settings.source_kind() in AREA_ID_SOURCES)
         if places is None:
             raise HTTPException(
                 status_code=404,

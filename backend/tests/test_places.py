@@ -1,7 +1,9 @@
 from __future__ import annotations
 
 import json
+import re
 from importlib import resources
+from pathlib import Path
 
 import pytest
 from conftest import FakeClock
@@ -14,6 +16,7 @@ from tryvoga_backend.places import (
     national_channels,
     parse_region,
     places_for,
+    ukrainian_key,
 )
 from tryvoga_backend.regions import LVIV_OBLAST, OBLASTS
 
@@ -176,3 +179,87 @@ def test_endpoint_unknown_region(clock: FakeClock) -> None:
 
     assert response.status_code == 404
     assert response.json()["detail"]["code"] == "unknown_region"
+
+
+def test_cities_sorted_by_ukrainian_alphabet() -> None:
+    names = ["Ізюм", "Балаклія", "Їжакевичі", "Євпаторія", "Ґалаґани", "Гадяч", "Ірпінь", "Буча"]
+    assert sorted(names, key=ukrainian_key) == [
+        "Балаклія",
+        "Буча",
+        "Гадяч",
+        "Ґалаґани",
+        "Євпаторія",
+        "Ізюм",
+        "Ірпінь",
+        "Їжакевичі",
+    ]
+
+
+def test_occupied_must_be_boolean() -> None:
+    data = sample()
+    data["places"][0]["occupied"] = "false"
+    with pytest.raises(PlacesDataError, match="occupied"):
+        parse_region("27", data)
+
+
+def test_area_ids_removed_when_source_uses_other_ids() -> None:
+    kept = places_for(LVIV_OBLAST)
+    removed = places_for(LVIV_OBLAST, area_ids=False)
+    assert kept is not None and removed is not None
+    assert any(p.hromada_uid for p in kept.places)
+    assert all(p.hromada_uid is None and p.raion_uid is None for p in removed.places)
+    # Решта даних та сама.
+    assert [p.id for p in removed.places] == [p.id for p in kept.places]
+
+
+@pytest.mark.parametrize(
+    ("source", "has_ids"),
+    [("siren_mirror", True), ("ukrainealarm", True), ("alerts_in_ua", False)],
+)
+def test_endpoint_gives_area_ids_only_for_matching_source(
+    clock: FakeClock, source: str, has_ids: bool
+) -> None:
+    settings = Settings(source=source, ukrainealarm_key="key")
+    with TestClient(create_app(settings, clock=clock, start_poller=False)) as client:
+        body = client.get(f"/v1/regions/{LVIV_OBLAST}/places").json()
+    lviv = next(p for p in body["places"] if p["id"] == "lviv")
+    assert (lviv.get("hromada_uid") is not None) is has_ids
+    assert (lviv.get("raion_uid") is not None) is has_ids
+
+
+GEO = Path(__file__).resolve().parents[2] / "app" / "assets" / "geo" / "hromadas"
+
+
+def _name_variants(name: str) -> list[str]:
+    """«Первомайський (з 2024 р. Златопіль)» → «первомайський», «златопіль»."""
+    variants = [name.split(" (")[0]]
+    variants += [m.split()[-1] for m in re.findall(r"\(([^)]*)\)", name)]
+    return [v.lower().replace("’", "'") for v in variants]
+
+
+@pytest.mark.skipif(not GEO.is_dir(), reason="немає карт громад застосунку")
+def test_every_place_points_to_its_own_hromada_and_raion() -> None:
+    """Громада й район міста існують у картах застосунку, громада входить у район,
+    а її назва походить від назви міста: інакше статус покажуть за чужою громадою."""
+    problems = []
+    for uid in OBLASTS:
+        region = places_for(uid)
+        path = GEO / f"{uid}.json"
+        if region is None or not path.exists():
+            continue
+        geo = json.loads(path.read_text(encoding="utf-8"))
+        hromadas = {str(h["uid"]): h for h in geo["hromadas"] if h.get("uid")}
+        for place in region.places:
+            if place.hromada_uid is None:
+                continue
+            hromada = hromadas.get(place.hromada_uid)
+            if hromada is None:
+                problems.append(f"{uid} {place.name}: громади {place.hromada_uid} немає")
+                continue
+            raion = geo["raions"][hromada["raion"]]
+            if str(raion.get("uid")) != place.raion_uid:
+                problems.append(f"{uid} {place.name}: громада не в районі {place.raion_uid}")
+            title = hromada["title"].lower().replace("’", "'")
+            if not any(title.startswith(v[:3]) for v in _name_variants(place.name)):
+                problems.append(f"{uid} {place.name}: чужа громада «{hromada['title']}»")
+    assert problems == []

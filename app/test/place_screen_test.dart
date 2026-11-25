@@ -170,11 +170,31 @@ void main() {
         alertJson(uid: '867', title: 'Бориславська міська громада', type: 'hromada'),
       ];
     await show(tester, apiWith(status: status));
+    // У переліку — порожнє коло «статус невідомий», а не порожнє місце, як у спокійних міст.
+    expect(find.byKey(const Key('place-unknown-skhidnytsia')), findsOneWidget);
+    expect(find.byKey(const Key('place-unknown-lviv')), findsNothing);
+
     await openCity(tester, 'Східниця');
 
     expect(find.text('Тривога в частині області'), findsOneWidget);
     expect(find.textContaining('застосунок не знає'), findsOneWidget);
     expect(find.textContaining('тривоги немає'), findsNothing);
+    // Значок «не знаю», а не галочка «спокійно».
+    expect(find.byKey(const Key('place-status-unknown')), findsOneWidget);
+    expect(find.byKey(const Key('place-status-quiet')), findsNothing);
+  });
+
+  testWidgets('канал, що є і в місті, і в області, показано один раз', (tester) async {
+    final json = placesJson();
+    final lvivJson = (json['places'] as List).first as Map<String, dynamic>;
+    lvivJson['channels'] = [
+      ...lvivJson['channels'] as List,
+      channelJson('lvivych_news', subscribers: 464000, title: 'Львівич'),
+    ];
+    await show(tester, apiWith(places: json));
+    await openCity(tester, 'Львів');
+
+    expect(find.text('Львівич'), findsOneWidget);
   });
 
   testWidgets('довгий перелік міст: кнопка «Усі міста» і пошук', (tester) async {

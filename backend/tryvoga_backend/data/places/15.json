@@ -187,16 +187,6 @@
    "occupied": false,
    "channels": [
     {
-     "handle": "hyevuy_alex",
-     "title": "ХУАлекс | Олександрія",
-     "category": "news",
-     "subscribers": 29900,
-     "language": "uk",
-     "media_id": null,
-     "last_post": "2026-11-24T19:54:26+00:00",
-     "score": 73
-    },
-    {
      "handle": "olexsanriya",
      "title": "Олександрія",
      "category": "news",

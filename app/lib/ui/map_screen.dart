@@ -280,7 +280,10 @@ class _MapScreenState extends State<MapScreen> with WidgetsBindingObserver {
 }
 
 /// Рівень тривоги для міста з «Моїх міст» за даними карти: громада, район, область.
-/// null — тривоги немає; «unknown» — даних про область немає.
+///
+/// null — тривоги в місті немає; «unknown» — сказати не можна. Правило те саме, що
+/// на екрані міста ([placeStatus]): «тривоги немає» лише тоді, коли відомі і громада,
+/// і район міста, а кожну тривогу області вдалося віднести до певної місцевості.
 String? favoriteLevel(MapStatus status, FavoritePlace place) {
   final oblast = status.oblasts.where((o) => o.uid == place.oblastUid).firstOrNull;
   if (oblast == null || oblast.coverage == null) {
@@ -296,21 +299,34 @@ String? favoriteLevel(MapStatus status, FavoritePlace place) {
   if (oblast.coverage == Coverage.active) {
     take(oblast.alertLevel);
   }
+  var reliable = place.hromadaUid != null && place.raionUid != null;
   for (final area in status.areas) {
     if (area.oblastUid != place.oblastUid) {
       continue;
     }
-    final hit = switch (area.type) {
+    // true — тривога в місті; false — точно деінде; null — невідомо.
+    final bool? hit = switch (area.type) {
       'oblast' => true,
-      'raion' => area.uid == place.raionUid,
-      'hromada' || 'city' => area.uid == place.hromadaUid || area.uid == place.oblastUid,
-      _ => false,
+      'raion' => place.raionUid == null ? null : area.uid == place.raionUid,
+      'hromada' => place.hromadaUid == null ? null : area.uid == place.hromadaUid,
+      // Тип «city» має і регіон-місто (Київ), і окремі міста області (Харків).
+      'city' when area.uid == place.oblastUid => true,
+      'city' => place.hromadaUid == null ? null : area.uid == place.hromadaUid,
+      _ => null,
     };
-    if (hit) {
+    if (hit == true) {
       take(area.alertLevel);
+    } else if (hit == null) {
+      reliable = false;
     }
   }
-  return level;
+  if (level != null) {
+    return level;
+  }
+  if (oblast.coverage == Coverage.none || reliable) {
+    return null;
+  }
+  return 'unknown';
 }
 
 /// «Мої міста» на головному екрані: статус кожного міста одним натисканням.

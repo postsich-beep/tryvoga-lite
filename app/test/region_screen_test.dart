@@ -94,7 +94,7 @@ void main() {
     // Замість переліку — карта області: громади району з тривогою жовті, решта спокійні.
     expect(find.text('Де саме'), findsNothing);
     expect(fillOf(tester, 'Бібрська міська громада'), palette.yellow);
-    expect(fillOf(tester, 'Городоцька міська громада'), palette.yellow);
+    expect(fillOf(tester, 'Львівська міська громада'), palette.yellow);
     expect(fillOf(tester, 'Бориславська міська громада'), palette.calm);
     expect(find.text('Львівський'), findsOneWidget);
     expect(find.text('Дрогобицький'), findsOneWidget);

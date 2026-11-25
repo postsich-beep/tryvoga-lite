@@ -26,7 +26,7 @@ void main() {
 
   test('тривога в громаді міста', () {
     final status = withAlerts('partial', [
-      alertJson(uid: '836', title: 'Городоцька міська громада', type: 'hromada', level: 'yellow'),
+      alertJson(uid: '845', title: 'Львівська міська громада', type: 'hromada', level: 'yellow'),
     ]);
 
     final result = placeStatus(status, lviv);
@@ -125,5 +125,16 @@ void main() {
     ]);
 
     expect(placeStatus(status, noRaion).reliable, isFalse);
+  });
+
+  test('тривога невідомого типу місцевості: «тривоги немає» сказати не можна', () {
+    final status = withAlerts('partial', [
+      alertJson(uid: '5000', title: 'Нова місцевість', type: 'unknown'),
+    ]);
+
+    final result = placeStatus(status, lviv);
+
+    expect(result.alert, isFalse);
+    expect(result.reliable, isFalse);
   });
 }

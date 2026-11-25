@@ -1,8 +1,10 @@
 {
- "kept": 408,
+ "kept": 396,
  "rejected_by_reason": {
   "too_small": 5,
   "silent": 66,
+  "low_confidence": 3,
+  "obscene": 9,
   "not_found": 6,
   "no_preview": 1,
   "spam_title": 1
@@ -11,12 +13,12 @@
   "3": {
    "places": 9,
    "places_with_channels": 5,
-   "channels": 13
+   "channels": 12
   },
   "4": {
    "places": 10,
    "places_with_channels": 3,
-   "channels": 16
+   "channels": 15
   },
   "5": {
    "places": 7,
@@ -31,7 +33,7 @@
   "9": {
    "places": 14,
    "places_with_channels": 3,
-   "channels": 13
+   "channels": 11
   },
   "10": {
    "places": 8,
@@ -61,7 +63,7 @@
   "15": {
    "places": 6,
    "places_with_channels": 3,
-   "channels": 17
+   "channels": 16
   },
   "16": {
    "places": 8,
@@ -76,7 +78,7 @@
   "18": {
    "places": 13,
    "places_with_channels": 6,
-   "channels": 19
+   "channels": 16
   },
   "19": {
    "places": 7,
@@ -96,7 +98,7 @@
   "22": {
    "places": 13,
    "places_with_channels": 10,
-   "channels": 43
+   "channels": 40
   },
   "23": {
    "places": 8,
@@ -111,7 +113,7 @@
   "25": {
    "places": 9,
    "places_with_channels": 5,
-   "channels": 17
+   "channels": 16
   },
   "26": {
    "places": 9,
@@ -161,6 +163,11 @@
    "reason": "silent"
   },
   {
+   "where": "3 Хмельницька область / Кам'янець-Подільський",
+   "handle": "kamianets",
+   "reason": "low_confidence"
+  },
+  {
    "where": "3 Хмельницька область / Шепетівка",
    "handle": "shepetivka_info",
    "reason": "silent"
@@ -189,6 +196,11 @@
    "where": "4 Вінницька область",
    "handle": "vinnytskaODA",
    "reason": "silent"
+  },
+  {
+   "where": "4 Вінницька область / Вінниця",
+   "handle": "h_vinnytsia",
+   "reason": "obscene"
   },
   {
    "where": "5 Рівненська область / Рівне",
@@ -232,6 +244,11 @@
   },
   {
    "where": "9 Дніпропетровська область",
+   "handle": "hyevuy_dnepr",
+   "reason": "obscene"
+  },
+  {
+   "where": "9 Дніпропетровська область",
    "handle": "dnipro_operativ",
    "reason": "silent"
   },
@@ -239,6 +256,11 @@
    "where": "9 Дніпропетровська область / Дніпро",
    "handle": "tipdp",
    "reason": "too_small"
+  },
+  {
+   "where": "9 Дніпропетровська область / Дніпро",
+   "handle": "hyevuy_dnepr",
+   "reason": "obscene"
   },
   {
    "where": "9 Дніпропетровська область / Дніпро",
@@ -331,6 +353,11 @@
    "reason": "silent"
   },
   {
+   "where": "15 Кіровоградська область / Олександрія",
+   "handle": "hyevuy_alex",
+   "reason": "obscene"
+  },
+  {
    "where": "17 Миколаївська область",
    "handle": "mykolaivskaODA",
    "reason": "silent"
@@ -344,6 +371,21 @@
    "where": "17 Миколаївська область / Миколаїв",
    "handle": "huevyi_nikolaev",
    "reason": "silent"
+  },
+  {
+   "where": "18 Одеська область",
+   "handle": "xydessa",
+   "reason": "obscene"
+  },
+  {
+   "where": "18 Одеська область / Одеса",
+   "handle": "xydessa_live",
+   "reason": "obscene"
+  },
+  {
+   "where": "18 Одеська область / Одеса",
+   "handle": "odessa_inform",
+   "reason": "low_confidence"
   },
   {
    "where": "18 Одеська область / Одеса",
@@ -391,6 +433,16 @@
    "reason": "silent"
   },
   {
+   "where": "22 Харківська область",
+   "handle": "huyovy_kharkiv",
+   "reason": "obscene"
+  },
+  {
+   "where": "22 Харківська область / Харків",
+   "handle": "huyovy_kharkiv",
+   "reason": "obscene"
+  },
+  {
    "where": "22 Харківська область / Харків",
    "handle": "place_kh",
    "reason": "silent"
@@ -399,6 +451,11 @@
    "where": "22 Харківська область / Харків",
    "handle": "tipichnoe_xtz",
    "reason": "silent"
+  },
+  {
+   "where": "22 Харківська область / Куп'янськ",
+   "handle": "kupiansk_defense",
+   "reason": "low_confidence"
   },
   {
    "where": "22 Харківська область / Богодухів",
@@ -439,6 +496,11 @@
    "where": "24 Черкаська область / Канів",
    "handle": "kanivnet",
    "reason": "too_small"
+  },
+  {
+   "where": "25 Чернігівська область / Чернігів",
+   "handle": "h_chernihiv",
+   "reason": "obscene"
   },
   {
    "where": "25 Чернігівська область / Чернігів",

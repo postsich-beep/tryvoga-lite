@@ -25,16 +25,6 @@
     "score": 72
    },
    {
-    "handle": "hyevuy_dnepr",
-    "title": "ХДніпро",
-    "category": "news",
-    "subscribers": 521000,
-    "language": "uk",
-    "media_id": null,
-    "last_post": "2026-11-24T20:25:10+00:00",
-    "score": 84
-   },
-   {
     "handle": "truexadnepr",
     "title": "Труха⚡️Дніпро | Новини",
     "category": "news",
@@ -88,16 +78,6 @@
    "hromada_uid": "332",
    "occupied": false,
    "channels": [
-    {
-     "handle": "hyevuy_dnepr",
-     "title": "ХДніпро",
-     "category": "news",
-     "subscribers": 521000,
-     "language": "uk",
-     "media_id": null,
-     "last_post": "2026-11-24T20:25:10+00:00",
-     "score": 84
-    },
     {
      "handle": "dnipro_alerts",
      "title": "Дніпро Alerts",

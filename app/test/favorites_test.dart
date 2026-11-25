@@ -15,7 +15,7 @@ const lviv = FavoritePlace(
   placeId: 'lviv',
   name: 'Львів',
   raionUid: '90',
-  hromadaUid: '836',
+  hromadaUid: '845',
 );
 
 void main() {
@@ -32,7 +32,7 @@ void main() {
     final second = SettingsController();
     await second.load();
     expect(second.favorites.single.name, 'Львів');
-    expect(second.favorites.single.hromadaUid, '836');
+    expect(second.favorites.single.hromadaUid, '845');
 
     await second.toggleFavorite(lviv);
     expect(second.isFavorite('27', 'lviv'), isFalse);
@@ -77,7 +77,7 @@ void main() {
     };
 
     test('тривога в громаді міста', () {
-      expect(favoriteLevel(mapWith([area('836', 'hromada', 'red')]), lviv), 'red');
+      expect(favoriteLevel(mapWith([area('845', 'hromada', 'red')]), lviv), 'red');
     });
 
     test('жовтий рівень у районі міста', () {
@@ -86,6 +86,26 @@ void main() {
 
     test('тривога в іншій громаді не стосується міста', () {
       expect(favoriteLevel(mapWith([area('867', 'hromada', 'red')]), lviv), isNull);
+    });
+
+    test('місто без громади й району: тривога в районі — «невідомо», а не «немає»', () {
+      const noIds = FavoritePlace(oblastUid: '27', placeId: 'yuzhne', name: 'Южне');
+      expect(favoriteLevel(mapWith([area('90', 'raion', 'red')]), noIds), 'unknown');
+      expect(favoriteLevel(mapWith([area('845', 'hromada', 'red')]), noIds), 'unknown');
+    });
+
+    test('місто без громади: тривога на всю область усе одно видна', () {
+      const noIds = FavoritePlace(oblastUid: '27', placeId: 'yuzhne', name: 'Южне');
+      expect(favoriteLevel(mapWith([area('27', 'oblast', 'red')]), noIds), 'red');
+    });
+
+    test('місто без громади: тривог в області немає — тривоги немає', () {
+      const noIds = FavoritePlace(oblastUid: '27', placeId: 'yuzhne', name: 'Южне');
+      expect(favoriteLevel(mapWith([], lvivStatus: 'none'), noIds), isNull);
+    });
+
+    test('тривога невідомого типу місцевості: «невідомо», а не «немає»', () {
+      expect(favoriteLevel(mapWith([area('5000', 'village', 'red')]), lviv), 'unknown');
     });
 
     test('без даних про область статус невідомий', () {

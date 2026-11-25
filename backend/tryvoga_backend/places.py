@@ -17,6 +17,7 @@ from functools import cache
 from importlib import resources
 from typing import Any
 
+from .config import SOURCE_MIRROR, SOURCE_UKRAINE_ALARM
 from .models import ChannelOut, LinkOut, PlaceGroup, PlaceOut, RegionPlaces, RegionRef
 from .regions import OBLASTS
 
@@ -31,6 +32,21 @@ LINK_KINDS = {
     "emergency_service",
 }
 PLACE_KINDS = {"oblast_center", "city", "district"}
+
+#: Джерела, з якими збігаються ідентифікатори громад і районів у базі. Вони взяті з
+#: дерева регіонів офіційного API «Повітряна тривога» (і його дзеркала). В alerts.in.ua
+#: ідентифікатори інші: з ним сервер не віддає їх зовсім, і застосунок не скаже
+#: «у громаді тривоги немає» за чужою схемою.
+AREA_ID_SOURCES = frozenset({SOURCE_UKRAINE_ALARM, SOURCE_MIRROR})
+
+_ALPHABET = "абвгґдеєжзиіїйклмнопрстуфхцчшщьюя"
+_ORDER = {letter: index for index, letter in enumerate(_ALPHABET)}
+
+
+def ukrainian_key(text: str) -> tuple[int, ...]:
+    """Ключ сортування за українською абеткою: «Ізюм» після «Балаклії», апостроф не важить."""
+    return tuple(_ORDER.get(ch, 100 + ord(ch)) for ch in text.lower() if ch not in "'’ʼ")
+
 
 NOTE = (
     "Неофіційні канали — це те, що «кажуть»: їхні повідомлення ніхто не перевіряє, "
@@ -139,18 +155,25 @@ def parse_region(uid: str, data: dict[str, Any]) -> _Region:
                 raion=raw.get("raion"),
                 raion_uid=raw.get("raion_uid"),
                 hromada_uid=raw.get("hromada_uid"),
-                occupied=bool(raw.get("occupied", False)),
+                occupied=_flag(raw, "occupied", pwhere),
                 channels=channels,
                 links=links,
             )
         )
     # Обласний центр перший, далі міста за абеткою: так їх легше знайти в переліку.
-    places.sort(key=lambda p: (p.kind != "oblast_center", p.name))
+    places.sort(key=lambda p: (p.kind != "oblast_center", ukrainian_key(p.name)))
     return _Region(
         checked_at=data.get("checked_at"),
         oblast=PlaceGroup(channels=oblast_channels, links=oblast_links),
         places=tuple(places),
     )
+
+
+def _flag(raw: dict[str, Any], key: str, where: str) -> bool:
+    value = raw.get(key, False)
+    if not isinstance(value, bool):
+        raise PlacesDataError(f"{where}: {key} має бути true або false, а не {value!r}")
+    return value
 
 
 def _read(name: str) -> dict[str, Any] | None:
@@ -173,19 +196,25 @@ def national_channels() -> tuple[ChannelOut, ...]:
     return tuple(channels)
 
 
-def places_for(uid: str) -> RegionPlaces | None:
-    """База джерел області. None — регіон невідомий. Порожні переліки — даних ще немає."""
+def places_for(uid: str, *, area_ids: bool = True) -> RegionPlaces | None:
+    """База джерел області. None — регіон невідомий. Порожні переліки — даних ще немає.
+
+    area_ids=False — ідентифікатори громад і районів не збігаються з активним джерелом
+    тривог: їх прибрано, і застосунок не стверджує «тривоги немає» за громадою."""
     title = OBLASTS.get(uid)
     if title is None:
         return None
     region = _region(uid)
     if region is None:
         region = _Region(checked_at=None, oblast=PlaceGroup(channels=[], links=[]), places=())
+    places = list(region.places)
+    if not area_ids:
+        places = [p.model_copy(update={"raion_uid": None, "hromada_uid": None}) for p in places]
     return RegionPlaces(
         region=RegionRef(uid=uid, title=title),
         checked_at=region.checked_at,
         oblast=region.oblast,
-        places=list(region.places),
+        places=places,
         national=list(national_channels()),
         note=NOTE,
     )

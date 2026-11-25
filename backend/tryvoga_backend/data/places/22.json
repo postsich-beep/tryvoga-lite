@@ -115,16 +115,6 @@
     "score": 93
    },
    {
-    "handle": "huyovy_kharkiv",
-    "title": "Хуйовий Харків 🇺🇦 Хуевый Харьков",
-    "category": "news",
-    "subscribers": 463000,
-    "language": "uk",
-    "media_id": null,
-    "last_post": "2026-11-24T22:45:06+00:00",
-    "score": 84
-   },
-   {
     "handle": "kharkiv_1654",
     "title": "Харків 1654 | Місто-герой",
     "category": "news",
@@ -247,16 +237,6 @@
      "media_id": "R40-07067",
      "last_post": "2026-11-24T22:44:52+00:00",
      "score": 93
-    },
-    {
-     "handle": "huyovy_kharkiv",
-     "title": "Хуйовий Харків 🇺🇦 Хуевый Харьков",
-     "category": "news",
-     "subscribers": 463000,
-     "language": "uk",
-     "media_id": null,
-     "last_post": "2026-11-24T22:45:06+00:00",
-     "score": 84
     },
     {
      "handle": "kharkiv_1654",
@@ -450,16 +430,6 @@
    "hromada_uid": "1309",
    "occupied": false,
    "channels": [
-    {
-     "handle": "kupiansk_defense",
-     "title": "Захист Куп’янщини (Куп’янськ (Купянск, Купянськ), Дворічна, Великий Бурлук, Шевченкове)",
-     "category": "news",
-     "subscribers": 1300,
-     "language": "uk",
-     "media_id": null,
-     "last_post": "2026-11-23T06:00:47+00:00",
-     "score": 61
-    },
     {
      "handle": "kuptg",
      "title": "Куп'янськ Телеграм / Kupyansk Telegram",

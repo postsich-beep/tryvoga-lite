@@ -36,6 +36,12 @@ class RegionController extends ChangeNotifier {
   bool _channelsLoaded = false;
   RegionPlaces? _places;
   bool _placesLoaded = false;
+  int _placesFailures = 0;
+
+  /// Скільки разів поспіль сервер може відмовити в базі міст, перш ніж застосунок
+  /// вирішить, що бази там немає (старий сервер). Одна відмова буває й під час
+  /// холодного старту сервера.
+  static const placesAttempts = 3;
   bool _refreshing = false;
   bool _active = false;
   bool _disposed = false;
@@ -138,9 +144,10 @@ class RegionController extends ChangeNotifier {
       _places = await api.fetchPlaces(regionUid);
       _placesLoaded = true;
     } on ApiException catch (error) {
-      // Без зв'язку спробуємо наступного разу. Інша помилка означає, що сервер
-      // бази місць не має: лишається перелік каналів регіону, повторних запитів немає.
-      if (error.kind != ApiErrorKind.offline) {
+      // Без зв'язку спробуємо наступного разу. Відмова сервера може бути тимчасовою
+      // (холодний старт): пробуємо ще, а після кількох поспіль вважаємо, що бази
+      // міст на сервері немає, і лишаємо перелік каналів регіону.
+      if (error.kind != ApiErrorKind.offline && ++_placesFailures >= placesAttempts) {
         _placesLoaded = true;
       }
     }

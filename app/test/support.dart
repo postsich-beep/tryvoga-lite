@@ -216,9 +216,9 @@ Map<String, dynamic> oblastGeoJson() {
         'rings': [_square(22, 48, 24, 49)],
       },
       {
-        'uid': '836',
+        'uid': '845',
         'raion': 0,
-        'title': 'Городоцька міська громада',
+        'title': 'Львівська міська громада',
         'rings': [_square(22, 49, 24, 50)],
       },
       {
@@ -421,7 +421,7 @@ Map<String, dynamic> placesJson() {
         'kind': 'oblast_center',
         'raion': 'Львівський район',
         'raion_uid': '90',
-        'hromada_uid': '836',
+        'hromada_uid': '845',
         'occupied': false,
         'channels': [
           channelJson('lviv_city', kind: 'official', category: 'official', title: 'Львівська міська рада'),

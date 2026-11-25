@@ -40,6 +40,10 @@ SPAM_TITLE = re.compile(
     r"|барахолк|ставк|\bbet\b|1xbet|work zone",
     re.IGNORECASE,
 )
+#: Загальнонаціональні офіційні канали: лише органи влади, перевірені вручну.
+NATIONAL_OFFICIAL = frozenset({"kpszsu"})
+#: Нецензурні назви й хендли: правила магазинів про неприйнятний вміст і довіра до застосунку.
+OBSCENE = re.compile(r"ху[йїєеяю]|xyd[eе]ss|hu[iy]ov|hyev|huy|пизд|pizd|[єеё]ба[нт]|бля[дт]", re.IGNORECASE)
 HANDLE = re.compile(r"^[A-Za-z][A-Za-z0-9_]{3,31}$")
 CATEGORIES = {"news", "monitoring", "city_life", "official", "media"}
 OFFICIAL_KINDS = {
@@ -193,6 +197,13 @@ class Builder:
         if SPAM_TITLE.search(check.get("title") or ""):
             self.reject(where, handle, "spam_title")
             return None
+        if OBSCENE.search(f"{check.get('title') or ''} {handle}"):
+            self.reject(where, handle, "obscene")
+            return None
+        # «low» — дослідник сам не певен хендла чи назви: такий канал не показуємо.
+        if raw.get("confidence") == "low":
+            self.reject(where, handle, "low_confidence")
+            return None
         self.kept += 1
         return {
             # Справжній регістр хендла — з адреси, яку перевірено.
@@ -229,12 +240,22 @@ class Builder:
                 )
         return channels, links
 
-    def unofficial(self, items: list[dict], where: str, *, city: bool = False) -> list[dict]:
+    def unofficial(
+        self,
+        items: list[dict],
+        where: str,
+        *,
+        city: bool = False,
+        official: frozenset[str] = frozenset(),
+    ) -> list[dict]:
         out = []
         for raw in items or []:
             category = raw.get("type", "news")
-            if category not in CATEGORIES or category in ("official",):
-                category = "news" if category not in CATEGORIES else category
+            handle = str(raw.get("handle") or "").lstrip("@").lower()
+            # «Офіційний» — лише з переліку офіційних ресурсів або з явного дозволеного
+            # переліку, а не з позначки дослідника в неофіційному списку.
+            if category not in CATEGORIES or (category == "official" and handle not in official):
+                category = "news"
             channel = self.channel(raw, category, where, city=city)
             if channel:
                 out.append(channel)
@@ -364,7 +385,9 @@ def main() -> int:
     national_raw = SOURCE / "national.json"
     if national_raw.exists():
         items = json.loads(national_raw.read_text(encoding="utf-8"))
-        national = builder.dedupe(builder.unofficial(items, "national"))
+        national = builder.dedupe(
+            builder.unofficial(items, "national", official=NATIONAL_OFFICIAL)
+        )
         (OUT / "national.json").write_text(
             json.dumps({"channels": national}, ensure_ascii=False, indent=1) + "\n",
             encoding="utf-8",
