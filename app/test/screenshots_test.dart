@@ -147,6 +147,63 @@ void main() {
     );
   }
 
+  // Схід суцільно в тривозі, як на знімку з телефона 25.11: сусідні області
+  // одного рівня мають різні відтінки, тож межу між ними видно.
+  MapStatus eastAlertMap() {
+    final json =
+        jsonDecode(File('test/fixtures/map_real.json').readAsStringSync()) as Map<String, dynamic>;
+    const red = {'9', '12', '16', '22', '28', '29'};
+    const yellow = {'20', '23'};
+    bool changed(Object? uid) => red.contains(uid) || yellow.contains(uid);
+    final oblasts = [
+      for (final oblast in (json['oblasts'] as List<Object?>).cast<Map<String, dynamic>>())
+        if (changed(oblast['uid']))
+          {
+            ...oblast,
+            'covered': true,
+            'status': 'active',
+            'alert_level': red.contains(oblast['uid']) ? 'red' : 'yellow',
+            'started_at': '2026-11-25T07:40:00Z',
+          }
+        else
+          oblast,
+    ];
+    final areas = [
+      for (final area in (json['areas'] as List<Object?>).cast<Map<String, dynamic>>())
+        if (!changed(area['oblast_uid'])) area,
+      for (final oblast in oblasts)
+        if (changed(oblast['uid']))
+          {
+            'uid': oblast['uid'],
+            'title': oblast['title'],
+            'type': 'oblast',
+            'oblast_uid': oblast['uid'],
+            'raion': null,
+            'alert_level': oblast['alert_level'],
+            'alert_types': ['air_raid'],
+            'started_at': '2026-11-25T07:40:00Z',
+          },
+    ];
+    return MapStatus.fromJson({...json, 'oblasts': oblasts, 'areas': areas});
+  }
+
+  testWidgets('схід у тривозі: відтінки сусідніх областей, світла тема', skip: skip != null, (
+    tester,
+  ) async {
+    await shootMap(tester, name: 'map_east_light', api: FakeApi(map: eastAlertMap()));
+  });
+
+  testWidgets('схід у тривозі: відтінки сусідніх областей, темна тема', skip: skip != null, (
+    tester,
+  ) async {
+    await shootMap(
+      tester,
+      name: 'map_east_dark',
+      api: FakeApi(map: eastAlertMap()),
+      brightness: Brightness.dark,
+    );
+  });
+
   testWidgets('карта, світла тема', skip: skip != null, (tester) async {
     await shootMap(tester, name: 'map_light', api: FakeApi(map: realMap()));
   });
