@@ -211,7 +211,7 @@ class GeoData {
       for (final oblast in oblasts)
         {
           for (final entry in oblastBorders[oblast.oblastUid]!.entries)
-            if (index[entry.key] case final other?) other: entry.value,
+            ?index[entry.key]: entry.value,
         },
     ];
     int total(int node) => weights[node].values.fold(0, (sum, length) => sum + length);
