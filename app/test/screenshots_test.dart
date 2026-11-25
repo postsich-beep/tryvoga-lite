@@ -53,8 +53,9 @@ void main() {
     required String name,
     required Brightness brightness,
     required Widget Function(SettingsController settings) screen,
+    Map<String, Object> prefs = const {},
   }) async {
-    SharedPreferences.setMockInitialValues({});
+    SharedPreferences.setMockInitialValues(prefs);
     final settings = SettingsController();
     await settings.load();
 
@@ -109,6 +110,7 @@ void main() {
     required String name,
     required FakeApi api,
     Brightness brightness = Brightness.light,
+    Map<String, Object> prefs = const {},
   }) {
     // Справжні межі з ресурсів застосунку.
     final geo = GeoData.fromJson(jsonDecode(File(GeoData.assetPath).readAsStringSync()));
@@ -116,6 +118,7 @@ void main() {
       tester,
       name: name,
       brightness: brightness,
+      prefs: prefs,
       screen: (settings) => MapScreen(
         api: api,
         settings: settings,
@@ -143,6 +146,33 @@ void main() {
       name: 'map_dark',
       api: FakeApi(map: realMap()),
       brightness: Brightness.dark,
+    );
+  });
+
+  testWidgets('«Мої міста» на карті: тривога, спокій і «невідомо», світла тема', skip: skip != null, (
+    tester,
+  ) async {
+    // Южне без громади й району в базі, а в Одеському районі тривога: не «спокійно», а «?».
+    String fav(String oblast, String place, String name, [String? raion, String? hromada]) =>
+        jsonEncode({
+          'oblast': oblast,
+          'place': place,
+          'name': name,
+          'raion': ?raion,
+          'hromada': ?hromada,
+        });
+    await shootMap(
+      tester,
+      name: 'map_favorites_light',
+      api: FakeApi(map: realMap()),
+      prefs: {
+        'favorite_places': [
+          fav('27', 'lviv', 'Львів', '90', '845'),
+          fav('22', 'kharkiv', 'Харків', '124', '1293'),
+          fav('18', 'iuzhne', 'Южне'),
+          fav('18', 'odesa', 'Одеса', '104', '964'),
+        ],
+      },
     );
   });
 
@@ -273,6 +303,22 @@ void main() {
       name: 'place_lviv_light',
       placeId: 'lviv',
       status: RegionStatus.fromJson(quietJson()),
+    );
+  });
+
+  testWidgets('екран Львова: тривога невідомого типу — «застосунок не знає»', skip: skip != null, (
+    tester,
+  ) async {
+    final json = partialJson();
+    json['alerts'] = [
+      ...json['alerts'] as List<Object?>,
+      alertJson(uid: '99999', title: 'Нова місцевість', type: 'unknown'),
+    ];
+    await shootPlace(
+      tester,
+      name: 'place_unknown_light',
+      placeId: 'lviv',
+      status: RegionStatus.fromJson(json),
     );
   });
 
