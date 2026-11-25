@@ -241,10 +241,11 @@ class _RegionScreenState extends State<RegionScreen> with WidgetsBindingObserver
       if (places != null) ...[
         ChannelSection(
           key: const Key('region-unofficial'),
-          title: 'Що кажуть в області',
+          title: oblastTopTitle(unofficial.length, limit: regionChannelLimit),
           channels: unofficial,
           onOpen: _openChannel,
           limit: regionChannelLimit,
+          numbered: true,
           empty: 'Неофіційних каналів області в базі ще немає.',
         ),
         gap,
@@ -1166,14 +1167,7 @@ class _ChannelsCard extends StatelessWidget {
           children: [
             const _CardTitle('Що пишуть канали'),
             for (final channel in channels)
-              ListTile(
-                contentPadding: EdgeInsets.zero,
-                dense: true,
-                title: Text(channel.title),
-                subtitle: Text(channelSubtitle(channel)),
-                trailing: const Icon(Icons.chevron_right),
-                onTap: () => onOpen(channel),
-              ),
+              ChannelRow(channel: channel, onTap: () => onOpen(channel)),
             const SizedBox(height: 4),
             Text(channelsNote, style: muted?.copyWith(fontSize: 11)),
           ],

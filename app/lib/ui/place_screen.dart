@@ -114,10 +114,14 @@ class PlaceScreen extends StatelessWidget {
       if (oblast.isNotEmpty) ...[
         ChannelSection(
           key: const Key('place-oblast-channels'),
-          title: 'Що кажуть в області',
+          title: oblastTopTitle(
+            oblast.length,
+            limit: hromada && city.isEmpty ? 10 : placeOblastLimit,
+          ),
           channels: oblast,
           onOpen: open,
           limit: hromada && city.isEmpty ? 10 : placeOblastLimit,
+          numbered: true,
         ),
         gap,
       ],
@@ -345,6 +349,7 @@ class ChannelSection extends StatefulWidget {
     required this.onOpen,
     this.limit,
     this.empty,
+    this.numbered = false,
   });
 
   final String title;
@@ -354,6 +359,9 @@ class ChannelSection extends StatefulWidget {
 
   /// Текст для порожнього переліку. Без нього порожній перелік не показується.
   final String? empty;
+
+  /// Пронумерований топ: 1, 2, 3… у порядку корисності каналу.
+  final bool numbered;
 
   @override
   State<ChannelSection> createState() => _ChannelSectionState();
@@ -379,23 +387,23 @@ class _ChannelSectionState extends State<ChannelSection> {
 
     return Card(
       child: Padding(
-        padding: const EdgeInsets.fromLTRB(16, 16, 16, 8),
+        padding: const EdgeInsets.fromLTRB(16, 14, 8, 6),
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
-            Text(widget.title, style: theme.textTheme.titleMedium),
-            const SizedBox(height: 4),
+            Padding(
+              padding: const EdgeInsets.only(right: 8, bottom: 4),
+              child: Text(widget.title, style: theme.textTheme.titleMedium),
+            ),
             if (channels.isEmpty && empty != null)
               Padding(
                 padding: const EdgeInsets.symmetric(vertical: 8),
                 child: Text(empty, style: muted),
               ),
-            for (final channel in shown)
-              ListTile(
-                contentPadding: EdgeInsets.zero,
-                title: Text(channel.title),
-                subtitle: Text(channelSubtitle(channel)),
-                trailing: const Icon(Icons.chevron_right),
+            for (final (index, channel) in shown.indexed)
+              ChannelRow(
+                channel: channel,
+                rank: widget.numbered ? index + 1 : null,
                 onTap: () => widget.onOpen(channel),
               ),
             if (hidden > 0)
@@ -404,6 +412,94 @@ class _ChannelSectionState extends State<ChannelSection> {
                 child: Text('Показати ще $hidden'),
               ),
           ],
+        ),
+      ),
+    );
+  }
+}
+
+/// Заголовок топу каналів області: «Топ-10: що кажуть в області».
+/// Каналів менше — число чесне («Топ-4»); один-два канали — це ще не топ.
+String oblastTopTitle(int count, {int? limit}) {
+  final shown = limit == null || count < limit ? count : limit;
+  return shown < 3 ? 'Що кажуть в області' : 'Топ-$shown: що кажуть в області';
+}
+
+/// Рядок каналу в переліку: номер у топі (якщо є), назва в один рядок і підпис.
+/// Компактний, щоб десять каналів уміщалися на екрані без прокрутки.
+class ChannelRow extends StatelessWidget {
+  const ChannelRow({super.key, required this.channel, required this.onTap, this.rank});
+
+  final Channel channel;
+  final VoidCallback onTap;
+
+  /// Місце в топі; null — без номера.
+  final int? rank;
+
+  @override
+  Widget build(BuildContext context) {
+    final theme = Theme.of(context);
+    final scheme = theme.colorScheme;
+    final subtitle = channelSubtitle(channel);
+    final rank = this.rank;
+    return Semantics(
+      button: true,
+      child: InkWell(
+        borderRadius: BorderRadius.circular(12),
+        onTap: onTap,
+        child: ConstrainedBox(
+          // Не менше 48 пікселів — зручно влучити пальцем.
+          constraints: const BoxConstraints(minHeight: 48),
+          child: Padding(
+            padding: const EdgeInsets.symmetric(vertical: 7),
+            child: Row(
+              children: [
+                if (rank != null) ...[
+                  Container(
+                    width: 28,
+                    height: 28,
+                    alignment: Alignment.center,
+                    decoration: BoxDecoration(
+                      color: scheme.primary.withValues(alpha: 0.12),
+                      borderRadius: BorderRadius.circular(8),
+                    ),
+                    child: Text(
+                      '$rank',
+                      style: theme.textTheme.labelLarge?.copyWith(
+                        color: scheme.primary,
+                        fontWeight: FontWeight.w700,
+                      ),
+                    ),
+                  ),
+                  const SizedBox(width: 12),
+                ],
+                Expanded(
+                  child: Column(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    mainAxisSize: MainAxisSize.min,
+                    children: [
+                      Text(
+                        channel.title,
+                        maxLines: 1,
+                        overflow: TextOverflow.ellipsis,
+                        style: theme.textTheme.bodyLarge?.copyWith(fontWeight: FontWeight.w500),
+                      ),
+                      if (subtitle.isNotEmpty)
+                        Text(
+                          subtitle,
+                          maxLines: 1,
+                          overflow: TextOverflow.ellipsis,
+                          style: theme.textTheme.bodySmall?.copyWith(
+                            color: scheme.onSurfaceVariant,
+                          ),
+                        ),
+                    ],
+                  ),
+                ),
+                Icon(Icons.chevron_right, size: 20, color: scheme.onSurfaceVariant),
+              ],
+            ),
+          ),
         ),
       ),
     );

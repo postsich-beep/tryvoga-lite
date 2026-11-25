@@ -13,6 +13,7 @@ import 'package:chutky/geo/oblast_geo.dart';
 import 'package:chutky/location/locator.dart';
 import 'package:chutky/state/region_controller.dart';
 import 'package:chutky/state/settings_controller.dart';
+import 'package:chutky/ui/channel_feed.dart';
 import 'package:chutky/ui/map_screen.dart';
 import 'package:chutky/ui/place_screen.dart';
 import 'package:chutky/ui/region_screen.dart';
@@ -56,6 +57,7 @@ void main() {
     required Brightness brightness,
     required Widget Function(SettingsController settings) screen,
     Map<String, Object> prefs = const {},
+    Future<void> Function()? prepare,
   }) async {
     SharedPreferences.setMockInitialValues(prefs);
     final settings = SettingsController();
@@ -79,6 +81,7 @@ void main() {
     );
     await tester.pump();
     await tester.pump();
+    await prepare?.call();
 
     await expectLater(find.byKey(key), matchesGoldenFile('screenshots/$name.png'));
   }
@@ -335,6 +338,52 @@ void main() {
       api: FakeApi(status: hromadaAlerts(), channels: channels, places: lvivPlaces()),
     );
   });
+
+  testWidgets('топ-10 каналів області, світла тема', skip: skip != null, (tester) async {
+    await capture(
+      tester,
+      name: 'region_top_light',
+      brightness: Brightness.light,
+      screen: (settings) => RegionScreen(
+        api: FakeApi(status: hromadaAlerts(), channels: channels, places: lvivPlaces()),
+        settings: settings,
+        regionUid: '27',
+        clock: () => testNow,
+        openLink: (_) async {},
+        oblastGeoLoader: realOblastGeo,
+      ),
+      prepare: () async {
+        // Прокрутити до переліку каналів.
+        final list = find.byKey(const Key('region-unofficial'));
+        await tester.scrollUntilVisible(list, 300, scrollable: find.byType(Scrollable).last);
+        await tester.drag(find.byType(Scrollable).last, const Offset(0, -160));
+        await tester.pump();
+      },
+    );
+  });
+
+  for (final brightness in Brightness.values) {
+    testWidgets('стрічка каналу на весь екран, ${brightness.name}', skip: skip != null, (
+      tester,
+    ) async {
+      final channel = lvivPlaces().oblastChannels.firstWhere((c) => !c.official);
+      await capture(
+        tester,
+        name: 'feed_${brightness.name}',
+        brightness: brightness,
+        screen: (settings) => ChannelFeedPage(
+          channel: channel,
+          // Справжні дописи показує вебперегляд Telegram; тут — його місце.
+          feed: const ColoredBox(
+            color: Color(0xFF1E2329),
+            child: Center(
+              child: Text('дописи каналу', style: TextStyle(color: Color(0xFFB8BEC7))),
+            ),
+          ),
+        ),
+      );
+    });
+  }
 
   Future<void> shootPlace(
     WidgetTester tester, {

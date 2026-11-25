@@ -178,8 +178,8 @@ void main() {
     expect(find.text('Сайти: влада й медіа'), findsNothing);
 
     final titles = tester
-        .widgetList<ListTile>(find.byType(ListTile))
-        .map((tile) => (tile.title! as Text).data)
+        .widgetList<ChannelRow>(find.byType(ChannelRow))
+        .map((row) => row.channel.title)
         .toList();
     expect(titles, [
       'Типовий Львів',
@@ -299,6 +299,30 @@ void main() {
     await tester.tap(find.descendant(of: inPicker, matching: find.text('Стрий')));
     await tester.pumpAndSettle();
     expect(find.text('Що кажуть у місті'), findsOneWidget);
+  });
+
+  testWidgets('топ-10 області — пронумерований компактний перелік', (tester) async {
+    final json = placesJson();
+    final oblast = (json['oblast'] as Map<String, dynamic>)['channels'] as List<Object?>;
+    for (var i = 0; i < 11; i++) {
+      oblast.add(channelJson('oblast_top_$i', scope: 'region', title: 'Обласний $i'));
+    }
+    await show(tester, apiWith(places: json));
+
+    final section = find.byKey(const Key('region-unofficial'));
+    expect(
+      find.descendant(of: section, matching: find.text('Топ-10: що кажуть в області')),
+      findsOneWidget,
+    );
+    for (final rank in ['1', '2', '3', '10']) {
+      expect(find.descendant(of: section, matching: find.text(rank)), findsOneWidget);
+    }
+    // Одинадцятий — лише після «Показати ще».
+    expect(find.descendant(of: section, matching: find.text('11')), findsNothing);
+    expect(find.descendant(of: section, matching: find.text('Показати ще 2')), findsOneWidget);
+    // Рядок компактний: назва й підпис, без великих відступів.
+    final row = find.descendant(of: section, matching: find.byType(ChannelRow)).first;
+    expect(tester.getSize(row).height, lessThanOrEqualTo(64));
   });
 
   testWidgets('«Показати ще» розгортає канали області', (tester) async {

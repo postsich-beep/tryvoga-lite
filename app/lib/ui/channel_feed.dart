@@ -2,6 +2,7 @@ import 'package:material_ui/material_ui.dart';
 import 'package:webview_flutter/webview_flutter.dart';
 
 import '../api/models.dart';
+import 'return_button.dart';
 import 'texts.dart';
 
 /// Скільки останніх дописів каналу показувати.
@@ -49,28 +50,25 @@ const feedScript =
 })();
 ''';
 
-/// Показує стрічку каналу у вікні поверх екрана.
+/// Відкриває стрічку каналу на весь екран. Знизу — велика кнопка «Повернутись»,
+/// як у «Рейсі»; системне «назад» теж повертає на попередній екран.
 Future<void> showChannelFeed(
   BuildContext context,
   Channel channel, {
   required FeedBuilder feedBuilder,
 }) {
-  return showModalBottomSheet<void>(
-    context: context,
-    isScrollControlled: true,
-    useSafeArea: true,
-    // Жести всередині вікна належать стрічці; вікно закриває кнопка або «назад».
-    enableDrag: false,
-    builder: (context) => FractionallySizedBox(
-      heightFactor: 0.9,
-      child: ChannelFeedSheet(channel: channel, feed: feedBuilder(channel)),
+  return Navigator.of(context).push(
+    MaterialPageRoute<void>(
+      fullscreenDialog: true,
+      builder: (context) => ChannelFeedPage(channel: channel, feed: feedBuilder(channel)),
     ),
   );
 }
 
-/// Вікно стрічки: назва каналу, дописи й примітка, чиї це повідомлення.
-class ChannelFeedSheet extends StatelessWidget {
-  const ChannelFeedSheet({super.key, required this.channel, required this.feed});
+/// Екран стрічки: угорі — чий це канал, посередині — дописи, внизу — примітка
+/// про джерело й кнопка «Повернутись».
+class ChannelFeedPage extends StatelessWidget {
+  const ChannelFeedPage({super.key, required this.channel, required this.feed});
 
   final Channel channel;
   final Widget feed;
@@ -78,50 +76,64 @@ class ChannelFeedSheet extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final theme = Theme.of(context);
-    final muted = theme.textTheme.bodySmall?.copyWith(
-      color: theme.colorScheme.onSurfaceVariant,
-    );
-    return Column(
-      crossAxisAlignment: CrossAxisAlignment.stretch,
-      children: [
-        Padding(
-          padding: const EdgeInsets.fromLTRB(20, 12, 8, 8),
-          child: Row(
-            children: [
-              Expanded(
+    final scheme = theme.colorScheme;
+    final muted = theme.textTheme.bodySmall?.copyWith(color: scheme.onSurfaceVariant);
+    return Scaffold(
+      backgroundColor: scheme.surface,
+      body: SafeArea(
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.stretch,
+          children: [
+            Padding(
+              padding: const EdgeInsets.fromLTRB(20, 14, 20, 10),
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  Text(
+                    channel.title,
+                    maxLines: 2,
+                    overflow: TextOverflow.ellipsis,
+                    style: theme.textTheme.titleMedium?.copyWith(fontWeight: FontWeight.w600),
+                  ),
+                  const SizedBox(height: 2),
+                  // Чий це канал — одразу видно: людина лишається в застосунку,
+                  // але знає, хто пише.
+                  Text(
+                    [
+                      channel.official ? 'Офіційний канал' : 'Telegram-канал @${channel.id}',
+                      if (channel.subscribers case final count?) subscribersLabel(count),
+                      'останні $feedPostCount дописів',
+                    ].join(' · '),
+                    style: muted,
+                  ),
+                ],
+              ),
+            ),
+            const Divider(height: 1),
+            Expanded(child: feed),
+            DecoratedBox(
+              decoration: BoxDecoration(
+                color: scheme.surfaceContainerLow,
+                border: Border(top: BorderSide(color: scheme.outlineVariant)),
+              ),
+              child: Padding(
+                padding: const EdgeInsets.fromLTRB(16, 8, 16, 12),
                 child: Column(
-                  crossAxisAlignment: CrossAxisAlignment.start,
+                  crossAxisAlignment: CrossAxisAlignment.stretch,
                   children: [
-                    Text(channel.title, style: theme.textTheme.titleMedium),
-                    // Чий це канал — одразу видно: людина лишається в застосунку,
-                    // але знає, хто пише.
-                    Text(
-                      [
-                        channel.official ? 'Офіційний канал' : 'Telegram-канал @${channel.id}',
-                        if (channel.subscribers case final count?) subscribersLabel(count),
-                        'останні $feedPostCount дописів',
-                      ].join(' · '),
-                      style: muted,
+                    Padding(
+                      padding: const EdgeInsets.symmetric(horizontal: 4),
+                      child: Text(feedNote(channel), style: muted?.copyWith(fontSize: 11)),
                     ),
+                    const SizedBox(height: 10),
+                    const ReturnButton(),
                   ],
                 ),
               ),
-              IconButton(
-                tooltip: 'Закрити',
-                icon: const Icon(Icons.close),
-                onPressed: () => Navigator.of(context).pop(),
-              ),
-            ],
-          ),
+            ),
+          ],
         ),
-        const Divider(height: 1),
-        Expanded(child: feed),
-        const Divider(height: 1),
-        Padding(
-          padding: const EdgeInsets.fromLTRB(20, 8, 20, 12),
-          child: Text(feedNote(channel), style: muted?.copyWith(fontSize: 11)),
-        ),
-      ],
+      ),
     );
   }
 }

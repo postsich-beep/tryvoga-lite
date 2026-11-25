@@ -3,6 +3,7 @@ import 'package:chutky/api/models.dart';
 import 'package:chutky/geo/oblast_geo.dart';
 import 'package:chutky/state/settings_controller.dart';
 import 'package:chutky/ui/app.dart';
+import 'package:chutky/ui/channel_feed.dart';
 import 'package:chutky/ui/map_palette.dart';
 import 'package:chutky/ui/oblast_map.dart';
 import 'package:chutky/ui/region_screen.dart';
@@ -246,7 +247,15 @@ void main() {
     // Назовні застосунок не переходить.
     expect(opened, isEmpty);
 
-    await tester.tap(find.byTooltip('Закрити'));
+    // Стрічка — на весь екран, а кнопка «Повернутись» унизу, під нею.
+    expect(find.byType(ChannelFeedPage), findsOneWidget);
+    expect(
+      tester.getTopLeft(find.text('Повернутись')).dy,
+      greaterThan(tester.getBottomLeft(find.text('стрічка vanek_nikolaev')).dy),
+    );
+    expect(find.byTooltip('Закрити'), findsNothing);
+
+    await tester.tap(find.text('Повернутись'));
     await tester.pumpAndSettle();
 
     expect(find.text('стрічка vanek_nikolaev'), findsNothing);
