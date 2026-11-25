@@ -1,0 +1,494 @@
+{
+ "uid": "14",
+ "name": "Київська область",
+ "center": "Київ",
+ "situation": "free",
+ "oblast_channels": [
+  {
+   "handle": "kievreal1",
+   "title": "Реальний Київ | Украина",
+   "type": "news",
+   "subscribers": 1550979,
+   "subscribers_source": "telemetr.me, дані на 14.11.2026; скрипт telegram-channels 24–25.11.2026 (docs/sources.md): 1,55 млн",
+   "language": "uk",
+   "evidence_url": "https://telemetr.me/content/kievreal1",
+   "confidence": "high",
+   "flags": [
+    "anonymous"
+   ],
+   "notes": "Загальнокиївський канал (1,55 млн, telemetr 14.11.2026); у channels.py прив'язаний до 31 і 14. Окремого найбільшого каналу саме Київщини не знайдено. Анонімний."
+  },
+  {
+   "handle": "truexakyiv",
+   "title": "Труха⚡️Київ",
+   "type": "news",
+   "subscribers": 979900,
+   "subscribers_source": "telemetr.me, блок «схожі канали» (сторінка vgorodeukr), 25.11.2026; скрипт telegram-channels 24–25.11.2026: 980 тис.",
+   "language": "uk",
+   "evidence_url": "https://t.me/truexakyiv",
+   "confidence": "high",
+   "flags": [
+    "anonymous"
+   ],
+   "notes": "Загальнокиївський канал; у channels.py прив'язаний до 31 і 14. Анонімний (мережа «Труха»)."
+  },
+  {
+   "handle": "kyivoperat",
+   "title": "✙ Київ Оперативний | Kyiv Operative ✙",
+   "type": "news",
+   "subscribers": 337500,
+   "subscribers_source": "telemetr.me, блок «схожі канали» (сторінка vgorodeukr), 25.11.2026; скрипт telegram-channels 24–25.11.2026: 338 тис.",
+   "language": "uk",
+   "evidence_url": "https://t.me/kyivoperat",
+   "confidence": "high",
+   "flags": [],
+   "notes": "Загальнокиївський канал; у channels.py прив'язаний до 31 і 14."
+  },
+  {
+   "handle": "kyivshchyna",
+   "title": "Київщина",
+   "type": "news",
+   "subscribers": 1,
+   "language": null,
+   "evidence_url": "https://t.me/kyivshchyna",
+   "confidence": "auto",
+   "flags": [
+    "auto_verified"
+   ],
+   "notes": "Знайдено за пам'яттю консиліуму й перевірено автоматично: назва «Київщина» збігається"
+  }
+ ],
+ "official": [
+  {
+   "name": "Київська обласна державна (військова) адміністрація — офіційний канал (посилання з публікації Інтерфакс-Україна 30.03.2022)",
+   "kind": "ova_telegram",
+   "telegram": "kyivoda",
+   "url": null,
+   "registered_media": false,
+   "evidence_url": "https://interfax.com.ua/news/general/819446.html",
+   "confidence": "high"
+  },
+  {
+   "name": "Тимур Ткаченко — голова Київської ОДА з 30.07.2026 (за Укрінформом; раніше — начальник КМВА)",
+   "kind": "ova_telegram",
+   "telegram": "tkachenkotymur",
+   "url": null,
+   "registered_media": false,
+   "evidence_url": "https://interfax.com.ua/news/general/1062892.html",
+   "confidence": "high"
+  },
+  {
+   "name": "Суспільне Київ (окремого каналу Суспільного для Київщини не знайдено; чи висвітлює область — не перевірено)",
+   "kind": "public_broadcaster",
+   "telegram": "suspilne_kyiv",
+   "url": "https://suspilne.media/kyiv/",
+   "registered_media": true,
+   "evidence_url": "https://suspilne.media/kyiv/archive/2025/1/15/",
+   "confidence": "medium"
+  },
+  {
+   "name": "Поліція Київщини — офіційний Telegram ГУНП в Київській області (3 322 підп., 25.11.2026)",
+   "kind": "emergency_service",
+   "telegram": "kyivregionpolice",
+   "url": null,
+   "registered_media": false,
+   "evidence_url": "https://t.me/kyivregionpolice",
+   "confidence": "high"
+  }
+ ],
+ "cities": [
+  {
+   "name": "Біла Церква",
+   "kind": "city",
+   "hromada": "Білоцерківська міська громада",
+   "raion": "Білоцерківський район",
+   "population_approx": 207000,
+   "occupied": false,
+   "channels": [
+    {
+     "handle": "BilaTserkvaBT",
+     "title": "Біла Церква - БЕЗ ТАБУ (Підслухано БЦ)",
+     "type": "news",
+     "subscribers": 81600,
+     "subscribers_source": "t.me/s/BilaTserkvaBT, 25.11.2026",
+     "language": "uk",
+     "evidence_url": "https://t.me/s/BilaTserkvaBT",
+     "confidence": "high",
+     "flags": [],
+     "notes": "Найбільший знайдений канал Білої Церкви; чат @chatykBT, бот @bila_tserkvabot. Власника не вказано."
+    },
+    {
+     "handle": "KrokusTV",
+     "title": "Біла Церква - Телеканал Крокус",
+     "type": "media",
+     "subscribers": 16200,
+     "subscribers_source": "t.me/s/KrokusTV, 25.11.2026",
+     "language": "uk",
+     "evidence_url": "https://t.me/s/KrokusTV?after=386",
+     "confidence": "medium",
+     "flags": [],
+     "notes": "Офіційний канал телеканалу «Крокус» (krokus.tv), «Новини міста та громади першими». Реєстрацію в Нацраді не перевірено. Переглянута сторінка показувала старі дописи (2020) — актуальність перевірити скриптом."
+    }
+   ],
+   "official": [],
+   "notes": "Друга хвиля: знайдено канали через t.me (25.11.2026). Обережно: у 2022 р. російська мережа «окупаційних» каналів націлювалась на Білу Церкву (detector.media, 14.12.2022) — перевіряти кожен канал."
+  },
+  {
+   "name": "Бровари",
+   "kind": "city",
+   "hromada": "Броварська міська громада",
+   "raion": "Броварський район",
+   "population_approx": 109000,
+   "occupied": false,
+   "channels": [
+    {
+     "handle": "bro_revisor",
+     "title": "Громадський ревізор. Бровари",
+     "type": "news",
+     "subscribers": 146000,
+     "subscribers_source": "t.me/s/bro_revisor, 25.11.2026",
+     "language": "uk",
+     "evidence_url": "https://t.me/s/bro_revisor?q=",
+     "confidence": "high",
+     "flags": [],
+     "notes": "Місцеві новини: тривоги, дрони, відключення світла; бот @revnews_bot. Назва натякає на «вартову» спрямованість — явної політичної агітації у вибірці не видно."
+    },
+    {
+     "handle": "trybunabrovary",
+     "title": "Трибуна - Бровари",
+     "type": "news",
+     "subscribers": 87489,
+     "subscribers_source": "t.me/trybunabrovary, 25.11.2026",
+     "language": "uk",
+     "evidence_url": "https://t.me/trybunabrovary",
+     "confidence": "high",
+     "flags": [],
+     "notes": "«Головні новини Броварів»; верифікований канал (✔). Реєстрацію як медіа не перевірено."
+    }
+   ],
+   "official": [],
+   "notes": "Друга хвиля: знайдено канали через t.me (25.11.2026). Обережно: detector.media (14.12.2022) фіксував російські канали про Бровари з хендлами на _ru (мережа з контактом @rrzde) — не додавати."
+  },
+  {
+   "name": "Ірпінь",
+   "kind": "city",
+   "hromada": "Ірпінська міська громада",
+   "raion": "Бучанський район",
+   "population_approx": 65000,
+   "occupied": false,
+   "channels": [
+    {
+     "handle": "bucha_live",
+     "title": "BUCHA LIVE",
+     "type": "news",
+     "subscribers": 49700,
+     "subscribers_source": "t.me/s/bucha_live, 25.11.2026",
+     "language": "uk",
+     "evidence_url": "https://t.me/s/bucha_live?before=78083",
+     "confidence": "high",
+     "flags": [],
+     "notes": "Спільний канал Бучі, Ірпеня, Гостомеля (див. Буча)."
+    },
+    {
+     "handle": "irpinonline",
+     "title": "Ірпінь Буча Гостомель Тайм | Новини | Тривога",
+     "type": "news",
+     "subscribers": 5730,
+     "subscribers_source": "t.me/s/irpinonline, 25.11.2026",
+     "language": "uk",
+     "evidence_url": "https://t.me/s/irpinonline?before=13742",
+     "confidence": "medium",
+     "flags": [],
+     "notes": "Оперативні новини Ірпеня, Бучі, Гостомеля; реклама через @KyivTIMEbot (схоже на мережу «… Тайм»). Мала аудиторія."
+    }
+   ],
+   "official": [],
+   "notes": "Друга хвиля: знайдено канали через t.me (25.11.2026)."
+  },
+  {
+   "name": "Бориспіль",
+   "kind": "city",
+   "hromada": "Бориспільська міська громада",
+   "raion": "Бориспільський район",
+   "population_approx": 63000,
+   "occupied": false,
+   "channels": [
+    {
+     "handle": "ivisti",
+     "title": "ВІСТІ Новини Бориспіль",
+     "type": "media",
+     "subscribers": 11500,
+     "subscribers_source": "t.me/s/ivisti, 25.11.2026",
+     "language": "uk",
+     "evidence_url": "https://t.me/s/ivisti?before=25228",
+     "confidence": "high",
+     "flags": [],
+     "notes": "Канал газети «ВІСТІ. Інформація. Бориспіль» (сайт i-visti.com); реєстрацію не перевірено."
+    }
+   ],
+   "official": [],
+   "notes": "Друга хвиля: знайдено канали через t.me (25.11.2026)."
+  },
+  {
+   "name": "Фастів",
+   "kind": "city",
+   "hromada": "Фастівська міська громада",
+   "raion": "Фастівський район",
+   "population_approx": 45000,
+   "occupied": false,
+   "channels": [],
+   "official": [],
+   "notes": "Не досліджено: спільний ліміт вебпошуку вичерпано. Каналів і офіційних ресурсів із підтвердженими хендлами немає."
+  },
+  {
+   "name": "Вишневе",
+   "kind": "city",
+   "hromada": "Вишнева міська громада",
+   "raion": "Бучанський район",
+   "population_approx": 42000,
+   "occupied": false,
+   "channels": [
+    {
+     "handle": "vishnevoe",
+     "title": "Місто Вишневе",
+     "type": "city_life",
+     "subscribers": 15100,
+     "subscribers_source": "t.me/s/vishnevoe, 25.11.2026",
+     "language": "uk",
+     "evidence_url": "https://t.me/s/vishnevoe?before=25913",
+     "confidence": "high",
+     "flags": [],
+     "notes": "Події у Вишневому (+Крюківщина): новини, афіша, робота; контакт — приватна особа. Неофіційний (за описом)."
+    },
+    {
+     "handle": "vyshneve_news",
+     "title": "Вишневе NEWS🍒Вишневе Новини",
+     "type": "news",
+     "subscribers": 43700,
+     "language": "uk",
+     "evidence_url": "https://t.me/vyshneve_news",
+     "confidence": "auto",
+     "flags": [
+      "auto_verified"
+     ],
+     "notes": "Знайдено за пам'яттю консиліуму й перевірено автоматично: назва «Вишневе NEWS🍒Вишневе Новини» збігається"
+    }
+   ],
+   "official": [],
+   "notes": "Друга хвиля: знайдено канали через t.me (25.11.2026)."
+  },
+  {
+   "name": "Буча",
+   "kind": "city",
+   "hromada": "Бучанська міська громада",
+   "raion": "Бучанський район",
+   "population_approx": 37000,
+   "occupied": false,
+   "channels": [
+    {
+     "handle": "bucha_live",
+     "title": "BUCHA LIVE",
+     "type": "news",
+     "subscribers": 49700,
+     "subscribers_source": "t.me/s/bucha_live, 25.11.2026",
+     "language": "uk",
+     "evidence_url": "https://t.me/s/bucha_live?before=78083",
+     "confidence": "high",
+     "flags": [],
+     "notes": "«Буча, Ірпінь, Гостомель, Київ — LIVE новини»; бот @BuchaAnon_bot; окремий канал пошуку t.me/bucha_live_poshuk. Власника не вказано."
+    }
+   ],
+   "official": [],
+   "notes": "Друга хвиля: знайдено канали через t.me (25.11.2026)."
+  },
+  {
+   "name": "Васильків",
+   "kind": "city",
+   "hromada": "Васильківська міська громада",
+   "raion": "Обухівський район",
+   "population_approx": 37000,
+   "occupied": false,
+   "channels": [
+    {
+     "handle": "podslushano_vasilkov",
+     "title": "Підслухано Васильків",
+     "type": "news",
+     "subscribers": 17400,
+     "subscribers_source": "t.me/s/podslushano_vasilkov, 25.11.2026",
+     "language": "uk",
+     "evidence_url": "https://t.me/s/podslushano_vasilkov",
+     "confidence": "high",
+     "flags": [],
+     "notes": "Новини й події Василькова; українською, проросійського контенту у вибірці немає (хоча назва на «podslushano» — російською транслітерацією)."
+    }
+   ],
+   "official": [],
+   "notes": "Друга хвиля: знайдено канали через t.me (25.11.2026). Обережно: у 2022 р. російська мережа «окупаційних» каналів націлювалась на Васильків (detector.media, 14.12.2022)."
+  },
+  {
+   "name": "Боярка",
+   "kind": "city",
+   "hromada": "Боярська міська громада",
+   "raion": "Фастівський район",
+   "population_approx": 35000,
+   "occupied": false,
+   "channels": [
+    {
+     "handle": "mistoboyarka",
+     "title": "БОЯРСЬКА МТГ | НОВИНИ",
+     "type": "news",
+     "subscribers": 11400,
+     "subscribers_source": "t.me/s/mistoboyarka, 25.11.2026",
+     "language": "uk",
+     "evidence_url": "https://t.me/s/mistoboyarka",
+     "confidence": "medium",
+     "flags": [],
+     "notes": "«Новини Боярської громади» (Боярка, Тарасівка, Нове); публікує заяви міського голови Олександра Зарубіна, але офіційний статус каналу на сторінці не підтверджено."
+    },
+    {
+     "handle": "boyarka_news",
+     "title": "Боярка NEWS",
+     "type": "news",
+     "subscribers": 45,
+     "language": "uk",
+     "evidence_url": "https://t.me/boyarka_news",
+     "confidence": "auto",
+     "flags": [
+      "auto_verified"
+     ],
+     "notes": "Знайдено за пам'яттю консиліуму й перевірено автоматично: назва «Боярка NEWS» збігається"
+    }
+   ],
+   "official": [],
+   "notes": "Друга хвиля: знайдено канали через t.me (25.11.2026)."
+  },
+  {
+   "name": "Вишгород",
+   "kind": "city",
+   "hromada": "Вишгородська міська громада",
+   "raion": "Вишгородський район",
+   "population_approx": 35000,
+   "occupied": false,
+   "channels": [
+    {
+     "handle": "vyshgorod_info",
+     "title": "Вишгород INFO",
+     "type": "news",
+     "subscribers": 2070,
+     "subscribers_source": "t.me/s/vyshgorod_info, 25.11.2026",
+     "language": "uk",
+     "evidence_url": "https://t.me/s/vyshgorod_info?before=29054",
+     "confidence": "high",
+     "flags": [],
+     "notes": "Новини Вишгорода та Київщини; контакт @o_sham; дописи листопада 2026 р. Мала аудиторія."
+    }
+   ],
+   "official": [],
+   "notes": "Друга хвиля: знайдено канали через t.me (25.11.2026)."
+  },
+  {
+   "name": "Обухів",
+   "kind": "city",
+   "hromada": "Обухівська міська громада",
+   "raion": "Обухівський район",
+   "population_approx": 33000,
+   "occupied": false,
+   "channels": [
+    {
+     "handle": "OBUKHIVFIRST",
+     "title": "Обухів first!",
+     "type": "news",
+     "subscribers": 6760,
+     "subscribers_source": "t.me/s/OBUKHIVFIRST/6622, 25.11.2026",
+     "language": "uk",
+     "evidence_url": "https://t.me/s/OBUKHIVFIRST/6622",
+     "confidence": "medium",
+     "flags": [],
+     "notes": "«Всі новини Обухова і краю»; сайт obukhiv.info, Facebook, YouTube; переглянуті дописи — вересень 2024 р."
+    }
+   ],
+   "official": [],
+   "notes": "Друга хвиля: знайдено канали через t.me (25.11.2026)."
+  },
+  {
+   "name": "Переяслав",
+   "kind": "city",
+   "hromada": "Переяславська міська громада",
+   "raion": "Бориспільський район",
+   "population_approx": 26000,
+   "occupied": false,
+   "channels": [],
+   "official": [],
+   "notes": "Не досліджено: спільний ліміт вебпошуку вичерпано. Каналів і офіційних ресурсів із підтвердженими хендлами немає."
+  },
+  {
+   "name": "Славутич",
+   "kind": "city",
+   "hromada": "Славутицька міська громада",
+   "raion": "Вишгородський район",
+   "population_approx": 24000,
+   "occupied": false,
+   "channels": [],
+   "official": [
+    {
+     "name": "Славутицька міська рада — канал міських новин (5,98 тис. підп.; переглянуті дописи — березень 2023)",
+     "kind": "city_council_telegram",
+     "telegram": "slavutych_mr",
+     "url": "https://e-slavutych.gov.ua",
+     "registered_media": false,
+     "evidence_url": "https://t.me/s/slavutych_mr?before=5023",
+     "confidence": "medium"
+    }
+   ],
+   "notes": "Друга хвиля: знайдено канали через t.me (25.11.2026)."
+  },
+  {
+   "name": "Яготин",
+   "kind": "city",
+   "hromada": "Яготинська міська громада",
+   "raion": "Бориспільський район",
+   "population_approx": 20000,
+   "occupied": false,
+   "channels": [],
+   "official": [],
+   "notes": "Не досліджено: спільний ліміт вебпошуку вичерпано. Каналів і офіційних ресурсів із підтвердженими хендлами немає."
+  },
+  {
+   "name": "Березань",
+   "kind": "city",
+   "hromada": "Березанська міська громада",
+   "raion": "Броварський район",
+   "population_approx": 16000,
+   "occupied": false,
+   "channels": [],
+   "official": [],
+   "notes": "Не досліджено: спільний ліміт вебпошуку вичерпано. Каналів і офіційних ресурсів із підтвердженими хендлами немає."
+  },
+  {
+   "name": "Українка",
+   "kind": "city",
+   "hromada": "Українська міська громада",
+   "raion": "Обухівський район",
+   "population_approx": 15000,
+   "occupied": false,
+   "channels": [
+    {
+     "handle": "Overhear_Ukrainka",
+     "title": "Новини м. Українка (Підслухано)",
+     "type": "news",
+     "subscribers": 6130,
+     "subscribers_source": "telemetr.me, 25.11.2026",
+     "language": "uk",
+     "evidence_url": "https://telemetr.me/content/overhear_ukrainka",
+     "confidence": "high",
+     "flags": [],
+     "notes": "Новини Українки, українською."
+    }
+   ],
+   "official": [],
+   "notes": "Друга хвиля: знайдено канали через t.me (25.11.2026)."
+  }
+ ],
+ "researched_at": "2026-11-25",
+ "coverage_notes": "Знайдено мало: 3 загальнокиївські канали (уже в channels.py для 31 і 14), офіційний канал ОДА @kyivoda і канал голови ОДА Тимура Ткаченка @tkachenkotymur (призначений 30.07.2026, Укрінформ). Міста області — 16 записів-каркасів (громада і район — з app/assets/geo/hromadas/14.json), каналів не досліджено: спільний ліміт вебпошуку (200 на всіх агентів) вичерпався після ~35 пошуків цього агента, і всі вони пішли на Київ. НЕ знайдено: найбільші обласні неофіційні канали («Київщина …»), ДСНС Київщини, ГУНП у Київській області, місцеві медіа, канали міськрад і міських голів. Зачіпка: мережа «Реальний Київ | Украина» має 44 канали (skilky-skilky.info, жовтень 2025) — ймовірно, включно з міськими каналами Київщини; хендли знайти. За даними того ж дослідження, у Київській області/Києві 1 659 україномовних Telegram-каналів (жовтень 2025). Важливо для виключень (detector.media, 14.12.2022): російські мережі каналів «про Бровари» (хендли на _ru), «окупаційні» канали про Васильків і Білу Церкву, мережа «Главное в …». Населення міст — приблизні довоєнні оцінки з загальних знань, у цій сесії не перевірялись. Ткаченко — посада «голова ОДА» (Укрінформ), у brief названо ОВА; канал @kyivoda процитовано в 2022 р. — скрипт перевірить, чи активний. | ДРУГА ХВИЛЯ (25.11.2026): додано канали для 8 міст — Біла Церква (@BilaTserkvaBT 81,6K, @KrokusTV), Бровари (@bro_revisor 146K, @trybunabrovary 87K), Бориспіль (@ivisti), Буча/Ірпінь (@bucha_live 49,7K, @irpinonline), Вишневе (@vishnevoe), Васильків (@podslushano_vasilkov), Боярка (@mistoboyarka). Пропущено: @thebucharegion («Бучанський район|Київщина», 3,5K, дописи 2022 р. — ймовірно неактивний). Київщина не входить до моніторингу ІМІ «Лише 17 із 200» (жовтень 2026). Не знайдено: Вишгород, Фастів, Обухів, Переяслав, Славутич, Яготин, Березань, Українка; ДСНС і ГУНП Київщини; міськради. | Друга хвиля (дод.): Вишгород (@vyshgorod_info), Обухів (@OBUKHIVFIRST), Українка (@Overhear_Ukrainka), Славутич (канал міськради @slavutych_mr), ГУНП Київщини @kyivregionpolice. Канал Вишгородської РВА згадано на vyshgorod-mrada.gov.ua (2022), сторінка не відкрилась — хендл не встановлено. «Осещина Хотянівка Тайм» — лише інвайт-посилання, не додано. Фастів, Переяслав, Яготин, Березань — не знайдено."
+}

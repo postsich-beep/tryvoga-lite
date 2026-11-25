@@ -1,0 +1,473 @@
+{
+ "uid": "10",
+ "title": "Житомирська область",
+ "checked_at": "2026-11-25",
+ "oblast": {
+  "channels": [
+   {
+    "handle": "zhytomyrskaODA",
+    "title": "Віталій Бунечко – голова Житомирської ОВА",
+    "category": "official",
+    "subscribers": 13500,
+    "language": "uk",
+    "media_id": null,
+    "last_post": "2026-11-24T17:13:16+00:00",
+    "score": 70
+   },
+   {
+    "handle": "dsns_zhytomyr",
+    "title": "Головне управління ДСНС України у Житомирській області",
+    "category": "official",
+    "subscribers": 1800,
+    "language": "uk",
+    "media_id": null,
+    "last_post": "2026-11-24T18:02:34+00:00",
+    "score": 62
+   },
+   {
+    "handle": "truexazhitomir",
+    "title": "Труха⚡️Житомир",
+    "category": "news",
+    "subscribers": 166000,
+    "language": "uk",
+    "media_id": "R40-07073",
+    "last_post": "2026-11-24T20:17:25+00:00",
+    "score": 88,
+    "rank": 1
+   },
+   {
+    "handle": "zhytomyr_realno",
+    "title": "Реальний Житомир ⚡️Новини Світло",
+    "category": "news",
+    "subscribers": 63400,
+    "language": "uk",
+    "media_id": null,
+    "last_post": "2026-11-25T07:20:51+00:00",
+    "score": 81,
+    "rank": 2
+   },
+   {
+    "handle": "zhytomyr_operativ",
+    "title": "Новини Житомир Оперативний | ДТП",
+    "category": "news",
+    "subscribers": 57400,
+    "language": "uk",
+    "media_id": null,
+    "last_post": "2026-11-25T06:07:41+00:00",
+    "score": 81,
+    "rank": 3
+   },
+   {
+    "handle": "zhitomir",
+    "title": "Новини Житомира | pzhytomyr",
+    "category": "news",
+    "subscribers": 115000,
+    "language": "uk",
+    "media_id": null,
+    "last_post": "2026-11-24T19:09:01+00:00",
+    "score": 78,
+    "rank": 4
+   },
+   {
+    "handle": "ppo_zhytomyr",
+    "title": "ППО - Житомир🇺🇦Тривога",
+    "category": "monitoring",
+    "subscribers": 3210,
+    "language": "uk",
+    "media_id": null,
+    "last_post": "2026-11-25T07:00:12+00:00",
+    "score": 69,
+    "rank": 5
+   },
+   {
+    "handle": "times_zhytomyr",
+    "title": "Житомир | Times",
+    "category": "news",
+    "subscribers": 63500,
+    "language": "uk",
+    "media_id": null,
+    "last_post": "2026-11-24T20:01:03+00:00",
+    "score": 76,
+    "rank": 6
+   },
+   {
+    "handle": "Angry_Pol",
+    "title": "Злі Полісяни Житомир",
+    "category": "news",
+    "subscribers": 63800,
+    "language": "uk",
+    "media_id": null,
+    "last_post": "2026-11-24T23:35:57+00:00",
+    "score": 76,
+    "rank": 7
+   },
+   {
+    "handle": "zhytomyr_informue",
+    "title": "Житомир Інформує",
+    "category": "news",
+    "subscribers": 71000,
+    "language": "uk",
+    "media_id": null,
+    "last_post": "2026-11-24T19:45:18+00:00",
+    "score": 76,
+    "rank": 8
+   },
+   {
+    "handle": "zhitomir_info",
+    "title": "Житомир Інфо | Новини",
+    "category": "news",
+    "subscribers": 13000,
+    "language": "uk",
+    "media_id": null,
+    "last_post": "2026-11-25T07:03:46+00:00",
+    "score": 75,
+    "rank": 9
+   },
+   {
+    "handle": "zhitomir_24",
+    "title": "Житомир24",
+    "category": "news",
+    "subscribers": 28500,
+    "language": "uk",
+    "media_id": null,
+    "last_post": "2026-11-24T19:39:20+00:00",
+    "score": 73,
+    "rank": 10
+   },
+   {
+    "handle": "zhytomyr",
+    "title": "Новини Житомира | pzhytomyr",
+    "category": "news",
+    "subscribers": 115000,
+    "language": "uk",
+    "media_id": null,
+    "last_post": "2026-11-24T19:09:01+00:00",
+    "score": 78
+   },
+   {
+    "handle": "zhytomir_info",
+    "title": "Житомир.info",
+    "category": "media",
+    "subscribers": 102000,
+    "language": "uk",
+    "media_id": null,
+    "last_post": "2026-11-24T19:07:38+00:00",
+    "score": 78
+   },
+   {
+    "handle": "suspilnezhytomyr",
+    "title": "Суспільне Житомир",
+    "category": "media",
+    "subscribers": 47000,
+    "language": "uk",
+    "media_id": null,
+    "last_post": "2026-11-24T17:58:16+00:00",
+    "score": 75
+   }
+  ],
+  "links": [
+   {
+    "title": "Віталій Бунечко, начальник Житомирської ОВА (Facebook)",
+    "kind": "authority_site",
+    "url": "https://www.facebook.com/vitaliy.bunechko"
+   },
+   {
+    "title": "ГУ ДСНС у Житомирській області (Facebook)",
+    "kind": "emergency_service",
+    "url": "https://www.facebook.com/DSNSZhytomyr"
+   },
+   {
+    "title": "Суспільне Житомир",
+    "kind": "public_broadcaster",
+    "url": "https://suspilne.media/zhytomyr/"
+   },
+   {
+    "title": "Житомир.info",
+    "kind": "media_site",
+    "url": "https://zhitomir.info/"
+   },
+   {
+    "title": "Субота",
+    "kind": "media_site",
+    "url": "https://subota.online/"
+   },
+   {
+    "title": "Житомир Online",
+    "kind": "media_site",
+    "url": "https://zhitomir-online.com/"
+   },
+   {
+    "title": "1.zt.ua",
+    "kind": "media_site",
+    "url": "https://1.zt.ua/"
+   },
+   {
+    "title": "Рупор Житомира",
+    "kind": "media_site",
+    "url": "https://ruporzt.com.ua/"
+   },
+   {
+    "title": "Zhytomyr.city",
+    "kind": "media_site",
+    "url": "https://zhytomyr.city/"
+   },
+   {
+    "title": "Житомирська ОВА",
+    "kind": "authority_site",
+    "url": "https://oda.zht.gov.ua"
+   }
+  ]
+ },
+ "places": [
+  {
+   "id": "zhytomyr",
+   "name": "Житомир",
+   "kind": "oblast_center",
+   "raion": "Житомирський район",
+   "raion_uid": "59",
+   "hromada_uid": "442",
+   "occupied": false,
+   "channels": [
+    {
+     "handle": "zhtmr",
+     "title": "Житомирська міська рада",
+     "category": "official",
+     "subscribers": 25200,
+     "language": "uk",
+     "media_id": null,
+     "last_post": "2026-11-24T19:09:03+00:00",
+     "score": 72
+    },
+    {
+     "handle": "truexazhitomir",
+     "title": "Труха⚡️Житомир",
+     "category": "news",
+     "subscribers": 166000,
+     "language": "uk",
+     "media_id": "R40-07073",
+     "last_post": "2026-11-24T20:17:25+00:00",
+     "score": 88
+    },
+    {
+     "handle": "zhitomir",
+     "title": "Новини Житомира | pzhytomyr",
+     "category": "news",
+     "subscribers": 115000,
+     "language": "uk",
+     "media_id": null,
+     "last_post": "2026-11-24T19:09:01+00:00",
+     "score": 78
+    },
+    {
+     "handle": "zhytomir_info",
+     "title": "Житомир.info",
+     "category": "media",
+     "subscribers": 102000,
+     "language": "uk",
+     "media_id": null,
+     "last_post": "2026-11-24T19:07:38+00:00",
+     "score": 78
+    },
+    {
+     "handle": "times_zhytomyr",
+     "title": "Житомир | Times",
+     "category": "news",
+     "subscribers": 63500,
+     "language": "uk",
+     "media_id": null,
+     "last_post": "2026-11-24T20:01:03+00:00",
+     "score": 76
+    },
+    {
+     "handle": "Angry_Pol",
+     "title": "Злі Полісяни Житомир",
+     "category": "news",
+     "subscribers": 63800,
+     "language": "uk",
+     "media_id": null,
+     "last_post": "2026-11-24T23:35:57+00:00",
+     "score": 76
+    },
+    {
+     "handle": "zhytomyr_informue",
+     "title": "Житомир Інформує",
+     "category": "news",
+     "subscribers": 71000,
+     "language": "uk",
+     "media_id": null,
+     "last_post": "2026-11-24T19:45:18+00:00",
+     "score": 76
+    },
+    {
+     "handle": "zhitomir_24",
+     "title": "Житомир24",
+     "category": "news",
+     "subscribers": 28500,
+     "language": "uk",
+     "media_id": null,
+     "last_post": "2026-11-24T19:39:20+00:00",
+     "score": 73
+    },
+    {
+     "handle": "zhytomyr",
+     "title": "Новини Житомира | pzhytomyr",
+     "category": "news",
+     "subscribers": 115000,
+     "language": "uk",
+     "media_id": null,
+     "last_post": "2026-11-24T19:09:01+00:00",
+     "score": 78
+    }
+   ],
+   "links": []
+  },
+  {
+   "id": "berdychiv",
+   "name": "Бердичів",
+   "kind": "city",
+   "raion": "Бердичівський район",
+   "raion_uid": "57",
+   "hromada_uid": "424",
+   "occupied": false,
+   "channels": [
+    {
+     "handle": "rio_berdychiv_informatsiya",
+     "title": "РІО Бердичів Новини",
+     "category": "media",
+     "subscribers": 11500,
+     "language": "uk",
+     "media_id": null,
+     "last_post": "2026-11-24T18:59:58+00:00",
+     "score": 69
+    }
+   ],
+   "links": [
+    {
+     "title": "Бердичівська міська рада — Facebook",
+     "kind": "council_site",
+     "url": "https://www.facebook.com/Berdychiv.rada"
+    },
+    {
+     "title": "РІО Бердичів — місцеве медіа",
+     "kind": "media_site",
+     "url": "https://rio-berdychiv.info"
+    }
+   ]
+  },
+  {
+   "id": "korosten",
+   "name": "Коростень",
+   "kind": "city",
+   "raion": "Коростенський район",
+   "raion_uid": "58",
+   "hromada_uid": "480",
+   "occupied": false,
+   "channels": [
+    {
+     "handle": "korostentoday",
+     "title": "КОРОСТЕНЬ today",
+     "category": "news",
+     "subscribers": 85300,
+     "language": "uk",
+     "media_id": null,
+     "last_post": "2026-11-24T19:09:10+00:00",
+     "score": 77
+    }
+   ],
+   "links": []
+  },
+  {
+   "id": "zviahel",
+   "name": "Звягель",
+   "kind": "city",
+   "raion": "Звягельський район",
+   "raion_uid": "60",
+   "hromada_uid": "471",
+   "occupied": false,
+   "channels": [],
+   "links": []
+  },
+  {
+   "id": "malyn",
+   "name": "Малин",
+   "kind": "city",
+   "raion": "Коростенський район",
+   "raion_uid": "58",
+   "hromada_uid": "482",
+   "occupied": false,
+   "channels": [
+    {
+     "handle": "korostentoday",
+     "title": "КОРОСТЕНЬ today",
+     "category": "news",
+     "subscribers": 85300,
+     "language": "uk",
+     "media_id": null,
+     "last_post": "2026-11-24T19:09:10+00:00",
+     "score": 77
+    },
+    {
+     "handle": "malyn_inform",
+     "title": "Малин | Новини Житомирщини",
+     "category": "news",
+     "subscribers": 14500,
+     "language": "uk",
+     "media_id": null,
+     "last_post": "2026-11-24T20:19:21+00:00",
+     "score": 70
+    }
+   ],
+   "links": [
+    {
+     "title": "Малинська міська рада (Facebook)",
+     "kind": "council_site",
+     "url": "https://www.facebook.com/MalynCityCouncil"
+    }
+   ]
+  },
+  {
+   "id": "korostyshiv",
+   "name": "Коростишів",
+   "kind": "city",
+   "raion": "Житомирський район",
+   "raion_uid": "59",
+   "hromada_uid": "445",
+   "occupied": false,
+   "channels": [],
+   "links": []
+  },
+  {
+   "id": "ovruch",
+   "name": "Овруч",
+   "kind": "city",
+   "raion": "Коростенський район",
+   "raion_uid": "58",
+   "hromada_uid": "484",
+   "occupied": false,
+   "channels": [
+    {
+     "handle": "korostentoday",
+     "title": "КОРОСТЕНЬ today",
+     "category": "news",
+     "subscribers": 85300,
+     "language": "uk",
+     "media_id": null,
+     "last_post": "2026-11-24T19:09:10+00:00",
+     "score": 77
+    }
+   ],
+   "links": []
+  },
+  {
+   "id": "radomyshl",
+   "name": "Радомишль",
+   "kind": "city",
+   "raion": "Житомирський район",
+   "raion_uid": "59",
+   "hromada_uid": "455",
+   "occupied": false,
+   "channels": [],
+   "links": []
+  }
+ ]
+}

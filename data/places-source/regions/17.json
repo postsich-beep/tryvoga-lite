@@ -1,0 +1,163 @@
+{
+ "uid": "17",
+ "name": "Миколаївська область",
+ "center": "Миколаїв",
+ "situation": "partly_occupied",
+ "oblast_channels": [],
+ "official": [
+  {
+   "name": "Миколаївська обласна військова адміністрація",
+   "kind": "ova_telegram",
+   "telegram": "mykolaivskaODA",
+   "url": null,
+   "registered_media": false,
+   "evidence_url": "https://www.kmu.gov.ua/news/shchob-uniknuti-fejkiv-koristuyemos-oficijnimi-dzherelami",
+   "confidence": "high"
+  },
+  {
+   "name": "Суспільне Миколаїв",
+   "kind": "public_broadcaster",
+   "telegram": "suspilnemykolaiv",
+   "url": null,
+   "registered_media": true,
+   "evidence_url": "https://suspilne.media/211479-suspilne-novini-pidpisitsa-na-zrucnij-dla-vas-kanal-informacii/",
+   "confidence": "high"
+  },
+  {
+   "name": "Новий Регіон (n-region.org) — видання про Миколаїв, Одесу й Херсонщину, стрічка ukr.net",
+   "kind": "media_site",
+   "telegram": null,
+   "url": "https://n-region.org",
+   "registered_media": null,
+   "evidence_url": "https://www.ukr.net/ru/source/nregionorg-4616.html",
+   "confidence": "medium"
+  }
+ ],
+ "cities": [
+  {
+   "name": "Миколаїв",
+   "kind": "oblast_center",
+   "hromada": "Миколаївська міська громада",
+   "raion": "Миколаївський район",
+   "population_approx": 470000,
+   "occupied": false,
+   "channels": [
+    {
+     "handle": "huevyi_nikolaev",
+     "title": "Хуевый Николаев | Миколаїв",
+     "type": "news",
+     "subscribers": 5165,
+     "subscribers_source": "telemetr.me, 25.11.2026",
+     "language": "ru",
+     "evidence_url": "https://telemetr.me/content/huevyi_nikolaev",
+     "confidence": "high",
+     "flags": [
+      "ru_language",
+      "anonymous"
+     ],
+     "notes": "«Актуальные новости Николаева… треша без цензуры»; бот @huevyinikolaev_bot, адмін @madmax_adm. Невеликий; назва нецензурна. Позицію каналу вручну не переглядав."
+    }
+   ],
+   "official": [
+    {
+     "name": "МикВісті",
+     "kind": "media_telegram",
+     "telegram": "nikvesti",
+     "url": null,
+     "evidence_url": "https://t.me/nikvesti",
+     "confidence": "auto",
+     "notes": "Знайдено за пам'яттю консиліуму й перевірено автоматично: назва «МикВісті» збігається"
+    }
+   ],
+   "notes": "На telemetr.me (25.11.2026) без хендлів видно найбільші місцеві канали: «Новости Николаева🇺🇦 | Миколаїв» ~254 тис., «Віталій Кім / Миколаївська ОДА» ~248–251 тис. (ймовірно, це mykolaivskaODA з офіційних), «Сєнкевич Online» ~67 тис. (канал міського голови; у кандидатах виправлено expect на «Сєнкевич» — через «є»), «Типичный Николаев» ~49 тис., «МикВісті ⦿ НикВести» ~45 тис., «Правдивый Николаев» ~27 тис., «Поліція Миколаївщини🇺🇦» ~4,6 тис. «Труха⚡️Миколаїв» ~116–121 тис. — мережа «Трухи», свідомо не додано. Суспільне Миколаїв (suspilnemykolaiv) — 42 557 підп. (telemetr.me 25.11.2026). @mukolaiv1956223 («Миколаїв і Херсон. Разом до перемоги!», 115 підп., 0 переглядів) не додано — фактично неактивний. [Перша хвиля: Не досліджено: вичерпано пошуковий ліміт сесії. Загальнонаціональний моніторинговий канал vanek_nikolaev («Николаевский Ванёк», 2,56 млн за docs/sources.md) уже є в channels.py як national — тут не дублюю.]"
+  },
+  {
+   "name": "Первомайськ",
+   "kind": "city",
+   "hromada": "Первомайська міська громада",
+   "raion": "Первомайський район",
+   "population_approx": 62000,
+   "occupied": false,
+   "channels": [],
+   "official": [
+    {
+     "name": "Гард.City (thegard.city) — місцеві новини Первомайська",
+     "kind": "media_site",
+     "telegram": null,
+     "url": "https://thegard.city",
+     "registered_media": null,
+     "evidence_url": "https://www.ukr.net/source/gard-city-4268.html",
+     "confidence": "medium"
+    }
+   ],
+   "notes": "Telegram-каналів міста не знайдено. [Перша хвиля: Не досліджено: вичерпано пошуковий ліміт сесії.]"
+  },
+  {
+   "name": "Южноукраїнськ",
+   "kind": "city",
+   "hromada": "Южноукраїнська міська громада",
+   "raion": "Вознесенський район",
+   "population_approx": 39000,
+   "occupied": false,
+   "channels": [],
+   "official": [
+    {
+     "name": "ЮжкаNews.City — місцеві новини Южноукраїнська (також Вознесенськ, Первомайськ)",
+     "kind": "media_site",
+     "telegram": null,
+     "url": "https://yuzhkanews.city",
+     "registered_media": null,
+     "evidence_url": "https://www.ukr.net/source/yuzhkanews-sity-4261.html",
+     "confidence": "medium"
+    }
+   ],
+   "notes": "Telegram-каналів міста не знайдено. [Перша хвиля: Не досліджено: вичерпано пошуковий ліміт сесії.]"
+  },
+  {
+   "name": "Вознесенськ",
+   "kind": "city",
+   "hromada": "Вознесенська міська громада",
+   "raion": "Вознесенський район",
+   "population_approx": 34000,
+   "occupied": false,
+   "channels": [],
+   "official": [],
+   "notes": "На telemetr.me (25.11.2026) видно канал «Вознесенський Вісник» (~57,5 тис.) — найбільший місцевий, але хендл не показано; не додано. Сайт ЮжкаNews.City теж пише про Вознесенськ (див. Южноукраїнськ). [Перша хвиля: Не досліджено: вичерпано пошуковий ліміт сесії.]"
+  },
+  {
+   "name": "Новий Буг",
+   "kind": "city",
+   "hromada": "Новобузька міська громада",
+   "raion": "Баштанський район",
+   "population_approx": 15000,
+   "occupied": false,
+   "channels": [],
+   "official": [],
+   "notes": "Не досліджено: вичерпано пошуковий ліміт сесії."
+  },
+  {
+   "name": "Очаків",
+   "kind": "city",
+   "hromada": "Очаківська міська громада",
+   "raion": "Миколаївський район",
+   "population_approx": 14000,
+   "occupied": false,
+   "channels": [],
+   "official": [],
+   "notes": "Місто під контролем України; частина громади (Кінбурнська коса) окупована. Канали не досліджено."
+  },
+  {
+   "name": "Баштанка",
+   "kind": "city",
+   "hromada": "Баштанська міська громада",
+   "raion": "Баштанський район",
+   "population_approx": 12000,
+   "occupied": false,
+   "channels": [],
+   "official": [],
+   "notes": "Не досліджено: вичерпано пошуковий ліміт сесії."
+  }
+ ],
+ "researched_at": "2026-11-25",
+ "coverage_notes": "Знайдено 2 офіційні ресурси: канал Миколаївської ОВА mykolaivskaODA (перелік Кабміну від 18.10.2023; за detector.media, у 2022 канал голови ОВА Віталія Кіма мав ~656 тис., але хендл у статті не вказано, тому цифру до хендла не прив'язую) і Суспільне Миколаїв. Неофіційних каналів, каналів міськрад, ДСНС, поліції й медіа не знайдено, бо до початку роботи над областю вичерпано спільний ліміт WebSearch. Окупована частина — Кінбурнська коса (Очаківська громада). Населення — довоєнні оцінки, з загальних знань. Потрібен повторний запуск. || ДРУГА ХВИЛЯ (25.11.2026): Додано: huevyi_nikolaev (5 165), медіа-сайти Новий Регіон, ЮжкаNews.City (Южноукраїнськ), Гард.City (Первомайськ). Знайдено назви, але не хендли найбільших каналів (Новости Николаева ~254 тис., Сєнкевич Online ~67 тис., Вознесенський Вісник ~57 тис., Типичный Николаев, МикВісті). Не знайдено: Очаків, Новий Буг, Баштанка, міськрада, ДСНС. Витрачено 4 пошуки."
+}

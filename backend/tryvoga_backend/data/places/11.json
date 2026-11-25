@@ -1,0 +1,143 @@
+{
+ "uid": "11",
+ "title": "Закарпатська область",
+ "checked_at": "2026-11-25",
+ "oblast": {
+  "channels": [
+   {
+    "handle": "zakarpatskaODA",
+    "title": "Віктор Микита",
+    "category": "official",
+    "subscribers": 8300,
+    "language": "uk",
+    "media_id": null,
+    "last_post": "2026-11-24T16:03:58+00:00",
+    "score": 68
+   },
+   {
+    "handle": "uzhhorod_insider",
+    "title": "Ужгород ⚡️Новини",
+    "category": "news",
+    "subscribers": 16500,
+    "language": "uk",
+    "media_id": null,
+    "last_post": "2026-11-24T20:47:07+00:00",
+    "score": 71,
+    "rank": 1
+   },
+   {
+    "handle": "suspilne_uzhhorod",
+    "title": "Суспільне Ужгород",
+    "category": "media",
+    "subscribers": 17600,
+    "language": "uk",
+    "media_id": null,
+    "last_post": "2026-11-24T20:53:14+00:00",
+    "score": 71,
+    "rank": 2
+   }
+  ],
+  "links": [
+   {
+    "title": "Суспільне Ужгород",
+    "kind": "public_broadcaster",
+    "url": "https://suspilne.media/uzhhorod"
+   },
+   {
+    "title": "Закарпатська ОВА",
+    "kind": "authority_site",
+    "url": "https://carpathia.gov.ua"
+   }
+  ]
+ },
+ "places": [
+  {
+   "id": "uzhhorod",
+   "name": "Ужгород",
+   "kind": "oblast_center",
+   "raion": "Ужгородський район",
+   "raion_uid": "66",
+   "hromada_uid": "500",
+   "occupied": false,
+   "channels": [],
+   "links": []
+  },
+  {
+   "id": "mukachevo",
+   "name": "Мукачево",
+   "kind": "city",
+   "raion": "Мукачівський район",
+   "raion_uid": "65",
+   "hromada_uid": "547",
+   "occupied": false,
+   "channels": [],
+   "links": []
+  },
+  {
+   "id": "khust",
+   "name": "Хуст",
+   "kind": "city",
+   "raion": "Хустський район",
+   "raion_uid": "62",
+   "hromada_uid": "535",
+   "occupied": false,
+   "channels": [],
+   "links": []
+  },
+  {
+   "id": "vynohradiv",
+   "name": "Виноградів",
+   "kind": "city",
+   "raion": "Берегівський район",
+   "raion_uid": "61",
+   "hromada_uid": "508",
+   "occupied": false,
+   "channels": [],
+   "links": []
+  },
+  {
+   "id": "berehove",
+   "name": "Берегове",
+   "kind": "city",
+   "raion": "Берегівський район",
+   "raion_uid": "61",
+   "hromada_uid": "504",
+   "occupied": false,
+   "channels": [],
+   "links": []
+  },
+  {
+   "id": "rakhiv",
+   "name": "Рахів",
+   "kind": "city",
+   "raion": "Рахівський район",
+   "raion_uid": "63",
+   "hromada_uid": "538",
+   "occupied": false,
+   "channels": [],
+   "links": []
+  },
+  {
+   "id": "tiachiv",
+   "name": "Тячів",
+   "kind": "city",
+   "raion": "Тячівський район",
+   "raion_uid": "64",
+   "hromada_uid": "520",
+   "occupied": false,
+   "channels": [],
+   "links": []
+  },
+  {
+   "id": "chop",
+   "name": "Чоп",
+   "kind": "city",
+   "raion": "Ужгородський район",
+   "raion_uid": "66",
+   "hromada_uid": "502",
+   "occupied": false,
+   "channels": [],
+   "links": []
+  }
+ ]
+}

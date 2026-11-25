@@ -7,12 +7,16 @@ import 'package:url_launcher/url_launcher.dart';
 import '../api/client.dart';
 import '../api/models.dart';
 import '../geo/oblast_geo.dart';
+import '../state/hromada_place.dart';
+import '../state/place_status.dart';
 import '../state/region_controller.dart';
 import '../state/settings_controller.dart';
 import 'channel_feed.dart';
 import 'location_dot.dart';
 import 'map_palette.dart';
 import 'oblast_map.dart';
+import 'oblast_map_page.dart';
+import 'place_screen.dart';
 import 'texts.dart';
 import 'theme.dart';
 
@@ -40,6 +44,7 @@ class RegionScreen extends StatefulWidget {
     this.openLink = openExternally,
     this.feedBuilder = defaultFeedBuilder,
     this.oblastGeoLoader = OblastGeo.load,
+    this.initialPlaceId,
     this.myPoint,
   });
 
@@ -59,6 +64,9 @@ class RegionScreen extends StatefulWidget {
   /// Завантажує карту області з громадами.
   final OblastGeoLoader oblastGeoLoader;
 
+  /// Місто, екран якого відкрити одразу, щойно завантажиться база міст («Мої міста»).
+  final String? initialPlaceId;
+
   /// Де телефон, якщо екран відкрито кнопкою «Де я». Лише для позначки на карті.
   final LatLng? myPoint;
 
@@ -70,18 +78,64 @@ class _RegionScreenState extends State<RegionScreen> with WidgetsBindingObserver
   late final RegionController _controller;
   late final Future<OblastGeo> _oblastGeo;
 
+  /// Карта області, коли завантажилася. Без неї міста показує перелік.
+  OblastGeo? _geo;
+  bool _geoFailed = false;
+
   @override
   void initState() {
     super.initState();
     // Помилку завантаження обробляє сам екран: без карти лишається перелік локацій.
     _oblastGeo = widget.oblastGeoLoader(widget.regionUid)..ignore();
+    // Карта може бути готова ще до кінця initState (у тестах): перебудова екрана —
+    // окремою мікрозадачею, коли стан уже в дереві.
+    void loaded(VoidCallback change) {
+      change();
+      scheduleMicrotask(() {
+        if (mounted) {
+          setState(() {});
+          _openInitialPlace();
+        }
+      });
+    }
+
+    _oblastGeo.then(
+      (geo) => loaded(() => _geo = geo),
+      onError: (Object _) => loaded(() => _geoFailed = true),
+    );
     _controller = RegionController(
       api: widget.api,
       regionUid: widget.regionUid,
       clock: widget.clock,
     );
     WidgetsBinding.instance.addObserver(this);
+    _controller.addListener(_openInitialPlace);
     _controller.start();
+  }
+
+  bool _initialPlaceOpened = false;
+
+  /// Відкриває місто чи громаду з «Моїх міст», щойно готові база міст і карта.
+  /// Лише один раз.
+  void _openInitialPlace() {
+    final id = widget.initialPlaceId;
+    final places = _controller.places;
+    if (_initialPlaceOpened || id == null || places == null) {
+      return;
+    }
+    // Громаді без міста в базі потрібна карта області: чекаємо на неї.
+    if (id.startsWith(hromadaPlacePrefix) && _geo == null && !_geoFailed) {
+      return;
+    }
+    _initialPlaceOpened = true;
+    final place = placeById(id, _geo, places);
+    if (place != null) {
+      WidgetsBinding.instance.addPostFrameCallback((_) {
+        if (mounted) {
+          _openPlace(places, place);
+        }
+      });
+    }
   }
 
   @override
@@ -102,6 +156,7 @@ class _RegionScreenState extends State<RegionScreen> with WidgetsBindingObserver
   @override
   void dispose() {
     WidgetsBinding.instance.removeObserver(this);
+    _controller.removeListener(_openInitialPlace);
     _controller.dispose();
     super.dispose();
   }
@@ -144,7 +199,14 @@ class _RegionScreenState extends State<RegionScreen> with WidgetsBindingObserver
           gap,
         ],
         _StatusCard(status: status, now: now),
-        _Where(geo: _oblastGeo, alerts: status.alerts, now: now, myPoint: widget.myPoint),
+        _Where(
+          geo: _oblastGeo,
+          alerts: status.alerts,
+          now: now,
+          myPoint: widget.myPoint,
+          onHromadaTap: _openHromada,
+          onExpand: _openMap,
+        ),
         if (status.threats.isNotEmpty || status.notes.isNotEmpty) ...[
           gap,
           _ThreatsCard(status: status),
@@ -156,19 +218,299 @@ class _RegionScreenState extends State<RegionScreen> with WidgetsBindingObserver
       main = const [_Loading()];
     }
 
+    final places = _controller.places;
+    // Неофіційні канали області — головне: там новини найшвидші. Офіційні — окремою
+    // стрічкою внизу.
+    final unofficial = [...?places?.oblastChannels.where((c) => !c.official)];
+    final official = [...?places?.oblastChannels.where((c) => c.official)];
+    // Канал із топу області (Ванёк на Миколаївщині) у «Вся Україна» не повторюється.
+    final inTop = {for (final c in unofficial) c.id.toLowerCase()};
+    final national = [...?places?.national.where((c) => !inTop.contains(c.id.toLowerCase()))];
     return [
       ...main,
       gap,
-      if (_controller.channels.isNotEmpty) ...[
-        _ChannelsCard(
-          channels: _controller.channels,
-          onOpen: (channel) =>
-              showChannelFeed(context, channel, feedBuilder: widget.feedBuilder),
+      // Перелік міст — лише коли карти громад для регіону немає (Київ, Крим).
+      if (places != null && places.places.isNotEmpty && _geoFailed) ...[
+        PlacesCard(
+          places: places,
+          status: status,
+          onOpen: (place) => _openPlace(places, place),
         ),
+        gap,
+      ],
+      if (places != null) ...[
+        ChannelSection(
+          key: const Key('region-unofficial'),
+          title: 'Що кажуть в області',
+          channels: unofficial,
+          onOpen: _openChannel,
+          limit: regionChannelLimit,
+          empty: 'Неофіційних каналів області в базі ще немає.',
+        ),
+        gap,
+        if (national.isNotEmpty) ...[
+          ChannelSection(
+            title: 'Вся Україна',
+            channels: national,
+            onOpen: _openChannel,
+            limit: placeSecondaryLimit,
+          ),
+          gap,
+        ],
+        if (official.isNotEmpty) ...[
+          ChannelSection(
+            key: const Key('region-official'),
+            title: 'Офіційні новини',
+            channels: official,
+            onOpen: _openChannel,
+            limit: placeSecondaryLimit,
+          ),
+          gap,
+        ],
+      ] else if (_controller.channels.isNotEmpty) ...[
+        _ChannelsCard(channels: _controller.channels, onOpen: _openChannel),
         gap,
       ],
       _Footer(status: status, openLink: widget.openLink),
     ];
+  }
+
+  /// Громада, на яку натиснули на карті: її екран зі статусом і каналами.
+  void _openHromada(Hromada hromada) {
+    final places = _controller.places;
+    final geo = _geo;
+    final place = geo == null || places == null ? null : placeForHromada(geo, hromada, places);
+    if (places == null || place == null) {
+      ScaffoldMessenger.of(context)
+        ..hideCurrentSnackBar()
+        ..showSnackBar(SnackBar(content: Text('${hromada.title}: канали ще завантажуються')));
+      return;
+    }
+    _openPlace(places, place);
+  }
+
+  /// Карта області на весь екран: збільшення пальцями й вибір громади.
+  void _openMap() {
+    final geo = _geo;
+    final status = _controller.status;
+    if (geo == null) {
+      return;
+    }
+    Navigator.of(context).push(
+      MaterialPageRoute<void>(
+        builder: (context) => OblastMapPage(
+          geo: geo,
+          title: status?.title ?? '',
+          controller: _controller,
+          myPoint: widget.myPoint,
+          onOpen: _openHromada,
+        ),
+      ),
+    );
+  }
+
+  void _openChannel(Channel channel) {
+    showChannelFeed(context, channel, feedBuilder: widget.feedBuilder);
+  }
+
+  void _openPlace(RegionPlaces places, Place place) {
+    Navigator.of(context).push(
+      MaterialPageRoute<void>(
+        builder: (context) => PlaceScreen(
+          controller: _controller,
+          places: places,
+          place: place,
+          settings: widget.settings,
+          openLink: widget.openLink,
+          feedBuilder: widget.feedBuilder,
+          clock: widget.clock,
+        ),
+      ),
+    );
+  }
+}
+
+/// Скільки неофіційних каналів області показувати до кнопки «Показати ще»: топ-10.
+const regionChannelLimit = 10;
+
+/// Скільки міст показувати в картці області до кнопки «Усі міста».
+const placesCardLimit = 6;
+
+/// Міста області: обласний центр і кілька міст, решта — у переліку з пошуком.
+/// Крапка біля міста — тривога в його громаді, районі чи всій області.
+class PlacesCard extends StatelessWidget {
+  const PlacesCard({super.key, required this.places, required this.status, required this.onOpen});
+
+  final RegionPlaces places;
+  final RegionStatus? status;
+  final ValueChanged<Place> onOpen;
+
+  void _showAll(BuildContext context) {
+    showModalBottomSheet<void>(
+      context: context,
+      isScrollControlled: true,
+      useSafeArea: true,
+      showDragHandle: true,
+      builder: (sheetContext) => FractionallySizedBox(
+        heightFactor: 0.85,
+        child: PlacePicker(
+          places: places.places,
+          status: status,
+          onOpen: (place) {
+            Navigator.of(sheetContext).pop();
+            onOpen(place);
+          },
+        ),
+      ),
+    );
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final all = places.places;
+    final shown = all.take(placesCardLimit).toList();
+    return Card(
+      child: Padding(
+        padding: const EdgeInsets.fromLTRB(16, 16, 16, 8),
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            const _CardTitle('Міста'),
+            for (final place in shown) PlaceTile(place: place, status: status, onOpen: onOpen),
+            if (all.length > shown.length)
+              TextButton(
+                onPressed: () => _showAll(context),
+                child: Text('Усі міста · ${all.length}'),
+              ),
+          ],
+        ),
+      ),
+    );
+  }
+}
+
+/// Рядок міста в переліку.
+class PlaceTile extends StatelessWidget {
+  const PlaceTile({super.key, required this.place, required this.status, required this.onOpen});
+
+  final Place place;
+  final RegionStatus? status;
+  final ValueChanged<Place> onOpen;
+
+  @override
+  Widget build(BuildContext context) {
+    final status = this.status;
+    final result = status == null ? null : placeStatus(status, place);
+    final palette = MapPalette.of(context);
+    final count = place.channels.length;
+    final subtitle = [
+      if (place.isOblastCenter) 'обласний центр',
+      if (place.occupied) 'тимчасово окуповане',
+      count == 0 ? 'канали області' : channelCountLabel(count),
+    ].join(' · ');
+    return ListTile(
+      contentPadding: EdgeInsets.zero,
+      dense: true,
+      leading: SizedBox(
+        width: 12,
+        child: Center(
+          child: result != null && result.alert
+              ? Semantics(
+                  key: Key('place-alert-${place.id}'),
+                  label: 'тривога',
+                  child: Container(
+                    width: 10,
+                    height: 10,
+                    decoration: BoxDecoration(
+                      color: result.level == 'yellow' ? palette.yellow : palette.red,
+                      shape: BoxShape.circle,
+                    ),
+                  ),
+                )
+              : result != null && !result.reliable
+              // Тривога в частині області, а чи в місті — невідомо: порожнє коло, не «спокійно».
+              ? Semantics(
+                  key: Key('place-unknown-${place.id}'),
+                  label: 'статус невідомий',
+                  child: Container(
+                    width: 10,
+                    height: 10,
+                    decoration: BoxDecoration(
+                      shape: BoxShape.circle,
+                      border: Border.all(
+                        color: Theme.of(context).colorScheme.onSurfaceVariant,
+                        width: 1.5,
+                      ),
+                    ),
+                  ),
+                )
+              : null,
+        ),
+      ),
+      minLeadingWidth: 12,
+      title: Text(place.name),
+      subtitle: Text(subtitle),
+      trailing: const Icon(Icons.chevron_right),
+      onTap: () => onOpen(place),
+    );
+  }
+}
+
+/// Усі міста області з пошуком за назвою чи районом.
+class PlacePicker extends StatefulWidget {
+  const PlacePicker({super.key, required this.places, required this.status, required this.onOpen});
+
+  final List<Place> places;
+  final RegionStatus? status;
+  final ValueChanged<Place> onOpen;
+
+  @override
+  State<PlacePicker> createState() => _PlacePickerState();
+}
+
+class _PlacePickerState extends State<PlacePicker> {
+  String _query = '';
+
+  static String _norm(String value) =>
+      value.toLowerCase().replaceAll(RegExp('[’ʼ\']'), '').trim();
+
+  @override
+  Widget build(BuildContext context) {
+    final query = _norm(_query);
+    final found = [
+      for (final place in widget.places)
+        if (query.isEmpty ||
+            _norm(place.name).contains(query) ||
+            _norm(place.raion ?? '').contains(query))
+          place,
+    ];
+    return Padding(
+      padding: const EdgeInsets.symmetric(horizontal: 16),
+      child: Column(
+        children: [
+          TextField(
+            autofocus: false,
+            decoration: const InputDecoration(
+              prefixIcon: Icon(Icons.search),
+              hintText: 'Місто або район',
+              border: OutlineInputBorder(),
+            ),
+            onChanged: (value) => setState(() => _query = value),
+          ),
+          const SizedBox(height: 8),
+          Expanded(
+            child: found.isEmpty
+                ? const Center(child: Text('Нічого не знайдено'))
+                : ListView(
+                    children: [
+                      for (final place in found)
+                        PlaceTile(place: place, status: widget.status, onOpen: widget.onOpen),
+                    ],
+                  ),
+          ),
+        ],
+      ),
+    );
   }
 }
 
@@ -300,67 +642,63 @@ class _StatusCard extends StatelessWidget {
     return alertTypeLabel(status.alertTypes.first);
   }
 
+  /// Короткий рівень після назви тривоги: «жовта», «червона».
+  String? get _level => switch (status.alertLevel) {
+    'yellow' => 'жовта',
+    'red' => 'червона',
+    _ => null,
+  };
+
   @override
   Widget build(BuildContext context) {
     final palette = statusPalette(context, status);
     final text = Theme.of(context).textTheme;
     final quiet = status.coverage == Coverage.none;
-    final level = levelLabel(status.alertLevel);
-    final meaning = levelMeaning(status.alertLevel);
+    final level = _level;
     final startedAt = status.startedAt;
-    final body = text.bodyLarge?.copyWith(color: palette.foreground);
+    final small = text.bodyMedium?.copyWith(color: palette.foreground);
+
+    // Невелика плашка: головне — карта й канали під нею.
+    final headline = quiet || level == null ? _headline : '$_headline · $level';
+    final details = [
+      status.title,
+      if (!quiet) coverageLabel(status.coverage).toLowerCase(),
+      if (quiet)
+        'станом на ${formatClock(status.source.checkedAt)}'
+      else if (startedAt != null)
+        sinceLine(startedAt, now),
+    ].join(' · ');
 
     return Card(
+      key: const Key('region-status'),
       color: palette.background,
+      margin: EdgeInsets.zero,
       child: Padding(
-        padding: const EdgeInsets.all(20),
-        child: Column(
-          crossAxisAlignment: CrossAxisAlignment.start,
+        padding: const EdgeInsets.fromLTRB(14, 10, 14, 10),
+        child: Row(
           children: [
-            Text(
-              status.title,
-              style: text.titleMedium?.copyWith(color: palette.foreground),
+            Icon(
+              quiet ? Icons.check_circle_outline : Icons.warning_amber_rounded,
+              size: 26,
+              color: palette.foreground,
             ),
-            const SizedBox(height: 12),
-            Row(
-              children: [
-                Icon(
-                  quiet ? Icons.check_circle_outline : Icons.warning_amber_rounded,
-                  size: 40,
-                  color: palette.foreground,
-                ),
-                const SizedBox(width: 12),
-                Expanded(
-                  child: Text(
-                    _headline,
-                    style: text.headlineSmall?.copyWith(
+            const SizedBox(width: 12),
+            Expanded(
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  Text(
+                    headline,
+                    style: text.titleMedium?.copyWith(
                       color: palette.foreground,
                       fontWeight: FontWeight.w600,
                     ),
                   ),
-                ),
-              ],
-            ),
-            const SizedBox(height: 12),
-            if (quiet)
-              Text(
-                'За даними джерела станом на ${formatClock(status.source.checkedAt)}',
-                style: body,
-              )
-            else ...[
-              Text(
-                coverageLabel(status.coverage),
-                style: text.titleMedium?.copyWith(color: palette.foreground),
+                  const SizedBox(height: 2),
+                  Text(details, style: small),
+                ],
               ),
-              if (level != null) ...[
-                const SizedBox(height: 4),
-                Text(meaning == null ? level : '$level: $meaning', style: body),
-              ],
-              if (startedAt != null) ...[
-                const SizedBox(height: 4),
-                Text(sinceLine(startedAt, now), style: body),
-              ],
-            ],
+            ),
           ],
         ),
       ),
@@ -384,12 +722,21 @@ class _CardTitle extends StatelessWidget {
 
 /// Де саме діє тривога: карта області, а якщо карти немає — перелік локацій.
 class _Where extends StatelessWidget {
-  const _Where({required this.geo, required this.alerts, required this.now, this.myPoint});
+  const _Where({
+    required this.geo,
+    required this.alerts,
+    required this.now,
+    required this.onHromadaTap,
+    required this.onExpand,
+    this.myPoint,
+  });
 
   final Future<OblastGeo> geo;
   final List<AlertItem> alerts;
   final DateTime now;
   final LatLng? myPoint;
+  final ValueChanged<Hromada> onHromadaTap;
+  final VoidCallback onExpand;
 
   @override
   Widget build(BuildContext context) {
@@ -399,7 +746,14 @@ class _Where extends StatelessWidget {
         final data = snapshot.data;
         final Widget child;
         if (data != null) {
-          child = _OblastMapCard(geo: data, alerts: alerts, now: now, myPoint: myPoint);
+          child = _OblastMapCard(
+            geo: data,
+            alerts: alerts,
+            now: now,
+            myPoint: myPoint,
+            onHromadaTap: onHromadaTap,
+            onExpand: onExpand,
+          );
         } else if (snapshot.hasError && alerts.isNotEmpty) {
           // Карти громад для цього регіону немає (місто, Крим).
           child = _LocationsCard(alerts: alerts, now: now);
@@ -412,13 +766,15 @@ class _Where extends StatelessWidget {
   }
 }
 
-/// Невелика карта області: громади зафарбовано за рівнем тривоги.
-/// Натискання відкриває перелік локацій із часом початку тривоги.
+/// Карта області: громади зафарбовано за рівнем тривоги. Натискання на громаду
+/// відкриває її екран, кнопка в куті — карту на весь екран зі збільшенням.
 class _OblastMapCard extends StatelessWidget {
   const _OblastMapCard({
     required this.geo,
     required this.alerts,
     required this.now,
+    required this.onHromadaTap,
+    required this.onExpand,
     this.myPoint,
   });
 
@@ -426,6 +782,11 @@ class _OblastMapCard extends StatelessWidget {
   final List<AlertItem> alerts;
   final DateTime now;
   final LatLng? myPoint;
+  final ValueChanged<Hromada> onHromadaTap;
+  final VoidCallback onExpand;
+
+  /// Висота карти: більша, ніж раніше, — громаду легко влучити пальцем.
+  static const mapHeight = 260.0;
 
   static String _title(AlertItem alert) => alert.locationTitle ?? 'локацію не вказано';
 
@@ -462,9 +823,11 @@ class _OblastMapCard extends StatelessWidget {
     final myHromada = myPoint == null ? null : geo.hromadaAt(myPoint);
 
     return Card(
+      key: const Key('oblast-map-card'),
       clipBehavior: Clip.antiAlias,
-      child: InkWell(
-        onTap: hasAlerts ? () => _showList(context) : null,
+      margin: EdgeInsets.zero,
+      child: Material(
+        type: MaterialType.transparency,
         child: Padding(
           padding: const EdgeInsets.all(8),
           child: Column(
@@ -473,7 +836,7 @@ class _OblastMapCard extends StatelessWidget {
               LayoutBuilder(
                 builder: (context, constraints) {
                   final full = constraints.maxWidth;
-                  final size = OblastMap.sizeFor(geo, full);
+                  final size = OblastMap.sizeFor(geo, full, maxHeight: mapHeight);
                   // Назви вміщаються поруч із картою, якщо область вузька.
                   final beside = hasAlerts && full - size.width >= _LocationNames.minWidth;
                   final map = Semantics(
@@ -484,7 +847,13 @@ class _OblastMapCard extends StatelessWidget {
                     child: SizedBox(
                       width: beside ? size.width : full,
                       height: size.height,
-                      child: OblastMap(geo: geo, alerts: onMap, myPoint: myPoint),
+                      child: OblastMap(
+                        geo: geo,
+                        alerts: onMap,
+                        myPoint: myPoint,
+                        maxHeight: mapHeight,
+                        onHromadaTap: onHromadaTap,
+                      ),
                     ),
                   );
                   return Stack(
@@ -504,17 +873,28 @@ class _OblastMapCard extends StatelessWidget {
                         )
                       else
                         map,
-                      if (hasAlerts)
-                        Positioned(
-                          top: 0,
-                          right: 0,
-                          child: IconButton(
-                            tooltip: 'Перелік локацій',
-                            visualDensity: VisualDensity.compact,
-                            icon: const Icon(Icons.format_list_bulleted, size: 20),
-                            onPressed: () => _showList(context),
-                          ),
+                      Positioned(
+                        top: 0,
+                        right: 0,
+                        child: Column(
+                          children: [
+                            IconButton(
+                              key: const Key('oblast-map-expand'),
+                              tooltip: 'Збільшити карту',
+                              visualDensity: VisualDensity.compact,
+                              icon: const Icon(Icons.open_in_full, size: 20),
+                              onPressed: onExpand,
+                            ),
+                            if (hasAlerts)
+                              IconButton(
+                                tooltip: 'Перелік локацій',
+                                visualDensity: VisualDensity.compact,
+                                icon: const Icon(Icons.format_list_bulleted, size: 20),
+                                onPressed: () => _showList(context),
+                              ),
+                          ],
                         ),
+                      ),
                     ],
                   );
                 },
@@ -532,6 +912,13 @@ class _OblastMapCard extends StatelessWidget {
                     ],
                   ),
                 ),
+              Padding(
+                padding: const EdgeInsets.fromLTRB(8, 6, 8, 2),
+                child: Text(
+                  'Натисніть на громаду — її статус і канали. Кожне село входить у свою громаду.',
+                  style: muted,
+                ),
+              ),
               // Локації, для яких на карті немає фігури, названо словами.
               if (onMap.offMap.isNotEmpty)
                 Padding(
@@ -783,7 +1170,7 @@ class _ChannelsCard extends StatelessWidget {
                 contentPadding: EdgeInsets.zero,
                 dense: true,
                 title: Text(channel.title),
-                subtitle: Text(channel.description),
+                subtitle: Text(channelSubtitle(channel)),
                 trailing: const Icon(Icons.chevron_right),
                 onTap: () => onOpen(channel),
               ),

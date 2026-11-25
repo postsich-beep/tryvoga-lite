@@ -1,0 +1,40 @@
+{
+ "uid": "29",
+ "title": "Автономна Республіка Крим",
+ "checked_at": "2026-11-25",
+ "oblast": {
+  "channels": [
+   {
+    "handle": "suspilnecrimea",
+    "title": "Суспільне Крим",
+    "category": "media",
+    "subscribers": 2050,
+    "language": "uk",
+    "media_id": null,
+    "last_post": "2026-11-24T18:47:14+00:00",
+    "score": 62,
+    "rank": 1
+   }
+  ],
+  "links": [
+   {
+    "title": "Суспільне Крим",
+    "kind": "public_broadcaster",
+    "url": "https://suspilne.media/crimea/"
+   }
+  ]
+ },
+ "places": [
+  {
+   "id": "simferopol",
+   "name": "Сімферополь",
+   "kind": "oblast_center",
+   "raion": "Сімферопольський район",
+   "raion_uid": null,
+   "hromada_uid": null,
+   "occupied": true,
+   "channels": [],
+   "links": []
+  }
+ ]
+}

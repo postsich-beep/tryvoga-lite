@@ -1,0 +1,255 @@
+{
+ "uid": "13",
+ "title": "Івано-Франківська область",
+ "checked_at": "2026-11-25",
+ "oblast": {
+  "channels": [
+   {
+    "handle": "onyshchuksvitlana",
+    "title": "Онищук Світлана / Івано-Франківська ОДА (ОВА)",
+    "category": "official",
+    "subscribers": 21300,
+    "language": "uk",
+    "media_id": null,
+    "last_post": "2026-11-24T19:08:04+00:00",
+    "score": 72
+   },
+   {
+    "handle": "truexafrankivsk",
+    "title": "Труха⚡️Івано-Франківськ",
+    "category": "news",
+    "subscribers": 168000,
+    "language": "uk",
+    "media_id": "R40-07062",
+    "last_post": "2026-11-25T06:31:21+00:00",
+    "score": 93,
+    "rank": 1
+   },
+   {
+    "handle": "chesnyy_if",
+    "title": "Чесний з Івано-Франківська",
+    "category": "news",
+    "subscribers": 72800,
+    "language": "uk",
+    "media_id": null,
+    "last_post": "2026-11-24T22:22:47+00:00",
+    "score": 77,
+    "rank": 2
+   },
+   {
+    "handle": "suspilneivano_frankivsk",
+    "title": "Суспільне Івано-Франківськ",
+    "category": "media",
+    "subscribers": 23400,
+    "language": "uk",
+    "media_id": null,
+    "last_post": "2026-11-24T21:08:34+00:00",
+    "score": 72,
+    "rank": 3
+   },
+   {
+    "handle": "firtka_if",
+    "title": "Агенція новин «Фіртка»",
+    "category": "media",
+    "subscribers": 2960,
+    "language": "uk",
+    "media_id": null,
+    "last_post": "2026-11-24T19:02:47+00:00",
+    "score": 64,
+    "rank": 4
+   }
+  ],
+  "links": [
+   {
+    "title": "Світлана Онищук, голова Івано-Франківської ОВА (Facebook)",
+    "kind": "authority_site",
+    "url": "https://www.facebook.com/SvitlIana.Onyshchuk"
+   },
+   {
+    "title": "Суспільне Івано-Франківськ",
+    "kind": "public_broadcaster",
+    "url": "https://suspilne.media/ivano-frankivsk/"
+   },
+   {
+    "title": "Фіртка (Агенція новин «Фіртка»)",
+    "kind": "media_site",
+    "url": "https://firtka.if.ua/"
+   },
+   {
+    "title": "Галка (GALKA.IF.UA)",
+    "kind": "media_site",
+    "url": "https://galka.if.ua/"
+   },
+   {
+    "title": "Франківчани",
+    "kind": "media_site",
+    "url": "https://frankivchany.if.ua/"
+   },
+   {
+    "title": "Версії",
+    "kind": "media_site",
+    "url": "https://versii.if.ua/"
+   },
+   {
+    "title": "Західні новини (WestNews.if.ua)",
+    "kind": "media_site",
+    "url": "https://westnews.if.ua/"
+   },
+   {
+    "title": "Ратуша",
+    "kind": "media_site",
+    "url": "https://ratusha.if.ua/"
+   },
+   {
+    "title": "Суспільне Івано-Франківськ",
+    "kind": "public_broadcaster",
+    "url": "https://suspilne.media/frankivsk/"
+   }
+  ]
+ },
+ "places": [
+  {
+   "id": "ivano-frankivsk",
+   "name": "Івано-Франківськ",
+   "kind": "oblast_center",
+   "raion": "Івано-Франківський район",
+   "raion_uid": "68",
+   "hromada_uid": "632",
+   "occupied": false,
+   "channels": [
+    {
+     "handle": "firtka_if",
+     "title": "Агенція новин «Фіртка»",
+     "category": "media",
+     "subscribers": 2960,
+     "language": "uk",
+     "media_id": null,
+     "last_post": "2026-11-24T19:02:47+00:00",
+     "score": 64
+    },
+    {
+     "handle": "chesnyy_if",
+     "title": "Чесний з Івано-Франківська",
+     "category": "news",
+     "subscribers": 72800,
+     "language": "uk",
+     "media_id": null,
+     "last_post": "2026-11-24T22:22:47+00:00",
+     "score": 77
+    }
+   ],
+   "links": []
+  },
+  {
+   "id": "kalush",
+   "name": "Калуш",
+   "kind": "city",
+   "raion": "Калуський район",
+   "raion_uid": "71",
+   "hromada_uid": "651",
+   "occupied": false,
+   "channels": [],
+   "links": []
+  },
+  {
+   "id": "kolomyia",
+   "name": "Коломия",
+   "kind": "city",
+   "raion": "Коломийський район",
+   "raion_uid": "70",
+   "hromada_uid": "667",
+   "occupied": false,
+   "channels": [],
+   "links": []
+  },
+  {
+   "id": "nadvirna",
+   "name": "Надвірна",
+   "kind": "city",
+   "raion": "Надвірнянський район",
+   "raion_uid": "72",
+   "hromada_uid": "659",
+   "occupied": false,
+   "channels": [],
+   "links": [
+    {
+     "title": "Зіновій Андрійович, голова Надвірнянської громади (Facebook)",
+     "kind": "council_site",
+     "url": "https://www.facebook.com/andrijovych"
+    }
+   ]
+  },
+  {
+   "id": "dolyna",
+   "name": "Долина",
+   "kind": "city",
+   "raion": "Калуський район",
+   "raion_uid": "71",
+   "hromada_uid": "649",
+   "occupied": false,
+   "channels": [],
+   "links": []
+  },
+  {
+   "id": "burshtyn",
+   "name": "Бурштин",
+   "kind": "city",
+   "raion": "Івано-Франківський район",
+   "raion_uid": "68",
+   "hromada_uid": "626",
+   "occupied": false,
+   "channels": [],
+   "links": [
+    {
+     "title": "Бурштинська міська рада (Facebook)",
+     "kind": "council_site",
+     "url": "https://www.facebook.com/burshtynrada"
+    }
+   ]
+  },
+  {
+   "id": "bolekhiv",
+   "name": "Болехів",
+   "kind": "city",
+   "raion": "Калуський район",
+   "raion_uid": "71",
+   "hromada_uid": "643",
+   "occupied": false,
+   "channels": [],
+   "links": []
+  },
+  {
+   "id": "iaremche",
+   "name": "Яремче",
+   "kind": "city",
+   "raion": "Надвірнянський район",
+   "raion_uid": "72",
+   "hromada_uid": "663",
+   "occupied": false,
+   "channels": [
+    {
+     "handle": "yaremche_live",
+     "title": "Яремче.Live",
+     "category": "city_life",
+     "subscribers": 10500,
+     "language": "uk",
+     "media_id": null,
+     "last_post": "2026-11-24T19:35:25+00:00",
+     "score": 69
+    }
+   ],
+   "links": []
+  },
+  {
+   "id": "kosiv",
+   "name": "Косів",
+   "kind": "city",
+   "raion": "Косівський район",
+   "raion_uid": "69",
+   "hromada_uid": "677",
+   "occupied": false,
+   "channels": [],
+   "links": []
+  }
+ ]
+}

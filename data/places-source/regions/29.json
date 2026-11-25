@@ -1,0 +1,33 @@
+{
+ "uid": "29",
+ "name": "Автономна Республіка Крим",
+ "center": "Сімферополь",
+ "situation": "mostly_occupied",
+ "oblast_channels": [],
+ "official": [
+  {
+   "name": "Суспільне Крим",
+   "kind": "public_broadcaster",
+   "telegram": "suspilnecrimea",
+   "url": null,
+   "registered_media": true,
+   "evidence_url": "https://suspilne.media/211479-suspilne-novini-pidpisitsa-na-zrucnij-dla-vas-kanal-informacii/",
+   "confidence": "high"
+  }
+ ],
+ "cities": [
+  {
+   "name": "Сімферополь",
+   "kind": "oblast_center",
+   "hromada": "",
+   "raion": "Сімферопольський район",
+   "population_approx": 340000,
+   "occupied": true,
+   "channels": [],
+   "official": [],
+   "notes": "Окуповане з 2014 р. Окремих українських ресурсів для міста не додано. На екрані міста показувати ресурси рівня АР Крим (Суспільне Крим)."
+  }
+ ],
+ "researched_at": "2026-11-25",
+ "coverage_notes": "Повністю окуповано з 2014 р. (у схемі немає значення «occupied», тому mostly_occupied). Додано лише Суспільне Крим, хендл з офіційного переліку каналів Суспільного. Представництво Президента України в АР Крим та інші українські ресурси не додано: їхніх хендлів у доступних сторінках я не бачив, а спільний ліміт WebSearch вичерпано. Жодних місцевих каналів не додано свідомо: без перевірки високий ризик підконтрольних рф. Поле hromada порожнє, бо громади за реформою 2020 р. в АР Крим не утворено. Населення — порядок величин, з загальних знань."
+}

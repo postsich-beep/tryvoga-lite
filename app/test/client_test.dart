@@ -56,6 +56,27 @@ void main() {
     expect(requests.single.url.path, '/v1/regions/27/channels');
   });
 
+  test('запитує базу міст області', () async {
+    final requests = <http.Request>[];
+    final client = clientWith((request) async {
+      requests.add(request);
+      return jsonResponse(placesJson());
+    });
+
+    final places = await client.fetchPlaces('27');
+
+    expect(places.places.map((p) => p.name), ['Львів', 'Борислав', 'Східниця']);
+    expect(places.places.first.channels.first.official, isTrue);
+    expect(places.national.single.subscribers, 2560000);
+    expect(requests.single.url.path, '/v1/regions/27/places');
+  });
+
+  test('старий сервер без бази міст — помилка сервера', () async {
+    final client = clientWith((request) async => jsonResponse({'detail': 'Not Found'}, 404));
+
+    expect(client.fetchPlaces('27'), throwsApi(ApiErrorKind.server));
+  });
+
   test('розрізняє відповіді сервера про відсутність даних', () async {
     Future<RegionStatus> fetch(int status, String code) {
       final body = {

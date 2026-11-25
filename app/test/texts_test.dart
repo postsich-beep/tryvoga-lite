@@ -104,4 +104,19 @@ void main() {
     );
     expect(feedNote(channel), contains('не інформація застосунку'));
   });
+
+  test('підписники й кількість каналів з правильними відмінками', () {
+    expect(subscribersLabel(243000), '243 тис. підписників');
+    expect(subscribersLabel(2560000), '2,56 млн підписників');
+    expect(subscribersLabel(3000000), '3 млн підписників');
+    expect(subscribersLabel(1), '1 підписник');
+    expect(subscribersLabel(3), '3 підписники');
+    expect(subscribersLabel(11), '11 підписників');
+    expect(channelCountLabel(1), '1 канал');
+    expect(channelCountLabel(2), '2 канали');
+    expect(channelCountLabel(5), '5 каналів');
+    expect(channelCountLabel(12), '12 каналів');
+    expect(channelCountLabel(21), '21 канал');
+    expect(channelCountLabel(22), '22 канали');
+  });
 }

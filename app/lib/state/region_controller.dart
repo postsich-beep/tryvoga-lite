@@ -34,6 +34,14 @@ class RegionController extends ChangeNotifier {
   ApiException? _error;
   List<Channel> _channels = const [];
   bool _channelsLoaded = false;
+  RegionPlaces? _places;
+  bool _placesLoaded = false;
+  int _placesFailures = 0;
+
+  /// Скільки разів поспіль сервер може відмовити в базі міст, перш ніж застосунок
+  /// вирішить, що бази там немає (старий сервер). Одна відмова буває й під час
+  /// холодного старту сервера.
+  static const placesAttempts = 3;
   bool _refreshing = false;
   bool _active = false;
   bool _disposed = false;
@@ -57,7 +65,11 @@ class RegionController extends ChangeNotifier {
     return shown.source.stale || _error != null || _age! > staleAfter;
   }
 
-  List<Channel> get channels => _channels;
+  /// Канали регіону: з бази місць, а якщо сервер її не має — зі старого переліку.
+  List<Channel> get channels => _places?.regionChannels ?? _channels;
+
+  /// База міст області або null, якщо сервер її ще не віддав.
+  RegionPlaces? get places => _places;
 
   Duration? get _age {
     final receivedAt = _receivedAt;
@@ -95,7 +107,17 @@ class RegionController extends ChangeNotifier {
     } on ApiException catch (error) {
       _error = error;
     }
-    if (!_channelsLoaded) {
+    if (_disposed) {
+      return;
+    }
+    // Статус показується одразу, не чекаючи переліку міст і каналів.
+    if (!_placesLoaded || (_places == null && !_channelsLoaded)) {
+      notifyListeners();
+    }
+    if (!_placesLoaded) {
+      await _loadPlaces();
+    }
+    if (_places == null && !_channelsLoaded) {
       await _loadChannels();
     }
     _refreshing = false;
@@ -114,6 +136,20 @@ class RegionController extends ChangeNotifier {
       _channelsLoaded = true;
     } on ApiException {
       // Перелік каналів не залежить від статусу: спробуємо наступного разу.
+    }
+  }
+
+  Future<void> _loadPlaces() async {
+    try {
+      _places = await api.fetchPlaces(regionUid);
+      _placesLoaded = true;
+    } on ApiException catch (error) {
+      // Без зв'язку спробуємо наступного разу. Відмова сервера може бути тимчасовою
+      // (холодний старт): пробуємо ще, а після кількох поспіль вважаємо, що бази
+      // міст на сервері немає, і лишаємо перелік каналів регіону.
+      if (error.kind != ApiErrorKind.offline && ++_placesFailures >= placesAttempts) {
+        _placesLoaded = true;
+      }
     }
   }
 

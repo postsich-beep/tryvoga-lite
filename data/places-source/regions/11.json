@@ -1,0 +1,195 @@
+{
+ "uid": "11",
+ "name": "Закарпатська область",
+ "center": "Ужгород",
+ "situation": "free",
+ "oblast_channels": [
+  {
+   "handle": "zakarpattya_online",
+   "title": "Закарпаття ОНЛАЙН",
+   "type": "news",
+   "subscribers": 133,
+   "language": "uk",
+   "evidence_url": "https://t.me/zakarpattya_online",
+   "confidence": "auto",
+   "flags": [
+    "auto_verified"
+   ],
+   "notes": "Знайдено за пам'яттю консиліуму й перевірено автоматично: назва «Закарпаття ОНЛАЙН» збігається"
+  }
+ ],
+ "official": [
+  {
+   "name": "Суспільне Ужгород (колишнє UA: Закарпаття / «Тиса-1») (сайт; Telegram-хендл не знайдено)",
+   "kind": "public_broadcaster",
+   "telegram": null,
+   "url": "https://suspilne.media/uzhhorod",
+   "registered_media": true,
+   "evidence_url": "https://en.wikipedia.org/wiki/Suspilne",
+   "confidence": "medium"
+  },
+  {
+   "name": "Закарпатська ОДА/ОВА (офіційний Telegram)",
+   "kind": "ova_telegram",
+   "telegram": "zakarpatskaODA",
+   "url": null,
+   "registered_media": false,
+   "evidence_url": "https://www.kmu.gov.ua/news/shchob-uniknuti-fejkiv-koristuyemos-oficijnimi-dzherelami",
+   "confidence": "medium",
+   "notes": "Перелік офіційних каналів ОДА на сайті КМУ (18.10.2023) і перелік ОП (glavred.net, 01.03.2022). Активність у 2026 р. не перевірено."
+  },
+  {
+   "name": "Суспільне Закарпаття (Telegram)",
+   "kind": "public_broadcaster",
+   "telegram": "suspilne_zakarpattia",
+   "url": "https://suspilne.media/uzhhorod/",
+   "registered_media": true,
+   "evidence_url": "https://suspilne.media/211479-suspilne-novini-pidpisitsa-na-zrucnij-dla-vas-kanal-informacii/",
+   "confidence": "high",
+   "notes": "Facebook: facebook.com/suspilne.zakarpattia"
+  },
+  {
+   "name": "Суспільне Ужгород (Telegram)",
+   "kind": "public_broadcaster",
+   "telegram": "suspilne_uzhhorod",
+   "url": "https://suspilne.media/uzhhorod/",
+   "registered_media": true,
+   "evidence_url": "https://suspilne.media/uzhhorod/339926-v-uzgorodi-planuut-perejmenuvati-54-vulici/",
+   "confidence": "high",
+   "notes": "Посилання «Читайте нас у Telegram» і в шапці/футері suspilne.media/uzhhorod (також archive/2026/6/30). Viber-спільнота та сама, що в переліку для «Закарпаття» (@suspilne_zakarpattia) — імовірно, @suspilne_uzhhorod — актуальна назва; скрипт перевірить обидва."
+  }
+ ],
+ "cities": [
+  {
+   "name": "Ужгород",
+   "kind": "oblast_center",
+   "hromada": "Ужгородська міська громада",
+   "raion": "Ужгородський район",
+   "population_approx": 115000,
+   "occupied": false,
+   "channels": [
+    {
+     "handle": "uzhhorod_online",
+     "title": "Ужгород Online",
+     "type": "news",
+     "subscribers": 7,
+     "language": null,
+     "evidence_url": "https://t.me/uzhhorod_online",
+     "confidence": "auto",
+     "flags": [
+      "auto_verified"
+     ],
+     "notes": "Знайдено за пам'яттю консиліуму й перевірено автоматично: назва «Ужгород Online» збігається"
+    },
+    {
+     "handle": "uzhgorod_news",
+     "title": "Типовий Ужгород ☀️ Новини Ужгорода",
+     "type": "news",
+     "subscribers": 39,
+     "language": "uk",
+     "evidence_url": "https://t.me/uzhgorod_news",
+     "confidence": "auto",
+     "flags": [
+      "auto_verified"
+     ],
+     "notes": "Знайдено за пам'яттю консиліуму й перевірено автоматично: назва «Типовий Ужгород ☀️ Новини Ужгорода» збігається"
+    }
+   ],
+   "official": [],
+   "notes": "Не досліджено: спільний ліміт вебпошуку (200 запитів на всіх агентів) вичерпано до початку роботи над цією областю. Канали мережі SMG «Славний Ужгород», «Ужгород ТБ», «Ужгород Офіційно» мають лише інвайт-посилання — не додано. | Хвиля 2: На telemetr.me (сторінка @TVUzh, блок схожих каналів, 25.11.2026) видно «Ужгородська міська рада. Офіційна сторінка» — 8,5 тис. підписників; хендл не показано — не внесено. Закарпатські джерела у стрічці ukr.net (лише назви сторінок-джерел, сайти не перевірено): Uzhgorod.in, «Варош», «Репортер» (ua-reporter.com), Uzhgorod.net.ua, «Р.І.О.». | Хвиля 2: Ужгородська міськрада публікує оголошення у Facebook (сторінка id=100064902481459, за Суспільним). Мукачево, Хуст, Берегове, Виноградів — каналів не знайдено (ліміт пошуку)."
+  },
+  {
+   "name": "Мукачево",
+   "kind": "city",
+   "hromada": "Мукачівська міська громада",
+   "raion": "Мукачівський район",
+   "population_approx": 85000,
+   "occupied": false,
+   "channels": [
+    {
+     "handle": "mukachevo_online",
+     "title": "Mukachevo ONLINE",
+     "type": "news",
+     "subscribers": 1,
+     "language": null,
+     "evidence_url": "https://t.me/mukachevo_online",
+     "confidence": "auto",
+     "flags": [
+      "auto_verified"
+     ],
+     "notes": "Знайдено за пам'яттю консиліуму й перевірено автоматично: назва «Mukachevo ONLINE» збігається"
+    }
+   ],
+   "official": [],
+   "notes": "Не досліджено: спільний ліміт вебпошуку (200 запитів на всіх агентів) вичерпано до початку роботи над цією областю. Колишнє місто обласного значення, районний центр."
+  },
+  {
+   "name": "Хуст",
+   "kind": "city",
+   "hromada": "Хустська міська громада",
+   "raion": "Хустський район",
+   "population_approx": 28000,
+   "occupied": false,
+   "channels": [],
+   "official": [],
+   "notes": "Не досліджено: спільний ліміт вебпошуку (200 запитів на всіх агентів) вичерпано до початку роботи над цією областю. Колишнє місто обласного значення, районний центр."
+  },
+  {
+   "name": "Виноградів",
+   "kind": "city",
+   "hromada": "Виноградівська міська громада",
+   "raion": "Берегівський район",
+   "population_approx": 25000,
+   "occupied": false,
+   "channels": [],
+   "official": [],
+   "notes": "Не досліджено: спільний ліміт вебпошуку (200 запитів на всіх агентів) вичерпано до початку роботи над цією областю."
+  },
+  {
+   "name": "Берегове",
+   "kind": "city",
+   "hromada": "Берегівська міська громада",
+   "raion": "Берегівський район",
+   "population_approx": 23000,
+   "occupied": false,
+   "channels": [],
+   "official": [],
+   "notes": "Не досліджено: спільний ліміт вебпошуку (200 запитів на всіх агентів) вичерпано до початку роботи над цією областю. Колишнє місто обласного значення, районний центр; велика угорська громада — частина місцевих ресурсів угорською."
+  },
+  {
+   "name": "Рахів",
+   "kind": "city",
+   "hromada": "Рахівська міська громада",
+   "raion": "Рахівський район",
+   "population_approx": 15000,
+   "occupied": false,
+   "channels": [],
+   "official": [],
+   "notes": "Не досліджено: спільний ліміт вебпошуку (200 запитів на всіх агентів) вичерпано до початку роботи над цією областю. Менше 20 тис., але районний центр."
+  },
+  {
+   "name": "Тячів",
+   "kind": "city",
+   "hromada": "Тячівська міська громада",
+   "raion": "Тячівський район",
+   "population_approx": 9000,
+   "occupied": false,
+   "channels": [],
+   "official": [],
+   "notes": "Не досліджено: спільний ліміт вебпошуку (200 запитів на всіх агентів) вичерпано до початку роботи над цією областю. Менше 20 тис., але районний центр."
+  },
+  {
+   "name": "Чоп",
+   "kind": "city",
+   "hromada": "Чопська міська громада",
+   "raion": "Ужгородський район",
+   "population_approx": 8500,
+   "occupied": false,
+   "channels": [],
+   "official": [],
+   "notes": "Не досліджено: спільний ліміт вебпошуку (200 запитів на всіх агентів) вичерпано до початку роботи над цією областю. Колишнє місто обласного значення; прикордонний залізничний вузол."
+  }
+ ],
+ "researched_at": "2026-11-25",
+ "coverage_notes": "Не досліджено: спільний ліміт вебпошуку вичерпано до початку роботи над областю. Є лише сайт Суспільне Ужгород (за статтею Вікіпедії «Suspilne»). Жодного Telegram-хендла не підтверджено. При дослідженні особливо ретельно відсіювати проросійські й антиукраїнські канали, що орієнтуються на Закарпаття. Чисельність населення — приблизна довоєнна оцінка (Держстат на 01.01.2022) із загальних знань, у цій сесії не перевірялась; назви громад і районів — з app/assets/geo/hromadas/11.json. || Хвиля 2 (25.11.2026): Додано: @zakarpatskaODA (перелік КМУ 2023), Суспільне @suspilne_zakarpattia. Неофіційних каналів із хендлами не знайдено. || Хвиля 2 (25.11.2026): Додано @suspilne_uzhhorod. На telemetr.me бачено «Откритки Закарпаття» (8,7 тис., листівки — не новинний, не внесено)."
+}

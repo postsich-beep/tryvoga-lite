@@ -1,0 +1,222 @@
+{
+ "uid": "12",
+ "name": "Запорізька область",
+ "center": "Запоріжжя",
+ "situation": "mostly_occupied",
+ "oblast_channels": [],
+ "official": [
+  {
+   "name": "Запорізька обласна військова адміністрація",
+   "kind": "ova_telegram",
+   "telegram": "zoda_gov_ua",
+   "url": null,
+   "registered_media": false,
+   "evidence_url": "https://www.kmu.gov.ua/news/shchob-uniknuti-fejkiv-koristuyemos-oficijnimi-dzherelami",
+   "confidence": "medium"
+  },
+  {
+   "name": "Суспільне Запоріжжя",
+   "kind": "public_broadcaster",
+   "telegram": "suspilnezaporizhzhya",
+   "url": null,
+   "registered_media": true,
+   "evidence_url": "https://suspilne.media/211479-suspilne-novini-pidpisitsa-na-zrucnij-dla-vas-kanal-informacii/",
+   "confidence": "high"
+  },
+  {
+   "name": "Іван Федоров — голова Запорізької ОВА (особистий канал; хендл видно в посиланні на допис від 24.04.2024)",
+   "kind": "ova_telegram",
+   "telegram": "ivan_fedorov_zp",
+   "url": null,
+   "registered_media": false,
+   "evidence_url": "https://focus.ua/uk/ukraine/642481-u-zaporizhzhi-obrali-novogo-mera-hto-keruvatime-mistom-zamist-kurtyeva",
+   "confidence": "high"
+  }
+ ],
+ "cities": [
+  {
+   "name": "Запоріжжя",
+   "kind": "oblast_center",
+   "hromada": "Запорізька міська громада",
+   "raion": "Запорізький район",
+   "population_approx": 710000,
+   "occupied": false,
+   "channels": [
+    {
+     "handle": "informzp1",
+     "title": "INFORM.ZP 🇺🇦 Новости Запорожье | Новини Запоріжжя",
+     "type": "media",
+     "subscribers": 10111,
+     "subscribers_source": "telemetr.me, 25.11.2026",
+     "language": "uk",
+     "evidence_url": "https://telemetr.me/content/informzp1",
+     "confidence": "high",
+     "flags": [],
+     "notes": "«Офіційна сторінка сайту inform.zp.ua»; реклама inform.zp.1@gmail.com."
+    },
+    {
+     "handle": "ZapoLife",
+     "title": "Запоріжжя Online 🇺🇦 Новини _ Новости Запорожье",
+     "type": "news",
+     "subscribers": 3964,
+     "subscribers_source": "telemetr.me, 25.11.2026",
+     "language": "uk",
+     "evidence_url": "https://telemetr.me/content/ZapoLife",
+     "confidence": "high",
+     "flags": [
+      "anonymous"
+     ],
+     "notes": "Новини міста й області, графіки відключень. Невеликий; адмін @ZapoLife_admin."
+    }
+   ],
+   "official": [
+    {
+     "name": "Inform.zp.ua — місцеве інтернет-видання",
+     "kind": "media_site",
+     "telegram": "informzp1",
+     "url": "https://www.inform.zp.ua/",
+     "registered_media": null,
+     "evidence_url": "https://telemetr.me/content/informzp1",
+     "confidence": "high"
+    }
+   ],
+   "notes": "На telemetr.me (25.11.2026) видно назви без хендлів: «Это Запорожье 🇺🇦 Новости» ~175 тис., «ЗаБор Запоріжжя» ~110 тис., «5 РЕДАКЦІЯ | Новини Запоріжжя» ~26 тис., «Акцент 🇺🇦 Оперативні новини Запоріжжя та України» ~14 тис., «Головні новини Запоріжжя - 061.ua» ~5 тис.; «Труха⚡️Запоріжжя» ~285 тис. — мережа «Трухи», свідомо не додано. Влада міста: Куртєва звільнено з посади секретаря міськради 24.04.2024, в. о. міського голови — Регіна Харченко (focus.ua); її канал і канал міськради не знайдено. УВАГА: каталог telemetr.me «Запорожская область» (256 каналів) у топі має переважно окупаційні канали («🇷🇺Бердянск наш», «Бердянск. Официально», «Срочно Мелитополь», «Новый Мелитополь» тощо) — цим каталогом не користуватися. [Перша хвиля: Не досліджено: вичерпано пошуковий ліміт сесії. detector.media (20.09.2022) згадує канал секретаря міськради Анатолія Куртєва (~216 тис.), але без хендла — не додано.] | Друга хвиля: Канал «Запорожье» («Темная сторона жизни города», 4 913, рос.; бот @ZP_news_ua) — username не показано, не додано."
+  },
+  {
+   "name": "Мелітополь",
+   "kind": "city",
+   "hromada": "Мелітопольська міська громада",
+   "raion": "Мелітопольський район",
+   "population_approx": 150000,
+   "occupied": true,
+   "channels": [
+    {
+     "handle": "riamelitopolua",
+     "title": "РІА-Мелітополь / РІА Південь",
+     "type": "media",
+     "subscribers": null,
+     "subscribers_source": null,
+     "language": "uk",
+     "evidence_url": "https://imi.org.ua/en/news/occupiers-hack-the-ria-melitopol-telegram-channel-to-spread-propaganda-i54823",
+     "confidence": "high",
+     "flags": [
+      "exile_from_occupied"
+     ],
+     "notes": "Хендл з ІМІ (21.08.2023). Старий канал «РІА Мелітополь» зламали окупанти й поширювали через нього пропаганду — старий хендл НЕ використовувати. Підписників не бачив."
+    }
+   ],
+   "official": [
+    {
+     "name": "РІА-Мелітополь (РІА Південь) — новий канал редакції після злому старого окупантами (серпень 2023); проукраїнське видання у вигнанні, сайт ria-m.tv",
+     "kind": "media_telegram",
+     "telegram": "riamelitopolua",
+     "url": "https://ria-m.tv",
+     "registered_media": null,
+     "evidence_url": "https://imi.org.ua/en/news/occupiers-hack-the-ria-melitopol-telegram-channel-to-spread-propaganda-i54823",
+     "confidence": "high"
+    }
+   ],
+   "notes": "Окуповане. Додавати лише українські канали й Мелітопольську МВА (у вигнанні) з flags [\"exile_from_occupied\"]. У цій сесії хендли не підтверджено — нічого не додано. | Друга хвиля: Мелітопольської МВА в Telegram не знайдено. У 2023 р. мер Іван Федоров вів канал ivan_fedorov_melitopol (посилання в ІМІ), у 2024 р. його канал уже ivan_fedorov_zp (як голови ОВА) — ймовірно, перейменовано; старий хендл лише в кандидатах. Канали «Срочно Мелитополь», «Новый Мелитополь», «Мелитополь Говорит» з каталогу telemetr — найімовірніше окупаційні, не додано."
+  },
+  {
+   "name": "Бердянськ",
+   "kind": "city",
+   "hromada": "Бердянська міська громада",
+   "raion": "Бердянський район",
+   "population_approx": 107000,
+   "occupied": true,
+   "channels": [],
+   "official": [],
+   "notes": "Окуповане. Потрібні лише Бердянська МВА (у вигнанні) і проукраїнські канали з flags [\"exile_from_occupied\"]. Хендли не підтверджено. | Друга хвиля: Хендлів не знайдено. Окупаційна «адміністрація» у жовтні 2022 р. називала «ресурсами київського режиму» канали «Бердянск. Сейчас», «Бердянск в оккупации», «Вазелин» (meduza.io, 27.10.2022) — отже, ймовірно проукраїнські, але хендлів у статті немає. Канали «🇷🇺Бердянск наш», «Бердянск. Официально» (telemetr) — окупаційні, НЕ додавати. Канал Бердянської МВА / Олександра Свідла не знайдено. | Друга хвиля: @zavazelin («Запорожский ВАЗЕЛИН», 2 681, категорія «Политика», telemetr.me 25.11.2026) — можливо, той «Вазелин», який окупанти зараховували до «ресурсів київського режиму», але позицію на сторінці не видно — не додано, потрібен ручний перегляд."
+  },
+  {
+   "name": "Енергодар",
+   "kind": "city",
+   "hromada": "Енергодарська міська громада",
+   "raion": "Василівський район",
+   "population_approx": 52000,
+   "occupied": true,
+   "channels": [],
+   "official": [
+    {
+     "name": "Дмитро Орлов — міський голова Енергодара (у вигнанні); хендл видно в посиланні на допис, espreso.tv 08.10.2022",
+     "kind": "mayor_telegram",
+     "telegram": "orlovdmytroEn",
+     "url": null,
+     "registered_media": false,
+     "evidence_url": "https://espreso.tv/v-okupovanomu-energodari-vidnovili-elektropostachannya-ta-zvyazok",
+     "confidence": "high"
+    }
+   ],
+   "notes": "Окуповане (ЗАЕС). Потрібна Енергодарська МВА (у вигнанні). Хендл не підтверджено. | Друга хвиля: Окуповане. Канал міського голови Орлова — exile_from_occupied (у RESOURCE немає поля flags). Окремого каналу Енергодарської МВА не знайдено."
+  },
+  {
+   "name": "Токмак",
+   "kind": "city",
+   "hromada": "Токмацька міська громада",
+   "raion": "Пологівський район",
+   "population_approx": 30000,
+   "occupied": true,
+   "channels": [],
+   "official": [],
+   "notes": "Окуповане. Хендли українських ресурсів не підтверджено."
+  },
+  {
+   "name": "Пологи",
+   "kind": "city",
+   "hromada": "Пологівська міська громада",
+   "raion": "Пологівський район",
+   "population_approx": 19000,
+   "occupied": true,
+   "channels": [],
+   "official": [],
+   "notes": "Окуповане. Хендли українських ресурсів не підтверджено."
+  },
+  {
+   "name": "Оріхів",
+   "kind": "city",
+   "hromada": "Оріхівська міська громада",
+   "raion": "Пологівський район",
+   "population_approx": 14000,
+   "occupied": false,
+   "channels": [],
+   "official": [],
+   "notes": "Фронтове місто. Статус контролю на 25.11.2026 у сесії не перевірено. Канали не досліджено."
+  },
+  {
+   "name": "Вільнянськ",
+   "kind": "city",
+   "hromada": "Вільнянська міська громада",
+   "raion": "Запорізький район",
+   "population_approx": 14000,
+   "occupied": false,
+   "channels": [],
+   "official": [],
+   "notes": "Не досліджено: вичерпано пошуковий ліміт сесії."
+  },
+  {
+   "name": "Гуляйполе",
+   "kind": "city",
+   "hromada": "Гуляйпільська міська громада",
+   "raion": "Пологівський район",
+   "population_approx": 13000,
+   "occupied": false,
+   "channels": [],
+   "official": [],
+   "notes": "Фронтове місто. Значення occupied=false НЕ перевірене на 25.11.2026 — звірити з DeepStateMap перед показом у застосунку. Канали не досліджено. | Друга хвиля: У каталозі telemetr є «Гуляйполе | Новости» (24 430) без хендла; позицію не перевірено, не додано."
+  },
+  {
+   "name": "Кам'янка-Дніпровська",
+   "kind": "city",
+   "hromada": "Кам'янсько-Дніпровська міська громада",
+   "raion": "Василівський район",
+   "population_approx": 12000,
+   "occupied": true,
+   "channels": [],
+   "official": [],
+   "notes": "Окуповане. Хендли українських ресурсів не підтверджено."
+  }
+ ],
+ "researched_at": "2026-11-25",
+ "coverage_notes": "Знайдено лише 2 офіційні ресурси: канал Запорізької ОВА zoda_gov_ua (перелік Кабміну від 18.10.2023; актуальність на 2026 перевірить скрипт, тому confidence medium) і Суспільне Запоріжжя. Неофіційних каналів, міськради, МВА у вигнанні (Мелітополь, Бердянськ, Енергодар), ДСНС, поліції й місцевих медіа не знайдено: спільний ліміт WebSearch сесії (200 на всіх агентів) вичерпано ще до початку роботи над цією областю, а WebFetch на адреси поза результатами пошуку не пропускає без дозволу власника. Окупаційних ресурсів свідомо не шукав і не додавав. Населення — довоєнні оцінки, з загальних знань. Потрібен повторний запуск. || ДРУГА ХВИЛЯ (25.11.2026): Додано: канал голови ОВА Івана Федорова (ivan_fedorov_zp), 2 канали Запоріжжя (informzp1, ZapoLife) + сайт inform.zp.ua, РІА-Мелітополь у вигнанні (riamelitopolua), мер Енергодара у вигнанні Дмитро Орлов (orlovdmytroEn). Не знайдено: міськрада Запоріжжя, ДСНС, поліція, МВА Мелітополя/Бердянська/Токмака/Пологів/Кам'янки-Дніпровської, хендли найбільших міських каналів (Это Запорожье, ЗаБор). Каталог telemetr «Запорожская область» переповнений окупаційними каналами — для автоматичного добору непридатний. Витрачено 7 пошуків."
+}

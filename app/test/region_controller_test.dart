@@ -43,7 +43,19 @@ void main() {
     expect(c.isStale, isFalse);
     expect(c.receivedAt, testNow);
     expect(c.channels, hasLength(2));
-    expect(notified, 1);
+    // Спершу статус, не чекаючи переліку міст і каналів, потім — канали.
+    expect(notified, 2);
+
+    // Бази міст сервер не віддав: застосунок пробує ще двічі, і кожна спроба
+    // знову показує статус, не чекаючи переліку.
+    await c.refresh();
+    expect(notified, 4);
+    await c.refresh();
+    expect(notified, 6);
+
+    await c.refresh();
+    // Далі перелік уже є: одне сповіщення на оновлення.
+    expect(notified, 7);
   });
 
   test('помилка не стирає попередній статус, але позначає його застарілим', () async {
@@ -114,6 +126,48 @@ void main() {
     expect(flaky.channelCalls, 2);
   });
 
+  test('база міст замінює старий перелік каналів', () async {
+    api.places = RegionPlaces.fromJson(placesJson());
+    final c = RegionController(api: api, regionUid: '27', clock: () => now);
+    addTearDown(c.dispose);
+
+    await c.refresh();
+
+    expect(c.places?.places.map((p) => p.id), ['lviv', 'boryslav', 'skhidnytsia']);
+    // Картка області: канали області, далі загальнонаціональні.
+    expect(c.channels.map((ch) => ch.id), ['lvivskaODA', 'lvivych_news', 'vanek_nikolaev']);
+
+    await c.refresh();
+    expect(api.placesCalls, 1);
+  });
+
+  test('старий сервер без бази міст: лишається перелік каналів, після кількох відмов повторів немає', () async {
+    final c = RegionController(api: api, regionUid: '27', clock: () => now);
+    addTearDown(c.dispose);
+
+    for (var i = 0; i < RegionController.placesAttempts + 2; i++) {
+      await c.refresh();
+    }
+
+    expect(c.places, isNull);
+    expect(c.channels, hasLength(2));
+    expect(api.placesCalls, RegionController.placesAttempts);
+  });
+
+  test('тимчасова відмова сервера: база міст приходить з наступним оновленням', () async {
+    final c = RegionController(api: api, regionUid: '27', clock: () => now);
+    addTearDown(c.dispose);
+
+    await c.refresh();
+    expect(c.places, isNull);
+
+    api.places = RegionPlaces.fromJson(placesJson());
+    await c.refresh();
+
+    expect(c.places?.places, isNotEmpty);
+    expect(api.placesCalls, 2);
+  });
+
   test('після зупинки й знищення запитів більше немає', () async {
     final c = RegionController(api: api, regionUid: '27', clock: () => now);
     c.start();
@@ -139,6 +193,9 @@ class _FlakyChannelsApi implements RegionApi {
 
   @override
   Future<RegionStatus> fetchRegion(String uid) => _inner.fetchRegion(uid);
+
+  @override
+  Future<RegionPlaces> fetchPlaces(String uid) => _inner.fetchPlaces(uid);
 
   @override
   Future<List<Channel>> fetchChannels(String uid) async {

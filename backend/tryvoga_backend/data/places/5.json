@@ -1,0 +1,284 @@
+{
+ "uid": "5",
+ "title": "Рівненська область",
+ "checked_at": "2026-11-25",
+ "oblast": {
+  "channels": [
+   {
+    "handle": "NPU_Rivne",
+    "title": "Поліція Рівненщини",
+    "category": "official",
+    "subscribers": 7090,
+    "language": "uk",
+    "media_id": null,
+    "last_post": "2026-11-24T17:32:22+00:00",
+    "score": 67
+   },
+   {
+    "handle": "dsns_rivne",
+    "title": "ДСНС Рівненщини",
+    "category": "official",
+    "subscribers": 1990,
+    "language": "uk",
+    "media_id": null,
+    "last_post": "2026-11-24T18:09:15+00:00",
+    "score": 62
+   },
+   {
+    "handle": "rivnetruexa",
+    "title": "Рівне⚡️Труха",
+    "category": "news",
+    "subscribers": 117000,
+    "language": "uk",
+    "media_id": "R40-07082",
+    "last_post": "2026-11-24T20:26:15+00:00",
+    "score": 86,
+    "rank": 1
+   },
+   {
+    "handle": "rivne_golovne",
+    "title": "Рівне Головне",
+    "category": "news",
+    "subscribers": 264000,
+    "language": "uk",
+    "media_id": null,
+    "last_post": "2026-11-24T21:31:27+00:00",
+    "score": 82,
+    "rank": 2
+   },
+   {
+    "handle": "rivne_radar",
+    "title": "Rivne AirDefense | Рівне Тривога",
+    "category": "monitoring",
+    "subscribers": 31200,
+    "language": null,
+    "media_id": null,
+    "last_post": "2026-11-25T01:54:00+00:00",
+    "score": 72,
+    "rank": 3
+   },
+   {
+    "handle": "rivne_insider",
+    "title": "Рівне ⚡️Новини",
+    "category": "news",
+    "subscribers": 23300,
+    "language": "uk",
+    "media_id": null,
+    "last_post": "2026-11-24T20:13:02+00:00",
+    "score": 72,
+    "rank": 4
+   },
+   {
+    "handle": "RivneOfficial",
+    "title": "Славне Рівне | Графіки відключення",
+    "category": "news",
+    "subscribers": 20000,
+    "language": "uk",
+    "media_id": null,
+    "last_post": "2026-11-24T20:58:09+00:00",
+    "score": 71,
+    "rank": 5
+   },
+   {
+    "handle": "truexarivne",
+    "title": "Труха⚡Рівне",
+    "category": "news",
+    "subscribers": 3600,
+    "language": "uk",
+    "media_id": null,
+    "last_post": "2026-11-25T06:53:34+00:00",
+    "score": 70,
+    "rank": 6
+   },
+   {
+    "handle": "suspilnerivne",
+    "title": "Суспільне Рівне",
+    "category": "media",
+    "subscribers": 38800,
+    "language": "uk",
+    "media_id": null,
+    "last_post": "2026-11-24T19:15:06+00:00",
+    "score": 74,
+    "rank": 7
+   },
+   {
+    "handle": "radiotrek",
+    "title": "Радіо Трек",
+    "category": "media",
+    "subscribers": 19100,
+    "language": "uk",
+    "media_id": null,
+    "last_post": "2026-11-24T19:43:12+00:00",
+    "score": 71,
+    "rank": 8
+   }
+  ],
+  "links": [
+   {
+    "title": "Суспільне Рівне",
+    "kind": "public_broadcaster",
+    "url": "https://suspilne.media/rivne"
+   },
+   {
+    "title": "Поліція Рівненщини (ГУНП в Рівненській області)",
+    "kind": "emergency_service",
+    "url": "https://rv.npu.gov.ua"
+   },
+   {
+    "title": "ITV media group (Новини Рівного)",
+    "kind": "media_site",
+    "url": "https://itvmg.com"
+   },
+   {
+    "title": "Полісся News",
+    "kind": "media_site",
+    "url": "https://polissia.news"
+   },
+   {
+    "title": "ТРК «Рівне 1»",
+    "kind": "media_site",
+    "url": "https://rivne1.tv"
+   },
+   {
+    "title": "7 днів (Рівне)",
+    "kind": "media_site",
+    "url": "https://7dniv.rv.ua"
+   },
+   {
+    "title": "ОГО",
+    "kind": "media_site",
+    "url": "https://ogo.ua"
+   },
+   {
+    "title": "Rivne.online",
+    "kind": "media_site",
+    "url": "https://rivne.online"
+   },
+   {
+    "title": "ПроРівне",
+    "kind": "media_site",
+    "url": "https://prorivne.rv.ua"
+   },
+   {
+    "title": "Сфера-ТВ",
+    "kind": "media_site",
+    "url": "https://sfera-tv.com.ua"
+   },
+   {
+    "title": "Рівненська ОВА",
+    "kind": "authority_site",
+    "url": "https://rv.gov.ua"
+   }
+  ]
+ },
+ "places": [
+  {
+   "id": "rivne",
+   "name": "Рівне",
+   "kind": "oblast_center",
+   "raion": "Рівненський район",
+   "raion_uid": "112",
+   "hromada_uid": "1133",
+   "occupied": false,
+   "channels": [
+    {
+     "handle": "RivneOfficial",
+     "title": "Славне Рівне | Графіки відключення",
+     "category": "news",
+     "subscribers": 20000,
+     "language": "uk",
+     "media_id": null,
+     "last_post": "2026-11-24T20:58:09+00:00",
+     "score": 71
+    },
+    {
+     "handle": "rivnetruexa",
+     "title": "Рівне⚡️Труха",
+     "category": "news",
+     "subscribers": 117000,
+     "language": "uk",
+     "media_id": "R40-07082",
+     "last_post": "2026-11-24T20:26:15+00:00",
+     "score": 86
+    },
+    {
+     "handle": "rivne_golovne",
+     "title": "Рівне Головне",
+     "category": "news",
+     "subscribers": 264000,
+     "language": "uk",
+     "media_id": null,
+     "last_post": "2026-11-24T21:31:27+00:00",
+     "score": 82
+    }
+   ],
+   "links": []
+  },
+  {
+   "id": "varash",
+   "name": "Вараш",
+   "kind": "city",
+   "raion": "Вараський район",
+   "raion_uid": "110",
+   "hromada_uid": "1103",
+   "occupied": false,
+   "channels": [],
+   "links": []
+  },
+  {
+   "id": "dubno",
+   "name": "Дубно",
+   "kind": "city",
+   "raion": "Дубенський район",
+   "raion_uid": "111",
+   "hromada_uid": "1152",
+   "occupied": false,
+   "channels": [],
+   "links": []
+  },
+  {
+   "id": "kostopil",
+   "name": "Костопіль",
+   "kind": "city",
+   "raion": "Рівненський район",
+   "raion_uid": "112",
+   "hromada_uid": "1127",
+   "occupied": false,
+   "channels": [],
+   "links": []
+  },
+  {
+   "id": "sarny",
+   "name": "Сарни",
+   "kind": "city",
+   "raion": "Сарненський район",
+   "raion_uid": "113",
+   "hromada_uid": "1144",
+   "occupied": false,
+   "channels": [],
+   "links": []
+  },
+  {
+   "id": "zdolbuniv",
+   "name": "Здолбунів",
+   "kind": "city",
+   "raion": "Рівненський район",
+   "raion_uid": "112",
+   "hromada_uid": "1122",
+   "occupied": false,
+   "channels": [],
+   "links": []
+  },
+  {
+   "id": "ostroh",
+   "name": "Острог",
+   "kind": "city",
+   "raion": "Рівненський район",
+   "raion_uid": "112",
+   "hromada_uid": "1132",
+   "occupied": false,
+   "channels": [],
+   "links": []
+  }
+ ]
+}

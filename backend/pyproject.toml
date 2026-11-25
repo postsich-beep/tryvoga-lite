@@ -24,6 +24,9 @@ dev = [
 [tool.setuptools.packages.find]
 include = ["tryvoga_backend*"]
 
+[tool.setuptools.package-data]
+tryvoga_backend = ["data/*.json", "data/places/*.json"]
+
 [tool.pytest.ini_options]
 testpaths = ["tests"]
 

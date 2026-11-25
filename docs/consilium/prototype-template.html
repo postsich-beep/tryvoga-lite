@@ -1,0 +1,646 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Відбій — прототип: міста й канали</title>
+<style>
+:root{
+  --bg:#ECEEF2; --surface:#FFFFFF; --surface2:#F5F6F8; --text:#14171B; --muted:#5D6570;
+  --line:#DCE0E6; --accent:#2F5D8A; --accent-soft:rgba(47,93,138,.10);
+  --calm:#EFE6D8; --border:#C2B299; --label:#6E6558; --official:#1E6B4E; --official-soft:rgba(30,107,78,.10);
+  --warn:#8A5A00; --warn-soft:rgba(255,203,82,.25); --danger:#B3261E;
+  --radius:16px; --tap:48px;
+}
+html[data-theme="dark"]{
+  --bg:#14171B; --surface:#1E2227; --surface2:#262B31; --text:#E8EBEF; --muted:#A3ABB5;
+  --line:#353B43; --accent:#8DB6E0; --accent-soft:rgba(141,182,224,.14);
+  --calm:#2C3036; --border:#596069; --label:#B8BEC7; --official:#7BD3A8; --official-soft:rgba(123,211,168,.12);
+  --warn:#FFD36A; --warn-soft:rgba(217,166,43,.18); --danger:#F2B8B5;
+}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+html,body{margin:0;background:var(--bg);color:var(--text);
+  font:16px/1.4 system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;
+  -webkit-text-size-adjust:100%}
+html[data-big="1"] body{font-size:19px}
+button{font:inherit;color:inherit}
+a{color:var(--accent)}
+.app{max-width:560px;margin:0 auto;min-height:100vh;padding-bottom:84px}
+header.top{position:sticky;top:0;z-index:5;display:flex;align-items:center;gap:4px;
+  padding:8px 8px 8px 4px;background:var(--bg);border-bottom:1px solid transparent}
+header.top.scrolled{border-bottom-color:var(--line)}
+header.top h1{flex:1;min-width:0;margin:0;font-size:20px;line-height:1.2;font-weight:600;overflow:hidden;
+  display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow-wrap:anywhere}
+@media (max-width:360px){header.top h1{font-size:17px}}
+#back[hidden] + h1{padding-left:12px}
+.icon-btn{width:var(--tap);height:var(--tap);display:inline-flex;align-items:center;justify-content:center;
+  border:0;background:transparent;border-radius:50%;cursor:pointer;flex:none}
+.icon-btn:active{background:var(--accent-soft)}
+.icon-btn svg{width:24px;height:24px}
+main{padding:0 12px}
+.card{background:var(--surface);border-radius:var(--radius);padding:14px 14px 10px;margin:10px 0}
+.card h2{margin:0 0 6px;font-size:16px;font-weight:600;display:flex;align-items:center;gap:8px}
+.card h2 .count{color:var(--muted);font-weight:400;font-size:14px}
+.note{color:var(--muted);font-size:12.5px;margin:6px 2px}
+.banner{display:flex;gap:10px;align-items:flex-start;background:var(--warn-soft);color:var(--text);
+  border-radius:12px;padding:10px 12px;margin:10px 0;font-size:14px}
+.map-wrap{background:var(--surface);border-radius:var(--radius);padding:6px;margin:10px 0}
+svg.map{width:100%;height:auto;display:block}
+svg.map path{fill:var(--calm);stroke:var(--border);stroke-width:.9;cursor:pointer;transition:fill .15s}
+svg.map path:hover,svg.map path:focus-visible{fill:var(--accent-soft)}
+svg.map path:focus-visible{outline:none;stroke:var(--accent);stroke-width:2}
+svg.map circle.hit{fill:transparent;cursor:pointer}
+svg.map circle.hit:focus-visible{outline:none;stroke:var(--accent);stroke-width:2}
+svg.map path.fav{fill:var(--official-soft)}
+svg.map text{fill:var(--label);font-size:9px;pointer-events:none;text-anchor:middle}
+.row{display:flex;align-items:center;gap:10px;width:100%;min-height:var(--tap);padding:8px 4px;
+  border:0;background:transparent;text-align:left;cursor:pointer;border-radius:12px}
+.row+.row{border-top:1px solid var(--line);border-radius:0}
+.row:active{background:var(--accent-soft)}
+.row:focus-visible{outline-offset:-2px}
+.row .main{flex:1;min-width:0}
+.row .title{font-weight:500;overflow:hidden;text-overflow:ellipsis}
+.row .sub{color:var(--muted);font-size:13px;margin-top:1px}
+.row .chev{color:var(--muted);flex:none}
+.badge{display:inline-block;font-size:11.5px;line-height:18px;padding:0 7px;border-radius:9px;
+  border:1px solid var(--line);color:var(--muted);margin-left:4px;vertical-align:1px;white-space:nowrap}
+.badge.off{border-color:transparent;background:var(--official-soft);color:var(--official)}
+.badge.media{border-color:transparent;background:var(--accent-soft);color:var(--accent)}
+.badge.ru{border-color:transparent;background:var(--warn-soft);color:var(--warn)}
+.badge.occ{border-color:transparent;background:var(--warn-soft);color:var(--warn)}
+.score{flex:none;width:38px;text-align:right;font-variant-numeric:tabular-nums;color:var(--muted);font-size:13px}
+.bar{height:3px;border-radius:2px;background:var(--line);margin-top:5px;overflow:hidden}
+.bar>i{display:block;height:100%;background:var(--accent)}
+.chips{display:flex;gap:8px;overflow-x:auto;padding:4px 2px 8px;scrollbar-width:none}
+.chips::-webkit-scrollbar{display:none}
+.chip{flex:none;min-height:36px;padding:0 14px;border-radius:18px;border:1px solid var(--line);
+  background:transparent;cursor:pointer;white-space:nowrap}
+.chip[aria-pressed="true"]{background:var(--accent-soft);border-color:var(--accent);color:var(--accent)}
+.search{display:flex;align-items:center;gap:8px;background:var(--surface);border-radius:24px;
+  padding:0 6px 0 14px;margin:10px 0;border:1px solid var(--line)}
+.search input{flex:1;border:0;background:transparent;color:var(--text);font:inherit;height:46px;outline:none;min-width:0}
+.empty{color:var(--muted);text-align:center;padding:28px 12px}
+.more{width:100%;min-height:44px;border:0;background:transparent;color:var(--accent);cursor:pointer;
+  font-weight:500;border-radius:12px}
+.more:active{background:var(--accent-soft)}
+.city-head{display:flex;align-items:center;gap:8px;margin:6px 2px 0}
+.city-head .meta{flex:1;color:var(--muted);font-size:13.5px}
+.status-slot{background:var(--surface2);border:1px dashed var(--line);border-radius:var(--radius);
+  padding:14px;margin:10px 0;color:var(--muted);font-size:14px}
+nav.tabs{position:fixed;left:0;right:0;bottom:0;z-index:6;background:var(--surface);border-top:1px solid var(--line);
+  padding-bottom:env(safe-area-inset-bottom)}
+nav.tabs .in{max-width:560px;margin:0 auto;display:flex}
+nav.tabs button{flex:1;min-height:60px;border:0;background:transparent;cursor:pointer;display:flex;flex-direction:column;
+  align-items:center;justify-content:center;gap:2px;font-size:12px;color:var(--muted)}
+nav.tabs button svg{width:24px;height:24px}
+nav.tabs button[aria-current="page"]{color:var(--accent);font-weight:600}
+.sheet-back{position:fixed;inset:0;background:rgba(0,0,0,.35);z-index:20;display:none}
+.sheet{position:fixed;left:0;right:0;bottom:0;z-index:21;background:var(--surface);border-radius:20px 20px 0 0;
+  max-width:560px;margin:0 auto;padding:6px 16px calc(16px + env(safe-area-inset-bottom));display:none;
+  max-height:86vh;overflow:auto}
+.sheet.open,.sheet-back.open{display:block}
+.handle-bar{width:36px;height:4px;border-radius:2px;background:var(--line);margin:6px auto 10px}
+.sheet h3{margin:4px 0 2px;font-size:19px}
+.sheet .kv{display:grid;grid-template-columns:auto 1fr;gap:4px 12px;font-size:14px;margin:10px 0}
+.sheet .kv dt{color:var(--muted)} .sheet .kv dd{margin:0}
+.btn{display:flex;align-items:center;justify-content:center;gap:8px;width:100%;min-height:var(--tap);
+  border-radius:24px;border:1px solid var(--line);background:transparent;cursor:pointer;margin:8px 0;
+  text-decoration:none;color:var(--text);font-weight:500}
+.btn.primary{border-color:var(--accent);color:var(--accent)}
+.btn:active{background:var(--accent-soft)}
+.radio{display:flex;align-items:center;gap:10px;min-height:44px;padding:0 4px;cursor:pointer}
+.radio input{width:20px;height:20px}
+.toast{position:fixed;left:50%;top:64px;transform:translateX(-50%);background:var(--text);color:var(--bg);
+  padding:10px 16px;border-radius:20px;font-size:14px;z-index:30;display:none;max-width:90vw;text-align:center}
+.toast.show{display:block}
+table.rank{width:100%;border-collapse:collapse;font-size:14px;table-layout:fixed}
+table.rank col.i{width:30px} table.rank col.w{width:30%} table.rank col.v{width:58px}
+table.rank td{overflow-wrap:anywhere}
+table.rank th,table.rank td{text-align:left;padding:8px 4px;border-top:1px solid var(--line);vertical-align:top}
+table.rank th{color:var(--muted);font-weight:500;border-top:0}
+table.rank td.n{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+.seg{display:flex;border:1px solid var(--line);border-radius:22px;overflow:hidden;margin:8px 0}
+.seg button{flex:1;min-height:42px;border:0;background:transparent;cursor:pointer}
+.seg button[aria-pressed="true"]{background:var(--accent-soft);color:var(--accent);font-weight:600}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+.undo{display:flex;align-items:center;gap:8px;background:var(--surface2);border-radius:12px;padding:4px 4px 4px 14px;margin:10px 0;font-size:14px}
+.undo span{flex:1}
+.undo button{min-height:44px;border:0;background:transparent;color:var(--accent);font-weight:600;cursor:pointer;padding:0 12px;border-radius:12px}
+</style>
+</head>
+<body>
+<div class="app">
+  <header class="top" id="top">
+    <button class="icon-btn" id="back" aria-label="Назад" data-testid="back" hidden>
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M15 5l-7 7 7 7"/></svg>
+    </button>
+    <h1 id="title">Відбій</h1>
+    <button class="icon-btn" id="fav-toggle" aria-label="Додати до «Моїх міст»" data-testid="fav-toggle" hidden>
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path id="fav-icon" d="M12 3.5l2.6 5.3 5.9.9-4.3 4.1 1 5.8-5.2-2.7-5.2 2.7 1-5.8-4.3-4.1 5.9-.9z"/></svg>
+    </button>
+    <button class="icon-btn" id="theme" aria-label="Тема оформлення" data-testid="theme">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="8"/><path d="M12 4a8 8 0 0 1 0 16z" fill="currentColor"/></svg>
+    </button>
+  </header>
+  <main id="view" tabindex="-1"></main>
+</div>
+
+<nav class="tabs" aria-label="Розділи">
+  <div class="in">
+    <button data-tab="map" data-testid="tab-map"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M3 6l6-2 6 2 6-2v14l-6 2-6-2-6 2z"/><path d="M9 4v14M15 6v14"/></svg>Карта</button>
+    <button data-tab="fav" data-testid="tab-fav"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 3.5l2.6 5.3 5.9.9-4.3 4.1 1 5.8-5.2-2.7-5.2 2.7 1-5.8-4.3-4.1 5.9-.9z"/></svg>Мої міста</button>
+    <button data-tab="search" data-testid="tab-search"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="11" cy="11" r="6.5"/><path d="M16 16l4.5 4.5"/></svg>Пошук</button>
+    <button data-tab="db" data-testid="tab-db"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg>Рейтинг</button>
+  </div>
+</nav>
+
+<div class="sheet-back" id="sheet-back" data-testid="sheet-back"></div>
+<section class="sheet" id="sheet" role="dialog" aria-modal="true" aria-labelledby="sheet-title" data-testid="sheet"></section>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script>
+const DATA = /*__DATA__*/null;
+const GEO = /*__GEO__*/null;
+
+// ---------- сховище (може бути недоступне — тоді лише в пам'яті) ----------
+const mem = {};
+const store = {
+  get(k, d){ try { const v = localStorage.getItem('vidbii:'+k); return v === null ? (k in mem ? mem[k] : d) : JSON.parse(v); } catch(e){ return k in mem ? mem[k] : d; } },
+  set(k, v){ mem[k] = v; try { localStorage.setItem('vidbii:'+k, JSON.stringify(v)); } catch(e){} }
+};
+
+// ---------- утиліти ----------
+const $ = (s, el=document) => el.querySelector(s);
+const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const fmtSubs = n => n == null ? '—' : n >= 1e6 ? (n/1e6).toFixed(n >= 1e7 ? 0 : 2).replace('.', ',').replace(/,(\d*?)0+$/, (m, d) => d ? ',' + d : '') + ' млн'
+  : n >= 1e3 ? Math.round(n/1e3) + ' тис.' : String(n);
+const daysAgo = iso => { if(!iso) return null; const d = (Date.parse(DATA.meta.checked_at+'T23:59:59Z') - Date.parse(iso))/864e5; return Math.max(0, d); };
+const activityText = iso => { const d = daysAgo(iso); if(d == null) return 'немає даних'; if(d < 1) return 'пише щодня'; if(d < 3) return 'останній допис 1–3 дні тому'; if(d < 7) return 'останній допис цього тижня'; return 'пише рідко'; };
+const langText = l => ({uk:'українська', ru:'російська', mixed:'змішана'})[l] || 'не визначено';
+const norm = s => String(s||'').toLowerCase().replace(/[’ʼ'`]/g,'').replace(/ё/g,'е');
+// Пошук українською, російською й латиницею: «Харьков», «Kharkiv» → Харків.
+// Порівнюється «кістяк» назви: латиницею, без голосних, г = h, подвоєння злито.
+const TR = {а:'a',б:'b',в:'v',г:'h',ґ:'h',д:'d',е:'e',є:'e',ё:'e',э:'e',ж:'Z',з:'z',и:'y',і:'i',ї:'i',ы:'y',й:'',к:'k',л:'l',м:'m',н:'n',о:'o',п:'p',р:'r',с:'s',т:'t',у:'u',ф:'f',х:'X',ц:'T',ч:'C',ш:'S',щ:'SC',ь:'',ъ:'',ю:'u',я:'a'};
+function skeleton(s){
+  let t = norm(s).replace(/shch/g,'SC').replace(/zh/g,'Z').replace(/kh/g,'X').replace(/ch/g,'C').replace(/sh/g,'S').replace(/ts/g,'T').replace(/g/g,'h');
+  t = [...t].map(ch => ch in TR ? TR[ch] : ch).join('');
+  return t.replace(/[aeiouyj\s\-–.,()]/g,'').replace(/(.)\1+/g,'$1');
+}
+const ALIASES = {'Миколаїв':'Николаев Nikolaev','Кропивницький':'Кировоград Kirovograd','Дніпро':'Днепропетровск Днепр Dnepr','Кам\'янське':'Днепродзержинск','Шептицький (до 2024 р. Червоноград)':'Червоноград','Кривий Ріг':'Кривой Рог Krivoy Rog','Біла Церква':'Белая Церковь'};
+function matches(name, q, extra=''){
+  const nq = norm(q.trim());
+  if (!nq) return true;
+  const hay = [name, ALIASES[name] || '', extra].join(' ');
+  if (norm(hay).includes(nq)) return true;
+  // Інше написання (рос., латиниця): кістяк запиту — початок кістяка одного зі слів назви.
+  const letters = [...nq].filter(ch => /\p{L}/u.test(ch)).length;
+  const sq = skeleton(nq);
+  if (letters < 4 || sq.length < 2) return false;
+  return hay.split(/\s+/).filter(Boolean).some(w => skeleton(w).startsWith(sq));
+}
+const plural = (n, [one, few, many]) => { const a = n % 10, b = n % 100; return n + ' ' + (a === 1 && b !== 11 ? one : a >= 2 && a <= 4 && (b < 12 || b > 14) ? few : many); };
+const CH = ['канал','канали','каналів'], CITIES = ['місто','міста','міст'];
+function toast(msg){ const t = $('#toast'); t.textContent = msg; t.classList.add('show'); clearTimeout(toast._t); toast._t = setTimeout(()=>t.classList.remove('show'), 2600); }
+
+const REGIONS = DATA.regions;
+const TOTAL_CHANNELS = (() => { const all = [...DATA.national]; Object.values(DATA.regions).forEach(r => { all.push(...r.oblast.channels); r.places.forEach(p => all.push(...p.channels)); }); const s = new Set(all.map(c => c.handle.toLowerCase())); return s.size; })();
+const regionOf = uid => Object.prototype.hasOwnProperty.call(REGIONS, uid) ? REGIONS[uid] : null;
+const ORDER = Object.keys(REGIONS).sort((a,b)=>REGIONS[a].title.localeCompare(REGIONS[b].title,'uk'));
+function placeById(uid, pid){ return (regionOf(uid)?.places || []).find(p => p.id === pid); }
+// Неповторні канали: той самий хендл у переліку області й міста рахується один раз.
+const uniqueBy = list => { const seen = new Set(); return list.filter(c => { const k = c.handle.toLowerCase(); return !seen.has(k) && seen.add(k); }); };
+
+// ---------- тема ----------
+const THEMES = ['system','light','dark'];
+function applyTheme(){
+  const t = store.get('theme','system');
+  const dark = t === 'dark' || (t === 'system' && window.matchMedia && matchMedia('(prefers-color-scheme: dark)').matches);
+  document.documentElement.dataset.theme = dark ? 'dark' : 'light';
+  $('#theme').setAttribute('aria-label', 'Тема: ' + ({system:'як у системі', light:'світла', dark:'темна'})[t]);
+}
+$('#theme').addEventListener('click', () => {
+  // Кожне натискання змінює вигляд: світла ↔ темна (до першого натискання — як у системі).
+  const t = document.documentElement.dataset.theme === 'dark' ? 'light' : 'dark';
+  store.set('theme', t); applyTheme();
+  toast('Тема: ' + ({system:'як у системі', light:'світла', dark:'темна'})[t]);
+});
+if (window.matchMedia) matchMedia('(prefers-color-scheme: dark)').addEventListener?.('change', applyTheme);
+
+// ---------- обрані міста ----------
+const favs = () => store.get('favs', []);
+const isFav = (uid, pid) => favs().some(f => f.uid === uid && f.pid === pid);
+function toggleFav(uid, pid){
+  let f = favs();
+  if (isFav(uid, pid)) { f = f.filter(x => !(x.uid === uid && x.pid === pid)); toast('Прибрано з «Моїх міст»'); }
+  else { f.push({uid, pid}); toast('Додано до «Моїх міст»'); }
+  store.set('favs', f);
+}
+
+// ---------- маршрути: прості адреси #map, #fav, #search, #db, #o-27, #p-27-lviv ----------
+const HREF = {o: uid => '#o-' + uid, p: (uid, pid) => '#p-' + uid + '-' + pid};
+function route(){
+  const h = decodeURIComponent(location.hash.replace(/^#/, ''));
+  if (!h || h === 'map' || h === '/') return {view:'map'};
+  if (['fav','search','db'].includes(h)) return {view:h};
+  let m = /^o-(\d{1,2})$/.exec(h); if (m) return {view:'oblast', uid:m[1]};
+  m = /^p-(\d{1,2})-([a-z0-9][a-z0-9-]*)$/.exec(h); if (m) return {view:'place', uid:m[1], pid:m[2]};
+  // Старі адреси #/o/27 і #/o/27/p/lviv теж відкриваються.
+  const parts = h.replace(/^\//, '').split('/').filter(Boolean);
+  if (parts.length === 1 && ['fav','search','db'].includes(parts[0])) return {view:parts[0]};
+  if (parts[0] === 'o' && parts.length === 2) return {view:'oblast', uid:parts[1]};
+  if (parts[0] === 'o' && parts.length === 4 && parts[2] === 'p') return {view:'place', uid:parts[1], pid:parts[3]};
+  return {view:'notfound'};
+}
+// «Назад» повертає туди, звідки прийшли (зі «Моїх міст» — у «Мої міста»); якщо попереднього
+// екрана немає (відкрили посилання), — на рівень вище.
+let trail = [];
+function go(hash){ if (location.hash === hash) render(); else location.hash = hash; }
+function goUp(hash){ trail = []; if (location.hash === hash) render(); else location.replace(hash); }
+window.addEventListener('hashchange', render);
+$('#back').addEventListener('click', () => {
+  if (trail.length >= 2) { history.back(); return; }
+  const r = route();
+  if (r.view === 'place' && regionOf(r.uid)) goUp(HREF.o(r.uid));
+  else if (r.view === 'oblast') goUp('#' + (store.get('lastTab','map')));
+  else goUp('#map');
+});
+document.querySelectorAll('nav.tabs button').forEach(b => b.addEventListener('click', () => {
+  const tab = b.dataset.tab; store.set('lastTab', tab); go('#' + tab);
+}));
+window.addEventListener('scroll', () => $('#top').classList.toggle('scrolled', scrollY > 4), {passive:true});
+
+function setHeader({title, back=false, fav=null}){
+  $('#title').textContent = title;
+  document.title = title === 'Відбій' ? 'Відбій — прототип' : title + ' · Відбій';
+  $('#back').hidden = !back;
+  const fb = $('#fav-toggle');
+  fb.hidden = !fav;
+  fb.onclick = null;
+  if (fav) {
+    const on = isFav(fav.uid, fav.pid);
+    fb.setAttribute('aria-pressed', on ? 'true' : 'false');
+    fb.setAttribute('aria-label', on ? 'Прибрати з «Моїх міст»' : 'Додати до «Моїх міст»');
+    $('#fav-icon').setAttribute('fill', on ? 'currentColor' : 'none');
+    fb.onclick = () => { toggleFav(fav.uid, fav.pid); setHeader({title, back, fav}); };
+  }
+}
+function setTab(tab){ // '' — жодна вкладка (сторінка «Не знайдено»)
+ document.querySelectorAll('nav.tabs button').forEach(b => b.setAttribute('aria-current', b.dataset.tab === tab ? 'page' : 'false')); }
+
+// ---------- елементи списків ----------
+function channelRow(c, ctx){
+  const badges = [];
+  if (c.kind === 'official') badges.push('<span class="badge off">офіційний</span>');
+  else if (c.category === 'media') badges.push('<span class="badge media">медіа</span>');
+  if (c.media_id) badges.push('<span class="badge" title="Канал сам указує цей ідентифікатор в описі; реєстр Нацради не перевірено">ID ' + esc(c.media_id) + '</span>');
+  if (c.category === 'monitoring') badges.push('<span class="badge ru">моніторинг</span>');
+  if (c.language === 'ru') badges.push('<span class="badge ru">рос.</span>');
+  const sub = [fmtSubs(c.subscribers) + ' підписників', activityText(c.last_post)].join(' · ');
+  // Кожен рядок знає свій канал: та сама назва в рядку й у шторці (P-07).
+  channelIndex[c.handle.toLowerCase()] = channelIndex[c.handle.toLowerCase()] || c;
+  return `<button class="row" data-testid="channel" data-handle="${esc(c.handle)}" data-ctx="${esc(ctx)}">
+    <div class="main"><div class="title">${esc(c.title)}${badges.join('')}</div>
+      <div class="sub">${esc(sub)}</div>
+      ${c.kind === 'official' ? '' : `<div class="bar" aria-hidden="true"><i style="width:${c.score||0}%"></i></div>`}</div>
+    ${c.kind === 'official' ? '' : `<span class="score" aria-label="рейтинг ${c.score}">${c.score ?? ''}</span>`}
+    <svg class="chev" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 6l6 6-6 6"/></svg>
+  </button>`;
+}
+function linkRow(l){
+  const label = ({council_site:'сайт міськради', authority_site:'сайт органу влади', media_site:'сайт медіа', public_broadcaster:'Суспільне', emergency_service:'служба'})[l.kind] || 'сайт';
+  let host = ''; try { host = new URL(l.url).host.replace(/^www\./,''); } catch(e){}
+  return `<a class="row" data-testid="link" href="${esc(l.url)}" target="_blank" rel="noopener noreferrer">
+    <div class="main"><div class="title">${esc(l.title)}</div><div class="sub">${esc(label)} · ${esc(host)}</div></div>
+    <svg class="chev" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 4h6v6M20 4l-9 9M18 14v6H4V6h6"/></svg></a>`;
+}
+function section(id, title, items, {limit=0, empty=''}={}){
+  if (!items.length && !empty) return '';
+  const shown = limit && items.length > limit ? items.slice(0, limit) : items;
+  const rest = items.length - shown.length;
+  return `<section class="card" data-testid="section-${id}" data-section="${id}">
+    <h2>${esc(title)} <span class="count">${items.length || ''}</span></h2>
+    ${items.length ? shown.join('') : `<div class="note">${esc(empty)}</div>`}
+    ${rest > 0 ? `<button class="more" data-testid="more-${id}" data-more="${id}">Показати ще ${rest}</button>` : ''}
+  </section>`;
+}
+function wireMore(lists){
+  document.querySelectorAll('[data-more]').forEach(b => b.addEventListener('click', () => {
+    const id = b.dataset.more, sec = b.closest('section');
+    const before = sec.querySelectorAll('.row').length;
+    const items = lists[id]; b.remove();
+    sec.querySelectorAll('.row').forEach(r => r.remove());
+    sec.querySelector('h2').insertAdjacentHTML('afterend', items.join(''));
+    wireRows(sec);
+    // Фокус — на першому новому рядку, щоб клавіатура не губилася.
+    sec.querySelectorAll('.row')[before]?.focus();
+  }));
+}
+let channelIndex = {};
+function wireRows(root=document){
+  root.querySelectorAll('[data-testid="channel"]').forEach(b => b.onclick = () => openChannel(channelIndex[b.dataset.handle.toLowerCase()], b.dataset.ctx));
+}
+
+// ---------- шторка каналу ----------
+let lastFocus = null;
+function openSheet(html){
+  // Друге відкриття поверх першого (скарга) не перезаписує, куди повернути фокус.
+  if (!$('#sheet').classList.contains('open')) lastFocus = document.activeElement;
+  const s = $('#sheet'); s.innerHTML = '<div class="handle-bar"></div>' + html;
+  s.classList.add('open'); $('#sheet-back').classList.add('open');
+  (s.querySelector('[data-autofocus]') || s.querySelector('button,a'))?.focus();
+}
+function closeSheet(){ $('#sheet').classList.remove('open'); $('#sheet-back').classList.remove('open'); lastFocus?.focus?.(); }
+$('#sheet-back').addEventListener('click', closeSheet);
+document.addEventListener('keydown', e => {
+  const s = $('#sheet');
+  if (!s.classList.contains('open')) return;
+  if (e.key === 'Escape') { closeSheet(); return; }
+  if (e.key !== 'Tab') return;
+  // Фокус не виходить із вікна з aria-modal.
+  const f = [...s.querySelectorAll('a[href],button,input,[tabindex]:not([tabindex="-1"])')].filter(el => !el.disabled && el.offsetParent !== null);
+  if (!f.length) return;
+  const first = f[0], last = f[f.length - 1];
+  if (!s.contains(document.activeElement)) { e.preventDefault(); first.focus(); }
+  else if (e.shiftKey && document.activeElement === first) { e.preventDefault(); last.focus(); }
+  else if (!e.shiftKey && document.activeElement === last) { e.preventDefault(); first.focus(); }
+});
+
+function openChannel(c, ctx){
+  if (!c) return;
+  const kind = c.kind === 'official' ? 'Офіційний канал' : c.category === 'media' ? 'Канал медіа' : c.category === 'monitoring' ? 'Моніторинговий канал' : 'Неофіційний канал';
+  const monitoring = c.category === 'monitoring';
+  openSheet(`<h3 id="sheet-title">${esc(c.title)}</h3>
+    <div class="note">${esc(kind)} · @${esc(c.handle)}</div>
+    <dl class="kv">
+      <dt>Підписників</dt><dd>${esc(fmtSubs(c.subscribers))}</dd>
+      <dt>Активність</dt><dd>${esc(activityText(c.last_post))}</dd>
+      <dt>Мова дописів</dt><dd>${esc(langText(c.language))}</dd>
+      ${c.media_id ? `<dt>Ідентифікатор медіа</dt><dd>${esc(c.media_id)} <span class="note">(з опису каналу)</span></dd>` : ''}
+      ${c.kind === 'official' ? '' : `<dt>Рейтинг</dt><dd>${esc(c.score)} з 100</dd>`}
+      <dt>Перевірено</dt><dd>${esc(DATA.meta.checked_at)}</dd>
+    </dl>
+    ${monitoring ? '' : `<a class="btn primary" data-testid="open-feed" data-autofocus href="https://t.me/s/${encodeURIComponent(c.handle)}" target="_blank" rel="noopener noreferrer">Відкрити стрічку</a>`}
+    <a class="btn${monitoring ? ' primary' : ''}" data-testid="open-telegram" ${monitoring ? 'data-autofocus' : ''} href="https://t.me/${encodeURIComponent(c.handle)}" target="_blank" rel="noopener noreferrer">Відкрити в Telegram</a>
+    <button class="btn" data-testid="report" id="report">Поскаржитися на канал</button>
+    <button class="btn" data-testid="sheet-close" id="sheet-close">Закрити</button>
+    ${c.kind === 'official' ? '' : monitoring
+      ? `<div class="note">Моніторинговий канал пише про рух цілей. Його стрічка у «Відбої» не показується — лише посилання в Telegram. Повідомлення ніхто не перевіряє, і вони не є статусом тривоги.</div>`
+      : `<div class="note">Канал неофіційний: його повідомлення ніхто не перевіряє, і вони не є статусом тривоги. У застосунку стрічка відкривається у вікні всередині «Відбою».</div>`}`);
+  $('#sheet-close').onclick = closeSheet;
+  $('#report').onclick = () => openReport(c);
+}
+function openReport(c){
+  openSheet(`<h3 id="sheet-title">Скарга на канал</h3><div class="note">${esc(c.title)} · @${esc(c.handle)}</div>
+    <form id="report-form" data-testid="report-form">
+      ${[['military','Публікує роботу чи розташування ППО, наслідки влучань, позиції або рух військ'],['ru','Повʼязаний з росією чи поширює ворожу пропаганду'],['fake','Фейки, хибні тривоги, паніка'],['scam','Шахрайство, реклама казино чи ставок'],['dead','Не працює або не оновлюється'],['wrong','Не стосується цього міста'],['admin','Я адміністратор цього каналу — приберіть його з «Відбою»'],['other','Інше']]
+        .map(([v,t]) => `<label class="radio"><input type="radio" name="reason" value="${v}" data-testid="reason-${v}"> ${esc(t)}</label>`).join('')}
+      <button class="btn primary" type="submit" data-testid="report-send">Надіслати</button>
+      <button class="btn" type="button" data-testid="report-cancel" id="report-cancel">Скасувати</button>
+    </form>
+    <div class="note">У застосунку скарга піде на сервер без акаунта й особистих даних. Неофіційний канал ховається після кількох незалежних скарг щодо безпеки, офіційні — лише рішенням людини; відповідь — до 24 годин. У цьому прототипі скарги нікуди не надсилаються.</div>`);
+  $('#report-cancel').onclick = () => openChannel(c);
+  $('#report-form').onsubmit = e => {
+    e.preventDefault();
+    const r = new FormData(e.target).get('reason');
+    if (!r) { toast('Оберіть причину'); return; }
+    closeSheet(); toast('Дякуємо. У прототипі скарги не надсилаються.');
+  };
+}
+
+// ---------- екрани ----------
+function viewMap(){
+  setHeader({title:'Відбій'}); setTab('map');
+  const f = favs().filter(x => placeById(x.uid, x.pid));
+  const W = 360, H = 240, [w,s,e,n] = GEO.bounds;
+  const k = Math.cos(48.5*Math.PI/180);
+  const sx = W/((e-w)*k), sy = H/(n-s), sc = Math.min(sx, sy);
+  const ox = (W - (e-w)*k*sc)/2, oy = (H - (n-s)*sc)/2;
+  const P = (lon, lat) => [(ox + (lon-w)*k*sc).toFixed(1), (oy + (n-lat)*sc).toFixed(1)];
+  const favUids = new Set(f.map(x => x.uid));
+  const paths = GEO.oblasts.map(o => {
+    const d = o.rings.map(r => { let p = ''; for (let i=0;i<r.length;i+=2){ const [x,y] = P(r[i], r[i+1]); p += (i?'L':'M') + x + ' ' + y; } return p + 'Z'; }).join('');
+    return `<path d="${d}" tabindex="0" role="button" aria-label="${esc(o.title)}" data-testid="map-oblast" data-uid="${o.uid}" class="${favUids.has(o.uid)?'fav':''}"><title>${esc(o.title)}</title></path>`;
+  }).join('');
+  const labels = GEO.oblasts.filter(o => !['30','31'].includes(o.uid)).map(o => { const [x,y] = P(o.label[0], o.label[1]); return `<text x="${x}" y="${y}">${esc(o.short)}</text>`; }).join('');
+  // Київ і Севастополь на карті крихітні: невидиме коло 24×24 px навколо них.
+  const hits = GEO.oblasts.filter(o => ['30','31'].includes(o.uid)).map(o => { const [x,y] = P(o.label[0], o.label[1]); return `<circle class="hit" cx="${x}" cy="${y}" r="12" tabindex="0" role="button" aria-label="${esc(o.title)}" data-testid="map-hit" data-uid="${o.uid}"><title>${esc(o.title)}</title></circle>`; }).join('');
+  $('#view').innerHTML = `
+    <div class="banner" data-testid="proto-banner"><span>ℹ️</span><span>Прототип нової навігації «область → місто → канали». Статус тривог тут не показується: у застосунку він береться лише з офіційних даних.</span></div>
+    ${f.length ? `<div class="chips" data-testid="fav-chips">${f.map(x => `<button class="chip" data-testid="fav-chip" data-uid="${esc(x.uid)}" data-pid="${esc(x.pid)}">${esc(placeById(x.uid,x.pid).name)}</button>`).join('')}</div>` : ''}
+    <div class="map-wrap"><svg class="map" viewBox="0 0 ${W} ${H}" role="group" aria-label="Карта України: оберіть область">${paths}${labels}${hits}</svg></div>
+    <section class="card" data-testid="section-oblasts"><h2>Області <span class="count">${ORDER.length}</span></h2>
+      ${ORDER.map(uid => { const r = REGIONS[uid]; const nc = r.places.length; const ch = uniqueBy([...r.oblast.channels, ...r.places.flatMap(p => p.channels)]).length;
+        return `<button class="row" data-testid="oblast-row" data-uid="${uid}"><div class="main"><div class="title">${esc(r.title)}</div><div class="sub">${nc ? plural(nc, uid === '31' ? ['район','райони','районів'] : CITIES) + ' · ' : ''}${plural(ch, CH)}</div></div><svg class="chev" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 6l6 6-6 6"/></svg></button>`; }).join('')}
+    </section>
+    <div class="note">Межі областей: © учасники OpenStreetMap, ліцензія ODbL.</div>`;
+  document.querySelectorAll('[data-testid="map-oblast"],[data-testid="map-hit"],[data-testid="oblast-row"]').forEach(el => {
+    el.addEventListener('click', () => go(HREF.o(el.dataset.uid)));
+    el.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); go(HREF.o(el.dataset.uid)); } });
+  });
+  document.querySelectorAll('[data-testid="fav-chip"]').forEach(b => b.onclick = () => go(HREF.p(b.dataset.uid, b.dataset.pid)));
+}
+
+function indexChannels(list){ list.forEach(c => { const k = c.handle.toLowerCase(); channelIndex[k] = channelIndex[k] || c; }); }
+
+function viewOblast(uid){
+  const r = regionOf(uid);
+  if (!r) return viewNotFound();
+  setHeader({title: r.title, back:true}); setTab('map');
+  const isKyiv = uid === '31';
+  channelIndex = {};
+  indexChannels(r.oblast.channels); indexChannels(DATA.national);
+  // Фільтр живе лише до перезавантаження сторінки (P-24).
+  const filter = mem['cityFilter:'+uid] || '';
+  const places = r.places;
+  const groups = {};
+  places.forEach(p => { const k = p.kind === 'oblast_center' ? '' : (p.raion || 'Інші'); (groups[k] = groups[k] || []).push(p); });
+  const official = r.oblast.channels.filter(c => c.kind === 'official').map(c => channelRow(c,'oblast'));
+  const unofficial = r.oblast.channels.filter(c => c.kind !== 'official').map(c => channelRow(c,'oblast'));
+  const links = r.oblast.links.map(linkRow);
+  const lists = {official, unofficial, links};
+  $('#view').innerHTML = `
+    <div class="status-slot" data-testid="status-slot">Тут — статус тривоги в області й карта громад, як зараз у застосунку.</div>
+    ${places.length ? `<div class="search"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="6.5"/><path d="M16 16l4.5 4.5"/></svg>
+      <input id="city-filter" data-testid="city-filter" type="search" placeholder="${isKyiv ? 'Район' : 'Місто або район'}" aria-label="${isKyiv ? 'Знайти район' : 'Знайти місто в області'}" value="${esc(filter)}" autocomplete="off">
+      <button class="icon-btn" id="city-filter-clear" data-testid="city-filter-clear" aria-label="Очистити" ${filter?'':'hidden'}><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>` : ''}
+    <section class="card" data-testid="section-cities"><h2>${isKyiv ? 'Райони' : 'Міста'} <span class="count">${places.length}</span></h2>
+      <div id="city-list"></div>
+      ${places.length ? '' : '<div class="note">Міст для цієї області в базі ще немає — нижче канали області.</div>'}
+    </section>
+    ${section('official', 'Офіційно: область', official, {empty:'Офіційних каналів у базі ще немає.'})}
+    ${section('unofficial', isKyiv ? 'Що кажуть у Києві' : 'Що кажуть в області', unofficial, {limit:5, empty:'Неофіційних каналів у базі ще немає.'})}
+    ${section('links', 'Офіційні сайти та медіа', links, {limit:4})}
+    <div class="note" data-testid="note">${esc(DATA.meta.note)}</div>`;
+  const renderCities = q => {
+    const match = p => matches(p.name, q, p.raion || '');
+    const rows = Object.keys(groups).sort((a,b)=> a === '' ? -1 : b === '' ? 1 : a.localeCompare(b,'uk')).map(g => {
+      const items = groups[g].filter(match).sort((a, b) => a.name.localeCompare(b.name, 'uk'));
+      if (!items.length) return '';
+      return (g && !isKyiv ? `<div class="note" style="margin-top:10px">${esc(g)}</div>` : '') + items.map(p => {
+        const n = p.channels.length, off = p.channels.filter(c => c.kind === 'official').length;
+        return `<button class="row" data-testid="city-row" data-pid="${esc(p.id)}"><div class="main"><div class="title">${esc(p.name)}${p.kind === 'oblast_center' ? '<span class="badge">обласний центр</span>' : ''}${p.occupied ? '<span class="badge occ">тимчасово окуповане</span>' : ''}${isFav(uid,p.id) ? ' ★' : ''}</div>
+          <div class="sub">${n ? `${plural(n, CH)}${off ? ', з них офіційних ' + off : ''}` : isKyiv ? 'канали міста' : 'канали області'}</div></div>
+          <svg class="chev" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 6l6 6-6 6"/></svg></button>`;
+      }).join('');
+    }).join('');
+    $('#city-list').innerHTML = rows || (places.length ? `<div class="empty" data-testid="city-empty">Нічого не знайдено</div>` : '');
+    document.querySelectorAll('[data-testid="city-row"]').forEach(b => b.onclick = () => go(HREF.p(uid, b.dataset.pid)));
+  };
+  renderCities(filter);
+  const input = $('#city-filter');
+  if (input) {
+    input.addEventListener('input', () => { mem['cityFilter:'+uid] = input.value; $('#city-filter-clear').hidden = !input.value; renderCities(input.value); });
+    $('#city-filter-clear').onclick = () => { input.value = ''; mem['cityFilter:'+uid] = ''; $('#city-filter-clear').hidden = true; renderCities(''); input.focus(); };
+  }
+  wireRows(); wireMore(lists);
+}
+
+function viewPlace(uid, pid){
+  const r = regionOf(uid), p = placeById(uid, pid);
+  if (!r || !p) return viewNotFound();
+  setHeader({title: p.name, back:true, fav:{uid, pid}}); setTab('map');
+  channelIndex = {};
+  indexChannels(p.channels); indexChannels(r.oblast.channels); indexChannels(DATA.national);
+  // Кожен канал — один раз: найближчий до міста розділ забирає його першим.
+  const shown = new Set();
+  const once = list => list.filter(c => { const k = c.handle.toLowerCase(); return !shown.has(k) && shown.add(k); });
+  const officialList = once([...p.channels.filter(c => c.kind === 'official'), ...r.oblast.channels.filter(c => c.kind === 'official')]);
+  const city = once(p.channels.filter(c => c.kind !== 'official')).map(c => channelRow(c,'place'));
+  const oblast = once(r.oblast.channels.filter(c => c.kind !== 'official')).map(c => channelRow(c,'oblast'));
+  const national = once(DATA.national).map(c => channelRow(c,'national'));
+  const official = officialList.map(c => channelRow(c, p.channels.includes(c) ? 'place' : 'oblast'));
+  const links = p.links.map(linkRow).concat(r.oblast.links.map(linkRow));
+  const lists = {'city-official':official, city, oblast, national, links};
+  $('#view').innerHTML = `
+    <div class="city-head"><div class="meta">${esc(r.title)}${p.raion ? ' · ' + esc(p.raion) : ''}${p.occupied ? ' · <span class="badge occ">тимчасово окуповане</span>' : ''}</div></div>
+    <div class="status-slot" data-testid="status-slot">${p.hromada_uid ? 'Тут — статус тривоги саме в громаді цього міста (є привʼязка до громади в даних тривог).' : 'Тут — статус тривоги в районі й області.'}</div>
+    ${section('city-official', 'Офіційно', lists['city-official'], {limit:4, empty:'Офіційних каналів у базі ще немає.'})}
+    ${section('city', 'Що кажуть у місті', city, {limit:6, empty:'Окремих каналів міста в базі ще немає. Нижче — канали області.'})}
+    ${section('oblast', uid === '31' ? 'Що кажуть у Києві' : 'Що кажуть в області', oblast, {limit:3})}
+    ${section('national', 'Вся Україна', national, {limit:3})}
+    ${section('links', 'Сайти: влада й медіа', links, {limit:4})}
+    <div class="note" data-testid="note">${esc(DATA.meta.note)}</div>`;
+  wireRows(); wireMore(lists);
+  store.set('lastPlace', {uid, pid});
+}
+
+function viewFav(){
+  setHeader({title:'Мої міста'}); setTab('fav');
+  const f = favs().filter(x => placeById(x.uid, x.pid));
+  const undo = viewFav.removed && placeById(viewFav.removed.uid, viewFav.removed.pid)
+    ? `<div class="undo" data-testid="fav-undo-bar"><span>${esc(placeById(viewFav.removed.uid, viewFav.removed.pid).name)} прибрано</span><button data-testid="fav-undo" id="fav-undo">Повернути</button></div>` : '';
+  $('#view').innerHTML = undo + (f.length ? `<section class="card" data-testid="section-favs"><h2>Обрані міста <span class="count">${f.length}</span></h2>
+    ${f.map(x => { const p = placeById(x.uid, x.pid); return `<div style="display:flex;align-items:center"><button class="row" data-testid="fav-row" data-uid="${esc(x.uid)}" data-pid="${esc(x.pid)}"><div class="main"><div class="title">${esc(p.name)}</div><div class="sub">${esc(REGIONS[x.uid].title)} · ${plural(p.channels.length, CH)}</div></div></button>
+      <button class="icon-btn" data-testid="fav-remove" data-uid="${esc(x.uid)}" data-pid="${esc(x.pid)}" aria-label="Прибрати ${esc(p.name)}"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>`; }).join('')}
+    </section><div class="note">Тут же в застосунку — статус тривоги кожного міста одним рядком: для рідних в інших містах.</div>`
+    : `<div class="empty" data-testid="fav-empty">Тут будуть міста, за якими ви стежите: своє, рідних, робота.<br><br>Відкрийте місто й натисніть ☆ угорі.</div>
+       <button class="btn primary" data-testid="fav-find" id="fav-find">Знайти місто</button>`);
+  document.querySelectorAll('[data-testid="fav-row"]').forEach(b => b.onclick = () => go(HREF.p(b.dataset.uid, b.dataset.pid)));
+  document.querySelectorAll('[data-testid="fav-remove"]').forEach(b => b.onclick = () => {
+    const i = favs().findIndex(x => x.uid === b.dataset.uid && x.pid === b.dataset.pid);
+    viewFav.removed = {uid: b.dataset.uid, pid: b.dataset.pid, index: i};
+    toggleFav(b.dataset.uid, b.dataset.pid); viewFav(); $('#fav-undo')?.focus();
+  });
+  $('#fav-undo') && ($('#fav-undo').onclick = () => {
+    const r = viewFav.removed; viewFav.removed = null;
+    if (r && !isFav(r.uid, r.pid)) { const f = favs(); f.splice(Math.max(0, r.index), 0, {uid: r.uid, pid: r.pid}); store.set('favs', f); toast('Повернуто'); }
+    viewFav();
+  });
+  $('#fav-find') && ($('#fav-find').onclick = () => go('#search'));
+}
+
+function viewSearch(){
+  setHeader({title:'Пошук'}); setTab('search');
+  const q0 = mem.q || '';
+  $('#view').innerHTML = `<div class="search"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="6.5"/><path d="M16 16l4.5 4.5"/></svg>
+    <input id="q" data-testid="search-input" type="search" placeholder="Місто, область або канал" aria-label="Пошук міста або каналу" value="${esc(q0)}" autocomplete="off"></div>
+    <div id="results" data-testid="search-results"></div>`;
+  const run = q => {
+    const nq = norm(q.trim());
+    if ([...nq].length < 2) { $('#results').innerHTML = `<div class="empty" data-testid="search-hint">Введіть щонайменше 2 літери</div>`; return; }
+    const cities = [], chans = [];
+    ORDER.forEach(uid => { const r = REGIONS[uid];
+      if (matches(r.title, q, r.short)) cities.push({uid, pid:null, name:r.title, sub:'область'});
+      r.places.forEach(p => { if (matches(p.name, q)) cities.push({uid, pid:p.id, name:p.name, sub:r.title}); });
+      [...r.oblast.channels, ...r.places.flatMap(p => p.channels)].forEach(c => {
+        if (norm(c.title).includes(nq) || norm(c.handle).includes(nq)) chans.push(c);
+      });
+    });
+    DATA.national.forEach(c => { if (norm(c.title).includes(nq) || norm(c.handle).includes(nq)) chans.push(c); });
+    channelIndex = {}; indexChannels(chans);
+    const seen = new Set(); const uniq = chans.filter(c => !seen.has(c.handle.toLowerCase()) && seen.add(c.handle.toLowerCase()));
+    const cut = n => n > 30 ? `<div class="note" data-testid="search-cut">Показано 30 з ${n}. Уточніть запит.</div>` : '';
+    $('#results').innerHTML = (cities.length ? `<section class="card"><h2>Місця <span class="count">${cities.length}</span></h2>${cities.slice(0,30).map(c => `<button class="row" data-testid="result-place" data-uid="${esc(c.uid)}" data-pid="${esc(c.pid ?? '')}"><div class="main"><div class="title">${esc(c.name)}</div><div class="sub">${esc(c.sub)}</div></div></button>`).join('')}${cut(cities.length)}</section>` : '')
+      + (uniq.length ? `<section class="card"><h2>Канали <span class="count">${uniq.length}</span></h2>${uniq.slice(0,30).map(c => channelRow(c,'search')).join('')}${cut(uniq.length)}</section>` : '')
+      || `<div class="empty" data-testid="search-empty">Нічого не знайдено. Спробуйте іншу назву.</div>`;
+    document.querySelectorAll('[data-testid="result-place"]').forEach(b => b.onclick = () => go(b.dataset.pid ? HREF.p(b.dataset.uid, b.dataset.pid) : HREF.o(b.dataset.uid)));
+    wireRows($('#results'));
+  };
+  const input = $('#q');
+  input.addEventListener('input', () => { mem.q = input.value; run(input.value); });
+  run(q0); setTimeout(() => input.focus(), 0);
+}
+
+function viewDb(){
+  setHeader({title:'Рейтинг каналів'}); setTab('db');
+  const mode = store.get('rankMode', 'all');
+  const scope = store.get('rankScope', '');
+  const all = [];
+  ORDER.forEach(uid => { const r = REGIONS[uid];
+    r.oblast.channels.forEach(c => all.push({...c, _uid:uid, _place:'вся область'}));
+    r.places.forEach(p => p.channels.forEach(c => all.push({...c, _uid:uid, _place:p.name})));
+  });
+  let rows = all.filter(c => (mode === 'all' ? c.kind !== 'official' : c.kind === 'official') && (!scope || c._uid === scope));
+  const seen = new Set(); rows = rows.filter(c => !seen.has(c.handle.toLowerCase()) && seen.add(c.handle.toLowerCase()));
+  rows.sort((a,b) => mode === 'all' ? (b.score - a.score) || ((b.subscribers||0) - (a.subscribers||0)) : (b.subscribers||0) - (a.subscribers||0));
+  channelIndex = {}; indexChannels(rows);
+  const m = DATA.meta;
+  $('#view').innerHTML = `
+    <div class="seg" role="group" aria-label="Вид каналів"><button data-testid="rank-unofficial" data-mode="all" aria-pressed="${mode==='all'}">Неофіційні</button><button data-testid="rank-official" data-mode="official" aria-pressed="${mode==='official'}">Офіційні</button></div>
+    <div class="chips" data-testid="rank-scopes"><button class="chip" data-scope="" data-testid="rank-scope" aria-pressed="${!scope}">Уся Україна</button>${ORDER.map(uid => `<button class="chip" data-scope="${uid}" data-testid="rank-scope" aria-pressed="${scope===uid}">${esc(REGIONS[uid].short)}</button>`).join('')}</div>
+    <section class="card" data-testid="section-rank"><h2>${mode === 'all' ? 'За рейтингом' : 'За підписниками'} <span class="count">${rows.length}</span></h2>
+    ${rows.length ? `<table class="rank"><colgroup><col class="i"><col><col class="w"><col class="v"></colgroup><thead><tr><th>#</th><th>Канал</th><th>Де</th><th class="n">${mode === 'all' ? 'Бал' : 'Підп.'}</th></tr></thead><tbody>
+    ${rows.slice(0, 100).map((c,i) => `<tr><td class="n">${i+1}</td><td><button class="row" style="min-height:32px;padding:4px 0" data-testid="channel" data-handle="${esc(c.handle)}" data-ctx="rank"><span class="title">${esc(c.title)}</span></button><div class="note" style="margin:0">${fmtSubs(c.subscribers)}${c.language==='ru'?' · рос.':''}${c.media_id?' · ID медіа':''}</div></td><td>${esc(c._place)}<div class="note" style="margin:0">${esc(REGIONS[c._uid].short)}</div></td><td class="n">${mode === 'all' ? c.score : fmtSubs(c.subscribers)}</td></tr>`).join('')}
+    </tbody></table>` : `<div class="empty" data-testid="rank-empty">${mode === 'all' ? 'Неофіційних' : 'Офіційних'} каналів цієї області в базі ще немає.</div>`}${rows.length > 100 ? `<div class="note">Показано 100 з ${rows.length}.</div>` : ''}</section>
+    <section class="card" data-testid="section-method"><h2>Як рахується рейтинг</h2>
+      <div class="note" style="font-size:14px;color:var(--text)">Бал 0–100 — це порядок у переліку, а не оцінка якості чи достовірності: <b>55%</b> — охоплення (підписники в логарифмічній шкалі, 1 млн = максимум), <b>25%</b> — активність (останній допис за добу, 3 дні, тиждень, місяць), <b>12%</b> — мова дописів (українська вище), <b>8%</b> — канал указує в описі ідентифікатор медіа (реєстр Нацради не перевірено).<br><br>
+      До бази потрапляє лише канал, який автоматична перевірка ${esc(m.checked_at)} бачила живим: існує, показує вебперегляд, писав за останні 30 днів; без оголошень, казино й нецензурних назв. Звірку з переліками каналів, повʼязаних із рф, ще не підключено: такі канали відсіюються вручну.</div>
+      <dl class="kv" style="font-size:14px"><dt>Каналів у базі</dt><dd data-testid="stat-channels">${TOTAL_CHANNELS}</dd><dt>Відсіяно перевіркою</dt><dd>${m.rejected_total}</dd><dt>Міст</dt><dd>${m.places}</dd><dt>Перевірено</dt><dd>${esc(m.checked_at)}</dd></dl>
+    </section>`;
+  document.querySelectorAll('[data-mode]').forEach(b => b.onclick = () => { store.set('rankMode', b.dataset.mode); viewDb(); });
+  document.querySelectorAll('[data-scope]').forEach(b => b.onclick = () => { store.set('rankScope', b.dataset.scope); viewDb(); });
+  wireRows();
+}
+
+function viewNotFound(){
+  setHeader({title:'Не знайдено', back:true}); setTab('');
+  $('#view').innerHTML = `<div class="empty" data-testid="not-found">Такої сторінки немає.</div><button class="btn primary" data-testid="go-home" id="go-home">На карту</button>`;
+  $('#go-home').onclick = () => goUp('#map');
+}
+
+function render(){
+  if ($('#sheet').classList.contains('open')) { $('#sheet').classList.remove('open'); $('#sheet-back').classList.remove('open'); }
+  // Слід переходів для «Назад»: повернення на попередній екран знімає останній крок.
+  const here = location.hash || '#map';
+  if (trail.length >= 2 && trail[trail.length - 2] === here) trail.pop();
+  else if (trail[trail.length - 1] !== here) trail.push(here);
+  if (route().view !== 'fav') viewFav.removed = null;
+  const r = route();
+  window.scrollTo(0, 0);
+  if (r.view === 'map') viewMap();
+  else if (r.view === 'fav') viewFav();
+  else if (r.view === 'search') viewSearch();
+  else if (r.view === 'db') viewDb();
+  else if (r.view === 'oblast') viewOblast(r.uid);
+  else if (r.view === 'place') viewPlace(r.uid, r.pid);
+  else viewNotFound();
+  $('#view').focus({preventScroll:true});
+}
+
+applyTheme();
+render();
+</script>
+</body>
+</html>

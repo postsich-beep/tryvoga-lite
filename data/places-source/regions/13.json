@@ -1,0 +1,283 @@
+{
+ "uid": "13",
+ "name": "Івано-Франківська область",
+ "center": "Івано-Франківськ",
+ "situation": "free",
+ "oblast_channels": [],
+ "official": [
+  {
+   "name": "Онищук Світлана / Івано-Франківська ОДА (ОВА) — канал голови ОВА",
+   "kind": "ova_telegram",
+   "telegram": "onyshchuksvitlana",
+   "url": null,
+   "registered_media": null,
+   "evidence_url": "https://telemetr.me/content/onyshchuksvitlana",
+   "confidence": "high"
+  },
+  {
+   "name": "Світлана Онищук, голова Івано-Франківської ОВА (Facebook)",
+   "kind": "ova_telegram",
+   "telegram": null,
+   "url": "https://www.facebook.com/SvitlIana.Onyshchuk",
+   "registered_media": null,
+   "evidence_url": "https://suspilne.media/ivano-frankivsk/1456533-na-ivano-frankivsini-pereviratimut-sistemu-opovisenna/",
+   "confidence": "medium"
+  },
+  {
+   "name": "Суспільне Івано-Франківськ (Telegram)",
+   "kind": "public_broadcaster",
+   "telegram": "suspilneivano_frankivsk",
+   "url": null,
+   "registered_media": true,
+   "evidence_url": "https://suspilne.media/regions/ivano-frankivsk-region/",
+   "confidence": "high"
+  },
+  {
+   "name": "Суспільне Карпати — головні новини Івано-Франківщини (Telegram)",
+   "kind": "public_broadcaster",
+   "telegram": "suspilnekarpaty",
+   "url": null,
+   "registered_media": true,
+   "evidence_url": "https://suspilne.media/211479-suspilne-novini-pidpisitsa-na-zrucnij-dla-vas-kanal-informacii/",
+   "confidence": "high",
+   "notes": "Підтверджено в офіційному переліку каналів Суспільного (регіон «Карпати»). Facebook: facebook.com/suspilne.karpaty"
+  },
+  {
+   "name": "Суспільне Івано-Франківськ (сайт)",
+   "kind": "public_broadcaster",
+   "telegram": null,
+   "url": "https://suspilne.media/ivano-frankivsk/",
+   "registered_media": true,
+   "evidence_url": "https://suspilne.media/ivano-frankivsk/",
+   "confidence": "high"
+  },
+  {
+   "name": "Фіртка (Агенція новин «Фіртка»)",
+   "kind": "media_site",
+   "telegram": null,
+   "url": "https://firtka.if.ua/",
+   "registered_media": null,
+   "evidence_url": "https://www.ukr.net/news/ivano_frankivsk.html",
+   "confidence": "medium"
+  },
+  {
+   "name": "Галка (GALKA.IF.UA)",
+   "kind": "media_site",
+   "telegram": null,
+   "url": "https://galka.if.ua/",
+   "registered_media": null,
+   "evidence_url": "https://www.ukr.net/news/ivano_frankivsk.html",
+   "confidence": "medium"
+  },
+  {
+   "name": "Франківчани",
+   "kind": "media_site",
+   "telegram": null,
+   "url": "https://frankivchany.if.ua/",
+   "registered_media": null,
+   "evidence_url": "https://www.ukr.net/news/ivano_frankivsk.html",
+   "confidence": "medium"
+  },
+  {
+   "name": "Версії",
+   "kind": "media_site",
+   "telegram": null,
+   "url": "https://versii.if.ua/",
+   "registered_media": null,
+   "evidence_url": "https://www.ukr.net/news/ivano_frankivsk.html",
+   "confidence": "medium"
+  },
+  {
+   "name": "Західні новини (WestNews.if.ua)",
+   "kind": "media_site",
+   "telegram": null,
+   "url": "https://westnews.if.ua/",
+   "registered_media": null,
+   "evidence_url": "https://www.ukr.net/news/ivano_frankivsk.html",
+   "confidence": "medium"
+  },
+  {
+   "name": "Ратуша",
+   "kind": "media_site",
+   "telegram": null,
+   "url": "https://ratusha.if.ua/",
+   "registered_media": null,
+   "evidence_url": "https://www.ukr.net/news/ivano_frankivsk.html",
+   "confidence": "medium"
+  }
+ ],
+ "cities": [
+  {
+   "name": "Івано-Франківськ",
+   "kind": "oblast_center",
+   "hromada": "Івано-Франківська міська громада",
+   "raion": "Івано-Франківський район",
+   "population_approx": 238000,
+   "occupied": false,
+   "channels": [
+    {
+     "handle": "if247",
+     "title": "Ivano-Frankivsk 24/7 Івано-Франківськ Франківськ",
+     "type": "news",
+     "subscribers": 21,
+     "language": null,
+     "evidence_url": "https://t.me/if247",
+     "confidence": "auto",
+     "flags": [
+      "auto_verified"
+     ],
+     "notes": "Знайдено за пам'яттю консиліуму й перевірено автоматично: назва «Ivano-Frankivsk 24/7 Івано-Франківськ Франківськ» збігається"
+    },
+    {
+     "handle": "chesnyy_if",
+     "title": "Чесний з Івано-Франківська",
+     "type": "news",
+     "subscribers": 72800,
+     "language": "uk",
+     "evidence_url": "https://t.me/chesnyy_if",
+     "confidence": "auto",
+     "flags": [
+      "auto_verified"
+     ],
+     "notes": "Знайдено за пам'яттю консиліуму й перевірено автоматично: назва «Чесний з Івано-Франківська» збігається"
+    }
+   ],
+   "official": [
+    {
+     "name": "Агенція новин «Фіртка»",
+     "kind": "media_telegram",
+     "telegram": "firtka_if",
+     "url": null,
+     "evidence_url": "https://t.me/firtka_if",
+     "confidence": "auto",
+     "notes": "Знайдено за пам'яттю консиліуму й перевірено автоматично: назва «Агенція новин «Фіртка»» збігається"
+    }
+   ],
+   "notes": "Неофіційні канали, бачені лише як назви без хендлів (telemetr.me, блок «схожі канали» на сторінці @onyshchuksvitlana, 25.11.2026): «Івано-Франківськ 24/7📱» — 314,4 тис.; «Труха⚡️Івано-Франківськ» — 167,7 тис.; «GALKA.IF.UA - Новини Івано-Франківська» — 79,3 тис.; «Чесний з Івано-Франківська» — 72,8 тис. Хендли не підтверджено — до бази не внесено. Міськрада у 2026 р. фінансувала висвітлення в 16 медіа (zaxid.net), серед них «Галицький кореспондент», «Репортер», ТРК «РАІ», ТРК «3-Студія», обласне ТБ «Галичина», «Фіртка», «Канал-402»: https://zaxid.net/ivano_frankivska_miskrada_vidilila_ponad_4_mln_grn_na_reklamu_v_media_n1612642 . Telegram міськради/міського голови не знайдено. | Хвиля 2: Хендли «Івано-Франківськ 24/7», «Труха Івано-Франківськ», «GALKA.IF.UA», «Чесний з Івано-Франківська» знайти не вдалося (telemetr.me показує їх лише в «схожих каналах» без @-адреси; Google-документ зі списком каналів заблоковано). За дослідженням Л. Василик (nz.knu.ua, 2024) «Івано-Франківськ 24/7» мав 236,4 тис. на початок 2024 р.; 24.03.2025 його скріншот фігурував у вкиданні про «серію вибухів», яке спростувала ОВА (news.liga.net). Мережа «Труха»: у червні 2026 р. повідомлялося про можливий продаж підприємцю з імовірним громадянством РФ (zaxid.net, 16.06.2026; власник заперечує) — регіональні «Труха»-канали позначати прапорцем. Інше на telemetr.me: вакансії «Є робота! | Івано-Франківськ» @yerobotaif (24 553) — не новинний, не внесено."
+  },
+  {
+   "name": "Калуш",
+   "kind": "city",
+   "hromada": "Калуська міська громада",
+   "raion": "Калуський район",
+   "population_approx": 65000,
+   "occupied": false,
+   "channels": [],
+   "official": [],
+   "notes": "Найбільше калуських новин на ukr.net дають vikna.if.ua, pik.net.ua, golosinfo.com.ua, mega.if.ua (базування цих медіа в Калуші не перевірено). Telegram-канали не знайдено."
+  },
+  {
+   "name": "Коломия",
+   "kind": "city",
+   "hromada": "Коломийська міська громада",
+   "raion": "Коломийський район",
+   "population_approx": 61000,
+   "occupied": false,
+   "channels": [],
+   "official": [],
+   "notes": "Не досліджено (ліміт пошуку)."
+  },
+  {
+   "name": "Надвірна",
+   "kind": "city",
+   "hromada": "Надвірнянська міська громада",
+   "raion": "Надвірнянський район",
+   "population_approx": 22000,
+   "occupied": false,
+   "channels": [],
+   "official": [
+    {
+     "name": "Зіновій Андрійович, голова Надвірнянської громади (Facebook)",
+     "kind": "mayor_telegram",
+     "telegram": null,
+     "url": "https://www.facebook.com/andrijovych",
+     "registered_media": null,
+     "evidence_url": "https://suspilne.media/ivano-frankivsk/1456750-u-nadvirnanskij-gromadi-ogolosili-dni-zalobi-prosatimutsa-z-bijcem-oleksiem-litovcenkom/",
+     "confidence": "medium"
+    }
+   ],
+   "notes": "Офіційний ресурс — сторінка Facebook (Telegram не знайдено); kind mayor_telegram з telegram=null."
+  },
+  {
+   "name": "Долина",
+   "kind": "city",
+   "hromada": "Долинська міська громада",
+   "raion": "Калуський район",
+   "population_approx": 20000,
+   "occupied": false,
+   "channels": [],
+   "official": [],
+   "notes": "Не досліджено (ліміт пошуку)."
+  },
+  {
+   "name": "Бурштин",
+   "kind": "city",
+   "hromada": "Бурштинська міська громада",
+   "raion": "Івано-Франківський район",
+   "population_approx": 15000,
+   "occupied": false,
+   "channels": [],
+   "official": [
+    {
+     "name": "Бурштинська міська рада (Facebook)",
+     "kind": "city_council_telegram",
+     "telegram": null,
+     "url": "https://www.facebook.com/burshtynrada",
+     "registered_media": null,
+     "evidence_url": "https://suspilne.media/ivano-frankivsk/1456744-vvazavsa-zniklim-bezvisti-pidtverdilasa-zagibel-vijskovogo-z-frankivsini-igora-komarnickogo/",
+     "confidence": "medium"
+    }
+   ],
+   "notes": "Колишнє місто обласного значення. Офіційний ресурс — Facebook міськради (Telegram не знайдено)."
+  },
+  {
+   "name": "Болехів",
+   "kind": "city",
+   "hromada": "Болехівська міська громада",
+   "raion": "Калуський район",
+   "population_approx": 10000,
+   "occupied": false,
+   "channels": [],
+   "official": [],
+   "notes": "Колишнє місто обласного значення. Не досліджено."
+  },
+  {
+   "name": "Яремче",
+   "kind": "city",
+   "hromada": "Яремчанська міська громада",
+   "raion": "Надвірнянський район",
+   "population_approx": 8000,
+   "occupied": false,
+   "channels": [
+    {
+     "handle": "yaremche_live",
+     "title": "Яремче.Live",
+     "type": "city_life",
+     "subscribers": 10500,
+     "language": "uk",
+     "evidence_url": "https://t.me/yaremche_live",
+     "confidence": "auto",
+     "flags": [
+      "auto_verified"
+     ],
+     "notes": "Знайдено за пам'яттю консиліуму й перевірено автоматично: назва «Яремче.Live» збігається"
+    }
+   ],
+   "official": [],
+   "notes": "Колишнє місто обласного значення. На telemetr.me у згадках каналу @onyshchuksvitlana видно назву «Яремче.Live» без хендла — не внесено."
+  },
+  {
+   "name": "Косів",
+   "kind": "city",
+   "hromada": "Косівська міська громада",
+   "raion": "Косівський район",
+   "population_approx": 8000,
+   "occupied": false,
+   "channels": [],
+   "official": [],
+   "notes": "Районний центр. Не досліджено."
+  }
+ ],
+ "researched_at": "2026-11-25",
+ "coverage_notes": "ОБМЕЖЕННЯ СЕСІЇ: спільний ліміт WebSearch (200 на хід для всіх агентів) вичерпано після 3 пошуків цього дослідника; WebFetch пропускав лише окремі адреси (решта — PROVENANCE_REQUIRED). Тому неофіційних каналів із підтвердженими хендлами немає; регіон потрібно дослідити повторно в наступному ході. Підтверджено: канал голови ОВА @onyshchuksvitlana (21 325 підписників, telemetr.me, 25.11.2026), Суспільне (@suspilneivano_frankivsk, @suspilnekarpaty, сайт), медіа-сайти з регіональної стрічки ukr.net (також: vikna.if.ua, pik.net.ua, mi100.info «Місто», mega.if.ua, ifnews.org.ua, golosinfo.com.ua «Голос-Інфо»). Реєстрацію медіа в Нацраді не перевіряли (registered_media=null). Не знайдено: окремий канал ОВА, ДСНС, поліція, Telegram міськрад. population_approx — округлена оцінка (Держстат, 01.01.2022) з пам'яті дослідника; у цій сесії не перевірялась. Заблоковано (PROVENANCE_REQUIRED): galka.if.ua, versii.if.ua, vikna.if.ua, golosinfo.com.ua, telemetr.me/content/<інші>. || Хвиля 2 (25.11.2026): Хвиля 2: @suspilnekarpaty підтверджено офіційним переліком Суспільного. У переліку КМУ (2023) канал ОВА — той самий @onyshchuksvitlana. Неофіційних хендлів не підтверджено; кандидати — у candidates/13.jsonl (дописував інший агент). Калуш, Коломия, Надвірна, Долина — нових даних немає (ліміт пошуку)."
+}

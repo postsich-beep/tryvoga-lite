@@ -1,0 +1,552 @@
+{
+ "uid": "19",
+ "title": "Полтавська область",
+ "checked_at": "2026-11-25",
+ "oblast": {
+  "channels": [
+   {
+    "handle": "poltavskaOVA",
+    "title": "Віталій Дяківнич | Полтавська ОВА",
+    "category": "official",
+    "subscribers": 68300,
+    "language": "uk",
+    "media_id": null,
+    "last_post": "2026-11-24T15:57:49+00:00",
+    "score": 76
+   },
+   {
+    "handle": "poltavskaoda",
+    "title": "Полтавська ОВА | Новини",
+    "category": "official",
+    "subscribers": 2940,
+    "language": "uk",
+    "media_id": null,
+    "last_post": "2026-11-24T23:37:32+00:00",
+    "score": 64
+   },
+   {
+    "handle": "police_polt_obl",
+    "title": "Поліція Полтавщини",
+    "category": "official",
+    "subscribers": 3640,
+    "language": "uk",
+    "media_id": null,
+    "last_post": "2026-11-24T18:03:38+00:00",
+    "score": 65
+   },
+   {
+    "handle": "truexapoltava",
+    "title": "Труха⚡️Полтава",
+    "category": "news",
+    "subscribers": 313000,
+    "language": "uk",
+    "media_id": "R40-07066",
+    "last_post": "2026-11-24T23:37:32+00:00",
+    "score": 90,
+    "rank": 1
+   },
+   {
+    "handle": "sirena_kremenchuk",
+    "title": "СИРЕНА Кременчук",
+    "category": "monitoring",
+    "subscribers": 73500,
+    "language": "uk",
+    "media_id": null,
+    "last_post": "2026-11-25T02:40:49+00:00",
+    "score": 82,
+    "rank": 2
+   },
+   {
+    "handle": "ZhenyokSay",
+    "title": "Женьок Вещає",
+    "category": "monitoring",
+    "subscribers": 158000,
+    "language": "uk",
+    "media_id": null,
+    "last_post": "2026-11-24T23:17:13+00:00",
+    "score": 80,
+    "rank": 3
+   },
+   {
+    "handle": "region_poltava_syrena",
+    "title": "ПОЛТАВА НОВИНИ | СИРЕНА",
+    "category": "monitoring",
+    "subscribers": 191000,
+    "language": "uk",
+    "media_id": null,
+    "last_post": "2026-11-24T23:38:01+00:00",
+    "score": 80,
+    "rank": 4
+   },
+   {
+    "handle": "ppo_poltava",
+    "title": "ППО Полтавщина: Нічні мисливці",
+    "category": "monitoring",
+    "subscribers": 34300,
+    "language": "uk",
+    "media_id": null,
+    "last_post": "2026-11-25T07:03:01+00:00",
+    "score": 79,
+    "rank": 5
+   },
+   {
+    "handle": "poltava_monitor",
+    "title": "Страж Полтавщини",
+    "category": "monitoring",
+    "subscribers": 4760,
+    "language": "uk",
+    "media_id": null,
+    "last_post": "2026-11-25T06:12:56+00:00",
+    "score": 71,
+    "rank": 6
+   },
+   {
+    "handle": "typical_poltava",
+    "title": "Типова Полтавщина",
+    "category": "news",
+    "subscribers": 16700,
+    "language": "uk",
+    "media_id": null,
+    "last_post": "2026-11-25T02:40:48+00:00",
+    "score": 76,
+    "rank": 7
+   },
+   {
+    "handle": "kremenchuk_insider",
+    "title": "Кременчук ⚡️ Новини",
+    "category": "news",
+    "subscribers": 11300,
+    "language": "uk",
+    "media_id": null,
+    "last_post": "2026-11-24T20:47:08+00:00",
+    "score": 69,
+    "rank": 8
+   },
+   {
+    "handle": "suspilnepoltava",
+    "title": "Суспільне Полтава",
+    "category": "media",
+    "subscribers": 55800,
+    "language": "uk",
+    "media_id": null,
+    "last_post": "2026-11-24T19:04:45+00:00",
+    "score": 76,
+    "rank": 9
+   },
+   {
+    "handle": "poltava_to",
+    "title": "Полтавщина",
+    "category": "media",
+    "subscribers": 19000,
+    "language": "uk",
+    "media_id": null,
+    "last_post": "2026-11-24T17:48:07+00:00",
+    "score": 71,
+    "rank": 10
+   },
+   {
+    "handle": "poltava_insider",
+    "title": "Полтава ⚡️Новини",
+    "category": "news",
+    "subscribers": 21800,
+    "language": "uk",
+    "media_id": null,
+    "last_post": "2026-11-24T20:56:40+00:00",
+    "score": 72
+   },
+   {
+    "handle": "pl_zmist",
+    "title": "Зміст. Полтава",
+    "category": "media",
+    "subscribers": 8100,
+    "language": "uk",
+    "media_id": null,
+    "last_post": "2026-11-24T16:25:35+00:00",
+    "score": 68
+   },
+   {
+    "handle": "polltava0532ua",
+    "title": "Сайт міста Полтава 0532.ua",
+    "category": "media",
+    "subscribers": 7530,
+    "language": "uk",
+    "media_id": null,
+    "last_post": "2026-11-24T23:37:27+00:00",
+    "score": 68
+   },
+   {
+    "handle": "poltavawave",
+    "title": "Полтавська хвиля",
+    "category": "media",
+    "subscribers": 2290,
+    "language": "uk",
+    "media_id": null,
+    "last_post": "2026-11-24T13:58:01+00:00",
+    "score": 63
+   },
+   {
+    "handle": "poltavanovosti",
+    "title": "Новини Полтава / Полтавские Новости",
+    "category": "news",
+    "subscribers": 1490,
+    "language": "uk",
+    "media_id": null,
+    "last_post": "2026-11-20T11:02:37+00:00",
+    "score": 54
+   }
+  ],
+  "links": [
+   {
+    "title": "Віталій Дяківнич — начальник Полтавської ОВА",
+    "kind": "authority_site",
+    "url": "https://poda.gov.ua"
+   },
+   {
+    "title": "Полтавщина — інтернет-видання poltava.to",
+    "kind": "media_site",
+    "url": "https://poltava.to"
+   },
+   {
+    "title": "Поліція Полтавщини",
+    "kind": "emergency_service",
+    "url": "https://pl.npu.gov.ua"
+   },
+   {
+    "title": "Суспільне Полтава",
+    "kind": "public_broadcaster",
+    "url": "https://suspilne.media/poltava/"
+   }
+  ]
+ },
+ "places": [
+  {
+   "id": "poltava",
+   "name": "Полтава",
+   "kind": "oblast_center",
+   "raion": "Полтавський район",
+   "raion_uid": "109",
+   "hromada_uid": "1060",
+   "occupied": false,
+   "channels": [
+    {
+     "handle": "pl_zmist",
+     "title": "Зміст. Полтава",
+     "category": "media",
+     "subscribers": 8100,
+     "language": "uk",
+     "media_id": null,
+     "last_post": "2026-11-24T16:25:35+00:00",
+     "score": 68
+    },
+    {
+     "handle": "polltava0532ua",
+     "title": "Сайт міста Полтава 0532.ua",
+     "category": "media",
+     "subscribers": 7530,
+     "language": "uk",
+     "media_id": null,
+     "last_post": "2026-11-24T23:37:27+00:00",
+     "score": 68
+    },
+    {
+     "handle": "rada_poltava",
+     "title": "Полтавська міська рада - офіційний канал",
+     "category": "official",
+     "subscribers": 543,
+     "language": "uk",
+     "media_id": null,
+     "last_post": "2026-11-24T15:56:02+00:00",
+     "score": 57
+    },
+    {
+     "handle": "kateryna_yamshchikova",
+     "title": "Катерина Ямщикова | Полтавська міська рада",
+     "category": "official",
+     "subscribers": 4030,
+     "language": "uk",
+     "media_id": null,
+     "last_post": "2026-11-24T17:28:01+00:00",
+     "score": 65
+    },
+    {
+     "handle": "poltavawave",
+     "title": "Полтавська хвиля",
+     "category": "media",
+     "subscribers": 2290,
+     "language": "uk",
+     "media_id": null,
+     "last_post": "2026-11-24T13:58:01+00:00",
+     "score": 63
+    },
+    {
+     "handle": "truexapoltava",
+     "title": "Труха⚡️Полтава",
+     "category": "news",
+     "subscribers": 313000,
+     "language": "uk",
+     "media_id": "R40-07066",
+     "last_post": "2026-11-24T23:37:32+00:00",
+     "score": 90
+    },
+    {
+     "handle": "poltava_to",
+     "title": "Полтавщина",
+     "category": "media",
+     "subscribers": 19000,
+     "language": "uk",
+     "media_id": null,
+     "last_post": "2026-11-24T17:48:07+00:00",
+     "score": 71
+    },
+    {
+     "handle": "poltavanovosti",
+     "title": "Новини Полтава / Полтавские Новости",
+     "category": "news",
+     "subscribers": 1490,
+     "language": "uk",
+     "media_id": null,
+     "last_post": "2026-11-20T11:02:37+00:00",
+     "score": 54
+    }
+   ],
+   "links": [
+    {
+     "title": "Зміст. Полтава",
+     "kind": "media_site",
+     "url": "https://zmist.pl.ua"
+    },
+    {
+     "title": "0532.ua — сайт міста Полтава",
+     "kind": "media_site",
+     "url": "https://www.0532.ua"
+    },
+    {
+     "title": "Полтавська міська рада",
+     "kind": "council_site",
+     "url": "https://rada-poltava.gov.ua"
+    }
+   ]
+  },
+  {
+   "id": "kremenchuk",
+   "name": "Кременчук",
+   "kind": "city",
+   "raion": "Кременчуцький район",
+   "raion_uid": "107",
+   "hromada_uid": "1088",
+   "occupied": false,
+   "channels": [
+    {
+     "handle": "vitalii_maletskyi",
+     "title": "МАЛЕЦЬКИЙ 🇺🇦 КРЕМЕНЧУК",
+     "category": "official",
+     "subscribers": 6230,
+     "language": "uk",
+     "media_id": null,
+     "last_post": "2026-11-24T17:39:57+00:00",
+     "score": 67
+    },
+    {
+     "handle": "telegraf_kremenchuk",
+     "title": "Кременчуцький Телеграф",
+     "category": "media",
+     "subscribers": 35400,
+     "language": "uk",
+     "media_id": null,
+     "last_post": "2026-11-24T20:05:09+00:00",
+     "score": 74
+    },
+    {
+     "handle": "kgua_news",
+     "title": "KG.UA| Кременчуцька газета",
+     "category": "media",
+     "subscribers": 7790,
+     "language": "uk",
+     "media_id": null,
+     "last_post": "2026-11-24T19:01:01+00:00",
+     "score": 68
+    },
+    {
+     "handle": "h_kremenchug",
+     "title": "Х Кременчук",
+     "category": "news",
+     "subscribers": 145000,
+     "language": "uk",
+     "media_id": null,
+     "last_post": "2026-11-24T23:37:33+00:00",
+     "score": 79
+    },
+    {
+     "handle": "kremenchugtruexa",
+     "title": "Труха⚡️Кременчук",
+     "category": "news",
+     "subscribers": 120000,
+     "language": "uk",
+     "media_id": "R40-07087",
+     "last_post": "2026-11-24T23:37:42+00:00",
+     "score": 87
+    },
+    {
+     "handle": "gromada_best",
+     "title": "Gromada.Best - Громада Бест-Кременчуцький район",
+     "category": "news",
+     "subscribers": 2640,
+     "language": "uk",
+     "media_id": null,
+     "last_post": "2026-11-24T16:13:27+00:00",
+     "score": 63
+    },
+    {
+     "handle": "kremenkop",
+     "title": "Кременчук оперативний",
+     "category": "news",
+     "subscribers": 882,
+     "language": "uk",
+     "media_id": null,
+     "last_post": "2026-11-24T17:50:50+00:00",
+     "score": 59
+    },
+    {
+     "handle": "ok_kremen",
+     "title": "ОК Кременчук",
+     "category": "news",
+     "subscribers": 23200,
+     "language": "uk",
+     "media_id": null,
+     "last_post": "2026-11-24T23:37:32+00:00",
+     "score": 72
+    }
+   ],
+   "links": [
+    {
+     "title": "Кременчуцький Телеграф",
+     "kind": "media_site",
+     "url": "https://telegraf.in.ua"
+    },
+    {
+     "title": "Кременчуцька газета KG.UA",
+     "kind": "media_site",
+     "url": "https://kg.ua"
+    }
+   ]
+  },
+  {
+   "id": "horishni-plavni",
+   "name": "Горішні Плавні",
+   "kind": "city",
+   "raion": "Кременчуцький район",
+   "raion_uid": "107",
+   "hromada_uid": "1084",
+   "occupied": false,
+   "channels": [
+    {
+     "handle": "gorishnie_plavni1",
+     "title": "Горішні Плавні",
+     "category": "news",
+     "subscribers": 23500,
+     "language": "uk",
+     "media_id": null,
+     "last_post": "2026-11-24T23:37:33+00:00",
+     "score": 72
+    },
+    {
+     "handle": "gorishnie_plavni",
+     "title": "Горішні Плавні",
+     "category": "news",
+     "subscribers": 4310,
+     "language": "uk",
+     "media_id": null,
+     "last_post": "2026-11-24T17:34:11+00:00",
+     "score": 65
+    },
+    {
+     "handle": "horishniplavni_2022",
+     "title": "Горішні Плавні 2022",
+     "category": "news",
+     "subscribers": 3960,
+     "language": "uk",
+     "media_id": null,
+     "last_post": "2026-11-24T23:37:43+00:00",
+     "score": 65
+    }
+   ],
+   "links": []
+  },
+  {
+   "id": "lubny",
+   "name": "Лубни",
+   "kind": "city",
+   "raion": "Лубенський район",
+   "raion_uid": "106",
+   "hromada_uid": "1096",
+   "occupied": false,
+   "channels": [
+    {
+     "handle": "lybnusvitlo",
+     "title": "Лубни Тутешні | Світло",
+     "category": "news",
+     "subscribers": 5310,
+     "language": "uk",
+     "media_id": null,
+     "last_post": "2026-11-24T13:30:27+00:00",
+     "score": 66
+    },
+    {
+     "handle": "lybnygde",
+     "title": "Лубни ЩДК?",
+     "category": "news",
+     "subscribers": 6940,
+     "language": "uk",
+     "media_id": null,
+     "last_post": "2026-11-24T18:37:27+00:00",
+     "score": 67
+    }
+   ],
+   "links": []
+  },
+  {
+   "id": "myrhorod",
+   "name": "Миргород",
+   "kind": "city",
+   "raion": "Миргородський район",
+   "raion_uid": "108",
+   "hromada_uid": "1077",
+   "occupied": false,
+   "channels": [
+    {
+     "handle": "myrhorodtown",
+     "title": "Mirgorodtown",
+     "category": "news",
+     "subscribers": 20400,
+     "language": "uk",
+     "media_id": null,
+     "last_post": "2026-11-24T21:28:07+00:00",
+     "score": 72
+    }
+   ],
+   "links": []
+  },
+  {
+   "id": "hadiach",
+   "name": "Гадяч",
+   "kind": "city",
+   "raion": "Миргородський район",
+   "raion_uid": "108",
+   "hromada_uid": "1070",
+   "occupied": false,
+   "channels": [],
+   "links": []
+  },
+  {
+   "id": "pyriatyn",
+   "name": "Пирятин",
+   "kind": "city",
+   "raion": "Лубенський район",
+   "raion_uid": "106",
+   "hromada_uid": "1099",
+   "occupied": false,
+   "channels": [],
+   "links": []
+  }
+ ]
+}

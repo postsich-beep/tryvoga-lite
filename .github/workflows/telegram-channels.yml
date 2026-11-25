@@ -1,7 +1,8 @@
 name: telegram-channels
 
 # Ручна перевірка каналів перед додаванням до переліку сервера: назва, кількість
-# підписників і чи показує канал дописи у вебперегляді. Дописи не зберігаються.
+# підписників, чи показує канал дописи у вебперегляді й коли був останній допис.
+# Тексти дописів не зберігаються й не друкуються.
 
 on:
   workflow_dispatch:
@@ -24,4 +25,4 @@ jobs:
           CHANNELS: ${{ inputs.channels }}
         run: |
           # shellcheck disable=SC2086
-          tools/feed/check_channels.sh $CHANNELS
+          python3 tools/feed/verify_channels.py $CHANNELS

@@ -1,0 +1,176 @@
+{
+ "uid": "8",
+ "title": "Волинська область",
+ "checked_at": "2026-11-25",
+ "oblast": {
+  "channels": [
+   {
+    "handle": "volynskaODA",
+    "title": "Роман Романюк/ Волинська ОДА (ОВА)",
+    "category": "official",
+    "subscribers": 24800,
+    "language": "uk",
+    "media_id": null,
+    "last_post": "2026-11-24T20:36:08+00:00",
+    "score": 72
+   },
+   {
+    "handle": "lutsk_monitor",
+    "title": "ЛУЦЬК СИГНАЛ — LUTSK SIGNAL",
+    "category": "monitoring",
+    "subscribers": 48800,
+    "language": "uk",
+    "media_id": null,
+    "last_post": "2026-11-24T19:33:58+00:00",
+    "score": 75,
+    "rank": 1
+   },
+   {
+    "handle": "volyn_news",
+    "title": "Волинські Новини",
+    "category": "news",
+    "subscribers": 69500,
+    "language": "uk",
+    "media_id": null,
+    "last_post": "2026-11-25T07:23:01+00:00",
+    "score": 81,
+    "rank": 2
+   },
+   {
+    "handle": "lutsk_insider",
+    "title": "Луцьк ⚡️Новини",
+    "category": "news",
+    "subscribers": 21900,
+    "language": "uk",
+    "media_id": null,
+    "last_post": "2026-11-24T20:47:09+00:00",
+    "score": 72,
+    "rank": 3
+   },
+   {
+    "handle": "LutskOfficial",
+    "title": "Славний Луцьк | Графіки Волинь",
+    "category": "news",
+    "subscribers": 17400,
+    "language": "uk",
+    "media_id": null,
+    "last_post": "2026-11-24T20:58:03+00:00",
+    "score": 71,
+    "rank": 4
+   },
+   {
+    "handle": "suspilne_lutsk",
+    "title": "Суспільне Луцьк",
+    "category": "media",
+    "subscribers": 27900,
+    "language": "uk",
+    "media_id": null,
+    "last_post": "2026-11-24T20:47:57+00:00",
+    "score": 73,
+    "rank": 5
+   },
+   {
+    "handle": "volynpost",
+    "title": "ВолиньПост",
+    "category": "media",
+    "subscribers": 3200,
+    "language": "uk",
+    "media_id": null,
+    "last_post": "2026-11-24T14:54:49+00:00",
+    "score": 64,
+    "rank": 6
+   }
+  ],
+  "links": [
+   {
+    "title": "Суспільне Луцьк",
+    "kind": "public_broadcaster",
+    "url": "https://suspilne.media/lutsk"
+   },
+   {
+    "title": "Волинська ОВА",
+    "kind": "authority_site",
+    "url": "https://voladm.gov.ua"
+   }
+  ]
+ },
+ "places": [
+  {
+   "id": "lutsk",
+   "name": "Луцьк",
+   "kind": "oblast_center",
+   "raion": "Луцький район",
+   "raion_uid": "39",
+   "hromada_uid": "225",
+   "occupied": false,
+   "channels": [
+    {
+     "handle": "LutskOfficial",
+     "title": "Славний Луцьк | Графіки Волинь",
+     "category": "news",
+     "subscribers": 17400,
+     "language": "uk",
+     "media_id": null,
+     "last_post": "2026-11-24T20:58:03+00:00",
+     "score": 71
+    }
+   ],
+   "links": []
+  },
+  {
+   "id": "kovel",
+   "name": "Ковель",
+   "kind": "city",
+   "raion": "Ковельський район",
+   "raion_uid": "40",
+   "hromada_uid": "241",
+   "occupied": false,
+   "channels": [],
+   "links": []
+  },
+  {
+   "id": "novovolynsk",
+   "name": "Нововолинськ",
+   "kind": "city",
+   "raion": "Володимирський район",
+   "raion_uid": "38",
+   "hromada_uid": "261",
+   "occupied": false,
+   "channels": [],
+   "links": []
+  },
+  {
+   "id": "volodymyr",
+   "name": "Володимир",
+   "kind": "city",
+   "raion": "Володимирський район",
+   "raion_uid": "38",
+   "hromada_uid": "255",
+   "occupied": false,
+   "channels": [],
+   "links": []
+  },
+  {
+   "id": "kivertsi",
+   "name": "Ківерці",
+   "kind": "city",
+   "raion": "Луцький район",
+   "raion_uid": "39",
+   "hromada_uid": "222",
+   "occupied": false,
+   "channels": [],
+   "links": []
+  },
+  {
+   "id": "kamin-kashyrskyi",
+   "name": "Камінь-Каширський",
+   "kind": "city",
+   "raion": "Камінь-Каширський район",
+   "raion_uid": "41",
+   "hromada_uid": "266",
+   "occupied": false,
+   "channels": [],
+   "links": []
+  }
+ ]
+}

@@ -1,0 +1,492 @@
+{
+ "uid": "19",
+ "name": "Полтавська область",
+ "center": "Полтава",
+ "situation": "free",
+ "oblast_channels": [
+  {
+   "handle": "ZhenyokSay",
+   "title": "Женьок Вещає…",
+   "type": "monitoring",
+   "subscribers": 157808,
+   "subscribers_source": "telemetr.me, 25.11.2026",
+   "language": "uk",
+   "evidence_url": "https://telemetr.me/content/zhenyoksay",
+   "confidence": "medium",
+   "flags": [
+    "anonymous"
+   ],
+   "notes": "Багатообласний канал: «Зведення по безпековій (Сумщина/Полтавщина/Чернігівщина/Київщина)». Переважно Сумщина, тож для Полтавщини він другорядний. Головні полтавські канали не знайдено."
+  },
+  {
+   "handle": "region_poltava_syrena",
+   "title": "ПОЛТАВА НОВИНИ | СИРЕНА",
+   "type": "monitoring",
+   "subscribers": 193019,
+   "subscribers_source": "telemetr.me, 25.11.2026",
+   "language": "uk",
+   "evidence_url": "https://telemetr.me/content/dsns_poltava_syrena",
+   "confidence": "high",
+   "flags": [
+    "anonymous"
+   ],
+   "notes": "Найбільший знайдений канал Полтавщини: «Оперативна інформація про надзвичайні події на Полтавщині». Хендл region_poltava_syrena видно в meta telemetr.me і в заголовку uk.tgstat.com/en/channel/@region_poltava_syrena; адреса telemetr зі старим ім'ям dsns_poltava_syrena — ймовірно, це той самий «ДСНС Полтава Сирена» (detector.media, 2022). Попри колишню назву — НЕ офіційний канал ДСНС. Реклама через @PoltavasirenaBot."
+  }
+ ],
+ "official": [
+  {
+   "name": "Суспільне Полтава (Telegram)",
+   "kind": "public_broadcaster",
+   "telegram": "suspilnepoltava",
+   "url": null,
+   "registered_media": true,
+   "evidence_url": "https://suspilne.media/211479-suspilne-novini-pidpisitsa-na-zrucnij-dla-vas-kanal-informacii/",
+   "confidence": "high",
+   "notes": "Хендл з офіційного переліку регіональних каналів на сайті Суспільного. Підписників не з'ясовано. Сайт розділу, ймовірно, suspilne.media/<місто>/ (за зразком suspilne.media/sumy/), у цій сесії не перевірено, тому url не вказано."
+  },
+  {
+   "name": "Віталій Дяківнич — начальник Полтавської ОВА (68,6 тис. підп., t.me, 25.11.2026)",
+   "kind": "ova_telegram",
+   "telegram": "poltavskaOVA",
+   "url": "https://poda.gov.ua",
+   "registered_media": false,
+   "evidence_url": "https://t.me/s/poltavskaOVA",
+   "confidence": "high",
+   "notes": "Опис: «Офіційна сторінка начальника Полтавської обласної військової адміністрації». Місцеві канали (Mirgorodtown, 0532.ua) пересилають звідси дописи як «Полтавська ОВА» — фактично головний офіційний канал області."
+  },
+  {
+   "name": "Полтавська ОВА | Новини (2,94 тис. підп., верифікований)",
+   "kind": "ova_telegram",
+   "telegram": "poltavskaoda",
+   "url": null,
+   "registered_media": false,
+   "evidence_url": "https://t.me/s/poltavskaoda/14",
+   "confidence": "medium",
+   "notes": "Верифікований канал ОВА; на відкритій сторінці видно лише дописи березня 2022 р., поточну активність не підтверджено — перевірити скриптом. Основний канал — poltavskaOVA."
+  },
+  {
+   "name": "Полтавщина — інтернет-видання poltava.to (19 тис. підп., t.me, 25.11.2026)",
+   "kind": "media_telegram",
+   "telegram": "poltava_to",
+   "url": "https://poltava.to",
+   "registered_media": false,
+   "evidence_url": "https://t.me/s/poltava_to",
+   "confidence": "high",
+   "notes": "Онлайн-видання з редакцією (редактор і телефон указані). Новини Полтави й області: міськрада, суди, інфраструктура. Чат видання — @poltava."
+  },
+  {
+   "name": "Поліція Полтавщини (3,64 тис. підп.)",
+   "kind": "emergency_service",
+   "telegram": "police_polt_obl",
+   "url": "https://pl.npu.gov.ua",
+   "registered_media": false,
+   "evidence_url": "https://t.me/s/police_polt_obl/8265",
+   "confidence": "medium",
+   "notes": "Не названо прямо «ГУНП», але посилається на pl.npu.gov.ua, пересилає НПУ/МВС, соцмережі під іменем police.polt — ймовірно, офіційний канал ГУНП у Полтавській області."
+  }
+ ],
+ "cities": [
+  {
+   "name": "Полтава",
+   "kind": "oblast_center",
+   "hromada": "Полтавська міська громада",
+   "raion": "Полтавський район",
+   "population_approx": 279000,
+   "occupied": false,
+   "channels": [
+    {
+     "handle": "truexapoltava",
+     "title": "Труха⚡Полтава",
+     "type": "news",
+     "subscribers": null,
+     "subscribers_source": null,
+     "language": "uk",
+     "evidence_url": "https://uk.tgstat.com/en/channel/@truexapoltava",
+     "confidence": "medium",
+     "flags": [],
+     "notes": "Хендл видно лише в заголовку tgstat у пошуковій видачі; підписників не з'ясовано. Мережа «Труха» — див. застереження в 22.json (можливий продаж мережі, 06.2026)."
+    },
+    {
+     "handle": "poltava_to",
+     "title": "Полтавщина",
+     "type": "media",
+     "subscribers": 19000,
+     "subscribers_source": "t.me/s/poltava_to, 25.11.2026",
+     "language": "uk",
+     "evidence_url": "https://t.me/s/poltava_to",
+     "confidence": "high",
+     "flags": [],
+     "notes": "Канал видання poltava.to; продубльовано з official області."
+    },
+    {
+     "handle": "pl_zmist",
+     "title": "Зміст. Полтава",
+     "type": "media",
+     "subscribers": 7960,
+     "subscribers_source": "t.me/s/pl_zmist, 25.11.2026",
+     "language": "uk",
+     "evidence_url": "https://t.me/s/pl_zmist",
+     "confidence": "high",
+     "flags": [],
+     "notes": "Незалежне медіа, сайт zmist.pl.ua; «оперативні новини Полтави»."
+    },
+    {
+     "handle": "polltava0532ua",
+     "title": "Сайт міста Полтава 0532.ua",
+     "type": "media",
+     "subscribers": 7530,
+     "subscribers_source": "t.me/s/polltava0532ua, 25.11.2026",
+     "language": "uk",
+     "evidence_url": "https://t.me/s/polltava0532ua?before=29923",
+     "confidence": "high",
+     "flags": [],
+     "notes": "Хендл з подвійним «ll» (так в адресі t.me/s/). Сайт www.0532.ua (мережа міських сайтів)."
+    },
+    {
+     "handle": "poltavanovosti",
+     "title": "Новини Полтава / Полтавские Новости",
+     "type": "news",
+     "subscribers": 1507,
+     "subscribers_source": "telemetr.me, 25.11.2026 (у шапці сторінки — 3,3 тис., розбіжність)",
+     "language": "uk",
+     "evidence_url": "https://telemetr.me/content/poltavanovosti",
+     "confidence": "high",
+     "flags": [],
+     "notes": "Малий; називає себе «Типичная Полтава», дописи українською. Низький пріоритет."
+    }
+   ],
+   "official": [
+    {
+     "name": "Зміст. Полтава (сайт)",
+     "kind": "media_site",
+     "telegram": "pl_zmist",
+     "url": "https://zmist.pl.ua",
+     "registered_media": false,
+     "evidence_url": "https://t.me/s/pl_zmist",
+     "confidence": "high"
+    },
+    {
+     "name": "0532.ua — сайт міста Полтава",
+     "kind": "media_site",
+     "telegram": "polltava0532ua",
+     "url": "https://www.0532.ua",
+     "registered_media": false,
+     "evidence_url": "https://t.me/s/polltava0532ua?before=29923",
+     "confidence": "high"
+    },
+    {
+     "name": "Полтавська міська рада (5 649 підп.)",
+     "kind": "city_council_telegram",
+     "telegram": "radapoltava",
+     "url": "https://rada-poltava.gov.ua",
+     "registered_media": false,
+     "evidence_url": "https://t.me/radapoltava",
+     "confidence": "medium",
+     "notes": "Назва «Полтавська міська рада», опису немає; більше підписників, ніж у rada_poltava. Який із двох основний — перевірити скриптом (дата останнього допису)."
+    },
+    {
+     "name": "Полтавська міська рада — офіційний канал (543 підп.)",
+     "kind": "city_council_telegram",
+     "telegram": "rada_poltava",
+     "url": "https://rada-poltava.gov.ua",
+     "registered_media": false,
+     "evidence_url": "https://t.me/s/rada_poltava",
+     "confidence": "high",
+     "notes": "«Офіційний канал Полтавської міської ради та виконавчого комітету», посилання на rada-poltava.gov.ua. Збігається з кандидатом першої хвилі."
+    },
+    {
+     "name": "Катерина Ямщикова — секретар Полтавської міської ради (4 025 підп.)",
+     "kind": "mayor_telegram",
+     "telegram": "kateryna_yamshchikova",
+     "url": null,
+     "registered_media": false,
+     "evidence_url": "https://t.me/kateryna_yamshchikova",
+     "confidence": "high",
+     "notes": "«Офіційний телеграм-канал секретаря Полтавської міської ради». Чи виконує вона обов'язки міського голови — сторінка не каже (kind mayor_telegram умовно)."
+    },
+    {
+     "name": "Полтавська хвиля",
+     "kind": "media_telegram",
+     "telegram": "poltavawave",
+     "url": null,
+     "evidence_url": "https://t.me/poltavawave",
+     "confidence": "auto",
+     "notes": "Знайдено за пам'яттю консиліуму й перевірено автоматично: назва «Полтавська хвиля» збігається"
+    }
+   ],
+   "notes": "Друга хвиля (25.11.2026): знайдено обласний моніторинговий канал (region_poltava_syrena), канал голови ОВА, видання poltava.to, Зміст, 0532.ua, Труха Полтава. Не знайдено хендлів Полтавської міськради / в.о. міського голови, поліції, ДСНС Полтавщини. Без хендла: «Моя Полтава», «Славна Полтава», «Полтава БЕЗ цензури» — у видачі tgstat/telemetr лише приватні інвайт-ідентифікатори, не додано. Додано (друга хвиля, пізніше): 2 канали міськради, канал секретаря ради, поліція Полтавщини (в official області)."
+  },
+  {
+   "name": "Кременчук",
+   "kind": "city",
+   "hromada": "Кременчуцька міська громада",
+   "raion": "Кременчуцький район",
+   "population_approx": 217000,
+   "occupied": false,
+   "channels": [
+    {
+     "handle": "h_kremenchug",
+     "title": "Х Кременчук",
+     "type": "news",
+     "subscribers": 145000,
+     "subscribers_source": "t.me/s/h_kremenchug, 25.11.2026 (telemetr.me — 144,4 тис.)",
+     "language": "uk",
+     "evidence_url": "https://t.me/s/h_kremenchug?before=86553",
+     "confidence": "high",
+     "flags": [],
+     "notes": "Найбільший канал Кременчука: ДТП, поліція, графіки світла, тривоги по Полтавщині. Новини через @h_kremenchugbot."
+    },
+    {
+     "handle": "kremenchugtruexa",
+     "title": "Труха⚡️Кременчук",
+     "type": "news",
+     "subscribers": 111000,
+     "subscribers_source": "t.me/s/kremenchugtruexa, 25.11.2026 (telemetr.me — 118,8 тис.)",
+     "language": "uk",
+     "evidence_url": "https://t.me/s/kremenchugtruexa",
+     "confidence": "high",
+     "flags": [
+      "registered_media"
+     ],
+     "notes": "Ідентифікатор медіа R40-07087; «Контент 21+». Мережа «Труха» — див. застереження в 22.json. Не плутати з tryxakremenhuk (2 тис., telegram-store) — ймовірно, клон."
+    },
+    {
+     "handle": "gromada_best",
+     "title": "Gromada.Best — Громада Бест-Кременчуцький район",
+     "type": "news",
+     "subscribers": 2599,
+     "subscribers_source": "telemetr.me, 25.11.2026",
+     "language": "uk",
+     "evidence_url": "https://telemetr.me/content/gromada_best",
+     "confidence": "high",
+     "flags": [],
+     "notes": "Новини Кременчуцького району та Глобинської громади."
+    },
+    {
+     "handle": "kremenkop",
+     "title": "Кременчук оперативний",
+     "type": "news",
+     "subscribers": 882,
+     "subscribers_source": "telemetr.me, 25.11.2026",
+     "language": "uk",
+     "evidence_url": "https://telemetr.me/content/kremenkop",
+     "confidence": "high",
+     "flags": [],
+     "notes": "«Лише новини, без політики»; дописи з посиланнями на сайт kop.net.ua. Малий."
+    },
+    {
+     "handle": "telegraf_kremenchuk",
+     "title": "✙ Кременчуцький ТелеграфЪ",
+     "type": "media",
+     "subscribers": 35400,
+     "subscribers_source": "t.me/s/telegraf_kremenchuk, 25.11.2026 (telemetr.me — 35,3 тис.)",
+     "language": "uk",
+     "evidence_url": "https://t.me/s/telegraf_kremenchuk?before=62305",
+     "confidence": "high",
+     "flags": [],
+     "notes": "Канал газети/сайту telegraf.in.ua; редакційний телефон, бот для новин."
+    },
+    {
+     "handle": "ok_kremen",
+     "title": "ОК Кременчук",
+     "type": "news",
+     "subscribers": 23200,
+     "subscribers_source": "t.me/s/ok_kremen, 25.11.2026 (telemetr.me — 23,7 тис.)",
+     "language": "uk",
+     "evidence_url": "https://t.me/s/ok_kremen",
+     "confidence": "high",
+     "flags": [],
+     "notes": "Неофіційний: ДТП, суди, тривоги, графіки світла по місту й району. Операторів не названо."
+    },
+    {
+     "handle": "kgua_news",
+     "title": "KG.UA | Кременчуцька газета",
+     "type": "media",
+     "subscribers": 7790,
+     "subscribers_source": "t.me/s/kgua_news, 25.11.2026",
+     "language": "uk",
+     "evidence_url": "https://t.me/s/kgua_news",
+     "confidence": "high",
+     "flags": [],
+     "notes": "Канал газети KG.UA (редактор Олег Булашев), сайт kg.ua."
+    }
+   ],
+   "official": [
+    {
+     "name": "Віталій Малецький — міський голова Кременчука (6,23 тис. підп.)",
+     "kind": "mayor_telegram",
+     "telegram": "vitalii_maletskyi",
+     "url": null,
+     "registered_media": false,
+     "evidence_url": "https://t.me/s/vitalii_maletskyi?after=364",
+     "confidence": "high",
+     "notes": "Опис — канал міського голови, дописи від першої особи, посилання на його Facebook/Instagram. Без позначки верифікації. Міський канал «Кременчук. Офіційний» поширюється лише за приватним інвайтом — хендла немає."
+    },
+    {
+     "name": "Кременчуцький Телеграф (сайт)",
+     "kind": "media_site",
+     "telegram": "telegraf_kremenchuk",
+     "url": "https://telegraf.in.ua",
+     "registered_media": false,
+     "evidence_url": "https://t.me/s/telegraf_kremenchuk?before=62305",
+     "confidence": "high"
+    },
+    {
+     "name": "Кременчуцька газета KG.UA (сайт)",
+     "kind": "media_site",
+     "telegram": "kgua_news",
+     "url": "https://kg.ua",
+     "registered_media": false,
+     "evidence_url": "https://t.me/s/kgua_news",
+     "confidence": "high"
+    }
+   ],
+   "notes": "Друга хвиля: 7 неофіційних/медійних каналів + канал мера. Міський «Кременчук. Офіційний» — лише приватний інвайт (у застосунок не вставити через t.me/s/). Без хендла: «Патрульна поліція Кременчука» (1,1 тис.), «БУЛАШЕВ 🇺🇦 КРЕМЕНЧУК» (2,3 тис.), «КРЕМЕНЧУЦЬКИЙ РАЙОН» (930)."
+  },
+  {
+   "name": "Горішні Плавні",
+   "kind": "city",
+   "hromada": "Горішньоплавнівська міська громада",
+   "raion": "Кременчуцький район",
+   "population_approx": 50000,
+   "occupied": false,
+   "channels": [
+    {
+     "handle": "gorishnie_plavni1",
+     "title": "Горішні Плавні 🇺🇦",
+     "type": "news",
+     "subscribers": 23500,
+     "subscribers_source": "t.me/s/gorishnie_plavni1, 25.11.2026",
+     "language": "uk",
+     "evidence_url": "https://t.me/s/gorishnie_plavni1?before=4349",
+     "confidence": "high",
+     "flags": [],
+     "notes": "Найбільший міський канал; пересилає повідомлення комунальників і ОВА. Новини: @Hgp_news_bot."
+    },
+    {
+     "handle": "gorishnie_plavni",
+     "title": "Горішні Плавні",
+     "type": "news",
+     "subscribers": 4310,
+     "subscribers_source": "t.me/s/gorishnie_plavni, 25.11.2026",
+     "language": "uk",
+     "evidence_url": "https://t.me/s/gorishnie_plavni",
+     "confidence": "high",
+     "flags": [],
+     "notes": "Неофіційний, новини міста й міськради."
+    },
+    {
+     "handle": "horishniplavni_2022",
+     "title": "Горішні Плавні 2022",
+     "type": "news",
+     "subscribers": 3960,
+     "subscribers_source": "t.me/s/horishniplavni_2022, 25.11.2026",
+     "language": "mixed",
+     "evidence_url": "https://t.me/s/horishniplavni_2022?after=8179",
+     "confidence": "high",
+     "flags": [],
+     "notes": "Агрегатор: загальнонаціональні новини + місцеві; частина тексту російською."
+    }
+   ],
+   "official": [],
+   "notes": "Друга хвиля: 3 неофіційні канали. Офіційного каналу міськради не знайдено."
+  },
+  {
+   "name": "Лубни",
+   "kind": "city",
+   "hromada": "Лубенська міська громада",
+   "raion": "Лубенський район",
+   "population_approx": 45000,
+   "occupied": false,
+   "channels": [
+    {
+     "handle": "lybnusvitlo",
+     "title": "Лубни Тутешні | Світло",
+     "type": "news",
+     "subscribers": 5310,
+     "subscribers_source": "t.me/s/lybnusvitlo, 25.11.2026",
+     "language": "uk",
+     "evidence_url": "https://t.me/s/lybnusvitlo?before=3407",
+     "confidence": "high",
+     "flags": [],
+     "notes": "«Важливі новини в Лубенському районі: Лубни, Пирятин, Хорол, Гребінка, Оржиця, Чорнухи» — підходить і для Пирятина. Багато дописів пересилає з @lybnygde (назву не з'ясовано — кандидат)."
+    },
+    {
+     "handle": "lubnytv",
+     "title": "телестудія Лубни",
+     "type": "media",
+     "subscribers": 513,
+     "subscribers_source": "t.me/lubnytv, 25.11.2026",
+     "language": "uk",
+     "evidence_url": "https://t.me/lubnytv",
+     "confidence": "high",
+     "flags": [],
+     "notes": "«Новини міста Лубни та району, оголошення, прямі трансляції». Малий; сайт не вказано."
+    },
+    {
+     "handle": "lybnygde",
+     "title": "Лубни ЩДК?",
+     "type": "news",
+     "subscribers": 6940,
+     "language": "uk",
+     "evidence_url": "https://t.me/lybnygde",
+     "confidence": "auto",
+     "flags": [
+      "auto_verified"
+     ],
+     "notes": "Знайдено за пам'яттю консиліуму й перевірено автоматично: назва «Лубни ЩДК?» збігається"
+    }
+   ],
+   "official": [],
+   "notes": "Друга хвиля: 2 канали (районний lybnusvitlo + телестудія). Каналу міськради не знайдено."
+  },
+  {
+   "name": "Миргород",
+   "kind": "city",
+   "hromada": "Миргородська міська громада",
+   "raion": "Миргородський район",
+   "population_approx": 39000,
+   "occupied": false,
+   "channels": [
+    {
+     "handle": "myrhorodtown",
+     "title": "Mirgorodtown",
+     "type": "news",
+     "subscribers": 20400,
+     "subscribers_source": "t.me/s/myrhorodtown, 25.11.2026",
+     "language": "uk",
+     "evidence_url": "https://t.me/s/myrhorodtown?before=3846",
+     "confidence": "high",
+     "flags": [],
+     "notes": "«Найбільш цікаві новини міста»; пересилає дописи @poltavskaOVA; світло, пункти незламності."
+    }
+   ],
+   "official": [],
+   "notes": "Друга хвиля: 1 канал. Каналу міськради не знайдено."
+  },
+  {
+   "name": "Гадяч",
+   "kind": "city",
+   "hromada": "Гадяцька міська громада",
+   "raion": "Миргородський район",
+   "population_approx": 22000,
+   "occupied": false,
+   "channels": [],
+   "official": [],
+   "notes": "НЕ ДОСЛІДЖЕНО: спільний ліміт вебпошуку (200 на хід для всіх агентів) вичерпано до початку роботи з цією областю."
+  },
+  {
+   "name": "Пирятин",
+   "kind": "city",
+   "hromada": "Пирятинська міська громада",
+   "raion": "Лубенський район",
+   "population_approx": 15000,
+   "occupied": false,
+   "channels": [],
+   "official": [],
+   "notes": "Окремих каналів не шукали; районний канал Лубенщини lybnusvitlo (див. Лубни) охоплює Пирятин."
+  }
+ ],
+ "researched_at": "2026-11-25",
+ "coverage_notes": "Майже порожньо. Підтверджено лише Telegram Суспільного Полтава (@suspilnepoltava) та багатообласний @ZhenyokSay. Згадка без хендла: detector.media (вересень 2022 р.) називає канал «ДСНС Полтава Сирена» з 225 тис. підписників, хендл невідомий, канал неофіційний попри назву, перевірити. Не зібрано: ОВА та її голова, ДСНС, поліція, місцеві медіа, усі міста. Чисельність населення приблизна (оцінки Держстату 2022 р. з пам'яті), громади й райони за реформою 2020 р. Telegram-хендли неофіційних і міських каналів НЕ зібрано: вебпошук вичерпано (спільний ліміт 200 на хід). Сторінки tgstat і telemetr.io не відкриваються через WebFetch (client_error), telemetr.me і t.me/s/ відкриваються, але лише за адресами з видачі пошуку. Потрібен повторний прохід: запити на кшталт «<місто>» з allowed_domains t.me / telemetr.me / uk.tgstat.com дають хендли в заголовках результатів. ДРУГА ХВИЛЯ (25.11.2026): додано обласний моніторинговий канал region_poltava_syrena (193 тис.), канал голови ОВА poltavskaOVA (68,6 тис.), верифікований poltavskaoda, видання poltava.to; Полтава — 5 каналів, Кременчук — 4, Горішні Плавні — 3, Лубни — 1, Миргород — 1. Досі немає: міськради й мери, поліція, ДСНС Полтавщини."
+}

@@ -1,0 +1,329 @@
+{
+ "uid": "3",
+ "title": "Хмельницька область",
+ "checked_at": "2026-11-25",
+ "oblast": {
+  "channels": [
+   {
+    "handle": "khmelnytskaODA",
+    "title": "Сергій Тюрін, голова Хмельницької ОДА (ОВА)",
+    "category": "official",
+    "subscribers": 19000,
+    "language": "uk",
+    "media_id": null,
+    "last_post": "2026-11-24T17:16:55+00:00",
+    "score": 71
+   },
+   {
+    "handle": "patrolpolice_khmelnytskyi",
+    "title": "Патрульна поліція Хмельницької області",
+    "category": "official",
+    "subscribers": 1330,
+    "language": "uk",
+    "media_id": null,
+    "last_post": "2026-11-24T12:17:18+00:00",
+    "score": 61
+   },
+   {
+    "handle": "truexachmielnicki",
+    "title": "Труха⚡️Хмельницький",
+    "category": "news",
+    "subscribers": 140000,
+    "language": "uk",
+    "media_id": "R40-07065",
+    "last_post": "2026-11-24T21:40:15+00:00",
+    "score": 87,
+    "rank": 1
+   },
+   {
+    "handle": "khmlv",
+    "title": "Хмельницький LIVE",
+    "category": "news",
+    "subscribers": 300000,
+    "language": "uk",
+    "media_id": null,
+    "last_post": "2026-11-24T21:39:50+00:00",
+    "score": 82,
+    "rank": 2
+   },
+   {
+    "handle": "khmelnytskyi_insider",
+    "title": "Хмельницький ⚡️Новини",
+    "category": "news",
+    "subscribers": 40600,
+    "language": "uk",
+    "media_id": null,
+    "last_post": "2026-11-24T20:47:07+00:00",
+    "score": 74,
+    "rank": 3
+   },
+   {
+    "handle": "khmcity",
+    "title": "Хмельницький City",
+    "category": "news",
+    "subscribers": 27800,
+    "language": "uk",
+    "media_id": null,
+    "last_post": "2026-11-24T23:34:59+00:00",
+    "score": 73,
+    "rank": 4
+   },
+   {
+    "handle": "suspilnekhmelnytskyi",
+    "title": "Суспільне Хмельницький",
+    "category": "media",
+    "subscribers": 10700,
+    "language": "uk",
+    "media_id": null,
+    "last_post": "2026-11-24T20:28:11+00:00",
+    "score": 69,
+    "rank": 5
+   }
+  ],
+  "links": [
+   {
+    "title": "Хмельницька ОВА",
+    "kind": "authority_site",
+    "url": "https://adm-km.gov.ua"
+   },
+   {
+    "title": "Суспільне Хмельницький",
+    "kind": "public_broadcaster",
+    "url": "https://suspilne.media/khmelnytskiy/"
+   },
+   {
+    "title": "День за днем",
+    "kind": "media_site",
+    "url": "https://denzadnem.com.ua/"
+   },
+   {
+    "title": "Поділля News",
+    "kind": "media_site",
+    "url": "https://podillyanews.com/"
+   },
+   {
+    "title": "ХМ-ІНСАЙД",
+    "kind": "media_site",
+    "url": "https://xm-inside.com/"
+   },
+   {
+    "title": "Сайт Є",
+    "kind": "media_site",
+    "url": "https://ye.ua/"
+   },
+   {
+    "title": "Суспільне Хмельницький",
+    "kind": "public_broadcaster",
+    "url": "https://suspilne.media/khmelnytskyi/"
+   }
+  ]
+ },
+ "places": [
+  {
+   "id": "khmelnytskyi",
+   "name": "Хмельницький",
+   "kind": "oblast_center",
+   "raion": "Хмельницький район",
+   "raion_uid": "134",
+   "hromada_uid": "1400",
+   "occupied": false,
+   "channels": [
+    {
+     "handle": "khmlv",
+     "title": "Хмельницький LIVE",
+     "category": "news",
+     "subscribers": 300000,
+     "language": "uk",
+     "media_id": null,
+     "last_post": "2026-11-24T21:39:50+00:00",
+     "score": 82
+    },
+    {
+     "handle": "truexachmielnicki",
+     "title": "Труха⚡️Хмельницький",
+     "category": "news",
+     "subscribers": 140000,
+     "language": "uk",
+     "media_id": "R40-07065",
+     "last_post": "2026-11-24T21:40:15+00:00",
+     "score": 87
+    },
+    {
+     "handle": "khmcity",
+     "title": "Хмельницький City",
+     "category": "news",
+     "subscribers": 27800,
+     "language": "uk",
+     "media_id": null,
+     "last_post": "2026-11-24T23:34:59+00:00",
+     "score": 73
+    }
+   ],
+   "links": []
+  },
+  {
+   "id": "kamianets-podilskyi",
+   "name": "Кам'янець-Подільський",
+   "kind": "city",
+   "raion": "Кам’янець-Подільський район",
+   "raion_uid": "135",
+   "hromada_uid": "1427",
+   "occupied": false,
+   "channels": [
+    {
+     "handle": "kamianetsplus",
+     "title": "Kamianets PLUS",
+     "category": "news",
+     "subscribers": 61800,
+     "language": "uk",
+     "media_id": null,
+     "last_post": "2026-11-24T21:56:37+00:00",
+     "score": 76
+    },
+    {
+     "handle": "vkkpinfo",
+     "title": "Вечірній Кам'янець",
+     "category": "media",
+     "subscribers": 2360,
+     "language": "uk",
+     "media_id": null,
+     "last_post": "2026-11-24T18:52:27+00:00",
+     "score": 63
+    },
+    {
+     "handle": "kamianets_online",
+     "title": "Камʼянець online",
+     "category": "news",
+     "subscribers": 2760,
+     "language": "uk",
+     "media_id": null,
+     "last_post": "2026-11-24T08:09:54+00:00",
+     "score": 64
+    }
+   ],
+   "links": [
+    {
+     "title": "Magnolia-TV (Кам'янець-Подільський)",
+     "kind": "media_site",
+     "url": "https://magnolia-tv.com/"
+    }
+   ]
+  },
+  {
+   "id": "shepetivka",
+   "name": "Шепетівка",
+   "kind": "city",
+   "raion": "Шепетівський район",
+   "raion_uid": "136",
+   "hromada_uid": "1420",
+   "occupied": false,
+   "channels": [
+    {
+     "handle": "shepetivka",
+     "title": "Сайт міста Шепетівка",
+     "category": "media",
+     "subscribers": 54100,
+     "language": "uk",
+     "media_id": null,
+     "last_post": "2026-11-24T21:41:14+00:00",
+     "score": 75
+    }
+   ],
+   "links": [
+    {
+     "title": "shepetivka.com.ua — міський новинний сайт",
+     "kind": "media_site",
+     "url": "https://shepetivka.com.ua"
+    }
+   ]
+  },
+  {
+   "id": "netishyn",
+   "name": "Нетішин",
+   "kind": "city",
+   "raion": "Шепетівський район",
+   "raion_uid": "136",
+   "hromada_uid": "1412",
+   "occupied": false,
+   "channels": [],
+   "links": []
+  },
+  {
+   "id": "slavuta",
+   "name": "Славута",
+   "kind": "city",
+   "raion": "Шепетівський район",
+   "raion_uid": "136",
+   "hromada_uid": "1417",
+   "occupied": false,
+   "channels": [
+    {
+     "handle": "slavuta_sity",
+     "title": "Славута, Slavuta _ _ _",
+     "category": "news",
+     "subscribers": 25200,
+     "language": "uk",
+     "media_id": null,
+     "last_post": "2026-11-24T21:59:02+00:00",
+     "score": 72
+    }
+   ],
+   "links": []
+  },
+  {
+   "id": "starokostiantyniv",
+   "name": "Старокостянтинів",
+   "kind": "city",
+   "raion": "Хмельницький район",
+   "raion_uid": "134",
+   "hromada_uid": "1396",
+   "occupied": false,
+   "channels": [
+    {
+     "handle": "Starkon_city",
+     "title": "Старкон.City",
+     "category": "city_life",
+     "subscribers": 14700,
+     "language": "uk",
+     "media_id": null,
+     "last_post": "2026-11-24T20:40:23+00:00",
+     "score": 70
+    }
+   ],
+   "links": []
+  },
+  {
+   "id": "polonne",
+   "name": "Полонне",
+   "kind": "city",
+   "raion": "Шепетівський район",
+   "raion_uid": "136",
+   "hromada_uid": "1414",
+   "occupied": false,
+   "channels": [],
+   "links": []
+  },
+  {
+   "id": "krasyliv",
+   "name": "Красилів",
+   "kind": "city",
+   "raion": "Хмельницький район",
+   "raion_uid": "134",
+   "hromada_uid": "1387",
+   "occupied": false,
+   "channels": [],
+   "links": []
+  },
+  {
+   "id": "volochysk",
+   "name": "Волочиськ",
+   "kind": "city",
+   "raion": "Хмельницький район",
+   "raion_uid": "134",
+   "hromada_uid": "1381",
+   "occupied": false,
+   "channels": [],
+   "links": []
+  }
+ ]
+}

@@ -1,0 +1,467 @@
+{
+ "uid": "24",
+ "name": "Черкаська область",
+ "center": "Черкаси",
+ "situation": "free",
+ "oblast_channels": [
+  {
+   "handle": "news_chrkssy",
+   "title": "News⚡️Cherkassy",
+   "type": "news",
+   "subscribers": 160000,
+   "subscribers_source": "t.me/s/news_chrkssy, 25.11.2026 (telemetr.me — 163,6 тис.)",
+   "language": "uk",
+   "evidence_url": "https://t.me/s/news_chrkssy",
+   "confidence": "high",
+   "flags": [],
+   "notes": "«Найцікавіші Черкаські новини»; контакт @cherkasyin. Не плутати з news_cherkassy (та сама назва, 425 підп. на telegram-store — старий або клон, не додано)."
+  },
+  {
+   "handle": "typicalcherkassy",
+   "title": "Типові Черкаси",
+   "type": "news",
+   "subscribers": 81000,
+   "subscribers_source": "t.me/s/typicalcherkassy, 25.11.2026 (telemetr.me — 81 тис.)",
+   "language": "uk",
+   "evidence_url": "https://t.me/s/typicalcherkassy/43504",
+   "confidence": "high",
+   "flags": [],
+   "notes": "«Актуальні новини Черкас і області»; тривоги, транспорт, погода. Увага: в описі Cherkassy Live згадано @typical_cherkasy — справжній хендл typicalcherkassy (видно в адресах t.me/s/)."
+  }
+ ],
+ "official": [
+  {
+   "name": "Суспільне Черкаси (Telegram; 30,3 тис. підп., t.me/s, 25.11.2026)",
+   "kind": "public_broadcaster",
+   "telegram": "suspilnecherkasy",
+   "url": null,
+   "registered_media": true,
+   "evidence_url": "https://suspilne.media/211479-suspilne-novini-pidpisitsa-na-zrucnij-dla-vas-kanal-informacii/",
+   "confidence": "high",
+   "notes": "Хендл з офіційного переліку регіональних каналів на сайті Суспільного. Підписників не з'ясовано. Сайт розділу, ймовірно, suspilne.media/<місто>/ (за зразком suspilne.media/sumy/), у цій сесії не перевірено, тому url не вказано. Підписники: 30,3 тис. (https://t.me/s/suspilnecherkasy?before=76639, 25.11.2026)."
+  },
+  {
+   "name": "Ігор Табурець — начальник Черкаської ОВА (273 320 підп., t.me, 25.11.2026)",
+   "kind": "ova_telegram",
+   "telegram": "cherkaskaODA",
+   "url": "https://ck-oda.gov.ua",
+   "registered_media": false,
+   "evidence_url": "https://t.me/cherkaskaODA",
+   "confidence": "high",
+   "notes": "Назва «🇺🇦 Ігор Табурець | Начальник Черкаської ОВА». Хендл збігається з official_oblast.json; тепер підтверджено сторінкою t.me. Місцеві канали (Сміла, Умань, Золотоноша) масово пересилають звідси."
+  },
+  {
+   "name": "Про Все | Новини Черкас — онлайн-видання provce.ck.ua (17,4 тис. підп.)",
+   "kind": "media_telegram",
+   "telegram": "provce",
+   "url": "https://provce.ck.ua",
+   "registered_media": false,
+   "evidence_url": "https://t.me/s/provce",
+   "confidence": "high",
+   "notes": "Офіційний канал видання; Черкаси й область."
+  },
+  {
+   "name": "Нова Доба — онлайн-медіа Черкащини (1,13 тис. підп.; ідентифікатор медіа R40-05919)",
+   "kind": "media_telegram",
+   "telegram": "novadoba",
+   "url": "https://novadoba.com.ua",
+   "registered_media": true,
+   "evidence_url": "https://t.me/s/novadoba?after=35056",
+   "confidence": "high",
+   "notes": "Редакція в Черкасах; пише про всю область (Золотоноша, Канів, Монастирище, Городище)."
+  },
+  {
+   "name": "🇺🇦Поліція Черкащини (7,31 тис. підп.)",
+   "kind": "emergency_service",
+   "telegram": "CherkassyPolice",
+   "url": null,
+   "registered_media": false,
+   "evidence_url": "https://t.me/s/CherkassyPolice?before=4442",
+   "confidence": "medium",
+   "notes": "Оперативні повідомлення ГУНП у Черкаській області, контакти підрозділів; посилання на ck.npu.gov.ua немає — офіційність за змістом."
+  },
+  {
+   "name": "Патрульна поліція Черкаської області (1 365 підп.)",
+   "kind": "emergency_service",
+   "telegram": "cherkasypatrolpolice",
+   "url": null,
+   "registered_media": false,
+   "evidence_url": "https://t.me/cherkasypatrolpolice",
+   "confidence": "high",
+   "notes": "Опис: офіційний канал патрульної поліції області."
+  },
+  {
+   "name": "ДСНС Черкаси",
+   "kind": "city_council_telegram",
+   "telegram": "dsns_cherkasy",
+   "url": null,
+   "evidence_url": "https://t.me/dsns_cherkasy",
+   "confidence": "auto",
+   "notes": "Знайдено за пам'яттю консиліуму й перевірено автоматично: назва «ДСНС Черкаси» збігається"
+  }
+ ],
+ "cities": [
+  {
+   "name": "Черкаси",
+   "kind": "oblast_center",
+   "hromada": "Черкаська міська громада",
+   "raion": "Черкаський район",
+   "population_approx": 272000,
+   "occupied": false,
+   "channels": [
+    {
+     "handle": "news_chrkssy",
+     "title": "News⚡️Cherkassy",
+     "type": "news",
+     "subscribers": 160000,
+     "subscribers_source": "t.me/s/news_chrkssy, 25.11.2026",
+     "language": "uk",
+     "evidence_url": "https://t.me/s/news_chrkssy",
+     "confidence": "high",
+     "flags": [],
+     "notes": "Продубльовано з oblast_channels."
+    },
+    {
+     "handle": "typicalcherkassy",
+     "title": "Типові Черкаси",
+     "type": "news",
+     "subscribers": 81000,
+     "subscribers_source": "t.me/s/typicalcherkassy, 25.11.2026",
+     "language": "uk",
+     "evidence_url": "https://t.me/s/typicalcherkassy/43504",
+     "confidence": "high",
+     "flags": [],
+     "notes": "Продубльовано з oblast_channels."
+    },
+    {
+     "handle": "provce",
+     "title": "Про Все | Новини Черкас",
+     "type": "media",
+     "subscribers": 17400,
+     "subscribers_source": "t.me/s/provce, 25.11.2026 (telemetr.me — 18,2 тис.)",
+     "language": "uk",
+     "evidence_url": "https://t.me/s/provce",
+     "confidence": "high",
+     "flags": [],
+     "notes": "Видання provce.ck.ua."
+    },
+    {
+     "handle": "chepost",
+     "title": "CHERKASY POST",
+     "type": "news",
+     "subscribers": 11781,
+     "subscribers_source": "t.me/chepost, 25.11.2026",
+     "language": "uk",
+     "evidence_url": "https://t.me/chepost",
+     "confidence": "medium",
+     "flags": [
+      "anonymous"
+     ],
+     "notes": "«Коротко і ясно»; редакцію не вказано (реклама @servicto), часто посилається на zmi.ck.ua. Дописи українською, проукраїнські; місцеві новини, графіки світла, тривоги."
+    },
+    {
+     "handle": "cherkassylive",
+     "title": "Cherkassy Live",
+     "type": "city_life",
+     "subscribers": 1050,
+     "subscribers_source": "uk.telegram-store.com, 31.10.2026",
+     "language": "uk",
+     "evidence_url": "https://uk.telegram-store.com/catalog/channels/cherkassylive",
+     "confidence": "high",
+     "flags": [],
+     "notes": "Малий; «Черкаси в твоєму смартфоні», з 2017 р."
+    },
+    {
+     "handle": "cherkassynovyny",
+     "title": "Новини Черкас / Новости Черкасс",
+     "type": "news",
+     "subscribers": 613,
+     "subscribers_source": "telemetr.me, 25.11.2026",
+     "language": "uk",
+     "evidence_url": "https://telemetr.me/content/cherkassynovyny",
+     "confidence": "high",
+     "flags": [],
+     "notes": "Агрегатор, малий. Низький пріоритет."
+    }
+   ],
+   "official": [
+    {
+     "name": "Про Все (сайт)",
+     "kind": "media_site",
+     "telegram": "provce",
+     "url": "https://provce.ck.ua",
+     "registered_media": false,
+     "evidence_url": "https://t.me/s/provce",
+     "confidence": "high"
+    },
+    {
+     "name": "Черкаська міська рада (1 335 підп.)",
+     "kind": "city_council_telegram",
+     "telegram": "cherkasy_rada",
+     "url": null,
+     "registered_media": false,
+     "evidence_url": "https://t.me/cherkasy_rada",
+     "confidence": "high",
+     "notes": "Новини міста й робота міської влади, з посиланням на офіційний сайт."
+    }
+   ],
+   "notes": "Друга хвиля: 6 каналів. На telemetr.me видно назви без хендлів: «Труха⚡️Черкаси» (183 383 підп. — найбільший у місті; хендл прихований платним тарифом, бот подачі @cherkasytruexasend_bot → ймовірний хендл cherkasytruexa, додано кандидатом), «Procherk.info» (8,4 тис.), «🇺🇦Поліція Черкащини» (7,3 тис.), «ВІККА Новини Черкаси» (1,8 тис.), «Патрульна поліція Черкаської області» (1,4 тис.), «Мої Черкаси». Хендлів міськради й міського голови не знайдено. Пізніше: знайдено канал міськради cherkasy_rada; поліцію додано в official області. CHERKASY POST (chepost) — дописи українською, проукраїнські, часто посилається на zmi.ck.ua."
+  },
+  {
+   "name": "Умань",
+   "kind": "city",
+   "hromada": "Уманська міська громада",
+   "raion": "Уманський район",
+   "population_approx": 81000,
+   "occupied": false,
+   "channels": [
+    {
+     "handle": "umanstream",
+     "title": "Умань стрім",
+     "type": "news",
+     "subscribers": 6570,
+     "subscribers_source": "t.me/s/umanstream, 25.11.2026",
+     "language": "uk",
+     "evidence_url": "https://t.me/s/umanstream?before=2381",
+     "confidence": "high",
+     "flags": [],
+     "notes": "Місцеві новини, посилається на виконком і ОВА."
+    },
+    {
+     "handle": "umangram",
+     "title": "Умань",
+     "type": "news",
+     "subscribers": 3282,
+     "subscribers_source": "telemetr.me, 25.11.2026 (у шапці 2,3 тис.)",
+     "language": "ru",
+     "evidence_url": "https://telemetr.me/content/umangram",
+     "confidence": "high",
+     "flags": [
+      "ru_language"
+     ],
+     "notes": "Опис російською («Драматичные, важные… новости Умани»), мову дописів не перевірено. Той самий шаблон опису, що й gorishnie_plavni (19.json) — схоже на мережу шаблонних міських каналів."
+    },
+    {
+     "handle": "uman_insider",
+     "title": "Умань ⚡ Новини",
+     "type": "news",
+     "subscribers": null,
+     "subscribers_source": null,
+     "language": "uk",
+     "evidence_url": "https://uk.tgstat.com/en/channel/@uman_insider",
+     "confidence": "medium",
+     "flags": [],
+     "notes": "Хендл лише із заголовка tgstat у видачі; підписників не з'ясовано."
+    }
+   ],
+   "official": [
+    {
+     "name": "Виконавчий комітет Уманської міської ради",
+     "kind": "city_council_telegram",
+     "telegram": "vykonkomumr",
+     "url": null,
+     "registered_media": false,
+     "evidence_url": "https://t.me/s/umanstream?before=2381",
+     "confidence": "medium",
+     "notes": "Хендл видно як джерело офіційних оголошень у дописах «Умань стрім»; саму сторінку каналу не відкривали — назву підтвердить скрипт. Міська голова Ірина Плетньова — Telegram не знайдено (посилання на Facebook)."
+    },
+    {
+     "name": "УМАНЬВОДОКАНАЛ",
+     "kind": "city_council_telegram",
+     "telegram": "umvkofficial",
+     "url": null,
+     "evidence_url": "https://t.me/umvkofficial",
+     "confidence": "auto",
+     "notes": "Знайдено за пам'яттю консиліуму й перевірено автоматично: назва «УМАНЬВОДОКАНАЛ» збігається"
+    }
+   ],
+   "notes": "Друга хвиля: 3 канали + виконком."
+  },
+  {
+   "name": "Сміла",
+   "kind": "city",
+   "hromada": "Смілянська міська громада",
+   "raion": "Черкаський район",
+   "population_approx": 66000,
+   "occupied": false,
+   "channels": [
+    {
+     "handle": "smela_novosti",
+     "title": "Сміла новини / Смела новости",
+     "type": "news",
+     "subscribers": 12052,
+     "subscribers_source": "t.me/smela_novosti, 25.11.2026",
+     "language": "uk",
+     "evidence_url": "https://t.me/smela_novosti",
+     "confidence": "high",
+     "flags": [],
+     "notes": "Найбільший знайдений канал Сміли; мову дописів не перевірено (опис українською). Адмін @smilanovosti."
+    },
+    {
+     "handle": "smila_ua_news",
+     "title": "СМІЛА.ua",
+     "type": "media",
+     "subscribers": 980,
+     "subscribers_source": "t.me/s/smila_ua_news, 25.11.2026",
+     "language": "uk",
+     "evidence_url": "https://t.me/s/smila_ua_news?before=2415",
+     "confidence": "high",
+     "flags": [],
+     "notes": "Канал онлайн-видання «Сміла ua» (smila-ua.com)."
+    }
+   ],
+   "official": [
+    {
+     "name": "Сміла ua (сайт)",
+     "kind": "media_site",
+     "telegram": "smila_ua_news",
+     "url": "https://smila-ua.com",
+     "registered_media": false,
+     "evidence_url": "https://t.me/s/smila_ua_news?before=2415",
+     "confidence": "high"
+    }
+   ],
+   "notes": "Друга хвиля: 2 канали. Міськради не знайдено."
+  },
+  {
+   "name": "Золотоноша",
+   "kind": "city",
+   "hromada": "Золотоніська міська громада",
+   "raion": "Золотоніський район",
+   "population_approx": 27000,
+   "occupied": false,
+   "channels": [
+    {
+     "handle": "zolotonosha",
+     "title": "Золотоноша INFO",
+     "type": "news",
+     "subscribers": 20300,
+     "subscribers_source": "t.me/s/zolotonosha, 25.11.2026",
+     "language": "uk",
+     "evidence_url": "https://t.me/s/zolotonosha?before=3218",
+     "confidence": "high",
+     "flags": [],
+     "notes": "«Новини Золотоноші: міська рада, комунальні, події, оголошення»; чат @zolotonosha_chat."
+    },
+    {
+     "handle": "zolo_live",
+     "title": "Золотоноша Live",
+     "type": "news",
+     "subscribers": 18300,
+     "subscribers_source": "t.me/s/zolo_live, 25.11.2026",
+     "language": "uk",
+     "evidence_url": "https://t.me/s/zolo_live?before=3097",
+     "confidence": "high",
+     "flags": [],
+     "notes": "«Telegram канал міста Золотоноша»: новини, афіша, фото."
+    },
+    {
+     "handle": "Zolotonosha_City",
+     "title": "Золотоноша.City",
+     "type": "media",
+     "subscribers": 826,
+     "subscribers_source": "t.me/s/Zolotonosha_City, 25.11.2026",
+     "language": "uk",
+     "evidence_url": "https://t.me/s/Zolotonosha_City",
+     "confidence": "high",
+     "flags": [],
+     "notes": "Новини громади й району; сайт zoloto.city."
+    }
+   ],
+   "official": [
+    {
+     "name": "Zoloto.City (сайт)",
+     "kind": "media_site",
+     "telegram": "Zolotonosha_City",
+     "url": "https://zoloto.city/",
+     "registered_media": false,
+     "evidence_url": "https://t.me/s/Zolotonosha_City",
+     "confidence": "high"
+    }
+   ],
+   "notes": "Друга хвиля: 3 канали. Міськради не знайдено."
+  },
+  {
+   "name": "Канів",
+   "kind": "city",
+   "hromada": "Канівська міська громада",
+   "raion": "Черкаський район",
+   "population_approx": 23000,
+   "occupied": false,
+   "channels": [
+    {
+     "handle": "kaniv1",
+     "title": "Канів | Дошка оголошень",
+     "type": "city_life",
+     "subscribers": 2006,
+     "subscribers_source": "t.me/kaniv1, 25.11.2026",
+     "language": "uk",
+     "evidence_url": "https://t.me/kaniv1",
+     "confidence": "high",
+     "flags": [],
+     "notes": "Дошка оголошень (купівля/продаж/допомога), не новини. Низький пріоритет."
+    },
+    {
+     "handle": "kanivnet",
+     "title": "kaniv.net — громадський сайт міста Канева",
+     "type": "media",
+     "subscribers": 145,
+     "subscribers_source": "t.me/kanivnet, 25.11.2026",
+     "language": "uk",
+     "evidence_url": "https://t.me/kanivnet",
+     "confidence": "high",
+     "flags": [],
+     "notes": "«Життя Канева та району»; дуже малий."
+    }
+   ],
+   "official": [],
+   "notes": "Друга хвиля: лише дошка оголошень і малий канал громадського сайту; обласне медіа Нова Доба (novadoba) пише й про Канів. kkanivfm — канал на продаж (36 підп.), не додано."
+  },
+  {
+   "name": "Корсунь-Шевченківський",
+   "kind": "city",
+   "hromada": "Корсунь-Шевченківська міська громада",
+   "raion": "Черкаський район",
+   "population_approx": 17000,
+   "occupied": false,
+   "channels": [],
+   "official": [],
+   "notes": "НЕ ДОСЛІДЖЕНО: спільний ліміт вебпошуку (200 на хід для всіх агентів) вичерпано до початку роботи з цією областю."
+  },
+  {
+   "name": "Звенигородка",
+   "kind": "city",
+   "hromada": "Звенигородська міська громада",
+   "raion": "Звенигородський район",
+   "population_approx": 16000,
+   "occupied": false,
+   "channels": [],
+   "official": [],
+   "notes": "НЕ ДОСЛІДЖЕНО: спільний ліміт вебпошуку (200 на хід для всіх агентів) вичерпано до початку роботи з цією областю."
+  },
+  {
+   "name": "Шпола",
+   "kind": "city",
+   "hromada": "Шполянська міська громада",
+   "raion": "Звенигородський район",
+   "population_approx": 16000,
+   "occupied": false,
+   "channels": [],
+   "official": [],
+   "notes": "НЕ ДОСЛІДЖЕНО: спільний ліміт вебпошуку (200 на хід для всіх агентів) вичерпано до початку роботи з цією областю."
+  },
+  {
+   "name": "Ватутіне",
+   "kind": "city",
+   "hromada": "Ватутінська міська громада",
+   "raion": "Звенигородський район",
+   "population_approx": 16000,
+   "occupied": false,
+   "channels": [],
+   "official": [],
+   "notes": "Місто, ймовірно, перейменоване в межах деколонізації (за пам'яттю — «Багачеве», 2024 р.). Не перевірено: уточнити назву, зокрема для пошуку. НЕ ДОСЛІДЖЕНО: спільний ліміт вебпошуку (200 на хід для всіх агентів) вичерпано до початку роботи з цією областю."
+  }
+ ],
+ "researched_at": "2026-11-25",
+ "coverage_notes": "Майже порожньо. Підтверджено лише Telegram Суспільного Черкаси (@suspilnecherkasy). Не зібрано: обласні неофіційні канали, ОВА та її голова, ДСНС, поліція, місцеві медіа, усі міста. Чисельність населення приблизна (оцінки Держстату 2022 р. з пам'яті), громади й райони за реформою 2020 р. Telegram-хендли неофіційних і міських каналів НЕ зібрано: вебпошук вичерпано (спільний ліміт 200 на хід). Сторінки tgstat і telemetr.io не відкриваються через WebFetch (client_error), telemetr.me і t.me/s/ відкриваються, але лише за адресами з видачі пошуку. Потрібен повторний прохід: запити на кшталт «<місто>» з allowed_domains t.me / telemetr.me / uk.tgstat.com дають хендли в заголовках результатів. ДРУГА ХВИЛЯ (25.11.2026): підтверджено канал голови ОВА cherkaskaODA (273 тис.), 2 великі обласні канали (News⚡️Cherkassy 160 тис., Типові Черкаси 81 тис.), Суспільне Черкаси (30,3 тис.), видання Про Все; Черкаси — 6, Умань — 3 + виконком, Сміла — 2, Золотоноша — 3. Прогалини: Труха Черкаси (хендл прихований), поліція й ДСНС, міськради/мери, Канів і менші міста."
+}

@@ -1,0 +1,2993 @@
+{
+ "accepted": [
+  {
+   "uid": "10",
+   "city": "Житомир",
+   "handle": "zhytomyrskaODA",
+   "title": "🇺🇦 Віталій Бунечко – голова Житомирської ОВА",
+   "subscribers": 13500
+  },
+  {
+   "uid": "10",
+   "city": "Житомир",
+   "handle": "dsns_zhytomyr",
+   "title": "Головне управління ДСНС України у Житомирській області",
+   "subscribers": 1800
+  },
+  {
+   "uid": "10",
+   "city": "Житомир",
+   "handle": "truexazhytomyr",
+   "title": "Труха⚡️Житомир",
+   "subscribers": 4
+  },
+  {
+   "uid": "10",
+   "city": "Бердичів",
+   "handle": "berdychiv_online",
+   "title": "Бердичів Online",
+   "subscribers": 11
+  },
+  {
+   "uid": "10",
+   "city": "Бердичів",
+   "handle": "berdychiv_info",
+   "title": "Бердичів Інфо",
+   "subscribers": null
+  },
+  {
+   "uid": "10",
+   "city": "Коростень",
+   "handle": "korosten_info",
+   "title": "КОРОСТЕНЬ-INFO",
+   "subscribers": 13
+  },
+  {
+   "uid": "10",
+   "city": "Звягель",
+   "handle": "zviahel_online",
+   "title": "Звягель Online",
+   "subscribers": 5
+  },
+  {
+   "uid": "10",
+   "city": "Коростишів",
+   "handle": "korostyshiv_info",
+   "title": "Коростишів | Інфо",
+   "subscribers": 666
+  },
+  {
+   "uid": "10",
+   "city": "Радомишль",
+   "handle": "radomyshl_info",
+   "title": "Радомишль ІНФО",
+   "subscribers": 3
+  },
+  {
+   "uid": "10",
+   "city": "Житомир",
+   "handle": "zhytomyr",
+   "title": "Новини Житомира | pzhytomyr",
+   "subscribers": 115000
+  },
+  {
+   "uid": "11",
+   "city": "Ужгород",
+   "handle": "zakarpattya_online",
+   "title": "Закарпаття ОНЛАЙН",
+   "subscribers": 133
+  },
+  {
+   "uid": "11",
+   "city": "Ужгород",
+   "handle": "uzhhorod_online",
+   "title": "Ужгород Online",
+   "subscribers": 7
+  },
+  {
+   "uid": "11",
+   "city": "Ужгород",
+   "handle": "uzhgorod_news",
+   "title": "Типовий Ужгород ☀️ Новини Ужгорода",
+   "subscribers": 39
+  },
+  {
+   "uid": "11",
+   "city": "Мукачево",
+   "handle": "mukachevo_online",
+   "title": "Mukachevo ONLINE",
+   "subscribers": 1
+  },
+  {
+   "uid": "12",
+   "city": "Запоріжжя",
+   "handle": "ivan_fedorov_zp",
+   "title": "🇺🇦 Іван Федоров | Рада Оборони Запорізької обл.",
+   "subscribers": 51800
+  },
+  {
+   "uid": "13",
+   "city": "Івано-Франківськ",
+   "handle": "if247",
+   "title": "Ivano-Frankivsk 24/7 Івано-Франківськ Франківськ",
+   "subscribers": 21
+  },
+  {
+   "uid": "13",
+   "city": "Івано-Франківськ",
+   "handle": "chesnyy_if",
+   "title": "Чесний з Івано-Франківська",
+   "subscribers": 72800
+  },
+  {
+   "uid": "13",
+   "city": "Івано-Франківськ",
+   "handle": "firtka_if",
+   "title": "Агенція новин «Фіртка»",
+   "subscribers": 2960
+  },
+  {
+   "uid": "13",
+   "city": "Яремче",
+   "handle": "yaremche_live",
+   "title": "Яремче.Live",
+   "subscribers": 10500
+  },
+  {
+   "uid": "14",
+   "city": "Київ",
+   "handle": "kyivshchyna",
+   "title": "Київщина",
+   "subscribers": 1
+  },
+  {
+   "uid": "14",
+   "city": "Боярка",
+   "handle": "boyarka_news",
+   "title": "Боярка NEWS",
+   "subscribers": 45
+  },
+  {
+   "uid": "14",
+   "city": "Вишневе",
+   "handle": "vyshneve_news",
+   "title": "Вишневе NEWS🍒Вишневе Новини",
+   "subscribers": 43700
+  },
+  {
+   "uid": "15",
+   "city": "Кропивницький",
+   "handle": "suspilnekropyvnytskyi",
+   "title": "Суспільне Кропивницький",
+   "subscribers": 47200
+  },
+  {
+   "uid": "15",
+   "city": "Кропивницький",
+   "handle": "kirovogradnovyny",
+   "title": "Новини Кіровограда / Кропивницький",
+   "subscribers": 2670
+  },
+  {
+   "uid": "15",
+   "city": "Кропивницький",
+   "handle": "gre4kainfo",
+   "title": "Gre4ka.info",
+   "subscribers": 3090
+  },
+  {
+   "uid": "16",
+   "city": "Луганськ",
+   "handle": "luhanskaVTSA",
+   "title": "🇺🇦Олексій ХАРЧЕНКО Луганська ОВА/OFFICIAL🇺🇦",
+   "subscribers": 14500
+  },
+  {
+   "uid": "16",
+   "city": "Луганськ",
+   "handle": "suspilnedonbas",
+   "title": "Суспільне Донбас",
+   "subscribers": 8910
+  },
+  {
+   "uid": "17",
+   "city": "Миколаїв",
+   "handle": "nikvesti",
+   "title": "МикВісті",
+   "subscribers": 45400
+  },
+  {
+   "uid": "18",
+   "city": "Ізмаїл",
+   "handle": "izmail_now",
+   "title": "Izmail Now",
+   "subscribers": 18400
+  },
+  {
+   "uid": "19",
+   "city": "Полтава",
+   "handle": "rada_poltava",
+   "title": "Полтавська міська рада - офіційний канал",
+   "subscribers": 543
+  },
+  {
+   "uid": "19",
+   "city": "Полтава",
+   "handle": "poltavawave",
+   "title": "Полтавська хвиля",
+   "subscribers": 2290
+  },
+  {
+   "uid": "19",
+   "city": "Полтава",
+   "handle": "suspilnepoltava",
+   "title": "Суспільне Полтава",
+   "subscribers": 55800
+  },
+  {
+   "uid": "19",
+   "city": "Лубни",
+   "handle": "lybnygde",
+   "title": "Лубни ЩДК?",
+   "subscribers": 6940
+  },
+  {
+   "uid": "20",
+   "city": "Суми",
+   "handle": "TryxaSumy",
+   "title": "Труха⚡️Суми | Новини",
+   "subscribers": 5
+  },
+  {
+   "uid": "20",
+   "city": "Суми",
+   "handle": "ppo_symu",
+   "title": "ППО - Суми🇺🇦Тривога",
+   "subscribers": 12200
+  },
+  {
+   "uid": "20",
+   "city": "Суми",
+   "handle": "SumyInside",
+   "title": "SUMY INSIDE | Суми Інсайд",
+   "subscribers": 5610
+  },
+  {
+   "uid": "20",
+   "city": "Суми",
+   "handle": "kordonmedia",
+   "title": "Кордон.Медіа",
+   "subscribers": 44900
+  },
+  {
+   "uid": "20",
+   "city": "Глухів",
+   "handle": "hlukhiv_info",
+   "title": "Глухів INFO",
+   "subscribers": 18800
+  },
+  {
+   "uid": "21",
+   "city": "Тернопіль",
+   "handle": "te20minut",
+   "title": "Новини Тернопіль 20 хвилин",
+   "subscribers": 163
+  },
+  {
+   "uid": "21",
+   "city": "Тернопіль",
+   "handle": "ternopil1",
+   "title": "Тернопіль NEWS",
+   "subscribers": 10
+  },
+  {
+   "uid": "21",
+   "city": "Тернопіль",
+   "handle": "ternopil_news",
+   "title": "Новини Тернопіль | UA",
+   "subscribers": 62
+  },
+  {
+   "uid": "21",
+   "city": "Тернопіль",
+   "handle": "ternopiltruexa",
+   "title": "Тернопіль⚡️Труха",
+   "subscribers": 169000
+  },
+  {
+   "uid": "21",
+   "city": "Тернопіль",
+   "handle": "dsns_ternopil",
+   "title": "ДСНС ТЕРНОПІЛЬ",
+   "subscribers": 1080
+  },
+  {
+   "uid": "21",
+   "city": "Тернопіль",
+   "handle": "suspilneternopil",
+   "title": "Суспільне Тернопіль",
+   "subscribers": 10700
+  },
+  {
+   "uid": "21",
+   "city": "Тернопіль",
+   "handle": "ternopil_golovne",
+   "title": "Тернопіль Головне",
+   "subscribers": 55300
+  },
+  {
+   "uid": "22",
+   "city": "Харків",
+   "handle": "kharkivoda",
+   "title": "Харківська ОВА",
+   "subscribers": 6970
+  },
+  {
+   "uid": "22",
+   "city": "Харків",
+   "handle": "dsns_kharkiv",
+   "title": "ДСНС Харківщини",
+   "subscribers": 4680
+  },
+  {
+   "uid": "22",
+   "city": "Харків",
+   "handle": "gwaramedia",
+   "title": "Ґвара | Новини Харків та область | Гвара",
+   "subscribers": 6410
+  },
+  {
+   "uid": "22",
+   "city": "Харків",
+   "handle": "dumka_media",
+   "title": "Думка. Новини Харкова",
+   "subscribers": 10600
+  },
+  {
+   "uid": "24",
+   "city": "Черкаси",
+   "handle": "dsns_cherkasy",
+   "title": "ДСНС Черкаси",
+   "subscribers": 1300
+  },
+  {
+   "uid": "24",
+   "city": "Черкаси",
+   "handle": "suspilnecherkasy",
+   "title": "Суспільне Черкаси",
+   "subscribers": 30300
+  },
+  {
+   "uid": "24",
+   "city": "Умань",
+   "handle": "umvkofficial",
+   "title": "УМАНЬВОДОКАНАЛ",
+   "subscribers": 2090
+  },
+  {
+   "uid": "25",
+   "city": "Чернігів",
+   "handle": "chernigivskaODA",
+   "title": "🇺🇦 В'ячеслав Чаус/ Чернігівська ОДА (ОВА)",
+   "subscribers": 34000
+  },
+  {
+   "uid": "25",
+   "city": "Чернігів",
+   "handle": "chernihiv_news",
+   "title": "Чернігівські новини",
+   "subscribers": 23
+  },
+  {
+   "uid": "25",
+   "city": "Чернігів",
+   "handle": "chernihivrada",
+   "title": "Пресслужба Чернігівської міської ради",
+   "subscribers": 3940
+  },
+  {
+   "uid": "25",
+   "city": "Ніжин",
+   "handle": "nizhyn_city",
+   "title": "Все про Нежин",
+   "subscribers": 1
+  },
+  {
+   "uid": "25",
+   "city": "Бахмач",
+   "handle": "bakhmach_news",
+   "title": "БАХМАЧ НОВИНИ | НІЖИН НОВИНИ | БОРЗНА НОВИНИ | НІЖИН ТРИВОГА | БАХМАЧ ТРИВОГА | БАХМАЧ ШАХЕД | БАХМАЧ | БАХМАЧ ОПЕРАТИВНИЙ | БАХ",
+   "subscribers": null
+  },
+  {
+   "uid": "25",
+   "city": "Новгород-Сіверський",
+   "handle": "nsiverskyi",
+   "title": "Новгород-Сіверский діти",
+   "subscribers": 2
+  },
+  {
+   "uid": "26",
+   "city": "Чернівці",
+   "handle": "chernivetskaODA",
+   "title": "Руслан Осипенко / Чернівецька ОВА",
+   "subscribers": 32700
+  },
+  {
+   "uid": "26",
+   "city": "Чернівці",
+   "handle": "molbuk",
+   "title": "Молодий буковинець",
+   "subscribers": 12800
+  },
+  {
+   "uid": "26",
+   "city": "Чернівці",
+   "handle": "shpalta_media",
+   "title": "Шпальта. Чернівці",
+   "subscribers": 1340
+  },
+  {
+   "uid": "26",
+   "city": "Чернівці",
+   "handle": "chernivtsi_live",
+   "title": "🇺🇦Чернівці LIVE",
+   "subscribers": 279
+  },
+  {
+   "uid": "26",
+   "city": "Чернівці",
+   "handle": "chernivtsi_online",
+   "title": "ЧЕРНІВЦІ Onlineua",
+   "subscribers": 5
+  },
+  {
+   "uid": "27",
+   "city": "Львів",
+   "handle": "varta1",
+   "title": "VARTA1 Львів Львівщина",
+   "subscribers": 57500
+  },
+  {
+   "uid": "27",
+   "city": "Львів",
+   "handle": "wzlviv",
+   "title": "Work Zone Lviv | Робота Львів",
+   "subscribers": 1
+  },
+  {
+   "uid": "27",
+   "city": "Львів",
+   "handle": "zahid_golovne",
+   "title": "Захід Головне",
+   "subscribers": 2620
+  },
+  {
+   "uid": "27",
+   "city": "Стрий",
+   "handle": "stryi_news",
+   "title": "Stryi News || Стрий Новини🇺🇦",
+   "subscribers": 565
+  },
+  {
+   "uid": "27",
+   "city": "Стрий",
+   "handle": "stryi_online",
+   "title": "Мій Стрий. Оголошення",
+   "subscribers": 4800
+  },
+  {
+   "uid": "27",
+   "city": "Шептицький (до 2024 р. Червоноград)",
+   "handle": "chervonograd_news",
+   "title": "Мій Червоноград TrP",
+   "subscribers": 3
+  },
+  {
+   "uid": "27",
+   "city": "Самбір",
+   "handle": "sambir_news",
+   "title": "Sambir_news",
+   "subscribers": 2
+  },
+  {
+   "uid": "28",
+   "city": "Донецьк",
+   "handle": "donetskaODA",
+   "title": "Донецька ОДА",
+   "subscribers": 2120
+  },
+  {
+   "uid": "28",
+   "city": "Донецьк",
+   "handle": "suspilnedonbas",
+   "title": "Суспільне Донбас",
+   "subscribers": 8910
+  },
+  {
+   "uid": "28",
+   "city": "Донецьк",
+   "handle": "vchasnoua",
+   "title": "Вчасно |Донбас| Війна |Україна|",
+   "subscribers": 10300
+  },
+  {
+   "uid": "28",
+   "city": "Краматорськ",
+   "handle": "kramatorsk_rada",
+   "title": "Краматорська міська рада",
+   "subscribers": 29000
+  },
+  {
+   "uid": "3",
+   "city": "Хмельницький",
+   "handle": "khmelnytskaODA",
+   "title": "🇺🇦Сергій Тюрін, голова Хмельницької ОДА (ОВА)",
+   "subscribers": 19000
+  },
+  {
+   "uid": "3",
+   "city": "Хмельницький",
+   "handle": "podillyanews",
+   "title": "Поділля NEWS",
+   "subscribers": 369
+  },
+  {
+   "uid": "3",
+   "city": "Хмельницький",
+   "handle": "khmelnytskyi_online",
+   "title": "Онлайн Хмельницкий ❗️",
+   "subscribers": 24
+  },
+  {
+   "uid": "3",
+   "city": "Кам'янець-Подільський",
+   "handle": "kamianets_online",
+   "title": "Камʼянець online",
+   "subscribers": 2760
+  },
+  {
+   "uid": "3",
+   "city": "Шепетівка",
+   "handle": "shepetivka_info",
+   "title": "Шепетівка інформує 🏘",
+   "subscribers": 91
+  },
+  {
+   "uid": "3",
+   "city": "Славута",
+   "handle": "slavuta_online",
+   "title": "Славута Online",
+   "subscribers": 1
+  },
+  {
+   "uid": "3",
+   "city": "Славута",
+   "handle": "slavuta_info",
+   "title": "СЛАВУТА • ІНФОРМАЦІЙНА",
+   "subscribers": 3
+  },
+  {
+   "uid": "3",
+   "city": "Красилів",
+   "handle": "krasyliv_info",
+   "title": "Красилів INFO",
+   "subscribers": 1
+  },
+  {
+   "uid": "31",
+   "city": "Київ",
+   "handle": "VA_Kyiv",
+   "title": "КМВА (Київська міська військова адміністрація)",
+   "subscribers": 54500
+  },
+  {
+   "uid": "31",
+   "city": "Київ",
+   "handle": "dsns_kyiv",
+   "title": "ДСНС Києва",
+   "subscribers": 4480
+  },
+  {
+   "uid": "31",
+   "city": "Київ",
+   "handle": "kyivpolice",
+   "title": "Kyivpolice",
+   "subscribers": 1
+  },
+  {
+   "uid": "31",
+   "city": "Київ",
+   "handle": "kyivvlada",
+   "title": "КиївВлада",
+   "subscribers": 7040
+  },
+  {
+   "uid": "31",
+   "city": "Київ",
+   "handle": "hmarochos",
+   "title": "Хмарочос 🚲 🚎 🏛 🌳 🤔",
+   "subscribers": 15500
+  },
+  {
+   "uid": "31",
+   "city": "Київ",
+   "handle": "nazhyvo_kyiv",
+   "title": "Київ. Наживо | Новини Києва",
+   "subscribers": 1660
+  },
+  {
+   "uid": "31",
+   "city": "Київ",
+   "handle": "esvitlo_kyiv",
+   "title": "Світло Є Київ",
+   "subscribers": 859
+  },
+  {
+   "uid": "4",
+   "city": "Вінниця",
+   "handle": "vinnitsa_info",
+   "title": "Вінниця.info | Вінниця Інфо | Новини | Вінниця | Вінницька область",
+   "subscribers": 50200
+  },
+  {
+   "uid": "5",
+   "city": "Рівне",
+   "handle": "radiotrek",
+   "title": "Радіо Трек",
+   "subscribers": 19100
+  },
+  {
+   "uid": "5",
+   "city": "Рівне",
+   "handle": "rivnetruexa",
+   "title": "Рівне⚡️Труха",
+   "subscribers": 117000
+  },
+  {
+   "uid": "5",
+   "city": "Рівне",
+   "handle": "dsns_rivne",
+   "title": "ДСНС Рівненщини",
+   "subscribers": 1990
+  },
+  {
+   "uid": "5",
+   "city": "Рівне",
+   "handle": "suspilnerivne",
+   "title": "Суспільне Рівне",
+   "subscribers": 38800
+  },
+  {
+   "uid": "5",
+   "city": "Вараш",
+   "handle": "varash_news",
+   "title": "Varash News",
+   "subscribers": 351
+  },
+  {
+   "uid": "5",
+   "city": "Рівне",
+   "handle": "rivne_golovne",
+   "title": "Рівне Головне",
+   "subscribers": 264000
+  },
+  {
+   "uid": "5",
+   "city": "Рівне",
+   "handle": "rivnegolovne",
+   "title": "Рівнеська область - Головне",
+   "subscribers": 3
+  },
+  {
+   "uid": "5",
+   "city": "Рівне",
+   "handle": "tvoe_rivne",
+   "title": "Rivne",
+   "subscribers": 4
+  },
+  {
+   "uid": "8",
+   "city": "Луцьк",
+   "handle": "volynnews",
+   "title": "Волинські новини",
+   "subscribers": 9
+  },
+  {
+   "uid": "8",
+   "city": "Луцьк",
+   "handle": "volynpost",
+   "title": "ВолиньПост",
+   "subscribers": 3200
+  },
+  {
+   "uid": "8",
+   "city": "Луцьк",
+   "handle": "suspilnelutsk",
+   "title": "Суспільне Луцьк",
+   "subscribers": 241
+  },
+  {
+   "uid": "8",
+   "city": "Ковель",
+   "handle": "kovel_online",
+   "title": "KOVEL ⭕ ONLINE",
+   "subscribers": 43
+  },
+  {
+   "uid": "9",
+   "city": "Дніпро",
+   "handle": "suspilnednipro",
+   "title": "Суспільне Дніпро",
+   "subscribers": 23700
+  },
+  {
+   "uid": "9",
+   "city": "Дніпро",
+   "handle": "truexadnepr",
+   "title": "Труха⚡️Дніпро | Новини",
+   "subscribers": 401000
+  },
+  {
+   "uid": "9",
+   "city": "Дніпро",
+   "handle": "sirena_dp",
+   "title": "‼️СИРЕНА. ДНІПРО‼️",
+   "subscribers": 243000
+  },
+  {
+   "uid": "9",
+   "city": "Дніпро",
+   "handle": "dnipro_operativ",
+   "title": "Дніпро Оперативний | Резерв",
+   "subscribers": 10
+  },
+  {
+   "uid": "9",
+   "city": "Дніпро",
+   "handle": "dnepr_operativ",
+   "title": "Дніпро Оперативний 🇺🇦| Війна",
+   "subscribers": 313000
+  },
+  {
+   "uid": "9",
+   "city": "Кривий Ріг",
+   "handle": "vilkul",
+   "title": "Олександр Вілкул",
+   "subscribers": 42500
+  },
+  {
+   "uid": "9",
+   "city": "Кривий Ріг",
+   "handle": "rudana_tv",
+   "title": "РУДАНА",
+   "subscribers": 1
+  },
+  {
+   "uid": "9",
+   "city": "Дніпро",
+   "handle": "hyevuy_dp",
+   "title": "ХДніпро",
+   "subscribers": 6
+  }
+ ],
+ "review": [
+  {
+   "uid": "23",
+   "city": "Херсон",
+   "handle": "kherson_non_fake",
+   "title": "ХЕРСОН: Non Fake",
+   "subscribers": 134000,
+   "language": "ru",
+   "why": "російська мова"
+  },
+  {
+   "uid": "28",
+   "city": "Маріуполь",
+   "handle": "mariupolrada",
+   "title": "Маріупольська міська рада",
+   "subscribers": 23800,
+   "language": "uk",
+   "why": "окуповане місто"
+  },
+  {
+   "uid": "28",
+   "city": "Маріуполь",
+   "handle": "andriyshTime",
+   "title": "Андрющенко Time",
+   "subscribers": 30100,
+   "language": "uk",
+   "why": "окуповане місто"
+  },
+  {
+   "uid": "29",
+   "city": "Сімферополь",
+   "handle": "Crimeanwind",
+   "title": "Крымский ветер",
+   "subscribers": 231000,
+   "language": "ru",
+   "why": "російська мова"
+  },
+  {
+   "uid": "29",
+   "city": "Сімферополь",
+   "handle": "krymrealii",
+   "title": "Крым.Реалии",
+   "subscribers": 23100,
+   "language": "ru",
+   "why": "російська мова"
+  },
+  {
+   "uid": "30",
+   "city": "Севастополь",
+   "handle": "Crimeanwind",
+   "title": "Крымский ветер",
+   "subscribers": 231000,
+   "language": "ru",
+   "why": "російська мова"
+  },
+  {
+   "uid": "31",
+   "city": "Оболонський",
+   "handle": "obolon_kyiv",
+   "title": "ОБОЛОНЬ | КИЕВ",
+   "subscribers": 180,
+   "language": "ru",
+   "why": "російська мова"
+  }
+ ],
+ "rejected": [
+  {
+   "uid": "10",
+   "city": "Житомир",
+   "handle": "DSNSZhytomyr",
+   "reason": "not_found"
+  },
+  {
+   "uid": "10",
+   "city": "Житомир",
+   "handle": "zhytomyrtruexa",
+   "reason": "not_found"
+  },
+  {
+   "uid": "10",
+   "city": "Житомир",
+   "handle": "zttruexa",
+   "reason": "not_found"
+  },
+  {
+   "uid": "10",
+   "city": "Житомир",
+   "handle": "zhytomyr_typical",
+   "reason": "not_found"
+  },
+  {
+   "uid": "10",
+   "city": "Житомир",
+   "handle": "zhytomyr_live",
+   "reason": "not_found"
+  },
+  {
+   "uid": "10",
+   "city": "Житомир",
+   "handle": "zhytomyr_online",
+   "reason": "not_found"
+  },
+  {
+   "uid": "10",
+   "city": "Житомир",
+   "handle": "zhitomir_online",
+   "reason": "not_found"
+  },
+  {
+   "uid": "10",
+   "city": "Житомир",
+   "handle": "zhitomirinfo",
+   "reason": "not_found"
+  },
+  {
+   "uid": "10",
+   "city": "Житомир",
+   "handle": "ruporzt",
+   "reason": "not_found"
+  },
+  {
+   "uid": "10",
+   "city": "Житомир",
+   "handle": "zhytomyrcity",
+   "reason": "not_found"
+  },
+  {
+   "uid": "10",
+   "city": "Житомир",
+   "handle": "zt_rada",
+   "reason": "not_found"
+  },
+  {
+   "uid": "10",
+   "city": "Бердичів",
+   "handle": "typical_berdychiv",
+   "reason": "no_preview"
+  },
+  {
+   "uid": "10",
+   "city": "Коростень",
+   "handle": "korosten_online",
+   "reason": "not_found"
+  },
+  {
+   "uid": "10",
+   "city": "Звягель",
+   "handle": "novograd_info",
+   "reason": "no_preview"
+  },
+  {
+   "uid": "10",
+   "city": "Малин",
+   "handle": "MalynCityCouncil",
+   "reason": "not_found"
+  },
+  {
+   "uid": "10",
+   "city": "Малин",
+   "handle": "malyn_online",
+   "reason": "title_mismatch",
+   "title": "MALYN 💎 YOURSELF"
+  },
+  {
+   "uid": "10",
+   "city": "Овруч",
+   "handle": "ovruch_info",
+   "reason": "not_found"
+  },
+  {
+   "uid": "11",
+   "city": "Ужгород",
+   "handle": "mukachevonet",
+   "reason": "not_found"
+  },
+  {
+   "uid": "11",
+   "city": "Ужгород",
+   "handle": "zakarpattia_online",
+   "reason": "not_found"
+  },
+  {
+   "uid": "11",
+   "city": "Ужгород",
+   "handle": "uzhgorod_online",
+   "reason": "not_found"
+  },
+  {
+   "uid": "11",
+   "city": "Ужгород",
+   "handle": "uzhgorodrada",
+   "reason": "not_found"
+  },
+  {
+   "uid": "11",
+   "city": "Ужгород",
+   "handle": "zakarpattya_oda",
+   "reason": "not_found"
+  },
+  {
+   "uid": "11",
+   "city": "Ужгород",
+   "handle": "dsns_zakarpattia",
+   "reason": "not_found"
+  },
+  {
+   "uid": "11",
+   "city": "Ужгород",
+   "handle": "suspilneuzhhorod",
+   "reason": "no_preview"
+  },
+  {
+   "uid": "11",
+   "city": "Ужгород",
+   "handle": "suspilnezakarpattia",
+   "reason": "not_found"
+  },
+  {
+   "uid": "11",
+   "city": "Мукачево",
+   "handle": "mukachevo_news",
+   "reason": "no_preview"
+  },
+  {
+   "uid": "11",
+   "city": "Хуст",
+   "handle": "khust_news",
+   "reason": "no_preview"
+  },
+  {
+   "uid": "11",
+   "city": "Ужгород",
+   "handle": "uzhhorodrada",
+   "reason": "not_found"
+  },
+  {
+   "uid": "11",
+   "city": "Ужгород",
+   "handle": "uzhgorod_rada",
+   "reason": "not_found"
+  },
+  {
+   "uid": "12",
+   "city": "Мелітополь",
+   "handle": "riamelitopol",
+   "reason": "title_mismatch",
+   "title": "РИА Мелитополь"
+  },
+  {
+   "uid": "12",
+   "city": "Мелітополь",
+   "handle": "ivan_fedorov_melitopol",
+   "reason": "not_found"
+  },
+  {
+   "uid": "12",
+   "city": "Бердянськ",
+   "handle": "berdyansk_now",
+   "reason": "not_found"
+  },
+  {
+   "uid": "13",
+   "city": "Івано-Франківськ",
+   "handle": "ifoda_official",
+   "reason": "not_found"
+  },
+  {
+   "uid": "13",
+   "city": "Івано-Франківськ",
+   "handle": "dsns_if",
+   "reason": "not_found"
+  },
+  {
+   "uid": "13",
+   "city": "Івано-Франківськ",
+   "handle": "dsns_ivano_frankivsk",
+   "reason": "not_found"
+  },
+  {
+   "uid": "13",
+   "city": "Івано-Франківськ",
+   "handle": "kurier_if",
+   "reason": "not_found"
+  },
+  {
+   "uid": "13",
+   "city": "Івано-Франківськ",
+   "handle": "kursifua",
+   "reason": "not_found"
+  },
+  {
+   "uid": "13",
+   "city": "Івано-Франківськ",
+   "handle": "iftruexa",
+   "reason": "not_found"
+  },
+  {
+   "uid": "13",
+   "city": "Івано-Франківськ",
+   "handle": "frankivsktruexa",
+   "reason": "not_found"
+  },
+  {
+   "uid": "13",
+   "city": "Івано-Франківськ",
+   "handle": "truexaif",
+   "reason": "not_found"
+  },
+  {
+   "uid": "13",
+   "city": "Івано-Франківськ",
+   "handle": "if_24_7",
+   "reason": "not_found"
+  },
+  {
+   "uid": "13",
+   "city": "Івано-Франківськ",
+   "handle": "frankivsk247",
+   "reason": "not_found"
+  },
+  {
+   "uid": "13",
+   "city": "Івано-Франківськ",
+   "handle": "galka_if",
+   "reason": "not_found"
+  },
+  {
+   "uid": "13",
+   "city": "Івано-Франківськ",
+   "handle": "galkaif",
+   "reason": "title_mismatch",
+   "title": "gallery."
+  },
+  {
+   "uid": "13",
+   "city": "Івано-Франківськ",
+   "handle": "chesnyi_if",
+   "reason": "not_found"
+  },
+  {
+   "uid": "13",
+   "city": "Івано-Франківськ",
+   "handle": "typical_if",
+   "reason": "not_found"
+  },
+  {
+   "uid": "13",
+   "city": "Івано-Франківськ",
+   "handle": "frankivsktp",
+   "reason": "not_found"
+  },
+  {
+   "uid": "13",
+   "city": "Івано-Франківськ",
+   "handle": "martsinkiv",
+   "reason": "no_preview"
+  },
+  {
+   "uid": "13",
+   "city": "Калуш",
+   "handle": "kalush_online",
+   "reason": "not_found"
+  },
+  {
+   "uid": "13",
+   "city": "Калуш",
+   "handle": "typical_kalush",
+   "reason": "not_found"
+  },
+  {
+   "uid": "13",
+   "city": "Калуш",
+   "handle": "vikna_if",
+   "reason": "not_found"
+  },
+  {
+   "uid": "13",
+   "city": "Коломия",
+   "handle": "kolomyia_online",
+   "reason": "not_found"
+  },
+  {
+   "uid": "13",
+   "city": "Коломия",
+   "handle": "kolomyya_news",
+   "reason": "not_found"
+  },
+  {
+   "uid": "13",
+   "city": "Коломия",
+   "handle": "typical_kolomyia",
+   "reason": "not_found"
+  },
+  {
+   "uid": "13",
+   "city": "Надвірна",
+   "handle": "andrijovych",
+   "reason": "not_found"
+  },
+  {
+   "uid": "13",
+   "city": "Надвірна",
+   "handle": "nadvirna_info",
+   "reason": "not_found"
+  },
+  {
+   "uid": "13",
+   "city": "Долина",
+   "handle": "dolyna_info",
+   "reason": "not_found"
+  },
+  {
+   "uid": "13",
+   "city": "Бурштин",
+   "handle": "burshtynrada",
+   "reason": "not_found"
+  },
+  {
+   "uid": "13",
+   "city": "Бурштин",
+   "handle": "burshtyn_info",
+   "reason": "no_preview"
+  },
+  {
+   "uid": "13",
+   "city": "Болехів",
+   "handle": "bolekhiv_info",
+   "reason": "not_found"
+  },
+  {
+   "uid": "13",
+   "city": "Яремче",
+   "handle": "yaremchelive",
+   "reason": "not_found"
+  },
+  {
+   "uid": "13",
+   "city": "Косів",
+   "handle": "kosiv_info",
+   "reason": "not_found"
+  },
+  {
+   "uid": "14",
+   "city": "Київ",
+   "handle": "kyiv_oblast",
+   "reason": "no_preview"
+  },
+  {
+   "uid": "14",
+   "city": "Київ",
+   "handle": "dsns_kyivregion",
+   "reason": "not_found"
+  },
+  {
+   "uid": "14",
+   "city": "Київ",
+   "handle": "police_kyiv_region",
+   "reason": "not_found"
+  },
+  {
+   "uid": "14",
+   "city": "Біла Церква",
+   "handle": "bilatserkva_news",
+   "reason": "title_mismatch",
+   "title": "Bila Tserkva | Times"
+  },
+  {
+   "uid": "14",
+   "city": "Біла Церква",
+   "handle": "bc_news",
+   "reason": "title_mismatch",
+   "title": "BC NEWS"
+  },
+  {
+   "uid": "14",
+   "city": "Біла Церква",
+   "handle": "typical_bc",
+   "reason": "not_found"
+  },
+  {
+   "uid": "14",
+   "city": "Біла Церква",
+   "handle": "bilatserkvarada",
+   "reason": "not_found"
+  },
+  {
+   "uid": "14",
+   "city": "Бровари",
+   "handle": "brovary_news",
+   "reason": "not_found"
+  },
+  {
+   "uid": "14",
+   "city": "Бровари",
+   "handle": "brovary_online",
+   "reason": "not_found"
+  },
+  {
+   "uid": "14",
+   "city": "Бровари",
+   "handle": "typical_brovary",
+   "reason": "not_found"
+  },
+  {
+   "uid": "14",
+   "city": "Бровари",
+   "handle": "brovaryrada",
+   "reason": "not_found"
+  },
+  {
+   "uid": "14",
+   "city": "Бориспіль",
+   "handle": "boryspil_news",
+   "reason": "not_found"
+  },
+  {
+   "uid": "14",
+   "city": "Бориспіль",
+   "handle": "boryspil_city",
+   "reason": "not_found"
+  },
+  {
+   "uid": "14",
+   "city": "Бориспіль",
+   "handle": "boryspilrada",
+   "reason": "not_found"
+  },
+  {
+   "uid": "14",
+   "city": "Ірпінь",
+   "handle": "irpin_news",
+   "reason": "not_found"
+  },
+  {
+   "uid": "14",
+   "city": "Ірпінь",
+   "handle": "irpin_city",
+   "reason": "not_found"
+  },
+  {
+   "uid": "14",
+   "city": "Ірпінь",
+   "handle": "irpinrada",
+   "reason": "not_found"
+  },
+  {
+   "uid": "14",
+   "city": "Ірпінь",
+   "handle": "markushin_oleksandr",
+   "reason": "not_found"
+  },
+  {
+   "uid": "14",
+   "city": "Буча",
+   "handle": "bucha_news",
+   "reason": "not_found"
+  },
+  {
+   "uid": "14",
+   "city": "Буча",
+   "handle": "buchacity",
+   "reason": "no_preview"
+  },
+  {
+   "uid": "14",
+   "city": "Буча",
+   "handle": "bucharada",
+   "reason": "not_found"
+  },
+  {
+   "uid": "14",
+   "city": "Вишгород",
+   "handle": "vyshhorod_news",
+   "reason": "not_found"
+  },
+  {
+   "uid": "14",
+   "city": "Вишгород",
+   "handle": "vyshgorod",
+   "reason": "not_found"
+  },
+  {
+   "uid": "14",
+   "city": "Фастів",
+   "handle": "fastiv_news",
+   "reason": "not_found"
+  },
+  {
+   "uid": "14",
+   "city": "Фастів",
+   "handle": "fastiv",
+   "reason": "not_found"
+  },
+  {
+   "uid": "14",
+   "city": "Обухів",
+   "handle": "obukhiv_news",
+   "reason": "not_found"
+  },
+  {
+   "uid": "14",
+   "city": "Обухів",
+   "handle": "obukhiv",
+   "reason": "not_found"
+  },
+  {
+   "uid": "14",
+   "city": "Васильків",
+   "handle": "vasylkiv_news",
+   "reason": "not_found"
+  },
+  {
+   "uid": "14",
+   "city": "Славутич",
+   "handle": "slavutych_city",
+   "reason": "not_found"
+  },
+  {
+   "uid": "14",
+   "city": "Славутич",
+   "handle": "slavutych",
+   "reason": "no_preview"
+  },
+  {
+   "uid": "14",
+   "city": "Переяслав",
+   "handle": "pereiaslav_news",
+   "reason": "not_found"
+  },
+  {
+   "uid": "14",
+   "city": "Яготин",
+   "handle": "yagotyn_news",
+   "reason": "not_found"
+  },
+  {
+   "uid": "14",
+   "city": "Березань",
+   "handle": "berezan_news",
+   "reason": "not_found"
+  },
+  {
+   "uid": "14",
+   "city": "Українка",
+   "handle": "ukrainka_news",
+   "reason": "not_found"
+  },
+  {
+   "uid": "15",
+   "city": "Кропивницький",
+   "handle": "kr_admin",
+   "reason": "no_preview"
+  },
+  {
+   "uid": "15",
+   "city": "Кропивницький",
+   "handle": "dsns_kirovohrad",
+   "reason": "not_found"
+  },
+  {
+   "uid": "15",
+   "city": "Кропивницький",
+   "handle": "kr_rada",
+   "reason": "no_preview"
+  },
+  {
+   "uid": "15",
+   "city": "Кропивницький",
+   "handle": "gre4ka_info",
+   "reason": "not_found"
+  },
+  {
+   "uid": "16",
+   "city": "Луганськ",
+   "handle": "artem_lysogor",
+   "reason": "not_found"
+  },
+  {
+   "uid": "16",
+   "city": "Луганськ",
+   "handle": "dsns_luhansk",
+   "reason": "not_found"
+  },
+  {
+   "uid": "16",
+   "city": "Луганськ",
+   "handle": "police_luhansk",
+   "reason": "not_found"
+  },
+  {
+   "uid": "16",
+   "city": "Сєвєродонецьк (Сіверськодонецьк)",
+   "handle": "sievierodonetsk_mva",
+   "reason": "not_found"
+  },
+  {
+   "uid": "16",
+   "city": "Лисичанськ",
+   "handle": "lysychansk_mva",
+   "reason": "not_found"
+  },
+  {
+   "uid": "16",
+   "city": "Рубіжне",
+   "handle": "rubizhne_mva",
+   "reason": "not_found"
+  },
+  {
+   "uid": "16",
+   "city": "Кремінна",
+   "handle": "kreminna_mva",
+   "reason": "not_found"
+  },
+  {
+   "uid": "16",
+   "city": "Старобільськ",
+   "handle": "starobilsk_mva",
+   "reason": "not_found"
+  },
+  {
+   "uid": "16",
+   "city": "Сватове",
+   "handle": "svatove_mva",
+   "reason": "not_found"
+  },
+  {
+   "uid": "16",
+   "city": "Щастя",
+   "handle": "shchastia_mva",
+   "reason": "not_found"
+  },
+  {
+   "uid": "17",
+   "city": "Миколаїв",
+   "handle": "senkevychonline",
+   "reason": "not_found"
+  },
+  {
+   "uid": "18",
+   "city": "Ізмаїл",
+   "handle": "izmailnow",
+   "reason": "title_mismatch",
+   "title": "Блядский измаил"
+  },
+  {
+   "uid": "19",
+   "city": "Полтава",
+   "handle": "poltavaoda",
+   "reason": "not_found"
+  },
+  {
+   "uid": "19",
+   "city": "Полтава",
+   "handle": "dsns_poltava",
+   "reason": "not_found"
+  },
+  {
+   "uid": "19",
+   "city": "Полтава",
+   "handle": "poltava",
+   "reason": "no_preview"
+  },
+  {
+   "uid": "20",
+   "city": "Суми",
+   "handle": "sumy_sumy",
+   "reason": "title_mismatch",
+   "title": "Sumy"
+  },
+  {
+   "uid": "20",
+   "city": "Суми",
+   "handle": "people_sumy_tg",
+   "reason": "not_found"
+  },
+  {
+   "uid": "20",
+   "city": "Суми",
+   "handle": "cukr_city",
+   "reason": "not_found"
+  },
+  {
+   "uid": "20",
+   "city": "Суми",
+   "handle": "smr_gov_ua",
+   "reason": "not_found"
+  },
+  {
+   "uid": "20",
+   "city": "Охтирка",
+   "handle": "okhtyrka_info",
+   "reason": "not_found"
+  },
+  {
+   "uid": "20",
+   "city": "Ромни",
+   "handle": "romny_info",
+   "reason": "not_found"
+  },
+  {
+   "uid": "20",
+   "city": "Глухів",
+   "handle": "glukhiv_info",
+   "reason": "not_found"
+  },
+  {
+   "uid": "20",
+   "city": "Лебедин",
+   "handle": "lebedyn_info",
+   "reason": "not_found"
+  },
+  {
+   "uid": "20",
+   "city": "Тростянець",
+   "handle": "trostyanets_info",
+   "reason": "no_preview"
+  },
+  {
+   "uid": "20",
+   "city": "Конотоп",
+   "handle": "konotop_info",
+   "reason": "no_preview"
+  },
+  {
+   "uid": "20",
+   "city": "Кролевець",
+   "handle": "krolevets_info",
+   "reason": "not_found"
+  },
+  {
+   "uid": "21",
+   "city": "Тернопіль",
+   "handle": "typical_ternopil",
+   "reason": "not_found"
+  },
+  {
+   "uid": "21",
+   "city": "Тернопіль",
+   "handle": "ternopil_online",
+   "reason": "not_found"
+  },
+  {
+   "uid": "21",
+   "city": "Тернопіль",
+   "handle": "ternopilcity",
+   "reason": "no_preview"
+  },
+  {
+   "uid": "21",
+   "city": "Тернопіль",
+   "handle": "ternopil_oda",
+   "reason": "not_found"
+  },
+  {
+   "uid": "21",
+   "city": "Чортків",
+   "handle": "chortkiv_news",
+   "reason": "not_found"
+  },
+  {
+   "uid": "21",
+   "city": "Кременець",
+   "handle": "kremenets_news",
+   "reason": "no_preview"
+  },
+  {
+   "uid": "21",
+   "city": "Тернопіль",
+   "handle": "suspilne_ternopil",
+   "reason": "not_found"
+  },
+  {
+   "uid": "21",
+   "city": "Тернопіль",
+   "handle": "nadalsergiy",
+   "reason": "not_found"
+  },
+  {
+   "uid": "21",
+   "city": "Тернопіль",
+   "handle": "nadal_serhiy",
+   "reason": "not_found"
+  },
+  {
+   "uid": "22",
+   "city": "Харків",
+   "handle": "kharkiv_oda",
+   "reason": "not_found"
+  },
+  {
+   "uid": "22",
+   "city": "Харків",
+   "handle": "police_kharkiv",
+   "reason": "not_found"
+  },
+  {
+   "uid": "22",
+   "city": "Харків",
+   "handle": "kharkiv_police",
+   "reason": "not_found"
+  },
+  {
+   "uid": "22",
+   "city": "Харків",
+   "handle": "kharkivpatrolpolice",
+   "reason": "not_found"
+  },
+  {
+   "uid": "22",
+   "city": "Харків",
+   "handle": "gvaramedia",
+   "reason": "not_found"
+  },
+  {
+   "uid": "22",
+   "city": "Харків",
+   "handle": "atn_kharkiv",
+   "reason": "not_found"
+  },
+  {
+   "uid": "22",
+   "city": "Харків",
+   "handle": "kharkivrada",
+   "reason": "not_found"
+  },
+  {
+   "uid": "22",
+   "city": "Лозова",
+   "handle": "lozova_rada",
+   "reason": "not_found"
+  },
+  {
+   "uid": "22",
+   "city": "Ізюм",
+   "handle": "izyumrada",
+   "reason": "not_found"
+  },
+  {
+   "uid": "22",
+   "city": "Куп'янськ",
+   "handle": "kupiansk_rada",
+   "reason": "not_found"
+  },
+  {
+   "uid": "22",
+   "city": "Балаклія",
+   "handle": "balakliia_rada",
+   "reason": "not_found"
+  },
+  {
+   "uid": "22",
+   "city": "Мерефа",
+   "handle": "merefa_rada",
+   "reason": "not_found"
+  },
+  {
+   "uid": "22",
+   "city": "Люботин",
+   "handle": "lubotin_rada",
+   "reason": "not_found"
+  },
+  {
+   "uid": "22",
+   "city": "Первомайський (з 2024 р. Златопіль)",
+   "handle": "zlatopil_rada",
+   "reason": "not_found"
+  },
+  {
+   "uid": "22",
+   "city": "Красноград (з 2024 р. Берестин)",
+   "handle": "berestyn_rada",
+   "reason": "not_found"
+  },
+  {
+   "uid": "22",
+   "city": "Вовчанськ",
+   "handle": "vovchansk_rada",
+   "reason": "not_found"
+  },
+  {
+   "uid": "22",
+   "city": "Богодухів",
+   "handle": "bogodukhiv_rada",
+   "reason": "not_found"
+  },
+  {
+   "uid": "22",
+   "city": "Південне",
+   "handle": "pivdenne_rada",
+   "reason": "not_found"
+  },
+  {
+   "uid": "22",
+   "city": "Куп'янськ",
+   "handle": "kup_razom",
+   "reason": "no_preview"
+  },
+  {
+   "uid": "23",
+   "city": "Херсон",
+   "handle": "vgoru_kherson",
+   "reason": "not_found"
+  },
+  {
+   "uid": "24",
+   "city": "Черкаси",
+   "handle": "ck_oda",
+   "reason": "not_found"
+  },
+  {
+   "uid": "24",
+   "city": "Черкаси",
+   "handle": "procherk",
+   "reason": "title_mismatch",
+   "title": "procherk"
+  },
+  {
+   "uid": "24",
+   "city": "Черкаси",
+   "handle": "dzvinmedia",
+   "reason": "not_found"
+  },
+  {
+   "uid": "24",
+   "city": "Черкаси",
+   "handle": "cherkasytruexa",
+   "reason": "not_found"
+  },
+  {
+   "uid": "25",
+   "city": "Чернігів",
+   "handle": "dsns_chernihiv",
+   "reason": "not_found"
+  },
+  {
+   "uid": "25",
+   "city": "Чернігів",
+   "handle": "police_chernihiv",
+   "reason": "not_found"
+  },
+  {
+   "uid": "25",
+   "city": "Чернігів",
+   "handle": "chaus_vyacheslav",
+   "reason": "not_found"
+  },
+  {
+   "uid": "25",
+   "city": "Чернігів",
+   "handle": "chernihivshchyna",
+   "reason": "title_mismatch",
+   "title": "Черниговщина"
+  },
+  {
+   "uid": "25",
+   "city": "Чернігів",
+   "handle": "typical_chernihiv",
+   "reason": "title_mismatch",
+   "title": "ТЧ"
+  },
+  {
+   "uid": "25",
+   "city": "Чернігів",
+   "handle": "chernihiv_operative",
+   "reason": "not_found"
+  },
+  {
+   "uid": "25",
+   "city": "Чернігів",
+   "handle": "chernigiv_online",
+   "reason": "not_found"
+  },
+  {
+   "uid": "25",
+   "city": "Ніжин",
+   "handle": "nizhyn_news",
+   "reason": "no_preview"
+  },
+  {
+   "uid": "25",
+   "city": "Ніжин",
+   "handle": "nizhynrada",
+   "reason": "not_found"
+  },
+  {
+   "uid": "25",
+   "city": "Прилуки",
+   "handle": "pryluky_news",
+   "reason": "title_mismatch",
+   "title": "Прилуччина"
+  },
+  {
+   "uid": "25",
+   "city": "Прилуки",
+   "handle": "pryluky_city",
+   "reason": "not_found"
+  },
+  {
+   "uid": "25",
+   "city": "Прилуки",
+   "handle": "prylukyrada",
+   "reason": "not_found"
+  },
+  {
+   "uid": "25",
+   "city": "Корюківка",
+   "handle": "koriukivka",
+   "reason": "title_mismatch",
+   "title": "123"
+  },
+  {
+   "uid": "25",
+   "city": "Мена",
+   "handle": "mena_news",
+   "reason": "not_found"
+  },
+  {
+   "uid": "25",
+   "city": "Носівка",
+   "handle": "nosivka_news",
+   "reason": "not_found"
+  },
+  {
+   "uid": "25",
+   "city": "Ічня",
+   "handle": "ichnia_news",
+   "reason": "not_found"
+  },
+  {
+   "uid": "26",
+   "city": "Чернівці",
+   "handle": "dsns_chernivtsi",
+   "reason": "not_found"
+  },
+  {
+   "uid": "26",
+   "city": "Чернівці",
+   "handle": "dsns_cv",
+   "reason": "not_found"
+  },
+  {
+   "uid": "26",
+   "city": "Чернівці",
+   "handle": "bukmedia",
+   "reason": "not_found"
+  },
+  {
+   "uid": "26",
+   "city": "Чернівці",
+   "handle": "bukovyna_online",
+   "reason": "not_found"
+  },
+  {
+   "uid": "26",
+   "city": "Чернівці",
+   "handle": "chernivtsitruexa",
+   "reason": "not_found"
+  },
+  {
+   "uid": "26",
+   "city": "Чернівці",
+   "handle": "truexachernivtsi",
+   "reason": "not_found"
+  },
+  {
+   "uid": "26",
+   "city": "Чернівці",
+   "handle": "cvtruexa",
+   "reason": "not_found"
+  },
+  {
+   "uid": "26",
+   "city": "Чернівці",
+   "handle": "chernivtsi_typical",
+   "reason": "not_found"
+  },
+  {
+   "uid": "26",
+   "city": "Чернівці",
+   "handle": "chernivtsi_news",
+   "reason": "title_mismatch",
+   "title": "Часник🧄Чернiвці"
+  },
+  {
+   "uid": "26",
+   "city": "Чернівці",
+   "handle": "c4_com_ua",
+   "reason": "not_found"
+  },
+  {
+   "uid": "26",
+   "city": "Чернівці",
+   "handle": "chernivtsirada",
+   "reason": "not_found"
+  },
+  {
+   "uid": "26",
+   "city": "Новодністровськ",
+   "handle": "novodnistrovsk_info",
+   "reason": "not_found"
+  },
+  {
+   "uid": "26",
+   "city": "Хотин",
+   "handle": "khotyn_info",
+   "reason": "not_found"
+  },
+  {
+   "uid": "26",
+   "city": "Сторожинець",
+   "handle": "storozhynets_info",
+   "reason": "not_found"
+  },
+  {
+   "uid": "26",
+   "city": "Вижниця",
+   "handle": "vyzhnytsia_info",
+   "reason": "not_found"
+  },
+  {
+   "uid": "27",
+   "city": "Львів",
+   "handle": "nashlviv",
+   "reason": "not_found"
+  },
+  {
+   "uid": "27",
+   "city": "Львів",
+   "handle": "mistoleva",
+   "reason": "not_found"
+  },
+  {
+   "uid": "27",
+   "city": "Львів",
+   "handle": "lvivinfo",
+   "reason": "not_found"
+  },
+  {
+   "uid": "27",
+   "city": "Львів",
+   "handle": "lviv_online",
+   "reason": "not_found"
+  },
+  {
+   "uid": "27",
+   "city": "Львів",
+   "handle": "lviv_news",
+   "reason": "not_found"
+  },
+  {
+   "uid": "27",
+   "city": "Львів",
+   "handle": "lvivtoday",
+   "reason": "not_found"
+  },
+  {
+   "uid": "27",
+   "city": "Львів",
+   "handle": "lvivpolice",
+   "reason": "title_mismatch",
+   "title": "Ракетна небезпека"
+  },
+  {
+   "uid": "27",
+   "city": "Львів",
+   "handle": "zakhid_holovne",
+   "reason": "not_found"
+  },
+  {
+   "uid": "27",
+   "city": "Львів",
+   "handle": "novyny_lvivshchyny",
+   "reason": "not_found"
+  },
+  {
+   "uid": "27",
+   "city": "Дрогобич",
+   "handle": "drohobych_news",
+   "reason": "not_found"
+  },
+  {
+   "uid": "27",
+   "city": "Дрогобич",
+   "handle": "drohobych_online",
+   "reason": "not_found"
+  },
+  {
+   "uid": "27",
+   "city": "Дрогобич",
+   "handle": "drohobych_rada",
+   "reason": "not_found"
+  },
+  {
+   "uid": "27",
+   "city": "Борислав",
+   "handle": "boryslav_news",
+   "reason": "not_found"
+  },
+  {
+   "uid": "27",
+   "city": "Трускавець",
+   "handle": "truskavets_news",
+   "reason": "not_found"
+  },
+  {
+   "uid": "28",
+   "city": "Донецьк",
+   "handle": "pavlokyrylenko_donoda",
+   "reason": "title_mismatch",
+   "title": "Игра Gates of Olympus"
+  },
+  {
+   "uid": "28",
+   "city": "Донецьк",
+   "handle": "vadym_filashkin",
+   "reason": "not_found"
+  },
+  {
+   "uid": "28",
+   "city": "Донецьк",
+   "handle": "suspilne_donbas",
+   "reason": "not_found"
+  },
+  {
+   "uid": "28",
+   "city": "Донецьк",
+   "handle": "novosti_donbassa",
+   "reason": "no_preview"
+  },
+  {
+   "uid": "28",
+   "city": "Донецьк",
+   "handle": "donbasrealii",
+   "reason": "not_found"
+  },
+  {
+   "uid": "28",
+   "city": "Донецьк",
+   "handle": "donbas_realii",
+   "reason": "not_found"
+  },
+  {
+   "uid": "28",
+   "city": "Донецьк",
+   "handle": "dsns_donetsk",
+   "reason": "not_found"
+  },
+  {
+   "uid": "28",
+   "city": "Донецьк",
+   "handle": "police_donetsk",
+   "reason": "not_found"
+  },
+  {
+   "uid": "28",
+   "city": "Маріуполь",
+   "handle": "vboichenko",
+   "reason": "no_preview"
+  },
+  {
+   "uid": "28",
+   "city": "Маріуполь",
+   "handle": "mrpl_city",
+   "reason": "no_preview"
+  },
+  {
+   "uid": "28",
+   "city": "Краматорськ",
+   "handle": "kramatorsk_post",
+   "reason": "not_found"
+  },
+  {
+   "uid": "28",
+   "city": "Слов'янськ",
+   "handle": "slavrada",
+   "reason": "no_preview"
+  },
+  {
+   "uid": "28",
+   "city": "Слов'янськ",
+   "handle": "vadymlyakh",
+   "reason": "not_found"
+  },
+  {
+   "uid": "28",
+   "city": "Бахмут",
+   "handle": "bakhmut_rada",
+   "reason": "not_found"
+  },
+  {
+   "uid": "28",
+   "city": "Костянтинівка",
+   "handle": "konstrada",
+   "reason": "not_found"
+  },
+  {
+   "uid": "28",
+   "city": "Покровськ",
+   "handle": "pokrovsk_rada",
+   "reason": "not_found"
+  },
+  {
+   "uid": "28",
+   "city": "Дружківка",
+   "handle": "druzhkivka_rada",
+   "reason": "not_found"
+  },
+  {
+   "uid": "28",
+   "city": "Мирноград",
+   "handle": "myrnohrad_rada",
+   "reason": "not_found"
+  },
+  {
+   "uid": "28",
+   "city": "Авдіївка",
+   "handle": "avdiivka_rada",
+   "reason": "not_found"
+  },
+  {
+   "uid": "28",
+   "city": "Торецьк",
+   "handle": "toretsk_rada",
+   "reason": "not_found"
+  },
+  {
+   "uid": "28",
+   "city": "Добропілля",
+   "handle": "dobropillia_rada",
+   "reason": "not_found"
+  },
+  {
+   "uid": "28",
+   "city": "Волноваха",
+   "handle": "volnovakha_rada",
+   "reason": "not_found"
+  },
+  {
+   "uid": "28",
+   "city": "Селидове",
+   "handle": "selydove_rada",
+   "reason": "not_found"
+  },
+  {
+   "uid": "28",
+   "city": "Лиман",
+   "handle": "lyman_rada",
+   "reason": "not_found"
+  },
+  {
+   "uid": "29",
+   "city": "Сімферополь",
+   "handle": "ppu_gov_ua",
+   "reason": "not_found"
+  },
+  {
+   "uid": "3",
+   "city": "Хмельницький",
+   "handle": "dsns_khmelnytskyi",
+   "reason": "not_found"
+  },
+  {
+   "uid": "3",
+   "city": "Хмельницький",
+   "handle": "dsns_khm",
+   "reason": "not_found"
+  },
+  {
+   "uid": "3",
+   "city": "Хмельницький",
+   "handle": "khmelnytskyitruexa",
+   "reason": "not_found"
+  },
+  {
+   "uid": "3",
+   "city": "Хмельницький",
+   "handle": "khmtruexa",
+   "reason": "not_found"
+  },
+  {
+   "uid": "3",
+   "city": "Хмельницький",
+   "handle": "truexakhmelnytskyi",
+   "reason": "not_found"
+  },
+  {
+   "uid": "3",
+   "city": "Хмельницький",
+   "handle": "khmelnytskyi_typical",
+   "reason": "not_found"
+  },
+  {
+   "uid": "3",
+   "city": "Хмельницький",
+   "handle": "khmtp",
+   "reason": "not_found"
+  },
+  {
+   "uid": "3",
+   "city": "Хмельницький",
+   "handle": "khmelnytskyi_live",
+   "reason": "not_found"
+  },
+  {
+   "uid": "3",
+   "city": "Хмельницький",
+   "handle": "xm_inside",
+   "reason": "not_found"
+  },
+  {
+   "uid": "3",
+   "city": "Хмельницький",
+   "handle": "denzadnem",
+   "reason": "not_found"
+  },
+  {
+   "uid": "3",
+   "city": "Хмельницький",
+   "handle": "symchyshyn",
+   "reason": "not_found"
+  },
+  {
+   "uid": "3",
+   "city": "Кам'янець-Подільський",
+   "handle": "typical_kamianets",
+   "reason": "not_found"
+  },
+  {
+   "uid": "3",
+   "city": "Кам'янець-Подільський",
+   "handle": "magnoliatv",
+   "reason": "not_found"
+  },
+  {
+   "uid": "3",
+   "city": "Кам'янець-Подільський",
+   "handle": "podolyanin",
+   "reason": "no_preview"
+  },
+  {
+   "uid": "3",
+   "city": "Шепетівка",
+   "handle": "shepetivka_online",
+   "reason": "not_found"
+  },
+  {
+   "uid": "3",
+   "city": "Нетішин",
+   "handle": "netishyn_online",
+   "reason": "not_found"
+  },
+  {
+   "uid": "3",
+   "city": "Нетішин",
+   "handle": "netishyn_info",
+   "reason": "not_found"
+  },
+  {
+   "uid": "3",
+   "city": "Старокостянтинів",
+   "handle": "starkon_info",
+   "reason": "not_found"
+  },
+  {
+   "uid": "3",
+   "city": "Старокостянтинів",
+   "handle": "starokostiantyniv_online",
+   "reason": "not_found"
+  },
+  {
+   "uid": "3",
+   "city": "Полонне",
+   "handle": "polonne_info",
+   "reason": "not_found"
+  },
+  {
+   "uid": "3",
+   "city": "Волочиськ",
+   "handle": "volochysk_info",
+   "reason": "not_found"
+  },
+  {
+   "uid": "3",
+   "city": "Кам'янець-Подільський",
+   "handle": "kamianetslv",
+   "reason": "title_mismatch",
+   "title": "КП"
+  },
+  {
+   "uid": "31",
+   "city": "Київ",
+   "handle": "kyivdigital",
+   "reason": "not_found"
+  },
+  {
+   "uid": "31",
+   "city": "Київ",
+   "handle": "police_kyiv",
+   "reason": "not_found"
+  },
+  {
+   "uid": "31",
+   "city": "Київ",
+   "handle": "patrolpolice_kyiv",
+   "reason": "not_found"
+  },
+  {
+   "uid": "31",
+   "city": "Київ",
+   "handle": "vechirniykyiv",
+   "reason": "not_found"
+  },
+  {
+   "uid": "31",
+   "city": "Київ",
+   "handle": "kyivnazhyvo",
+   "reason": "not_found"
+  },
+  {
+   "uid": "31",
+   "city": "Київ",
+   "handle": "kievdvizh",
+   "reason": "not_found"
+  },
+  {
+   "uid": "31",
+   "city": "Київ",
+   "handle": "kyiv_dvizh",
+   "reason": "title_mismatch",
+   "title": "Пте"
+  },
+  {
+   "uid": "31",
+   "city": "Київ",
+   "handle": "kyivtp",
+   "reason": "not_found"
+  },
+  {
+   "uid": "31",
+   "city": "Деснянський",
+   "handle": "troeshchyna",
+   "reason": "no_preview"
+  },
+  {
+   "uid": "31",
+   "city": "Деснянський",
+   "handle": "troeshina",
+   "reason": "not_found"
+  },
+  {
+   "uid": "31",
+   "city": "Деснянський",
+   "handle": "troyeshchyna",
+   "reason": "not_found"
+  },
+  {
+   "uid": "31",
+   "city": "Деснянський",
+   "handle": "desnrda",
+   "reason": "not_found"
+  },
+  {
+   "uid": "31",
+   "city": "Оболонський",
+   "handle": "obolon_news",
+   "reason": "not_found"
+  },
+  {
+   "uid": "31",
+   "city": "Оболонський",
+   "handle": "obolonrda",
+   "reason": "not_found"
+  },
+  {
+   "uid": "31",
+   "city": "Дарницький",
+   "handle": "poznyaki",
+   "reason": "not_found"
+  },
+  {
+   "uid": "31",
+   "city": "Дарницький",
+   "handle": "poznyaky",
+   "reason": "not_found"
+  },
+  {
+   "uid": "31",
+   "city": "Дарницький",
+   "handle": "osokorky",
+   "reason": "title_mismatch",
+   "title": "osokorky"
+  },
+  {
+   "uid": "31",
+   "city": "Дарницький",
+   "handle": "darnrda",
+   "reason": "not_found"
+  },
+  {
+   "uid": "31",
+   "city": "Святошинський",
+   "handle": "borshchahivka",
+   "reason": "no_preview"
+  },
+  {
+   "uid": "31",
+   "city": "Святошинський",
+   "handle": "borshagovka",
+   "reason": "not_found"
+  },
+  {
+   "uid": "31",
+   "city": "Святошинський",
+   "handle": "svyatoshynrda",
+   "reason": "not_found"
+  },
+  {
+   "uid": "31",
+   "city": "Подільський",
+   "handle": "vynohradar",
+   "reason": "no_preview"
+  },
+  {
+   "uid": "31",
+   "city": "Подільський",
+   "handle": "vinogradar",
+   "reason": "no_preview"
+  },
+  {
+   "uid": "31",
+   "city": "Подільський",
+   "handle": "podilrda",
+   "reason": "not_found"
+  },
+  {
+   "uid": "31",
+   "city": "Голосіївський",
+   "handle": "teremky",
+   "reason": "not_found"
+  },
+  {
+   "uid": "31",
+   "city": "Голосіївський",
+   "handle": "teremki",
+   "reason": "not_found"
+  },
+  {
+   "uid": "31",
+   "city": "Голосіївський",
+   "handle": "holosiivrda",
+   "reason": "not_found"
+  },
+  {
+   "uid": "31",
+   "city": "Дніпровський",
+   "handle": "livoberezhka",
+   "reason": "not_found"
+  },
+  {
+   "uid": "31",
+   "city": "Дніпровський",
+   "handle": "rusanivka",
+   "reason": "title_mismatch",
+   "title": "Киев, Русановка"
+  },
+  {
+   "uid": "31",
+   "city": "Дніпровський",
+   "handle": "dniprrda",
+   "reason": "not_found"
+  },
+  {
+   "uid": "31",
+   "city": "Солом'янський",
+   "handle": "solomianka",
+   "reason": "no_preview"
+  },
+  {
+   "uid": "31",
+   "city": "Солом'янський",
+   "handle": "solomrda",
+   "reason": "not_found"
+  },
+  {
+   "uid": "31",
+   "city": "Печерський",
+   "handle": "pecherskrda",
+   "reason": "not_found"
+  },
+  {
+   "uid": "31",
+   "city": "Шевченківський",
+   "handle": "shevchenkivrda",
+   "reason": "not_found"
+  },
+  {
+   "uid": "4",
+   "city": "Вінниця",
+   "handle": "vinnytskaODA",
+   "reason": "title_mismatch",
+   "title": "vinnytskaODA"
+  },
+  {
+   "uid": "4",
+   "city": "Вінниця",
+   "handle": "dsns_vinnytsia",
+   "reason": "not_found"
+  },
+  {
+   "uid": "4",
+   "city": "Вінниця",
+   "handle": "vinnychyna_online",
+   "reason": "not_found"
+  },
+  {
+   "uid": "4",
+   "city": "Вінниця",
+   "handle": "vinnytsiatruexa",
+   "reason": "not_found"
+  },
+  {
+   "uid": "4",
+   "city": "Вінниця",
+   "handle": "vintruexa",
+   "reason": "not_found"
+  },
+  {
+   "uid": "4",
+   "city": "Вінниця",
+   "handle": "truexavinnytsia",
+   "reason": "not_found"
+  },
+  {
+   "uid": "4",
+   "city": "Вінниця",
+   "handle": "vinnytsia_typical",
+   "reason": "not_found"
+  },
+  {
+   "uid": "4",
+   "city": "Вінниця",
+   "handle": "vintp",
+   "reason": "no_preview"
+  },
+  {
+   "uid": "4",
+   "city": "Вінниця",
+   "handle": "vinnytsiatp",
+   "reason": "not_found"
+  },
+  {
+   "uid": "4",
+   "city": "Вінниця",
+   "handle": "vinnytsia_live",
+   "reason": "not_found"
+  },
+  {
+   "uid": "4",
+   "city": "Вінниця",
+   "handle": "vinnytsia_online",
+   "reason": "not_found"
+  },
+  {
+   "uid": "4",
+   "city": "Вінниця",
+   "handle": "vitatv",
+   "reason": "not_found"
+  },
+  {
+   "uid": "4",
+   "city": "Вінниця",
+   "handle": "myvin",
+   "reason": "title_mismatch",
+   "title": "myvin"
+  },
+  {
+   "uid": "4",
+   "city": "Вінниця",
+   "handle": "SAMorgunov",
+   "reason": "not_found"
+  },
+  {
+   "uid": "4",
+   "city": "Жмеринка",
+   "handle": "zhmerynka_online",
+   "reason": "not_found"
+  },
+  {
+   "uid": "4",
+   "city": "Могилів-Подільський",
+   "handle": "mogpod_online",
+   "reason": "not_found"
+  },
+  {
+   "uid": "4",
+   "city": "Хмільник",
+   "handle": "khmilnyk_online",
+   "reason": "no_preview"
+  },
+  {
+   "uid": "4",
+   "city": "Гайсин",
+   "handle": "haysyn_online",
+   "reason": "not_found"
+  },
+  {
+   "uid": "4",
+   "city": "Тульчин",
+   "handle": "tulchin_online",
+   "reason": "not_found"
+  },
+  {
+   "uid": "4",
+   "city": "Козятин",
+   "handle": "kozyatyn_online",
+   "reason": "not_found"
+  },
+  {
+   "uid": "4",
+   "city": "Козятин",
+   "handle": "kozyatyn_info",
+   "reason": "not_found"
+  },
+  {
+   "uid": "4",
+   "city": "Ладижин",
+   "handle": "ladyzhyn_online",
+   "reason": "not_found"
+  },
+  {
+   "uid": "4",
+   "city": "Калинівка",
+   "handle": "kalynivka_online",
+   "reason": "not_found"
+  },
+  {
+   "uid": "4",
+   "city": "Вінниця",
+   "handle": "online_vinn",
+   "reason": "no_preview"
+  },
+  {
+   "uid": "5",
+   "city": "Рівне",
+   "handle": "rivne1",
+   "reason": "no_preview"
+  },
+  {
+   "uid": "5",
+   "city": "Рівне",
+   "handle": "ogoua",
+   "reason": "not_found"
+  },
+  {
+   "uid": "5",
+   "city": "Рівне",
+   "handle": "chetverta_vlada",
+   "reason": "not_found"
+  },
+  {
+   "uid": "5",
+   "city": "Рівне",
+   "handle": "typical_rivne",
+   "reason": "not_found"
+  },
+  {
+   "uid": "5",
+   "city": "Рівне",
+   "handle": "rivne_online",
+   "reason": "not_found"
+  },
+  {
+   "uid": "5",
+   "city": "Рівне",
+   "handle": "rivnerada",
+   "reason": "not_found"
+  },
+  {
+   "uid": "5",
+   "city": "Рівне",
+   "handle": "rivne_oda",
+   "reason": "not_found"
+  },
+  {
+   "uid": "5",
+   "city": "Дубно",
+   "handle": "dubno_news",
+   "reason": "title_mismatch",
+   "title": "."
+  },
+  {
+   "uid": "5",
+   "city": "Рівне",
+   "handle": "suspilne_rivne",
+   "reason": "title_mismatch",
+   "title": "Віталій Коваль / Фонд Держмайна України"
+  },
+  {
+   "uid": "5",
+   "city": "Рівне",
+   "handle": "rivne1283",
+   "reason": "not_found"
+  },
+  {
+   "uid": "5",
+   "city": "Рівне",
+   "handle": "itvmg",
+   "reason": "title_mismatch",
+   "title": "Milestone college montreal c"
+  },
+  {
+   "uid": "8",
+   "city": "Луцьк",
+   "handle": "volyn24",
+   "reason": "not_found"
+  },
+  {
+   "uid": "8",
+   "city": "Луцьк",
+   "handle": "volyn_online",
+   "reason": "not_found"
+  },
+  {
+   "uid": "8",
+   "city": "Луцьк",
+   "handle": "konkurentua",
+   "reason": "not_found"
+  },
+  {
+   "uid": "8",
+   "city": "Луцьк",
+   "handle": "typical_lutsk",
+   "reason": "not_found"
+  },
+  {
+   "uid": "8",
+   "city": "Луцьк",
+   "handle": "lutsk_online",
+   "reason": "no_preview"
+  },
+  {
+   "uid": "8",
+   "city": "Луцьк",
+   "handle": "lutsktruexa",
+   "reason": "not_found"
+  },
+  {
+   "uid": "8",
+   "city": "Луцьк",
+   "handle": "lutskrada",
+   "reason": "not_found"
+  },
+  {
+   "uid": "8",
+   "city": "Луцьк",
+   "handle": "volyn_oda",
+   "reason": "not_found"
+  },
+  {
+   "uid": "8",
+   "city": "Луцьк",
+   "handle": "dsns_volyn",
+   "reason": "not_found"
+  },
+  {
+   "uid": "8",
+   "city": "Луцьк",
+   "handle": "suspilnevolyn",
+   "reason": "title_mismatch",
+   "title": "R7 Casino"
+  },
+  {
+   "uid": "8",
+   "city": "Ковель",
+   "handle": "kovel_news",
+   "reason": "not_found"
+  },
+  {
+   "uid": "8",
+   "city": "Нововолинськ",
+   "handle": "novovolynsk_news",
+   "reason": "not_found"
+  },
+  {
+   "uid": "8",
+   "city": "Луцьк",
+   "handle": "lutsk_golovne",
+   "reason": "not_found"
+  },
+  {
+   "uid": "9",
+   "city": "Дніпро",
+   "handle": "suspilne_dnipro",
+   "reason": "not_found"
+  },
+  {
+   "uid": "9",
+   "city": "Дніпро",
+   "handle": "dsns_dnipro",
+   "reason": "not_found"
+  },
+  {
+   "uid": "9",
+   "city": "Дніпро",
+   "handle": "police_dnipro",
+   "reason": "no_preview"
+  },
+  {
+   "uid": "9",
+   "city": "Дніпро",
+   "handle": "dnipropatrolpolice",
+   "reason": "not_found"
+  },
+  {
+   "uid": "9",
+   "city": "Дніпро",
+   "handle": "truexadnipro",
+   "reason": "title_mismatch",
+   "title": "Someone"
+  },
+  {
+   "uid": "9",
+   "city": "Дніпро",
+   "handle": "sirena_dnipro",
+   "reason": "title_mismatch",
+   "title": "Сирени Дніпропетровщина🇺🇦"
+  },
+  {
+   "uid": "9",
+   "city": "Дніпро",
+   "handle": "filatov_boris",
+   "reason": "no_preview"
+  },
+  {
+   "uid": "9",
+   "city": "Дніпро",
+   "handle": "borisfilatov",
+   "reason": "not_found"
+  },
+  {
+   "uid": "9",
+   "city": "Дніпро",
+   "handle": "dniprorada",
+   "reason": "title_mismatch",
+   "title": "Продам Логін"
+  },
+  {
+   "uid": "9",
+   "city": "Дніпро",
+   "handle": "dnipro_rada",
+   "reason": "not_found"
+  },
+  {
+   "uid": "9",
+   "city": "Дніпро",
+   "handle": "nashemisto_dnipro",
+   "reason": "not_found"
+  },
+  {
+   "uid": "9",
+   "city": "Дніпро",
+   "handle": "svoi_city",
+   "reason": "no_preview"
+  },
+  {
+   "uid": "9",
+   "city": "Дніпро",
+   "handle": "vgorode_dnipro",
+   "reason": "not_found"
+  },
+  {
+   "uid": "9",
+   "city": "Кривий Ріг",
+   "handle": "o_vilkul",
+   "reason": "not_found"
+  },
+  {
+   "uid": "9",
+   "city": "Кривий Ріг",
+   "handle": "krmisto",
+   "reason": "not_found"
+  },
+  {
+   "uid": "9",
+   "city": "Кривий Ріг",
+   "handle": "1kr_ua",
+   "reason": "not_verified_yet"
+  },
+  {
+   "uid": "9",
+   "city": "Кам'янське",
+   "handle": "kamianske_rada",
+   "reason": "not_found"
+  },
+  {
+   "uid": "9",
+   "city": "Нікополь",
+   "handle": "nikopol_rada",
+   "reason": "not_found"
+  },
+  {
+   "uid": "9",
+   "city": "Павлоград",
+   "handle": "pavlograd_rada",
+   "reason": "not_found"
+  },
+  {
+   "uid": "9",
+   "city": "Дніпро",
+   "handle": "borysfilatov",
+   "reason": "no_preview"
+  },
+  {
+   "uid": "9",
+   "city": "Нікополь",
+   "handle": "nikopolnews",
+   "reason": "no_preview"
+  }
+ ]
+}

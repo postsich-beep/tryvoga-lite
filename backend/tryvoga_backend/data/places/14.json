@@ -1,0 +1,479 @@
+{
+ "uid": "14",
+ "title": "Київська область",
+ "checked_at": "2026-11-25",
+ "oblast": {
+  "channels": [
+   {
+    "handle": "kyivoda",
+    "title": "Київська обласна військова адміністрація",
+    "category": "official",
+    "subscribers": 83900,
+    "language": "uk",
+    "media_id": null,
+    "last_post": "2026-11-24T22:42:53+00:00",
+    "score": 77
+   },
+   {
+    "handle": "tkachenkotymur",
+    "title": "Тимур Ткаченко",
+    "category": "official",
+    "subscribers": 17300,
+    "language": "uk",
+    "media_id": null,
+    "last_post": "2026-11-24T19:14:09+00:00",
+    "score": 71
+   },
+   {
+    "handle": "kyivregionpolice",
+    "title": "ПОЛІЦІЯ КИЇВЩИНИ",
+    "category": "official",
+    "subscribers": 3320,
+    "language": "uk",
+    "media_id": null,
+    "last_post": "2026-11-24T15:30:09+00:00",
+    "score": 64
+   },
+   {
+    "handle": "truexakyiv",
+    "title": "Труха⚡️Київ",
+    "category": "news",
+    "subscribers": 980000,
+    "language": "uk",
+    "media_id": "R40-07068",
+    "last_post": "2026-11-24T20:59:56+00:00",
+    "score": 95,
+    "rank": 1
+   },
+   {
+    "handle": "ppo_kiev",
+    "title": "ППО - Київ🇺🇦Тривога",
+    "category": "monitoring",
+    "subscribers": 178000,
+    "language": "uk",
+    "media_id": null,
+    "last_post": "2026-11-25T06:48:49+00:00",
+    "score": 85,
+    "rank": 2
+   },
+   {
+    "handle": "kiev24",
+    "title": "Київ Головне",
+    "category": "news",
+    "subscribers": 469000,
+    "language": "uk",
+    "media_id": null,
+    "last_post": "2026-11-25T07:14:18+00:00",
+    "score": 89,
+    "rank": 3
+   },
+   {
+    "handle": "kievreal1",
+    "title": "Реальний Київ | Украина",
+    "category": "news",
+    "subscribers": 1550000,
+    "language": "uk",
+    "media_id": null,
+    "last_post": "2026-11-24T21:20:35+00:00",
+    "score": 87,
+    "rank": 4
+   },
+   {
+    "handle": "kyivoperat",
+    "title": "Київ Оперативний | Kyiv Operative",
+    "category": "news",
+    "subscribers": 338000,
+    "language": "uk",
+    "media_id": null,
+    "last_post": "2026-11-24T21:07:30+00:00",
+    "score": 83,
+    "rank": 5
+   },
+   {
+    "handle": "sirena_kyiv",
+    "title": "Сирени Київщина",
+    "category": "monitoring",
+    "subscribers": 5330,
+    "language": "uk",
+    "media_id": null,
+    "last_post": "2026-11-25T07:08:47+00:00",
+    "score": 71,
+    "rank": 6
+   },
+   {
+    "handle": "suspilne_kyiv",
+    "title": "Суспільне Київ",
+    "category": "media",
+    "subscribers": 8530,
+    "language": "uk",
+    "media_id": null,
+    "last_post": "2026-11-24T21:35:45+00:00",
+    "score": 68,
+    "rank": 7
+   }
+  ],
+  "links": [
+   {
+    "title": "Суспільне Київ",
+    "kind": "public_broadcaster",
+    "url": "https://suspilne.media/kyiv/"
+   }
+  ]
+ },
+ "places": [
+  {
+   "id": "bila-tserkva",
+   "name": "Біла Церква",
+   "kind": "city",
+   "raion": "Білоцерківський район",
+   "raion_uid": "73",
+   "hromada_uid": "711",
+   "occupied": false,
+   "channels": [
+    {
+     "handle": "BilaTserkvaBT",
+     "title": "Біла Церква - БЕЗ ТАБУ (Підслухано БЦ)",
+     "category": "news",
+     "subscribers": 85100,
+     "language": "uk",
+     "media_id": null,
+     "last_post": "2026-11-24T19:32:49+00:00",
+     "score": 77
+    },
+    {
+     "handle": "KrokusTV",
+     "title": "Біла Церква - Телеканал Крокус",
+     "category": "media",
+     "subscribers": 16200,
+     "language": "uk",
+     "media_id": null,
+     "last_post": "2026-11-24T17:56:07+00:00",
+     "score": 71
+    }
+   ],
+   "links": []
+  },
+  {
+   "id": "brovary",
+   "name": "Бровари",
+   "kind": "city",
+   "raion": "Броварський район",
+   "raion_uid": "79",
+   "hromada_uid": "684",
+   "occupied": false,
+   "channels": [
+    {
+     "handle": "bro_revisor",
+     "title": "Громадський ревізор. Бровари",
+     "category": "news",
+     "subscribers": 150000,
+     "language": "uk",
+     "media_id": null,
+     "last_post": "2026-11-24T23:19:23+00:00",
+     "score": 79
+    },
+    {
+     "handle": "trybunabrovary",
+     "title": "Трибуна - Бровари",
+     "category": "news",
+     "subscribers": 87500,
+     "language": "uk",
+     "media_id": null,
+     "last_post": "2026-11-24T23:39:58+00:00",
+     "score": 77
+    }
+   ],
+   "links": []
+  },
+  {
+   "id": "irpin",
+   "name": "Ірпінь",
+   "kind": "city",
+   "raion": "Бучанський район",
+   "raion_uid": "75",
+   "hromada_uid": "706",
+   "occupied": false,
+   "channels": [
+    {
+     "handle": "bucha_live",
+     "title": "BUCHA LIVE",
+     "category": "news",
+     "subscribers": 51800,
+     "language": "uk",
+     "media_id": null,
+     "last_post": "2026-11-24T20:20:11+00:00",
+     "score": 75
+    },
+    {
+     "handle": "irpinonline",
+     "title": "Ірпінь Буча Гостомель Тайм | Новини | Тривога",
+     "category": "news",
+     "subscribers": 5730,
+     "language": "uk",
+     "media_id": null,
+     "last_post": "2026-11-24T20:20:20+00:00",
+     "score": 66
+    }
+   ],
+   "links": []
+  },
+  {
+   "id": "boryspil",
+   "name": "Бориспіль",
+   "kind": "city",
+   "raion": "Бориспільський район",
+   "raion_uid": "78",
+   "hromada_uid": "733",
+   "occupied": false,
+   "channels": [
+    {
+     "handle": "ivisti",
+     "title": "ВІСТІ Новини Бориспіль",
+     "category": "media",
+     "subscribers": 11500,
+     "language": "uk",
+     "media_id": null,
+     "last_post": "2026-11-24T22:42:01+00:00",
+     "score": 69
+    }
+   ],
+   "links": []
+  },
+  {
+   "id": "fastiv",
+   "name": "Фастів",
+   "kind": "city",
+   "raion": "Фастівський район",
+   "raion_uid": "77",
+   "hromada_uid": "697",
+   "occupied": false,
+   "channels": [],
+   "links": []
+  },
+  {
+   "id": "vyshneve",
+   "name": "Вишневе",
+   "kind": "city",
+   "raion": "Бучанський район",
+   "raion_uid": "75",
+   "hromada_uid": "703",
+   "occupied": false,
+   "channels": [
+    {
+     "handle": "vishnevoe",
+     "title": "Місто Вишневе",
+     "category": "city_life",
+     "subscribers": 15100,
+     "language": "uk",
+     "media_id": null,
+     "last_post": "2026-11-24T18:13:01+00:00",
+     "score": 70
+    },
+    {
+     "handle": "vyshneve_news",
+     "title": "Вишневе NEWS🍒Вишневе Новини",
+     "category": "news",
+     "subscribers": 43700,
+     "language": "uk",
+     "media_id": null,
+     "last_post": "2026-11-24T20:20:21+00:00",
+     "score": 75
+    }
+   ],
+   "links": []
+  },
+  {
+   "id": "bucha",
+   "name": "Буча",
+   "kind": "city",
+   "raion": "Бучанський район",
+   "raion_uid": "75",
+   "hromada_uid": "702",
+   "occupied": false,
+   "channels": [
+    {
+     "handle": "bucha_live",
+     "title": "BUCHA LIVE",
+     "category": "news",
+     "subscribers": 51800,
+     "language": "uk",
+     "media_id": null,
+     "last_post": "2026-11-24T20:20:11+00:00",
+     "score": 75
+    }
+   ],
+   "links": []
+  },
+  {
+   "id": "vasylkiv",
+   "name": "Васильків",
+   "kind": "city",
+   "raion": "Обухівський район",
+   "raion_uid": "76",
+   "hromada_uid": "725",
+   "occupied": false,
+   "channels": [
+    {
+     "handle": "podslushano_vasilkov",
+     "title": "Підслухано Васильків",
+     "category": "news",
+     "subscribers": 17300,
+     "language": "uk",
+     "media_id": null,
+     "last_post": "2026-11-24T19:48:33+00:00",
+     "score": 71
+    }
+   ],
+   "links": []
+  },
+  {
+   "id": "boiarka",
+   "name": "Боярка",
+   "kind": "city",
+   "raion": "Фастівський район",
+   "raion_uid": "77",
+   "hromada_uid": "691",
+   "occupied": false,
+   "channels": [
+    {
+     "handle": "mistoboyarka",
+     "title": "БОЯРСЬКА МТГ | НОВИНИ",
+     "category": "news",
+     "subscribers": 11400,
+     "language": "uk",
+     "media_id": null,
+     "last_post": "2026-11-24T20:19:58+00:00",
+     "score": 69
+    }
+   ],
+   "links": []
+  },
+  {
+   "id": "vyshhorod",
+   "name": "Вишгород",
+   "kind": "city",
+   "raion": "Вишгородський район",
+   "raion_uid": "74",
+   "hromada_uid": "744",
+   "occupied": false,
+   "channels": [
+    {
+     "handle": "vyshgorod_info",
+     "title": "Вишгород INFO",
+     "category": "news",
+     "subscribers": 2070,
+     "language": "uk",
+     "media_id": null,
+     "last_post": "2026-11-24T21:03:02+00:00",
+     "score": 62
+    }
+   ],
+   "links": []
+  },
+  {
+   "id": "obukhiv",
+   "name": "Обухів",
+   "kind": "city",
+   "raion": "Обухівський район",
+   "raion_uid": "76",
+   "hromada_uid": "729",
+   "occupied": false,
+   "channels": [
+    {
+     "handle": "OBUKHIVFIRST",
+     "title": "Обухів first!",
+     "category": "news",
+     "subscribers": 6760,
+     "language": "uk",
+     "media_id": null,
+     "last_post": "2026-11-24T14:57:22+00:00",
+     "score": 67
+    }
+   ],
+   "links": []
+  },
+  {
+   "id": "pereiaslav",
+   "name": "Переяслав",
+   "kind": "city",
+   "raion": "Бориспільський район",
+   "raion_uid": "78",
+   "hromada_uid": "738",
+   "occupied": false,
+   "channels": [],
+   "links": []
+  },
+  {
+   "id": "slavutych",
+   "name": "Славутич",
+   "kind": "city",
+   "raion": "Вишгородський район",
+   "raion_uid": "74",
+   "hromada_uid": "750",
+   "occupied": false,
+   "channels": [
+    {
+     "handle": "slavutych_mr",
+     "title": "Славутицька міська рада",
+     "category": "official",
+     "subscribers": 5980,
+     "language": "uk",
+     "media_id": null,
+     "last_post": "2026-11-24T23:09:52+00:00",
+     "score": 67
+    }
+   ],
+   "links": [
+    {
+     "title": "Славутицька міська рада — канал міських новин",
+     "kind": "council_site",
+     "url": "https://e-slavutych.gov.ua"
+    }
+   ]
+  },
+  {
+   "id": "iahotyn",
+   "name": "Яготин",
+   "kind": "city",
+   "raion": "Бориспільський район",
+   "raion_uid": "78",
+   "hromada_uid": "743",
+   "occupied": false,
+   "channels": [],
+   "links": []
+  },
+  {
+   "id": "berezan",
+   "name": "Березань",
+   "kind": "city",
+   "raion": "Броварський район",
+   "raion_uid": "79",
+   "hromada_uid": "683",
+   "occupied": false,
+   "channels": [],
+   "links": []
+  },
+  {
+   "id": "ukrainka",
+   "name": "Українка",
+   "kind": "city",
+   "raion": "Обухівський район",
+   "raion_uid": "76",
+   "hromada_uid": "731",
+   "occupied": false,
+   "channels": [
+    {
+     "handle": "Overhear_Ukrainka",
+     "title": "Новини м. Українка (Підслухано)",
+     "category": "news",
+     "subscribers": 6320,
+     "language": "uk",
+     "media_id": null,
+     "last_post": "2026-11-24T11:08:08+00:00",
+     "score": 67
+    }
+   ],
+   "links": []
+  }
+ ]
+}

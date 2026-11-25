@@ -1,0 +1,427 @@
+{
+ "uid": "31",
+ "name": "м. Київ",
+ "center": "Київ",
+ "situation": "free",
+ "oblast_channels": [
+  {
+   "handle": "kievreal1",
+   "title": "Реальний Київ | Украина",
+   "type": "news",
+   "subscribers": 1550979,
+   "subscribers_source": "telemetr.me, дані на 14.11.2026; скрипт telegram-channels 24–25.11.2026 (docs/sources.md): 1,55 млн",
+   "language": "uk",
+   "evidence_url": "https://telemetr.me/content/kievreal1",
+   "confidence": "high",
+   "flags": [
+    "anonymous"
+   ],
+   "notes": "«Найбільший канал новин Києва». Анонімний (Главком, 30.04.2024; дослідження КНУ cimc.knu.ua). Мережа «Реальний Київ | Украина» — 44 канали, 5,86 млн підписників сумарно (skilky-skilky.info, жовтень 2025). Уже в channels.py."
+  },
+  {
+   "handle": "kievinfo_kyiv",
+   "title": "Київ ІНФО | Новини Україна 🇺🇦",
+   "type": "news",
+   "subscribers": 1252388,
+   "subscribers_source": "telemetr.me, остання публікація 25.10.2026; блок «схожі канали» на сторінці kievreal1 (14.11.2026): 1,26 млн",
+   "language": "uk",
+   "evidence_url": "https://telemetr.me/content/kievinfo_kyiv",
+   "confidence": "high",
+   "flags": [
+    "anonymous"
+   ],
+   "notes": "«Актуальні новини Києва», платить за ексклюзивний контент від читачів, реклама через бота. Власника на сторінці не вказано. Мережа «Київ ІНФО» — 17 каналів, 4,47 млн сумарно (skilky-skilky.info, жовтень 2025). Поки НЕ в channels.py — кандидат."
+  },
+  {
+   "handle": "truexakyiv",
+   "title": "Труха⚡️Київ",
+   "type": "news",
+   "subscribers": 979900,
+   "subscribers_source": "telemetr.me, блок «схожі канали» (сторінка vgorodeukr), 25.11.2026; скрипт telegram-channels 24–25.11.2026: 980 тис.",
+   "language": "uk",
+   "evidence_url": "https://t.me/truexakyiv",
+   "confidence": "high",
+   "flags": [
+    "anonymous"
+   ],
+   "notes": "Частина харківської мережі «Труха»; Главком (30.04.2024) відносить до найбільших анонімних київських каналів. Хендл перевірено скриптом власника (docs/sources.md). Уже в channels.py."
+  },
+  {
+   "handle": "kyivoperat",
+   "title": "✙ Київ Оперативний | Kyiv Operative ✙",
+   "type": "news",
+   "subscribers": 337500,
+   "subscribers_source": "telemetr.me, блок «схожі канали» (сторінка vgorodeukr), 25.11.2026; скрипт telegram-channels 24–25.11.2026: 338 тис.",
+   "language": "uk",
+   "evidence_url": "https://t.me/kyivoperat",
+   "confidence": "high",
+   "flags": [],
+   "notes": "Хендл перевірено скриптом власника (docs/sources.md). Анонімність не перевірялась. Уже в channels.py."
+  },
+  {
+   "handle": "kyivsegodna",
+   "title": "Київ Сьогодні",
+   "type": "news",
+   "subscribers": 50740,
+   "subscribers_source": "telemetr.me, дані на 18.11.2026",
+   "language": "uk",
+   "evidence_url": "https://telemetr.me/content/kyivsegodna",
+   "confidence": "high",
+   "flags": [
+    "anonymous"
+   ],
+   "notes": "«Найоперативніші новини Києва і не тільки». Власника не вказано."
+  },
+  {
+   "handle": "kyiv_live",
+   "title": "Київ LIVE | Новини Києва",
+   "type": "news",
+   "subscribers": 49097,
+   "subscribers_source": "telemetr.me, дані на 04.11.2026",
+   "language": "uk",
+   "evidence_url": "https://telemetr.me/content/AAAAAFJeyDMYS3jtAJMq6g",
+   "confidence": "high",
+   "flags": [
+    "anonymous"
+   ],
+   "notes": "Хендл @kyiv_live показано на сторінці telemetr. Власника не вказано."
+  },
+  {
+   "handle": "praviy_bereg_kiev",
+   "title": "Правий берег (назву не підтверджено)",
+   "type": "news",
+   "subscribers": null,
+   "subscribers_source": "кількість не показано (telegramadsanalytics.com, оновлено 28.07.2026)",
+   "language": "uk",
+   "evidence_url": "https://telegramadsanalytics.com/channels/praviy_bereg_kiev",
+   "confidence": "medium",
+   "flags": [],
+   "notes": "Слоган «Всі новини правого берега Києва», бот для новин @praviy_bereg_kyiva_bot. Хендл узято з адреси сторінки аналітики — перевірити скриптом. Покриває правобережні райони (Голосіївський, Печерський, Шевченківський, Солом'янський, Святошинський, Подільський, Оболонський). «Правий берег» фігурує як джерело київських новин на ukr.net."
+  },
+  {
+   "handle": "esvitlo_kyiv",
+   "title": "Світло Є Київ",
+   "type": "city_life",
+   "subscribers": 859,
+   "language": "uk",
+   "evidence_url": "https://t.me/esvitlo_kyiv",
+   "confidence": "auto",
+   "flags": [
+    "auto_verified"
+   ],
+   "notes": "Знайдено за пам'яттю консиліуму й перевірено автоматично: назва «Світло Є Київ» збігається"
+  }
+ ],
+ "official": [
+  {
+   "name": "КМДА – офіційний канал (403,8 тис. підп., telemetr.me «схожі канали», 25.11.2026)",
+   "kind": "city_council_telegram",
+   "telegram": "KyivCityOfficial",
+   "url": "https://kyivcity.gov.ua/",
+   "registered_media": false,
+   "evidence_url": "https://kyivcity.gov.ua/news/kiv_vazhlive_na_22_kvitnya__Kyiv_Important_info_as_of_April_22/?en=true",
+   "confidence": "high"
+  },
+  {
+   "name": "Віталій Кличко — міський голова Києва (196 013 підп., telemetr.me, 24.11.2026)",
+   "kind": "mayor_telegram",
+   "telegram": "vitaliy_klitschko",
+   "url": null,
+   "registered_media": false,
+   "evidence_url": "https://telemetr.me/content/vitaliy_klitschko",
+   "confidence": "high"
+  },
+  {
+   "name": "Київська міська військова адміністрація (в.о. начальника — Андрій Ткачов з 07.2026, за Укрінформом; окремого Telegram-каналу КМВА не знайдено)",
+   "kind": "ova_telegram",
+   "telegram": null,
+   "url": "https://kyivcity.gov.ua/bezpeka_ta_pravoporiadok/kivska_miska_viyskovo-tsivilna_administratsiya_959569/viyskova_administratsiya_kiyeva.html",
+   "registered_media": false,
+   "evidence_url": "https://www.ukrinform.ua/tag-kmva",
+   "confidence": "medium"
+  },
+  {
+   "name": "Суспільне Київ (філія Суспільного мовлення)",
+   "kind": "public_broadcaster",
+   "telegram": "suspilne_kyiv",
+   "url": "https://suspilne.media/kyiv/",
+   "registered_media": true,
+   "evidence_url": "https://suspilne.media/kyiv/archive/2025/1/15/",
+   "confidence": "high"
+  },
+  {
+   "name": "Київ24 — телеканал (опис каналу: «Офіційний телеграм-канал телеканалу Київ24»; хендл узято з адреси сторінки аналітики; реєстрацію в Нацраді не перевірено)",
+   "kind": "media_telegram",
+   "telegram": "kyivtv",
+   "url": null,
+   "registered_media": false,
+   "evidence_url": "https://telegramadsanalytics.com/channels/kyivtv",
+   "confidence": "medium"
+  },
+  {
+   "name": "Київ Цифровий — офіційний міський застосунок (під час тривог працює в режимі оповіщення; Telegram-каналу не підтверджено)",
+   "kind": "city_council_telegram",
+   "telegram": null,
+   "url": "https://kyiv.digital",
+   "registered_media": false,
+   "evidence_url": "https://kyivcity.gov.ua/news/zastosunok_kiv_tsifroviy_pereyshov_v_rezhim_informuvannya_ta_opovischennya/",
+   "confidence": "medium"
+  },
+  {
+   "name": "Київ. Наживо — міське онлайн-медіа (має Telegram-канал «Київ. Наживо», хендл не видно; реєстрацію не перевірено)",
+   "kind": "media_site",
+   "telegram": null,
+   "url": "https://nazhyvo.kyiv.ua",
+   "registered_media": false,
+   "evidence_url": "https://www.ukr.net/news/details/kyiv/111039720.html",
+   "confidence": "medium"
+  },
+  {
+   "name": "Vgorode.ua | Київ — Telegram міського медіа (1 980 підп., telemetr.me, 25.11.2026)",
+   "kind": "media_telegram",
+   "telegram": "vgorodeukr",
+   "url": null,
+   "registered_media": false,
+   "evidence_url": "https://telemetr.me/content/vgorodeukr",
+   "confidence": "high"
+  },
+  {
+   "name": "Поліція Києва — офіційна сторінка ГУНП у м. Києві (8 407 підп., 25.11.2026)",
+   "kind": "emergency_service",
+   "telegram": "gunpKyiv",
+   "url": "https://kyiv.npu.gov.ua",
+   "registered_media": false,
+   "evidence_url": "https://t.me/gunpKyiv",
+   "confidence": "high"
+  },
+  {
+   "name": "КМВА (Київська міська військова адміністрація)",
+   "kind": "city_council_telegram",
+   "telegram": "VA_Kyiv",
+   "url": null,
+   "evidence_url": "https://t.me/VA_Kyiv",
+   "confidence": "auto",
+   "notes": "Знайдено за пам'яттю консиліуму й перевірено автоматично: назва «КМВА (Київська міська військова адміністрація)» збігається"
+  },
+  {
+   "name": "ДСНС Києва",
+   "kind": "city_council_telegram",
+   "telegram": "dsns_kyiv",
+   "url": null,
+   "evidence_url": "https://t.me/dsns_kyiv",
+   "confidence": "auto",
+   "notes": "Знайдено за пам'яттю консиліуму й перевірено автоматично: назва «ДСНС Києва» збігається"
+  },
+  {
+   "name": "Kyivpolice",
+   "kind": "city_council_telegram",
+   "telegram": "kyivpolice",
+   "url": null,
+   "evidence_url": "https://t.me/kyivpolice",
+   "confidence": "auto",
+   "notes": "Знайдено за пам'яттю консиліуму й перевірено автоматично: назва «Kyivpolice» збігається"
+  },
+  {
+   "name": "КиївВлада",
+   "kind": "media_telegram",
+   "telegram": "kyivvlada",
+   "url": null,
+   "evidence_url": "https://t.me/kyivvlada",
+   "confidence": "auto",
+   "notes": "Знайдено за пам'яттю консиліуму й перевірено автоматично: назва «КиївВлада» збігається"
+  },
+  {
+   "name": "Хмарочос 🚲 🚎 🏛 🌳 🤔",
+   "kind": "media_telegram",
+   "telegram": "hmarochos",
+   "url": null,
+   "evidence_url": "https://t.me/hmarochos",
+   "confidence": "auto",
+   "notes": "Знайдено за пам'яттю консиліуму й перевірено автоматично: назва «Хмарочос 🚲 🚎 🏛 🌳 🤔» збігається"
+  },
+  {
+   "name": "Київ. Наживо | Новини Києва",
+   "kind": "media_telegram",
+   "telegram": "nazhyvo_kyiv",
+   "url": null,
+   "evidence_url": "https://t.me/nazhyvo_kyiv",
+   "confidence": "auto",
+   "notes": "Знайдено за пам'яттю консиліуму й перевірено автоматично: назва «Київ. Наживо | Новини Києва» збігається"
+  }
+ ],
+ "cities": [
+  {
+   "name": "Голосіївський",
+   "kind": "city",
+   "hromada": "Київська міська територіальна громада",
+   "raion": "Голосіївський район м. Києва",
+   "population_approx": 250000,
+   "occupied": false,
+   "channels": [],
+   "official": [],
+   "notes": "район Києва (Голосієво, Деміївка, Теремки, Корчувате, Китаїв). Місцевих Telegram-каналів району з підтвердженим хендлом не знайдено: спільний ліміт вебпошуку вичерпано до дослідження районів."
+  },
+  {
+   "name": "Дарницький",
+   "kind": "city",
+   "hromada": "Київська міська територіальна громада",
+   "raion": "Дарницький район м. Києва",
+   "population_approx": 340000,
+   "occupied": false,
+   "channels": [],
+   "official": [],
+   "notes": "район Києва (Позняки, Осокорки, Харківський масив, Бортничі). Місцевих Telegram-каналів району з підтвердженим хендлом не знайдено: спільний ліміт вебпошуку вичерпано до дослідження районів."
+  },
+  {
+   "name": "Деснянський",
+   "kind": "city",
+   "hromada": "Київська міська територіальна громада",
+   "raion": "Деснянський район м. Києва",
+   "population_approx": 370000,
+   "occupied": false,
+   "channels": [
+    {
+     "handle": "typicaltroeschina",
+     "title": "Типова Троєщина | Війна Україна 🇺🇦",
+     "type": "news",
+     "subscribers": 22401,
+     "subscribers_source": "t.me/typicaltroeschina, 25.11.2026",
+     "language": "uk",
+     "evidence_url": "https://t.me/typicaltroeschina",
+     "confidence": "high",
+     "flags": [],
+     "notes": "«Оперативні новини Троєщини, Києва і всієї України»; контакт @OlenaMarchenko2110. Мережа «Типовий/Типова …»."
+    }
+   ],
+   "official": [
+    {
+     "name": "Деснянська районна в місті Києві державна адміністрація — Facebook (Telegram-каналу РДА в документі немає)",
+     "kind": "city_council_telegram",
+     "telegram": null,
+     "url": "https://www.facebook.com/desn.rda",
+     "registered_media": false,
+     "evidence_url": "https://desn-2023.kyivcity.gov.ua/files/2024/2/20/1.pdf",
+     "confidence": "high"
+    }
+   ],
+   "notes": "район Києва (Троєщина, Лісовий масив, Биківня). Друга хвиля (25.11.2026): додано канали масивів, знайдені через t.me. Зачіпка без хендла: «ТРОЕЧНИЦА» (13 678 підп., telemetr.me, російськомовний; хендл приховано на безкоштовному тарифі telemetr) — НЕ додано."
+  },
+  {
+   "name": "Дніпровський",
+   "kind": "city",
+   "hromada": "Київська міська територіальна громада",
+   "raion": "Дніпровський район м. Києва",
+   "population_approx": 350000,
+   "occupied": false,
+   "channels": [
+    {
+     "handle": "RusBerNews",
+     "title": "R&B News. Русанівка та Березняки.",
+     "type": "city_life",
+     "subscribers": 17600,
+     "subscribers_source": "t.me/s/RusBerNews, 25.11.2026",
+     "language": "uk",
+     "evidence_url": "https://t.me/s/RusBerNews?after=1951",
+     "confidence": "medium",
+     "flags": [],
+     "notes": "Новини для мешканців Русанівки й Березняків; бот @RBNewsbot; Instagram rusberlive. Дати дописів на сторінці не видно — активність перевірити скриптом."
+    }
+   ],
+   "official": [],
+   "notes": "район Києва (Лівобережний масив, Русанівка, Березняки, Воскресенка, Райдужний, ДВРЗ). Друга хвиля (25.11.2026): додано канали масивів, знайдені через t.me."
+  },
+  {
+   "name": "Оболонський",
+   "kind": "city",
+   "hromada": "Київська міська територіальна громада",
+   "raion": "Оболонський район м. Києва",
+   "population_approx": 320000,
+   "occupied": false,
+   "channels": [
+    {
+     "handle": "obolonlife",
+     "title": "Життя ОБОЛОНЬ Київ",
+     "type": "city_life",
+     "subscribers": 75400,
+     "subscribers_source": "t.me/s/obolonlife, 25.11.2026",
+     "language": "mixed",
+     "evidence_url": "https://t.me/s/obolonlife?before=9084",
+     "confidence": "high",
+     "flags": [],
+     "notes": "Оболонь, Мінський масив, Куренівка, Пріорка, Пуща-Водиця, Водогін; неофіційний (репостить КМДА). Переважно українською, трапляються російські фрази."
+    },
+    {
+     "handle": "obolon_info",
+     "title": "Оболонь INFO - Оболонський район",
+     "type": "news",
+     "subscribers": 5930,
+     "subscribers_source": "t.me/s/obolon_info, 25.11.2026",
+     "language": "uk",
+     "evidence_url": "https://t.me/s/obolon_info?before=22417",
+     "confidence": "high",
+     "flags": [],
+     "notes": "Новини Оболонського району й головні новини Києва; бот @DarDesOb_bot."
+    }
+   ],
+   "official": [],
+   "notes": "район Києва (Оболонь, Мінський масив, Пуща-Водиця). Друга хвиля (25.11.2026): додано канали масивів, знайдені через t.me."
+  },
+  {
+   "name": "Печерський",
+   "kind": "city",
+   "hromada": "Київська міська територіальна громада",
+   "raion": "Печерський район м. Києва",
+   "population_approx": 160000,
+   "occupied": false,
+   "channels": [],
+   "official": [],
+   "notes": "район Києва (Печерськ, Липки, Звіринець). Місцевих Telegram-каналів району з підтвердженим хендлом не знайдено: спільний ліміт вебпошуку вичерпано до дослідження районів."
+  },
+  {
+   "name": "Подільський",
+   "kind": "city",
+   "hromada": "Київська міська територіальна громада",
+   "raion": "Подільський район м. Києва",
+   "population_approx": 200000,
+   "occupied": false,
+   "channels": [],
+   "official": [],
+   "notes": "район Києва (Поділ, Виноградар, Куренівка, Сирець, Мостицький масив). Місцевих Telegram-каналів району з підтвердженим хендлом не знайдено: спільний ліміт вебпошуку вичерпано до дослідження районів."
+  },
+  {
+   "name": "Святошинський",
+   "kind": "city",
+   "hromada": "Київська міська територіальна громада",
+   "raion": "Святошинський район м. Києва",
+   "population_approx": 340000,
+   "occupied": false,
+   "channels": [],
+   "official": [],
+   "notes": "район Києва (Борщагівка, Академмістечко, Святошин, Нивки, Біличі). Місцевих Telegram-каналів району з підтвердженим хендлом не знайдено: спільний ліміт вебпошуку вичерпано до дослідження районів."
+  },
+  {
+   "name": "Солом'янський",
+   "kind": "city",
+   "hromada": "Київська міська територіальна громада",
+   "raion": "Солом'янський район м. Києва",
+   "population_approx": 390000,
+   "occupied": false,
+   "channels": [],
+   "official": [],
+   "notes": "район Києва (Солом'янка, Відрадний, Чоколівка, Жуляни, Першотравневий масив). Місцевих Telegram-каналів району з підтвердженим хендлом не знайдено: спільний ліміт вебпошуку вичерпано до дослідження районів."
+  },
+  {
+   "name": "Шевченківський",
+   "kind": "city",
+   "hromada": "Київська міська територіальна громада",
+   "raion": "Шевченківський район м. Києва",
+   "population_approx": 220000,
+   "occupied": false,
+   "channels": [],
+   "official": [],
+   "notes": "район Києва (центр, Лук'янівка, Татарка, Куренівка (частково)). Місцевих Telegram-каналів району з підтвердженим хендлом не знайдено: спільний ліміт вебпошуку вичерпано до дослідження районів."
+  }
+ ],
+ "researched_at": "2026-11-25",
+ "coverage_notes": "Рівень міста: 7 неофіційних каналів (4 великі з підтвердженими хендлами — kievreal1, kievinfo_kyiv, truexakyiv, kyivoperat; praviy_bereg_kiev — хендл лише з адреси сторінки аналітики, перевірити), 8 офіційних ресурсів (КМДА, Кличко, Суспільне Київ, Київ24, Київ Цифровий, Київ. Наживо, Vgorode, КМВА без Telegram). Райони: 10 записів-каркасів, каналів із хендлами не знайдено — агент встиг ~35 пошуків до вичерпання спільного ліміту (200 на всіх агентів). НЕ знайдено: Telegram ДСНС Києва, поліції Києва (ГУНП/патрульна), Київ Цифровий, КМВА (особистий канал колишнього начальника КМВА @tkachenkotymur тепер належить голові Київської ОДА — див. 14.json), РДА/РВА районів. Великі канали, видимі на telemetr.me без хендла (НЕ додано, хендл знайти): «Киевский Движ» 470,4 тис. (25.11.2026; назва російською; заявник торгової марки той самий, що в «Трухи» — dev.ua, 10.05.2023; у 2022 рос. пропаганда використовувала скріни його дописів — detector.media, 28.11.2022; проросійськість не встановлена), «Типичная Украина — Новости Киев,Київ» 201 280 (24.11.2026), «єСвітло💡Київ | Світло» 166,8 тис. (25.11.2026), «КС: новини Київ» 81 641 (18.11.2026), «Твій Київ», «Мій Київ | Світло». Дрібні канали з хендлами (kievonduty 164, kiev_novosti1 68, headlineskyiv 116, kievmap 178 підп.) не включено — аудиторія замала. Не відкрилися: kyivcity.gov.ua (client_error, окрім однієї сторінки), mezha.ua, ukranews.com; t.me/s/truexakyiv та експорт Google-таблиці docs.google.com/spreadsheets/d/10xh7z… (ймовірно, список ворожих каналів detector.media) — заблоковано без дозволу користувача. Населення районів — приблизні довоєнні оцінки з загальних знань, у цій сесії не перевірялись. Застереження для виключень: мережі «Главное в …» та хендли із суфіксом _ru (detector.media, 14.12.2022) — російські; не додавати. | ДРУГА ХВИЛЯ (25.11.2026): райони — Деснянський (@typicaltroeschina 22,4K), Оболонський (@obolonlife 75,4K, @obolon_info 5,9K), Дніпровський (@RusBerNews 17,6K). Відкинуто як замалі/російськомовні: @troeshina_ua («Троещина UA», 260, рос.), @kyiv_poh («ПОХ — Позняки Осокорки Харьковский», 375, рос.). Інвайт-групи без хендла (TROESCHINA) не додано. | Друга хвиля: додано ГУНП у м. Києві @gunpKyiv. Telegram ДСНС Києва не знайдено."
+}

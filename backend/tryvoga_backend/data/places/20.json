@@ -1,0 +1,538 @@
+{
+ "uid": "20",
+ "title": "Сумська область",
+ "checked_at": "2026-11-25",
+ "oblast": {
+  "channels": [
+   {
+    "handle": "Sumy_news_ODA",
+    "title": "Сумська обласна військова адміністрація",
+    "category": "official",
+    "subscribers": 27000,
+    "language": "uk",
+    "media_id": null,
+    "last_post": "2026-11-24T21:08:05+00:00",
+    "score": 73
+   },
+   {
+    "handle": "hryhorov_oleg",
+    "title": "Олег Григоров | Сумська ОВА",
+    "category": "official",
+    "subscribers": 7480,
+    "language": "uk",
+    "media_id": null,
+    "last_post": "2026-11-24T21:07:52+00:00",
+    "score": 68
+   },
+   {
+    "handle": "dsns_sumy",
+    "title": "ДСНС Сумщини",
+    "category": "official",
+    "subscribers": 5580,
+    "language": "uk",
+    "media_id": null,
+    "last_post": "2026-11-24T18:44:52+00:00",
+    "score": 66
+   },
+   {
+    "handle": "sumyregion",
+    "title": "Sumyregion",
+    "category": "monitoring",
+    "subscribers": 192000,
+    "language": "uk",
+    "media_id": null,
+    "last_post": "2026-11-24T22:56:19+00:00",
+    "score": 80,
+    "rank": 1
+   },
+   {
+    "handle": "sumyliketop",
+    "title": "SUMYLIKE TG",
+    "category": "monitoring",
+    "subscribers": 162000,
+    "language": "uk",
+    "media_id": null,
+    "last_post": "2026-11-24T23:18:40+00:00",
+    "score": 80,
+    "rank": 2
+   },
+   {
+    "handle": "ZhenyokSay",
+    "title": "Женьок Вещає",
+    "category": "monitoring",
+    "subscribers": 158000,
+    "language": "uk",
+    "media_id": null,
+    "last_post": "2026-11-24T23:17:13+00:00",
+    "score": 80,
+    "rank": 3
+   },
+   {
+    "handle": "sumitruexa",
+    "title": "Труха⚡️Суми",
+    "category": "news",
+    "subscribers": 118000,
+    "language": "uk",
+    "media_id": "R40-07070",
+    "last_post": "2026-11-24T21:54:23+00:00",
+    "score": 86,
+    "rank": 4
+   },
+   {
+    "handle": "surenasumy",
+    "title": "Тривога. Сумська область",
+    "category": "monitoring",
+    "subscribers": 85400,
+    "language": "uk",
+    "media_id": null,
+    "last_post": "2026-11-24T23:09:21+00:00",
+    "score": 77,
+    "rank": 5
+   },
+   {
+    "handle": "sumy_sumy1",
+    "title": "Сумы | Суми",
+    "category": "news",
+    "subscribers": 85600,
+    "language": "uk",
+    "media_id": null,
+    "last_post": "2026-11-24T22:01:40+00:00",
+    "score": 77,
+    "rank": 6
+   },
+   {
+    "handle": "news_sumy24",
+    "title": "News Sumy",
+    "category": "news",
+    "subscribers": 69800,
+    "language": "uk",
+    "media_id": null,
+    "last_post": "2026-11-24T19:48:39+00:00",
+    "score": 76,
+    "rank": 7
+   },
+   {
+    "handle": "ppo_symu",
+    "title": "ППО - Суми🇺🇦Тривога",
+    "category": "monitoring",
+    "subscribers": 12200,
+    "language": "uk",
+    "media_id": null,
+    "last_post": "2026-11-24T22:03:44+00:00",
+    "score": 69,
+    "rank": 8
+   },
+   {
+    "handle": "inshadumka",
+    "title": "ІНША ДУМКА",
+    "category": "news",
+    "subscribers": 50700,
+    "language": "uk",
+    "media_id": null,
+    "last_post": "2026-11-24T21:51:18+00:00",
+    "score": 75,
+    "rank": 9
+   },
+   {
+    "handle": "times_sumy",
+    "title": "Суми | Times",
+    "category": "news",
+    "subscribers": 52100,
+    "language": "uk",
+    "media_id": null,
+    "last_post": "2026-11-24T22:43:52+00:00",
+    "score": 75,
+    "rank": 10
+   },
+   {
+    "handle": "sumygo",
+    "title": "СУМИ / SUMY GO",
+    "category": "city_life",
+    "subscribers": 193000,
+    "language": "uk",
+    "media_id": null,
+    "last_post": "2026-11-24T22:56:20+00:00",
+    "score": 80
+   },
+   {
+    "handle": "sumy_insider",
+    "title": "Суми ⚡️Новини",
+    "category": "news",
+    "subscribers": 22400,
+    "language": "uk",
+    "media_id": null,
+    "last_post": "2026-11-24T20:47:10+00:00",
+    "score": 72
+   },
+   {
+    "handle": "sumypost",
+    "title": "Новини Суми | @sumypost",
+    "category": "news",
+    "subscribers": 22100,
+    "language": "uk",
+    "media_id": null,
+    "last_post": "2026-11-24T22:56:20+00:00",
+    "score": 72
+   },
+   {
+    "handle": "suspilnesumy",
+    "title": "Суспільне Суми",
+    "category": "media",
+    "subscribers": 140000,
+    "language": "uk",
+    "media_id": null,
+    "last_post": "2026-11-24T21:52:42+00:00",
+    "score": 79
+   },
+   {
+    "handle": "kordonmedia",
+    "title": "Кордон.Медіа",
+    "category": "media",
+    "subscribers": 44900,
+    "language": "uk",
+    "media_id": null,
+    "last_post": "2026-11-24T18:48:57+00:00",
+    "score": 75
+   },
+   {
+    "handle": "SumyInside",
+    "title": "SUMY INSIDE | Суми Інсайд",
+    "category": "news",
+    "subscribers": 5610,
+    "language": "uk",
+    "media_id": null,
+    "last_post": "2026-11-24T23:09:22+00:00",
+    "score": 66
+   }
+  ],
+  "links": [
+   {
+    "title": "Суспільне Суми",
+    "kind": "public_broadcaster",
+    "url": "https://suspilne.media/sumy/"
+   }
+  ]
+ },
+ "places": [
+  {
+   "id": "sumy",
+   "name": "Суми",
+   "kind": "oblast_center",
+   "raion": "Сумський район",
+   "raion_uid": "114",
+   "hromada_uid": "1187",
+   "occupied": false,
+   "channels": [
+    {
+     "handle": "golova_lysenko",
+     "title": "Олександр ЛИСЕНКО / Сумський міський голова",
+     "category": "official",
+     "subscribers": 2970,
+     "language": "uk",
+     "media_id": null,
+     "last_post": "2026-11-19T18:15:59+00:00",
+     "score": 56
+    },
+    {
+     "handle": "kordonmedia",
+     "title": "Кордон.Медіа",
+     "category": "media",
+     "subscribers": 44900,
+     "language": "uk",
+     "media_id": null,
+     "last_post": "2026-11-24T18:48:57+00:00",
+     "score": 75
+    },
+    {
+     "handle": "sumygo",
+     "title": "СУМИ / SUMY GO",
+     "category": "city_life",
+     "subscribers": 193000,
+     "language": "uk",
+     "media_id": null,
+     "last_post": "2026-11-24T22:56:20+00:00",
+     "score": 80
+    },
+    {
+     "handle": "sumitruexa",
+     "title": "Труха⚡️Суми",
+     "category": "news",
+     "subscribers": 118000,
+     "language": "uk",
+     "media_id": "R40-07070",
+     "last_post": "2026-11-24T21:54:23+00:00",
+     "score": 86
+    },
+    {
+     "handle": "sumy_sumy1",
+     "title": "Сумы | Суми",
+     "category": "news",
+     "subscribers": 85600,
+     "language": "uk",
+     "media_id": null,
+     "last_post": "2026-11-24T22:01:40+00:00",
+     "score": 77
+    },
+    {
+     "handle": "sumypost",
+     "title": "Новини Суми | @sumypost",
+     "category": "news",
+     "subscribers": 22100,
+     "language": "uk",
+     "media_id": null,
+     "last_post": "2026-11-24T22:56:20+00:00",
+     "score": 72
+    },
+    {
+     "handle": "times_sumy",
+     "title": "Суми | Times",
+     "category": "news",
+     "subscribers": 52100,
+     "language": "uk",
+     "media_id": null,
+     "last_post": "2026-11-24T22:43:52+00:00",
+     "score": 75
+    },
+    {
+     "handle": "news_sumy24",
+     "title": "News Sumy",
+     "category": "news",
+     "subscribers": 69800,
+     "language": "uk",
+     "media_id": null,
+     "last_post": "2026-11-24T19:48:39+00:00",
+     "score": 76
+    },
+    {
+     "handle": "ppo_symu",
+     "title": "ППО - Суми🇺🇦Тривога",
+     "category": "monitoring",
+     "subscribers": 12200,
+     "language": "uk",
+     "media_id": null,
+     "last_post": "2026-11-24T22:03:44+00:00",
+     "score": 69
+    },
+    {
+     "handle": "SumyInside",
+     "title": "SUMY INSIDE | Суми Інсайд",
+     "category": "news",
+     "subscribers": 5610,
+     "language": "uk",
+     "media_id": null,
+     "last_post": "2026-11-24T23:09:22+00:00",
+     "score": 66
+    }
+   ],
+   "links": []
+  },
+  {
+   "id": "konotop",
+   "name": "Конотоп",
+   "kind": "city",
+   "raion": "Конотопський район",
+   "raion_uid": "117",
+   "hromada_uid": "1212",
+   "occupied": false,
+   "channels": [
+    {
+     "handle": "golos_konotopa",
+     "title": "Голос Конотопа",
+     "category": "news",
+     "subscribers": 11900,
+     "language": "uk",
+     "media_id": null,
+     "last_post": "2026-11-24T20:53:43+00:00",
+     "score": 69
+    },
+    {
+     "handle": "konotop_live",
+     "title": "Конотоп LIVE 🔴 Сумщина",
+     "category": "monitoring",
+     "subscribers": 49100,
+     "language": "uk",
+     "media_id": null,
+     "last_post": "2026-11-24T19:40:26+00:00",
+     "score": 75
+    }
+   ],
+   "links": []
+  },
+  {
+   "id": "shostka",
+   "name": "Шостка",
+   "kind": "city",
+   "raion": "Шосткинський район",
+   "raion_uid": "115",
+   "hromada_uid": "1198",
+   "occupied": false,
+   "channels": [
+    {
+     "handle": "ppo_shostkaa",
+     "title": "ППО⚡️Шостка🇺🇦Тривога",
+     "category": "monitoring",
+     "subscribers": 13100,
+     "language": "uk",
+     "media_id": null,
+     "last_post": "2026-11-24T21:38:05+00:00",
+     "score": 70
+    }
+   ],
+   "links": []
+  },
+  {
+   "id": "okhtyrka",
+   "name": "Охтирка",
+   "kind": "city",
+   "raion": "Охтирський район",
+   "raion_uid": "118",
+   "hromada_uid": "1205",
+   "occupied": false,
+   "channels": [],
+   "links": []
+  },
+  {
+   "id": "romny",
+   "name": "Ромни",
+   "kind": "city",
+   "raion": "Роменський район",
+   "raion_uid": "116",
+   "hromada_uid": "1171",
+   "occupied": false,
+   "channels": [],
+   "links": []
+  },
+  {
+   "id": "hlukhiv",
+   "name": "Глухів",
+   "kind": "city",
+   "raion": "Шосткинський район",
+   "raion_uid": "115",
+   "hromada_uid": "1191",
+   "occupied": false,
+   "channels": [
+    {
+     "handle": "hlukhiv_info",
+     "title": "Глухів INFO",
+     "category": "news",
+     "subscribers": 18800,
+     "language": "uk",
+     "media_id": null,
+     "last_post": "2026-11-24T23:09:22+00:00",
+     "score": 71
+    }
+   ],
+   "links": []
+  },
+  {
+   "id": "lebedyn",
+   "name": "Лебедин",
+   "kind": "city",
+   "raion": "Сумський район",
+   "raion_uid": "114",
+   "hromada_uid": "1179",
+   "occupied": false,
+   "channels": [],
+   "links": []
+  },
+  {
+   "id": "krolevets",
+   "name": "Кролевець",
+   "kind": "city",
+   "raion": "Конотопський район",
+   "raion_uid": "117",
+   "hromada_uid": "1213",
+   "occupied": false,
+   "channels": [
+    {
+     "handle": "krolevets_05453",
+     "title": "05453 - Кролевець новини",
+     "category": "news",
+     "subscribers": 13000,
+     "language": "uk",
+     "media_id": null,
+     "last_post": "2026-11-24T21:11:11+00:00",
+     "score": 70
+    }
+   ],
+   "links": []
+  },
+  {
+   "id": "trostianets",
+   "name": "Тростянець",
+   "kind": "city",
+   "raion": "Охтирський район",
+   "raion_uid": "118",
+   "hromada_uid": "1206",
+   "occupied": false,
+   "channels": [],
+   "links": []
+  },
+  {
+   "id": "bilopillia",
+   "name": "Білопілля",
+   "kind": "city",
+   "raion": "Сумський район",
+   "raion_uid": "114",
+   "hromada_uid": "1175",
+   "occupied": false,
+   "channels": [
+    {
+     "handle": "bilopillya_info",
+     "title": "Білопілля INFO",
+     "category": "news",
+     "subscribers": 7690,
+     "language": "uk",
+     "media_id": null,
+     "last_post": "2026-11-24T22:56:19+00:00",
+     "score": 68
+    }
+   ],
+   "links": []
+  },
+  {
+   "id": "putyvl",
+   "name": "Путивль",
+   "kind": "city",
+   "raion": "Конотопський район",
+   "raion_uid": "117",
+   "hromada_uid": "1216",
+   "occupied": false,
+   "channels": [
+    {
+     "handle": "putyvl_info",
+     "title": "Путивль INFO",
+     "category": "news",
+     "subscribers": 4130,
+     "language": "uk",
+     "media_id": null,
+     "last_post": "2026-11-24T21:41:42+00:00",
+     "score": 65
+    }
+   ],
+   "links": []
+  },
+  {
+   "id": "seredyna-buda",
+   "name": "Середина-Буда",
+   "kind": "city",
+   "raion": "Шосткинський район",
+   "raion_uid": "115",
+   "hromada_uid": "1196",
+   "occupied": false,
+   "channels": [
+    {
+     "handle": "seredyna_buda",
+     "title": "Середина-Буда INFO",
+     "category": "news",
+     "subscribers": 5090,
+     "language": "uk",
+     "media_id": null,
+     "last_post": "2026-11-24T23:09:22+00:00",
+     "score": 66
+    }
+   ],
+   "links": []
+  }
+ ]
+}

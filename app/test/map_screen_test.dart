@@ -74,7 +74,7 @@ void main() {
 
     expect(api.regionUids, ['27']);
     expect(find.text('Тривог немає'), findsOneWidget);
-    expect(find.text('Львівська область'), findsOneWidget);
+    expect(find.textContaining('Львівська область'), findsOneWidget);
     expect(find.byType(OblastMap), findsOneWidget);
 
     // Після повернення карта знову оновлюється.
@@ -225,7 +225,7 @@ void main() {
       expect(locator.calls, 1);
       // Серверу відома лише область: координати лишаються на телефоні.
       expect(fake.regionUids, ['27']);
-      expect(find.text('Львівська область'), findsOneWidget);
+      expect(find.textContaining('Львівська область'), findsOneWidget);
       expect(find.text('Ви приблизно тут: Бібрська міська громада'), findsOneWidget);
       // Позначка на карті області й у рядку під нею.
       expect(find.byType(MyLocationDot), findsNWidgets(2));

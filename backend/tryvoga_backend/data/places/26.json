@@ -1,0 +1,244 @@
+{
+ "uid": "26",
+ "title": "Чернівецька область",
+ "checked_at": "2026-11-25",
+ "oblast": {
+  "channels": [
+   {
+    "handle": "chernivetskaODA",
+    "title": "Руслан Осипенко / Чернівецька ОВА",
+    "category": "official",
+    "subscribers": 32700,
+    "language": "uk",
+    "media_id": null,
+    "last_post": "2026-11-24T18:49:54+00:00",
+    "score": 73
+   },
+   {
+    "handle": "alarm_chernivtsi",
+    "title": "Радар Буковина ○ Чернівці • Повітряна ⚠️ тривога • Сирена",
+    "category": "monitoring",
+    "subscribers": 15800,
+    "language": "uk",
+    "media_id": null,
+    "last_post": "2026-11-23T02:34:27+00:00",
+    "score": 70,
+    "rank": 1
+   },
+   {
+    "handle": "sirena_chernivtsi",
+    "title": "Сирени Буковина",
+    "category": "monitoring",
+    "subscribers": 13000,
+    "language": "uk",
+    "media_id": null,
+    "last_post": "2026-11-23T02:35:15+00:00",
+    "score": 70,
+    "rank": 2
+   },
+   {
+    "handle": "radar_chernivtsi",
+    "title": "Чернівці Онлайн | Буковина",
+    "category": "news",
+    "subscribers": 32500,
+    "language": "uk",
+    "media_id": null,
+    "last_post": "2026-11-24T19:38:34+00:00",
+    "score": 73,
+    "rank": 3
+   },
+   {
+    "handle": "suspilne_chernivtsi",
+    "title": "Суспільне Чернівці",
+    "category": "media",
+    "subscribers": 18800,
+    "language": "uk",
+    "media_id": null,
+    "last_post": "2026-11-24T19:13:17+00:00",
+    "score": 71,
+    "rank": 4
+   },
+   {
+    "handle": "molbuk",
+    "title": "Молодий буковинець",
+    "category": "media",
+    "subscribers": 12800,
+    "language": "uk",
+    "media_id": null,
+    "last_post": "2026-11-24T20:40:14+00:00",
+    "score": 70,
+    "rank": 5
+   },
+   {
+    "handle": "shpalta_media",
+    "title": "Шпальта. Чернівці",
+    "category": "media",
+    "subscribers": 1340,
+    "language": "uk",
+    "media_id": null,
+    "last_post": "2026-11-24T19:14:17+00:00",
+    "score": 61,
+    "rank": 6
+   }
+  ],
+  "links": [
+   {
+    "title": "Руслан Осипенко, начальник Чернівецької ОВА (Facebook)",
+    "kind": "authority_site",
+    "url": "https://www.facebook.com/ruslan.osypenko"
+   },
+   {
+    "title": "Суспільне Чернівці",
+    "kind": "public_broadcaster",
+    "url": "https://suspilne.media/chernivtsi/"
+   },
+   {
+    "title": "Молодий буковинець",
+    "kind": "media_site",
+    "url": "https://molbuk.ua/"
+   },
+   {
+    "title": "BUK Media",
+    "kind": "media_site",
+    "url": "https://bukmedia.com.ua/"
+   },
+   {
+    "title": "Шпальта",
+    "kind": "media_site",
+    "url": "https://shpalta.media/"
+   },
+   {
+    "title": "Чернівці 24",
+    "kind": "media_site",
+    "url": "https://24.cv.ua/"
+   },
+   {
+    "title": "С4",
+    "kind": "media_site",
+    "url": "https://c4.com.ua/"
+   },
+   {
+    "title": "Cvnews",
+    "kind": "media_site",
+    "url": "https://cvnews.cv.ua/"
+   },
+   {
+    "title": "Чернівецька ОВА",
+    "kind": "authority_site",
+    "url": "https://bukoda.gov.ua"
+   }
+  ]
+ },
+ "places": [
+  {
+   "id": "chernivtsi",
+   "name": "Чернівці",
+   "kind": "oblast_center",
+   "raion": "Чернівецький район",
+   "raion_uid": "137",
+   "hromada_uid": "1542",
+   "occupied": false,
+   "channels": [
+    {
+     "handle": "rklichuk",
+     "title": "Роман Клічук",
+     "category": "official",
+     "subscribers": 5270,
+     "language": "uk",
+     "media_id": null,
+     "last_post": "2026-11-24T14:53:16+00:00",
+     "score": 66
+    }
+   ],
+   "links": []
+  },
+  {
+   "id": "storozhynets",
+   "name": "Сторожинець",
+   "kind": "city",
+   "raion": "Чернівецький район",
+   "raion_uid": "137",
+   "hromada_uid": "1536",
+   "occupied": false,
+   "channels": [],
+   "links": []
+  },
+  {
+   "id": "novodnistrovsk",
+   "name": "Новодністровськ",
+   "kind": "city",
+   "raion": "Дністровський район",
+   "raion_uid": "139",
+   "hromada_uid": "1551",
+   "occupied": false,
+   "channels": [],
+   "links": []
+  },
+  {
+   "id": "khotyn",
+   "name": "Хотин",
+   "kind": "city",
+   "raion": "Дністровський район",
+   "raion_uid": "139",
+   "hromada_uid": "1554",
+   "occupied": false,
+   "channels": [],
+   "links": []
+  },
+  {
+   "id": "sokyriany",
+   "name": "Сокиряни",
+   "kind": "city",
+   "raion": "Дністровський район",
+   "raion_uid": "139",
+   "hromada_uid": "1553",
+   "occupied": false,
+   "channels": [],
+   "links": []
+  },
+  {
+   "id": "novoselytsia",
+   "name": "Новоселиця",
+   "kind": "city",
+   "raion": "Чернівецький район",
+   "raion_uid": "137",
+   "hromada_uid": "1532",
+   "occupied": false,
+   "channels": [],
+   "links": []
+  },
+  {
+   "id": "zastavna",
+   "name": "Заставна",
+   "kind": "city",
+   "raion": "Чернівецький район",
+   "raion_uid": "137",
+   "hromada_uid": "1521",
+   "occupied": false,
+   "channels": [],
+   "links": []
+  },
+  {
+   "id": "kitsman",
+   "name": "Кіцмань",
+   "kind": "city",
+   "raion": "Чернівецький район",
+   "raion_uid": "137",
+   "hromada_uid": "1526",
+   "occupied": false,
+   "channels": [],
+   "links": []
+  },
+  {
+   "id": "vyzhnytsia",
+   "name": "Вижниця",
+   "kind": "city",
+   "raion": "Вижницький район",
+   "raion_uid": "138",
+   "hromada_uid": "1507",
+   "occupied": false,
+   "channels": [],
+   "links": []
+  }
+ ]
+}

@@ -1,0 +1,644 @@
+{
+ "uid": "27",
+ "title": "Львівська область",
+ "checked_at": "2026-11-25",
+ "oblast": {
+  "channels": [
+   {
+    "handle": "people_of_action",
+    "title": "Львівська обласна військова адміністрація",
+    "category": "official",
+    "subscribers": 22400,
+    "language": "uk",
+    "media_id": null,
+    "last_post": "2026-11-24T19:10:21+00:00",
+    "score": 72
+   },
+   {
+    "handle": "kozytskyy_maksym_official",
+    "title": "Максим Козицький/Львівська ОВА (ОДА)",
+    "category": "official",
+    "subscribers": 134000,
+    "language": "uk",
+    "media_id": null,
+    "last_post": "2026-11-24T17:52:08+00:00",
+    "score": 79
+   },
+   {
+    "handle": "dsns_lviv",
+    "title": "ДСНС Львів",
+    "category": "official",
+    "subscribers": 1480,
+    "language": "uk",
+    "media_id": null,
+    "last_post": "2026-11-24T14:17:41+00:00",
+    "score": 61
+   },
+   {
+    "handle": "lvivpatrolpolice",
+    "title": "Патрульна поліція Львівської області",
+    "category": "official",
+    "subscribers": 3500,
+    "language": "uk",
+    "media_id": null,
+    "last_post": "2026-11-24T19:26:15+00:00",
+    "score": 64
+   },
+   {
+    "handle": "dczloda",
+    "title": "Оповіщення ЦЗ",
+    "category": "official",
+    "subscribers": 344000,
+    "language": "uk",
+    "media_id": null,
+    "last_post": "2026-11-20T08:43:00+00:00",
+    "score": 75
+   },
+   {
+    "handle": "lvivoblenergo",
+    "title": "Львівобленерго💡Новини",
+    "category": "official",
+    "subscribers": 185000,
+    "language": "uk",
+    "media_id": null,
+    "last_post": "2026-11-24T18:25:07+00:00",
+    "score": 80
+   },
+   {
+    "handle": "lvivtruexa",
+    "title": "Труха⚡️Львів",
+    "category": "news",
+    "subscribers": 348000,
+    "language": "uk",
+    "media_id": "R40-07085",
+    "last_post": "2026-11-24T22:11:16+00:00",
+    "score": 91,
+    "rank": 1
+   },
+   {
+    "handle": "lvivych_news",
+    "title": "Львівич | Новини",
+    "category": "news",
+    "subscribers": 464000,
+    "language": "uk",
+    "media_id": null,
+    "last_post": "2026-11-24T21:25:17+00:00",
+    "score": 84,
+    "rank": 2
+   },
+   {
+    "handle": "lvivtp",
+    "title": "Типовий Львів",
+    "category": "news",
+    "subscribers": 243000,
+    "language": "uk",
+    "media_id": null,
+    "last_post": "2026-11-24T20:07:29+00:00",
+    "score": 81,
+    "rank": 3
+   },
+   {
+    "handle": "lviv_realno",
+    "title": "Реальний ⚡️Львів | Новини Львівщина",
+    "category": "news",
+    "subscribers": 166000,
+    "language": "uk",
+    "media_id": null,
+    "last_post": "2026-11-24T22:12:13+00:00",
+    "score": 80,
+    "rank": 4
+   },
+   {
+    "handle": "lvivVScoronavirus",
+    "title": "Львів. Оперативно",
+    "category": "monitoring",
+    "subscribers": 27100,
+    "language": "uk",
+    "media_id": null,
+    "last_post": "2026-11-24T18:44:15+00:00",
+    "score": 73,
+    "rank": 5
+   },
+   {
+    "handle": "lvivOff",
+    "title": "Славний Львів (Війна / Новини / Світло)",
+    "category": "news",
+    "subscribers": 87100,
+    "language": "uk",
+    "media_id": null,
+    "last_post": "2026-11-24T20:58:08+00:00",
+    "score": 77,
+    "rank": 6
+   },
+   {
+    "handle": "lviv_lmbrg",
+    "title": "Львів | Новини | LEMBERG",
+    "category": "news",
+    "subscribers": 68000,
+    "language": "uk",
+    "media_id": null,
+    "last_post": "2026-11-24T20:40:01+00:00",
+    "score": 76,
+    "rank": 7
+   },
+   {
+    "handle": "Lv1256",
+    "title": "Так люблю той Львів",
+    "category": "city_life",
+    "subscribers": 135000,
+    "language": "uk",
+    "media_id": null,
+    "last_post": "2026-11-24T21:50:29+00:00",
+    "score": 79,
+    "rank": 8
+   },
+   {
+    "handle": "zaxidnet",
+    "title": "ZAXID.NET",
+    "category": "media",
+    "subscribers": 14100,
+    "language": "uk",
+    "media_id": "R40-07267",
+    "last_post": "2026-11-24T21:42:01+00:00",
+    "score": 78,
+    "rank": 9
+   },
+   {
+    "handle": "suspilnelviv",
+    "title": "Суспільне Львів",
+    "category": "media",
+    "subscribers": 71700,
+    "language": "uk",
+    "media_id": null,
+    "last_post": "2026-11-24T21:18:29+00:00",
+    "score": 77,
+    "rank": 10
+   },
+   {
+    "handle": "lviv_insider",
+    "title": "Львів ⚡️Новини",
+    "category": "news",
+    "subscribers": 54400,
+    "language": "uk",
+    "media_id": null,
+    "last_post": "2026-11-24T20:18:11+00:00",
+    "score": 75
+   },
+   {
+    "handle": "varta1",
+    "title": "VARTA1 Львів Львівщина",
+    "category": "media",
+    "subscribers": 57500,
+    "language": "uk",
+    "media_id": null,
+    "last_post": "2026-11-24T21:55:23+00:00",
+    "score": 76
+   },
+   {
+    "handle": "zahid_golovne",
+    "title": "Захід Головне",
+    "category": "news",
+    "subscribers": 2620,
+    "language": "uk",
+    "media_id": null,
+    "last_post": "2026-11-24T22:16:48+00:00",
+    "score": 63
+   },
+   {
+    "handle": "lvivmedia",
+    "title": "LVIV.MEDIA",
+    "category": "media",
+    "subscribers": 14100,
+    "language": "uk",
+    "media_id": null,
+    "last_post": "2026-11-24T19:20:11+00:00",
+    "score": 70
+   },
+   {
+    "handle": "portallviv",
+    "title": "Львівський портал",
+    "category": "media",
+    "subscribers": 2970,
+    "language": "uk",
+    "media_id": null,
+    "last_post": "2026-11-24T19:34:50+00:00",
+    "score": 64
+   }
+  ],
+  "links": [
+   {
+    "title": "Львівська обласна військова адміністрація",
+    "kind": "authority_site",
+    "url": "https://loda.gov.ua/"
+   },
+   {
+    "title": "Суспільне Львів",
+    "kind": "public_broadcaster",
+    "url": "https://suspilne.media/lviv/"
+   },
+   {
+    "title": "ZAXID.NET",
+    "kind": "media_site",
+    "url": "https://zaxid.net/"
+   },
+   {
+    "title": "ПравдаТУТ NEWS",
+    "kind": "media_site",
+    "url": "https://pravdatutnews.com/"
+   },
+   {
+    "title": "Телеканал НТА",
+    "kind": "media_site",
+    "url": "https://nta.ua/"
+   },
+   {
+    "title": "Львівобленерго💡Новини — енергокомпанія, відключення світла",
+    "kind": "emergency_service",
+    "url": "https://loe.lviv.ua"
+   }
+  ]
+ },
+ "places": [
+  {
+   "id": "lviv",
+   "name": "Львів",
+   "kind": "oblast_center",
+   "raion": "Львівський район",
+   "raion_uid": "90",
+   "hromada_uid": "845",
+   "occupied": false,
+   "channels": [
+    {
+     "handle": "andriysadovyi",
+     "title": "Андрій Садовий",
+     "category": "official",
+     "subscribers": 86100,
+     "language": "uk",
+     "media_id": null,
+     "last_post": "2026-11-24T16:20:23+00:00",
+     "score": 77
+    },
+    {
+     "handle": "lviv_adm",
+     "title": "Львівська міська рада",
+     "category": "official",
+     "subscribers": 7240,
+     "language": "uk",
+     "media_id": null,
+     "last_post": "2026-11-24T16:21:52+00:00",
+     "score": 67
+    },
+    {
+     "handle": "varta1",
+     "title": "VARTA1 Львів Львівщина",
+     "category": "media",
+     "subscribers": 57500,
+     "language": "uk",
+     "media_id": null,
+     "last_post": "2026-11-24T21:55:23+00:00",
+     "score": 76
+    },
+    {
+     "handle": "lvivych_news",
+     "title": "Львівич | Новини",
+     "category": "news",
+     "subscribers": 464000,
+     "language": "uk",
+     "media_id": null,
+     "last_post": "2026-11-24T21:25:17+00:00",
+     "score": 84
+    },
+    {
+     "handle": "lvivtp",
+     "title": "Типовий Львів",
+     "category": "news",
+     "subscribers": 243000,
+     "language": "uk",
+     "media_id": null,
+     "last_post": "2026-11-24T20:07:29+00:00",
+     "score": 81
+    },
+    {
+     "handle": "Lv1256",
+     "title": "Так люблю той Львів",
+     "category": "city_life",
+     "subscribers": 135000,
+     "language": "uk",
+     "media_id": null,
+     "last_post": "2026-11-24T21:50:29+00:00",
+     "score": 79
+    },
+    {
+     "handle": "lvivVScoronavirus",
+     "title": "Львів. Оперативно",
+     "category": "monitoring",
+     "subscribers": 27100,
+     "language": "uk",
+     "media_id": null,
+     "last_post": "2026-11-24T18:44:15+00:00",
+     "score": 73
+    }
+   ],
+   "links": [
+    {
+     "title": "Львівська міська рада",
+     "kind": "council_site",
+     "url": "https://city-adm.lviv.ua/"
+    },
+    {
+     "title": "Твоє місто",
+     "kind": "media_site",
+     "url": "https://tvoemisto.tv/"
+    }
+   ]
+  },
+  {
+   "id": "drohobych",
+   "name": "Дрогобич",
+   "kind": "city",
+   "raion": "Дрогобицький район",
+   "raion_uid": "91",
+   "hromada_uid": "868",
+   "occupied": false,
+   "channels": [
+    {
+     "handle": "drogmedia",
+     "title": "Медіа Дрогобиччина",
+     "category": "media",
+     "subscribers": 385,
+     "language": null,
+     "media_id": null,
+     "last_post": "2026-11-24T18:34:39+00:00",
+     "score": 50
+    },
+    {
+     "handle": "Vartonews",
+     "title": "Варто - Галицькі Новини",
+     "category": "media",
+     "subscribers": 2360,
+     "language": "uk",
+     "media_id": null,
+     "last_post": "2026-11-20T11:38:02+00:00",
+     "score": 55
+    },
+    {
+     "handle": "DCSpeaker",
+     "title": "Дрогобицька міська рада",
+     "category": "official",
+     "subscribers": 8810,
+     "language": "uk",
+     "media_id": null,
+     "last_post": "2026-11-24T15:00:58+00:00",
+     "score": 68
+    },
+    {
+     "handle": "drohobych_nez",
+     "title": "Дрогобич⚡️Незламний",
+     "category": "news",
+     "subscribers": 3860,
+     "language": "uk",
+     "media_id": null,
+     "last_post": "2026-11-24T20:47:28+00:00",
+     "score": 65
+    }
+   ],
+   "links": [
+    {
+     "title": "Медіа Дрогобиччина",
+     "kind": "media_site",
+     "url": "https://drogmedia.net.ua"
+    },
+    {
+     "title": "Варто — Галицькі Новини",
+     "kind": "media_site",
+     "url": "https://vartonews.com.ua"
+    }
+   ]
+  },
+  {
+   "id": "sheptytskyi-do-2024-r-chervonohrad",
+   "name": "Шептицький (до 2024 р. Червоноград)",
+   "kind": "city",
+   "raion": "Шептицький район",
+   "raion_uid": "92",
+   "hromada_uid": "832",
+   "occupied": false,
+   "channels": [
+    {
+     "handle": "echo80100",
+     "title": "Ехо 80100",
+     "category": "news",
+     "subscribers": 37100,
+     "language": "uk",
+     "media_id": null,
+     "last_post": "2026-11-24T20:42:29+00:00",
+     "score": 74
+    }
+   ],
+   "links": []
+  },
+  {
+   "id": "stryi",
+   "name": "Стрий",
+   "kind": "city",
+   "raion": "Стрийський район",
+   "raion_uid": "89",
+   "hromada_uid": "890",
+   "occupied": false,
+   "channels": [
+    {
+     "handle": "stryi_rada",
+     "title": "Стрийська міська рада",
+     "category": "official",
+     "subscribers": 11800,
+     "language": "uk",
+     "media_id": null,
+     "last_post": "2026-11-24T13:42:12+00:00",
+     "score": 69
+    },
+    {
+     "handle": "stryi_info",
+     "title": "Стрий Інфо | Новини Стрийщини",
+     "category": "news",
+     "subscribers": 26200,
+     "language": "uk",
+     "media_id": null,
+     "last_post": "2026-11-24T18:27:50+00:00",
+     "score": 73
+    }
+   ],
+   "links": []
+  },
+  {
+   "id": "sambir",
+   "name": "Самбір",
+   "kind": "city",
+   "raion": "Самбірський район",
+   "raion_uid": "88",
+   "hromada_uid": "862",
+   "occupied": false,
+   "channels": [],
+   "links": []
+  },
+  {
+   "id": "boryslav",
+   "name": "Борислав",
+   "kind": "city",
+   "raion": "Дрогобицький район",
+   "raion_uid": "91",
+   "hromada_uid": "867",
+   "occupied": false,
+   "channels": [
+    {
+     "handle": "boryslavrada",
+     "title": "Бориславська міська рада",
+     "category": "official",
+     "subscribers": 8110,
+     "language": "uk",
+     "media_id": null,
+     "last_post": "2026-11-24T14:59:37+00:00",
+     "score": 68
+    }
+   ],
+   "links": [
+    {
+     "title": "Бориславська міська рада",
+     "kind": "council_site",
+     "url": "https://boryslavrada.gov.ua"
+    }
+   ]
+  },
+  {
+   "id": "novoiavorivsk",
+   "name": "Новояворівськ",
+   "kind": "city",
+   "raion": "Яворівський район",
+   "raion_uid": "93",
+   "hromada_uid": "895",
+   "occupied": false,
+   "channels": [],
+   "links": []
+  },
+  {
+   "id": "truskavets",
+   "name": "Трускавець",
+   "kind": "city",
+   "raion": "Дрогобицький район",
+   "raion_uid": "91",
+   "hromada_uid": "871",
+   "occupied": false,
+   "channels": [
+    {
+     "handle": "truskavetsofficial",
+     "title": "Трускавець Офіційно",
+     "category": "news",
+     "subscribers": 13000,
+     "language": "uk",
+     "media_id": null,
+     "last_post": "2026-11-24T07:13:33+00:00",
+     "score": 70
+    }
+   ],
+   "links": []
+  },
+  {
+   "id": "novyi-rozdil",
+   "name": "Новий Розділ",
+   "kind": "city",
+   "raion": "Стрийський район",
+   "raion_uid": "89",
+   "hromada_uid": "886",
+   "occupied": false,
+   "channels": [
+    {
+     "handle": "novyirozdil2022",
+     "title": "Новий Розділ. Вісник Розділля",
+     "category": "news",
+     "subscribers": 1150,
+     "language": "uk",
+     "media_id": null,
+     "last_post": "2026-11-24T19:04:34+00:00",
+     "score": 60
+    }
+   ],
+   "links": []
+  },
+  {
+   "id": "zolochiv",
+   "name": "Золочів",
+   "kind": "city",
+   "raion": "Золочівський район",
+   "raion_uid": "94",
+   "hromada_uid": "875",
+   "occupied": false,
+   "channels": [
+    {
+     "handle": "zolochivt",
+     "title": "ТЕМНИЙ ЗОЛОЧІВ | НОВИНИ",
+     "category": "news",
+     "subscribers": 25300,
+     "language": "uk",
+     "media_id": null,
+     "last_post": "2026-11-24T21:01:24+00:00",
+     "score": 72
+    }
+   ],
+   "links": []
+  },
+  {
+   "id": "brody",
+   "name": "Броди",
+   "kind": "city",
+   "raion": "Золочівський район",
+   "raion_uid": "94",
+   "hromada_uid": "872",
+   "occupied": false,
+   "channels": [],
+   "links": []
+  },
+  {
+   "id": "sokal",
+   "name": "Сокаль",
+   "kind": "city",
+   "raion": "Шептицький район",
+   "raion_uid": "92",
+   "hromada_uid": "831",
+   "occupied": false,
+   "channels": [
+    {
+     "handle": "miskradasokal",
+     "title": "Сокальська міська рада",
+     "category": "official",
+     "subscribers": 6380,
+     "language": "uk",
+     "media_id": null,
+     "last_post": "2026-11-23T14:14:58+00:00",
+     "score": 67
+    }
+   ],
+   "links": []
+  },
+  {
+   "id": "iavoriv",
+   "name": "Яворів",
+   "kind": "city",
+   "raion": "Яворівський район",
+   "raion_uid": "93",
+   "hromada_uid": "898",
+   "occupied": false,
+   "channels": [],
+   "links": []
+  },
+  {
+   "id": "morshyn",
+   "name": "Моршин",
+   "kind": "city",
+   "raion": "Стрийський район",
+   "raion_uid": "89",
+   "hromada_uid": "885",
+   "occupied": false,
+   "channels": [],
+   "links": []
+  }
+ ]
+}

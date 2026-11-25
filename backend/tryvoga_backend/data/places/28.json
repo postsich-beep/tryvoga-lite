@@ -1,0 +1,242 @@
+{
+ "uid": "28",
+ "title": "Донецька область",
+ "checked_at": "2026-11-25",
+ "oblast": {
+  "channels": [
+   {
+    "handle": "donetskaODA",
+    "title": "Донецька ОДА",
+    "category": "official",
+    "subscribers": 2120,
+    "language": "uk",
+    "media_id": null,
+    "last_post": "2026-11-24T22:49:52+00:00",
+    "score": 62
+   },
+   {
+    "handle": "kramatorsk_news",
+    "title": "Типовий Краматорськ",
+    "category": "news",
+    "subscribers": 139000,
+    "language": "uk",
+    "media_id": null,
+    "last_post": "2026-11-24T18:10:44+00:00",
+    "score": 79,
+    "rank": 1
+   },
+   {
+    "handle": "vchasnoua",
+    "title": "Вчасно |Донбас| Війна |Україна",
+    "category": "media",
+    "subscribers": 10300,
+    "language": "uk",
+    "media_id": null,
+    "last_post": "2026-11-24T21:18:37+00:00",
+    "score": 69,
+    "rank": 2
+   },
+   {
+    "handle": "suspilnedonbas",
+    "title": "Суспільне Донбас",
+    "category": "media",
+    "subscribers": 8910,
+    "language": "uk",
+    "media_id": null,
+    "last_post": "2026-11-24T20:48:44+00:00",
+    "score": 68,
+    "rank": 3
+   }
+  ],
+  "links": [
+   {
+    "title": "Донецька ОВА",
+    "kind": "authority_site",
+    "url": "https://dn.gov.ua"
+   },
+   {
+    "title": "Суспільне Донбас",
+    "kind": "public_broadcaster",
+    "url": "https://suspilne.media/donbas/"
+   }
+  ]
+ },
+ "places": [
+  {
+   "id": "donetsk",
+   "name": "Донецьк",
+   "kind": "oblast_center",
+   "raion": "Донецький район",
+   "raion_uid": "53",
+   "hromada_uid": "404",
+   "occupied": true,
+   "channels": [],
+   "links": []
+  },
+  {
+   "id": "mariupol",
+   "name": "Маріуполь",
+   "kind": "city",
+   "raion": "Маріупольський район",
+   "raion_uid": "52",
+   "hromada_uid": "400",
+   "occupied": true,
+   "channels": [],
+   "links": []
+  },
+  {
+   "id": "kramatorsk",
+   "name": "Краматорськ",
+   "kind": "city",
+   "raion": "Краматорський район",
+   "raion_uid": "50",
+   "hromada_uid": "375",
+   "occupied": false,
+   "channels": [
+    {
+     "handle": "kramatorsk_rada",
+     "title": "Краматорська міська рада",
+     "category": "official",
+     "subscribers": 29000,
+     "language": "uk",
+     "media_id": null,
+     "last_post": "2026-11-24T11:29:58+00:00",
+     "score": 73
+    }
+   ],
+   "links": []
+  },
+  {
+   "id": "sloviansk",
+   "name": "Слов'янськ",
+   "kind": "city",
+   "raion": "Краматорський район",
+   "raion_uid": "50",
+   "hromada_uid": "381",
+   "occupied": false,
+   "channels": [],
+   "links": []
+  },
+  {
+   "id": "bakhmut",
+   "name": "Бахмут",
+   "kind": "city",
+   "raion": "Бахмутський район",
+   "raion_uid": "54",
+   "hromada_uid": "383",
+   "occupied": true,
+   "channels": [],
+   "links": []
+  },
+  {
+   "id": "kostiantynivka",
+   "name": "Костянтинівка",
+   "kind": "city",
+   "raion": "Краматорський район",
+   "raion_uid": "50",
+   "hromada_uid": "374",
+   "occupied": false,
+   "channels": [],
+   "links": []
+  },
+  {
+   "id": "pokrovsk",
+   "name": "Покровськ",
+   "kind": "city",
+   "raion": "Покровський район",
+   "raion_uid": "56",
+   "hromada_uid": "367",
+   "occupied": false,
+   "channels": [],
+   "links": []
+  },
+  {
+   "id": "druzhkivka",
+   "name": "Дружківка",
+   "kind": "city",
+   "raion": "Краматорський район",
+   "raion_uid": "50",
+   "hromada_uid": "372",
+   "occupied": false,
+   "channels": [],
+   "links": []
+  },
+  {
+   "id": "myrnohrad",
+   "name": "Мирноград",
+   "kind": "city",
+   "raion": "Покровський район",
+   "raion_uid": "56",
+   "hromada_uid": "364",
+   "occupied": false,
+   "channels": [],
+   "links": []
+  },
+  {
+   "id": "avdiivka",
+   "name": "Авдіївка",
+   "kind": "city",
+   "raion": "Покровський район",
+   "raion_uid": "56",
+   "hromada_uid": "357",
+   "occupied": true,
+   "channels": [],
+   "links": []
+  },
+  {
+   "id": "toretsk",
+   "name": "Торецьк",
+   "kind": "city",
+   "raion": "Бахмутський район",
+   "raion_uid": "54",
+   "hromada_uid": "388",
+   "occupied": true,
+   "channels": [],
+   "links": []
+  },
+  {
+   "id": "dobropillia",
+   "name": "Добропілля",
+   "kind": "city",
+   "raion": "Покровський район",
+   "raion_uid": "56",
+   "hromada_uid": "360",
+   "occupied": false,
+   "channels": [],
+   "links": []
+  },
+  {
+   "id": "volnovakha",
+   "name": "Волноваха",
+   "kind": "city",
+   "raion": "Волноваський район",
+   "raion_uid": "55",
+   "hromada_uid": "391",
+   "occupied": true,
+   "channels": [],
+   "links": []
+  },
+  {
+   "id": "selydove",
+   "name": "Селидове",
+   "kind": "city",
+   "raion": "Покровський район",
+   "raion_uid": "56",
+   "hromada_uid": "368",
+   "occupied": true,
+   "channels": [],
+   "links": []
+  },
+  {
+   "id": "lyman",
+   "name": "Лиман",
+   "kind": "city",
+   "raion": "Краматорський район",
+   "raion_uid": "50",
+   "hromada_uid": "376",
+   "occupied": false,
+   "channels": [],
+   "links": []
+  }
+ ]
+}

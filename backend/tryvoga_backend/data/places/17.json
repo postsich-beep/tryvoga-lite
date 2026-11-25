@@ -1,0 +1,172 @@
+{
+ "uid": "17",
+ "title": "Миколаївська область",
+ "checked_at": "2026-11-25",
+ "oblast": {
+  "channels": [
+   {
+    "handle": "vanek_nikolaev",
+    "title": "Николаевский Ванёк",
+    "category": "monitoring",
+    "subscribers": 2560000,
+    "language": "uk",
+    "media_id": null,
+    "last_post": "2026-11-24T13:12:06+00:00",
+    "score": 87,
+    "rank": 1
+   },
+   {
+    "handle": "truexanikolaev",
+    "title": "Труха⚡️Миколаїв",
+    "category": "news",
+    "subscribers": 121000,
+    "language": "uk",
+    "media_id": "R40-07084",
+    "last_post": "2026-11-25T06:44:26+00:00",
+    "score": 92,
+    "rank": 2
+   },
+   {
+    "handle": "nikvesti",
+    "title": "МикВісті",
+    "category": "media",
+    "subscribers": 45400,
+    "language": "uk",
+    "media_id": null,
+    "last_post": "2026-11-24T21:55:41+00:00",
+    "score": 75,
+    "rank": 3
+   },
+   {
+    "handle": "suspilnemykolaiv",
+    "title": "Суспільне Миколаїв",
+    "category": "media",
+    "subscribers": 42600,
+    "language": "uk",
+    "media_id": null,
+    "last_post": "2026-11-24T20:02:49+00:00",
+    "score": 74,
+    "rank": 4
+   }
+  ],
+  "links": [
+   {
+    "title": "Новий Регіон (n-region.org) — видання про Миколаїв, Одесу й Херсонщину, стрічка ukr.net",
+    "kind": "media_site",
+    "url": "https://n-region.org"
+   },
+   {
+    "title": "Миколаївська ОВА",
+    "kind": "authority_site",
+    "url": "https://mk.gov.ua"
+   },
+   {
+    "title": "Суспільне Миколаїв",
+    "kind": "public_broadcaster",
+    "url": "https://suspilne.media/mykolaiv/"
+   }
+  ]
+ },
+ "places": [
+  {
+   "id": "mykolaiv",
+   "name": "Миколаїв",
+   "kind": "oblast_center",
+   "raion": "Миколаївський район",
+   "raion_uid": "98",
+   "hromada_uid": "926",
+   "occupied": false,
+   "channels": [
+    {
+     "handle": "nikvesti",
+     "title": "МикВісті",
+     "category": "media",
+     "subscribers": 45400,
+     "language": "uk",
+     "media_id": null,
+     "last_post": "2026-11-24T21:55:41+00:00",
+     "score": 75
+    }
+   ],
+   "links": []
+  },
+  {
+   "id": "pervomaisk",
+   "name": "Первомайськ",
+   "kind": "city",
+   "raion": "Первомайський район",
+   "raion_uid": "97",
+   "hromada_uid": "905",
+   "occupied": false,
+   "channels": [],
+   "links": [
+    {
+     "title": "Гард.City (thegard.city) — місцеві новини Первомайська",
+     "kind": "media_site",
+     "url": "https://thegard.city"
+    }
+   ]
+  },
+  {
+   "id": "iuzhnoukrainsk",
+   "name": "Южноукраїнськ",
+   "kind": "city",
+   "raion": "Вознесенський район",
+   "raion_uid": null,
+   "hromada_uid": null,
+   "occupied": false,
+   "channels": [],
+   "links": [
+    {
+     "title": "ЮжкаNews.City — місцеві новини Южноукраїнська (також Вознесенськ, Первомайськ)",
+     "kind": "media_site",
+     "url": "https://yuzhkanews.city"
+    }
+   ]
+  },
+  {
+   "id": "voznesensk",
+   "name": "Вознесенськ",
+   "kind": "city",
+   "raion": "Вознесенський район",
+   "raion_uid": "95",
+   "hromada_uid": "941",
+   "occupied": false,
+   "channels": [],
+   "links": []
+  },
+  {
+   "id": "novyi-buh",
+   "name": "Новий Буг",
+   "kind": "city",
+   "raion": "Баштанський район",
+   "raion_uid": "96",
+   "hromada_uid": "914",
+   "occupied": false,
+   "channels": [],
+   "links": []
+  },
+  {
+   "id": "ochakiv",
+   "name": "Очаків",
+   "kind": "city",
+   "raion": "Миколаївський район",
+   "raion_uid": "98",
+   "hromada_uid": "931",
+   "occupied": false,
+   "channels": [],
+   "links": []
+  },
+  {
+   "id": "bashtanka",
+   "name": "Баштанка",
+   "kind": "city",
+   "raion": "Баштанський район",
+   "raion_uid": "96",
+   "hromada_uid": "907",
+   "occupied": false,
+   "channels": [],
+   "links": []
+  }
+ ]
+}

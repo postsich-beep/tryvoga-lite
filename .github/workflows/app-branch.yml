@@ -1,0 +1,39 @@
+name: app-branch
+
+# Аналіз і тести застосунку на робочих гілках, без збірки APK і без публікації
+# в Releases: тестова збірка лишається тією, що зібрана з main.
+
+on:
+  push:
+    branches-ignore: [main]
+    paths:
+      - "app/**"
+      - ".github/workflows/app-branch.yml"
+
+permissions:
+  contents: read
+
+concurrency:
+  group: app-branch-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  test:
+    name: Аналіз і тести
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: app
+    steps:
+      - uses: actions/checkout@v7
+      - uses: subosito/flutter-action@v2
+        with:
+          flutter-version: "3.50.1"
+          channel: stable
+          cache: true
+      - name: Залежності
+        run: flutter pub get
+      - name: Аналіз
+        run: flutter analyze
+      - name: Тести
+        run: flutter test

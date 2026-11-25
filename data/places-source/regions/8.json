@@ -1,0 +1,200 @@
+{
+ "uid": "8",
+ "name": "Волинська область",
+ "center": "Луцьк",
+ "situation": "free",
+ "oblast_channels": [
+  {
+   "handle": "LutskOfficial",
+   "title": "Славний Луцьк | Графіки Волинь",
+   "type": "news",
+   "subscribers": 17415,
+   "subscribers_source": "t.me/LutskOfficial, 25.11.2026",
+   "language": "uk",
+   "evidence_url": "https://t.me/s/smg_ua1/37",
+   "confidence": "high",
+   "flags": [
+    "anonymous"
+   ],
+   "notes": "Новини Луцька й Волині, графіки відключень. Комерційна мережа SMG (Slavnyy Media Group) «Славні міста»: однотипні канали, частково агрегований контент. Посилання t.me/LutskOfficial — з опису каналу мережі @smg_ua1."
+  }
+ ],
+ "official": [
+  {
+   "name": "Суспільне Луцьк (колишня «Нова Волинь») (сайт; Telegram-хендл не знайдено)",
+   "kind": "public_broadcaster",
+   "telegram": null,
+   "url": "https://suspilne.media/lutsk",
+   "registered_media": true,
+   "evidence_url": "https://en.wikipedia.org/wiki/Suspilne",
+   "confidence": "medium"
+  },
+  {
+   "name": "Волинська ОДА/ОВА (офіційний Telegram)",
+   "kind": "ova_telegram",
+   "telegram": "volynskaODA",
+   "url": null,
+   "registered_media": false,
+   "evidence_url": "https://www.kmu.gov.ua/news/shchob-uniknuti-fejkiv-koristuyemos-oficijnimi-dzherelami",
+   "confidence": "medium",
+   "notes": "Перелік офіційних каналів ОДА на сайті КМУ (18.10.2023) і перелік ОП (glavred.net, 01.03.2022). Активність у 2026 р. не перевірено."
+  },
+  {
+   "name": "Суспільне Волинь (Telegram)",
+   "kind": "public_broadcaster",
+   "telegram": "suspilnevolyn",
+   "url": "https://suspilne.media/lutsk/",
+   "registered_media": true,
+   "evidence_url": "https://suspilne.media/211479-suspilne-novini-pidpisitsa-na-zrucnij-dla-vas-kanal-informacii/",
+   "confidence": "high"
+  },
+  {
+   "name": "Суспільне Луцьк (Telegram, «термінові новини»)",
+   "kind": "public_broadcaster",
+   "telegram": "suspilne_lutsk",
+   "url": "https://suspilne.media/lutsk/",
+   "registered_media": true,
+   "evidence_url": "https://suspilne.media/lutsk/1325357-u-lucku-z-8-cervna-castkovo-perekriut-ruh-na-prospekti-voli/",
+   "confidence": "high",
+   "notes": "Посилання у футері статей suspilne.media/lutsk. Можливо, той самий редакційний ресурс, що й @suspilnevolyn, — скрипт перевірить."
+  },
+  {
+   "name": "Волинські новини",
+   "kind": "media_telegram",
+   "telegram": "volynnews",
+   "url": null,
+   "evidence_url": "https://t.me/volynnews",
+   "confidence": "auto",
+   "notes": "Знайдено за пам'яттю консиліуму й перевірено автоматично: назва «Волинські новини» збігається"
+  },
+  {
+   "name": "ВолиньПост",
+   "kind": "media_telegram",
+   "telegram": "volynpost",
+   "url": null,
+   "evidence_url": "https://t.me/volynpost",
+   "confidence": "auto",
+   "notes": "Знайдено за пам'яттю консиліуму й перевірено автоматично: назва «ВолиньПост» збігається"
+  },
+  {
+   "name": "Суспільне Луцьк",
+   "kind": "media_telegram",
+   "telegram": "suspilnelutsk",
+   "url": null,
+   "evidence_url": "https://t.me/suspilnelutsk",
+   "confidence": "auto",
+   "notes": "Знайдено за пам'яттю консиліуму й перевірено автоматично: назва «Суспільне Луцьк» збігається"
+  }
+ ],
+ "cities": [
+  {
+   "name": "Луцьк",
+   "kind": "oblast_center",
+   "hromada": "Луцька міська громада",
+   "raion": "Луцький район",
+   "population_approx": 213000,
+   "occupied": false,
+   "channels": [
+    {
+     "handle": "LutskOfficial",
+     "title": "Славний Луцьк | Графіки Волинь",
+     "type": "news",
+     "subscribers": 17415,
+     "subscribers_source": "t.me/LutskOfficial, 25.11.2026",
+     "language": "uk",
+     "evidence_url": "https://t.me/s/smg_ua1/37",
+     "confidence": "high",
+     "flags": [
+      "anonymous"
+     ],
+     "notes": "Дубль з oblast_channels."
+    },
+    {
+     "handle": "luchany",
+     "title": "ЛУЧАНИ",
+     "type": "news",
+     "subscribers": 15971,
+     "subscribers_source": "telemetr.me/content/luchany, 25.11.2026",
+     "language": "uk",
+     "evidence_url": "https://telemetr.me/content/luchany",
+     "confidence": "medium",
+     "flags": [],
+     "notes": "Хендл узято зі slug сторінки telemetr.me (саму @-адресу сторінка не показує). Опис «Ділимось новинами», бот @luchany_bot, Instagram luchany.news, чат «Луцьк ДТП». Власника не вказано."
+    }
+   ],
+   "official": [],
+   "notes": "Знайдено лише канал мережі SMG. Не досліджено решту (ліміт пошуку): «Типовий Луцьк», «Труха Луцьк», Луцька міськрада, міський голова, ОВА, ДСНС, Волинь24/Конкурент/Волинські новини тощо. Канали мережі SMG «Луцьк ТБ» і «Луцьк Офіційно» мають лише інвайт-посилання — не додано. | Хвиля 2: Секретар Луцької міськради Катерина Шкльода публікує оголошення міста у Facebook (suspilne.media/lutsk, 2025). Telegram міськради/міського голови не знайдено."
+  },
+  {
+   "name": "Ковель",
+   "kind": "city",
+   "hromada": "Ковельська міська громада",
+   "raion": "Ковельський район",
+   "population_approx": 68000,
+   "occupied": false,
+   "channels": [
+    {
+     "handle": "kovel_online",
+     "title": "KOVEL ⭕ ONLINE",
+     "type": "news",
+     "subscribers": 43,
+     "language": null,
+     "evidence_url": "https://t.me/kovel_online",
+     "confidence": "auto",
+     "flags": [
+      "auto_verified"
+     ],
+     "notes": "Знайдено за пам'яттю консиліуму й перевірено автоматично: назва «KOVEL ⭕ ONLINE» збігається"
+    }
+   ],
+   "official": [],
+   "notes": "Не досліджено: спільний ліміт вебпошуку (200 запитів на всіх агентів) вичерпано до початку роботи над цією областю. Колишнє місто обласного значення, районний центр."
+  },
+  {
+   "name": "Нововолинськ",
+   "kind": "city",
+   "hromada": "Нововолинська міська громада",
+   "raion": "Володимирський район",
+   "population_approx": 51000,
+   "occupied": false,
+   "channels": [],
+   "official": [],
+   "notes": "Не досліджено: спільний ліміт вебпошуку (200 запитів на всіх агентів) вичерпано до початку роботи над цією областю. Колишнє місто обласного значення."
+  },
+  {
+   "name": "Володимир",
+   "kind": "city",
+   "hromada": "Володимирська міська громада",
+   "raion": "Володимирський район",
+   "population_approx": 38000,
+   "occupied": false,
+   "channels": [],
+   "official": [],
+   "notes": "Не досліджено: спільний ліміт вебпошуку (200 запитів на всіх агентів) вичерпано до початку роботи над цією областю. Колишнє місто обласного значення (до 2021 р. Володимир-Волинський), районний центр; шукати і за старою назвою."
+  },
+  {
+   "name": "Ківерці",
+   "kind": "city",
+   "hromada": "Ківерцівська міська громада",
+   "raion": "Луцький район",
+   "population_approx": 14000,
+   "occupied": false,
+   "channels": [],
+   "official": [],
+   "notes": "Не досліджено: спільний ліміт вебпошуку (200 запитів на всіх агентів) вичерпано до початку роботи над цією областю. Менше 20 тис."
+  },
+  {
+   "name": "Камінь-Каширський",
+   "kind": "city",
+   "hromada": "Камінь-Каширська міська громада",
+   "raion": "Камінь-Каширський район",
+   "population_approx": 12000,
+   "occupied": false,
+   "channels": [],
+   "official": [],
+   "notes": "Не досліджено: спільний ліміт вебпошуку (200 запитів на всіх агентів) вичерпано до початку роботи над цією областю. Менше 20 тис., але районний центр."
+  }
+ ],
+ "researched_at": "2026-11-25",
+ "coverage_notes": "Майже не досліджено: спільний ліміт вебпошуку вичерпано під час роботи над Львівщиною. Підтверджено лише @LutskOfficial (мережа SMG) і сайт Суспільне Луцьк (за статтею Вікіпедії «Suspilne»; сторінку suspilne.media/lutsk відкрити не вдалося — запит потребував дозволу користувача, на який не було відповіді). Не знайдено: канал Волинської ОВА та її голови, Луцька міськрада/міський голова, ДСНС, поліція, місцеві медіа, канали міст. Область межує з Білоруссю. Чисельність населення — приблизна довоєнна оцінка (Держстат на 01.01.2022) із загальних знань, у цій сесії не перевірялась; назви громад і районів — з app/assets/geo/hromadas/8.json. || Хвиля 2 (25.11.2026): Додано: @volynskaODA (перелік КМУ 2023), Суспільне @suspilnevolyn і @suspilne_lutsk, неофіційний луцький @luchany (16 тис.). Ковель, Нововолинськ, Володимир — не знайдено (ліміт пошуку)."
+}

@@ -33,7 +33,7 @@ void main() {
       );
 
       expect(alerts.hromada(hromada('Бібрська')), AlertPaint.yellow);
-      expect(alerts.hromada(hromada('Городоцька')), AlertPaint.yellow);
+      expect(alerts.hromada(hromada('Львівська')), AlertPaint.yellow);
       expect(alerts.hromada(hromada('Бориславська')), AlertPaint.calm);
       expect(alerts.raion(raion('Львівський')), AlertPaint.yellow);
       expect(alerts.raion(raion('Дрогобицький')), AlertPaint.calm);
@@ -60,7 +60,7 @@ void main() {
       );
 
       expect(alerts.hromada(hromada('Бібрська')), AlertPaint.red);
-      expect(alerts.hromada(hromada('Городоцька')), AlertPaint.yellow);
+      expect(alerts.hromada(hromada('Львівська')), AlertPaint.yellow);
     });
 
     test('тривога на всю область зафарбовує й громаду без ідентифікатора', () {

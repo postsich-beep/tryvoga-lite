@@ -1,0 +1,380 @@
+{
+ "uid": "18",
+ "title": "Одеська область",
+ "checked_at": "2026-11-25",
+ "oblast": {
+  "channels": [
+   {
+    "handle": "odeskaODA",
+    "title": "Олег Кіпер/Одеська ОДА (ОВА)",
+    "category": "official",
+    "subscribers": 37900,
+    "language": "uk",
+    "media_id": null,
+    "last_post": "2026-11-24T19:23:41+00:00",
+    "score": 74
+   },
+   {
+    "handle": "our_odessa",
+    "title": "Новости Одесса | Одеса",
+    "category": "news",
+    "subscribers": 436000,
+    "language": "uk",
+    "media_id": null,
+    "last_post": "2026-11-24T23:19:12+00:00",
+    "score": 84,
+    "rank": 1
+   },
+   {
+    "handle": "odessa_infonews",
+    "title": "Одесса INFO ⚓️ 🇺🇦 Новости | Одеса",
+    "category": "news",
+    "subscribers": 993000,
+    "language": "mixed",
+    "media_id": null,
+    "last_post": "2026-11-24T23:20:13+00:00",
+    "score": 81,
+    "rank": 2
+   },
+   {
+    "handle": "odessapublic",
+    "title": "Одесса как она есть",
+    "category": "news",
+    "subscribers": 305000,
+    "language": null,
+    "media_id": null,
+    "last_post": "2026-11-24T23:19:12+00:00",
+    "score": 76,
+    "rank": 3
+   },
+   {
+    "handle": "odessa_online",
+    "title": "Odesa.online – новини Одеси",
+    "category": "media",
+    "subscribers": 17200,
+    "language": "uk",
+    "media_id": null,
+    "last_post": "2026-11-25T06:58:58+00:00",
+    "score": 76,
+    "rank": 4
+   },
+   {
+    "handle": "suspilneodesa",
+    "title": "Суспільне Одеса",
+    "category": "media",
+    "subscribers": 46600,
+    "language": "uk",
+    "media_id": null,
+    "last_post": "2026-11-24T20:00:54+00:00",
+    "score": 75,
+    "rank": 5
+   },
+   {
+    "handle": "odessa_typical",
+    "title": "Типичная Одесса",
+    "category": "city_life",
+    "subscribers": 251000,
+    "language": "ru",
+    "media_id": null,
+    "last_post": "2026-11-24T23:19:53+00:00",
+    "score": 69,
+    "rank": 6
+   },
+   {
+    "handle": "OdessaDumskayaNet",
+    "title": "Думская. Одесса. Война в Украине",
+    "category": "media",
+    "subscribers": 103000,
+    "language": "ru",
+    "media_id": null,
+    "last_post": "2026-11-24T20:16:13+00:00",
+    "score": 66,
+    "rank": 7
+   }
+  ],
+  "links": [
+   {
+    "title": "Одеська обласна військова адміністрація (голова Олег Кіпер)",
+    "kind": "authority_site",
+    "url": "https://oda.od.gov.ua"
+   },
+   {
+    "title": "Суспільне Одеса",
+    "kind": "public_broadcaster",
+    "url": "https://suspilne.media/odesa/"
+   },
+   {
+    "title": "Думська (dumskaya.net)",
+    "kind": "media_site",
+    "url": "https://dumskaya.net"
+   },
+   {
+    "title": "Одеса-Медіа (odessamedia.net)",
+    "kind": "media_site",
+    "url": "https://odessamedia.net"
+   },
+   {
+    "title": "Теза Одещини (thesis.od.ua) — регіональне видання; пише про Бессарабську й Нерубайську громади, Ізмаїл, Арциз, Болград, Білгород-Дністровський",
+    "kind": "media_site",
+    "url": "https://www.thesis.od.ua"
+   }
+  ]
+ },
+ "places": [
+  {
+   "id": "odesa",
+   "name": "Одеса",
+   "kind": "oblast_center",
+   "raion": "Одеський район",
+   "raion_uid": "104",
+   "hromada_uid": "964",
+   "occupied": false,
+   "channels": [
+    {
+     "handle": "odesacityofficial",
+     "title": "Одеса. Офіційно",
+     "category": "official",
+     "subscribers": 81500,
+     "language": "uk",
+     "media_id": null,
+     "last_post": "2026-11-24T20:16:14+00:00",
+     "score": 77
+    },
+    {
+     "handle": "odessa_typical",
+     "title": "Типичная Одесса",
+     "category": "city_life",
+     "subscribers": 251000,
+     "language": "ru",
+     "media_id": null,
+     "last_post": "2026-11-24T23:19:53+00:00",
+     "score": 69
+    },
+    {
+     "handle": "OdessaDumskayaNet",
+     "title": "Думская. Одесса. Война в Украине",
+     "category": "media",
+     "subscribers": 103000,
+     "language": "ru",
+     "media_id": null,
+     "last_post": "2026-11-24T20:16:13+00:00",
+     "score": 66
+    }
+   ],
+   "links": []
+  },
+  {
+   "id": "izmail",
+   "name": "Ізмаїл",
+   "kind": "city",
+   "raion": "Ізмаїльський район",
+   "raion_uid": "101",
+   "hromada_uid": "1037",
+   "occupied": false,
+   "channels": [
+    {
+     "handle": "abramchenko",
+     "title": "Андрій Абрамченко",
+     "category": "official",
+     "subscribers": 6820,
+     "language": "uk",
+     "media_id": null,
+     "last_post": "2026-11-24T20:37:24+00:00",
+     "score": 67
+    },
+    {
+     "handle": "moy_izmail1303",
+     "title": "Мій Ізмаїл",
+     "category": "news",
+     "subscribers": 4170,
+     "language": "uk",
+     "media_id": null,
+     "last_post": "2026-11-24T19:53:08+00:00",
+     "score": 65
+    },
+    {
+     "handle": "izmail_now",
+     "title": "Izmail Now",
+     "category": "news",
+     "subscribers": 18400,
+     "language": "uk",
+     "media_id": null,
+     "last_post": "2026-11-24T20:39:24+00:00",
+     "score": 71
+    }
+   ],
+   "links": []
+  },
+  {
+   "id": "chornomorsk",
+   "name": "Чорноморськ",
+   "kind": "city",
+   "raion": "Одеський район",
+   "raion_uid": "104",
+   "hromada_uid": "969",
+   "occupied": false,
+   "channels": [
+    {
+     "handle": "vasilgyulaev",
+     "title": "Гуляєв Василь Олександрович",
+     "category": "official",
+     "subscribers": 10900,
+     "language": "uk",
+     "media_id": null,
+     "last_post": "2026-11-20T13:11:21+00:00",
+     "score": 62
+    }
+   ],
+   "links": []
+  },
+  {
+   "id": "bilhorod-dnistrovskyi",
+   "name": "Білгород-Дністровський",
+   "kind": "city",
+   "raion": "Білгород-Дністровський район",
+   "raion_uid": "102",
+   "hromada_uid": "1011",
+   "occupied": false,
+   "channels": [],
+   "links": [
+    {
+     "title": "04849.com.ua — місцевий новинний сайт Білгорода-Дністровського (також Татарбунари)",
+     "kind": "media_site",
+     "url": "https://04849.com.ua"
+    }
+   ]
+  },
+  {
+   "id": "podilsk",
+   "name": "Подільськ",
+   "kind": "city",
+   "raion": "Подільський район",
+   "raion_uid": "99",
+   "hromada_uid": "982",
+   "occupied": false,
+   "channels": [],
+   "links": []
+  },
+  {
+   "id": "iuzhne",
+   "name": "Южне",
+   "kind": "city",
+   "raion": "Одеський район",
+   "raion_uid": null,
+   "hromada_uid": null,
+   "occupied": false,
+   "channels": [],
+   "links": []
+  },
+  {
+   "id": "balta",
+   "name": "Балта",
+   "kind": "city",
+   "raion": "Подільський район",
+   "raion_uid": "99",
+   "hromada_uid": "974",
+   "occupied": false,
+   "channels": [],
+   "links": []
+  },
+  {
+   "id": "kiliia",
+   "name": "Кілія",
+   "kind": "city",
+   "raion": "Ізмаїльський район",
+   "raion_uid": "101",
+   "hromada_uid": "1038",
+   "occupied": false,
+   "channels": [
+    {
+     "handle": "moy_izmail1303",
+     "title": "Мій Ізмаїл",
+     "category": "news",
+     "subscribers": 4170,
+     "language": "uk",
+     "media_id": null,
+     "last_post": "2026-11-24T19:53:08+00:00",
+     "score": 65
+    }
+   ],
+   "links": []
+  },
+  {
+   "id": "reni",
+   "name": "Рені",
+   "kind": "city",
+   "raion": "Ізмаїльський район",
+   "raion_uid": "101",
+   "hromada_uid": "1039",
+   "occupied": false,
+   "channels": [
+    {
+     "handle": "moy_izmail1303",
+     "title": "Мій Ізмаїл",
+     "category": "news",
+     "subscribers": 4170,
+     "language": "uk",
+     "media_id": null,
+     "last_post": "2026-11-24T19:53:08+00:00",
+     "score": 65
+    }
+   ],
+   "links": []
+  },
+  {
+   "id": "rozdilna",
+   "name": "Роздільна",
+   "kind": "city",
+   "raion": "Роздільнянський район",
+   "raion_uid": "103",
+   "hromada_uid": "1033",
+   "occupied": false,
+   "channels": [],
+   "links": []
+  },
+  {
+   "id": "bolhrad",
+   "name": "Болград",
+   "kind": "city",
+   "raion": "Болградський район",
+   "raion_uid": "105",
+   "hromada_uid": "1002",
+   "occupied": false,
+   "channels": [
+    {
+     "handle": "moy_izmail1303",
+     "title": "Мій Ізмаїл",
+     "category": "news",
+     "subscribers": 4170,
+     "language": "uk",
+     "media_id": null,
+     "last_post": "2026-11-24T19:53:08+00:00",
+     "score": 65
+    }
+   ],
+   "links": []
+  },
+  {
+   "id": "artsyz",
+   "name": "Арциз",
+   "kind": "city",
+   "raion": "Болградський район",
+   "raion_uid": "105",
+   "hromada_uid": "1001",
+   "occupied": false,
+   "channels": [],
+   "links": []
+  },
+  {
+   "id": "teplodar",
+   "name": "Теплодар",
+   "kind": "city",
+   "raion": "Одеський район",
+   "raion_uid": "104",
+   "hromada_uid": "966",
+   "occupied": false,
+   "channels": [],
+   "links": []
+  }
+ ]
+}

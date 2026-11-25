@@ -1,0 +1,746 @@
+{
+ "uid": "27",
+ "name": "Львівська область",
+ "center": "Львів",
+ "situation": "free",
+ "oblast_channels": [
+  {
+   "handle": "lvivych_news",
+   "title": "Львівич | Новини",
+   "type": "news",
+   "subscribers": 464200,
+   "subscribers_source": "telemetr.me, блок «схожі канали» на сторінці Типового Львова, дані 19–25.11.2026 (власна сторінка telemetr ~16–17.11.2026: 457 925; tglist.com.ua: 464 000)",
+   "language": "uk",
+   "evidence_url": "https://telemetr.me/content/lvivych_news",
+   "confidence": "high",
+   "flags": [],
+   "notes": "Позиціонує себе як «телеграм-канал №1 у Львові». Уже в channels.py. Дублюється в місті Львів."
+  },
+  {
+   "handle": "lvivtruexa",
+   "title": "Труха⚡️Львів",
+   "type": "news",
+   "subscribers": 347700,
+   "subscribers_source": "telemetr.me, блок «схожі канали», 19–25.11.2026 (сторінка t.me/s/lvivtruexa, 25.11.2026: 322K; власна сторінка telemetr ~17.11.2026: 340 738)",
+   "language": "uk",
+   "evidence_url": "https://t.me/s/lvivtruexa",
+   "confidence": "high",
+   "flags": [
+    "registered_media"
+   ],
+   "notes": "В описі ідентифікатор медіа R40-07085, позначка 21+. Правильний хендл — lvivtruexa (варіант truexalviv із sources.md не існує). Поки НЕ в channels.py — кандидат на додавання."
+  },
+  {
+   "handle": "lvivtp",
+   "title": "Типовий Львів",
+   "type": "news",
+   "subscribers": 242661,
+   "subscribers_source": "telemetr.me, графік 19–25.11.2026 (сторінка t.me/lvivtp при перегляді 25.11.2026 показала 198 787 — можливо, кеш; розбіжність перевірить скрипт)",
+   "language": "uk",
+   "evidence_url": "https://t.me/lvivtp",
+   "confidence": "high",
+   "flags": [],
+   "notes": "«Пишемо про все, що обговорюють у львівських кнайпах». Є допоміжний канал-перехідник @tplviv (96 підп.) — не додавати. Уже в channels.py. Дублюється в місті Львів."
+  },
+  {
+   "handle": "blacklist_of_ua",
+   "title": "ЧОРНИЙ ЛИСТ",
+   "type": "news",
+   "subscribers": 189800,
+   "subscribers_source": "telemetr.me, листопад 2026 (блок «схожі канали» на сторінці Типового Львова; власна сторінка: понад 189 тис., охоплення 57K/добу)",
+   "language": "uk",
+   "evidence_url": "https://telemetr.me/content/blacklist_of_ua",
+   "confidence": "medium",
+   "flags": [
+    "anonymous"
+   ],
+   "notes": "Новинний канал про Львів і Львівщину (за описом на telemetr). Хендл узято зі слагу адреси telemetr — у telemetr слаг зазвичай збігається з юзернеймом, але сторінка сама його не називає. Контакт @send_me_smthg. Перевірити існування й вебперегляд."
+  },
+  {
+   "handle": "lviv_realno",
+   "title": "Реальний ⚡️Львів | Новини, Світло Львівщина",
+   "type": "news",
+   "subscribers": 165941,
+   "subscribers_source": "telemetr.me, дані 18–24.11.2026 (сторінка з хендлом @lviv_realno, ~14.10.2026: 157 714)",
+   "language": "uk",
+   "evidence_url": "https://telemetr.me/content/Y1qVS55_zApmM2Qy",
+   "confidence": "high",
+   "flags": [
+    "anonymous"
+   ],
+   "notes": "«Новини міста Лева + радар загроз від ППО» — публікує й моніторинг загроз; застосунок лише цитує, але варто стежити за дотриманням ст. 114-2 КК. Графіки світла."
+  },
+  {
+   "handle": "Lv1256",
+   "title": "Так люблю той Львів",
+   "type": "city_life",
+   "subscribers": 135007,
+   "subscribers_source": "t.me/lv1256, 25.11.2026",
+   "language": "uk",
+   "evidence_url": "https://t.me/lv1256",
+   "confidence": "high",
+   "flags": [],
+   "notes": "Канал про місто, атмосферу й події. Уже в channels.py (канал, названий власником). Дублюється в місті Львів."
+  },
+  {
+   "handle": "lvivOff",
+   "title": "Славний Львів (Війна / Новини / Світло)",
+   "type": "news",
+   "subscribers": 87051,
+   "subscribers_source": "t.me/lvivOff, 25.11.2026",
+   "language": "uk",
+   "evidence_url": "https://t.me/s/smg_ua1/37",
+   "confidence": "high",
+   "flags": [
+    "anonymous"
+   ],
+   "notes": "«Новини Львова та області». Входить у комерційну мережу SMG (Slavnyy Media Group, @smg_ua1) — мережа «Славні міста» з однотипними каналами по обласних центрах; контент частково агрегований. Хендл видно і в заголовку tgstat (@lvivOff)."
+  },
+  {
+   "handle": "lviv_lmbrg",
+   "title": "Львів | Новини | LEMBERG",
+   "type": "news",
+   "subscribers": 68030,
+   "subscribers_source": "t.me/lviv_lmbrg, 25.11.2026",
+   "language": "uk",
+   "evidence_url": "https://t.me/lviv_lmbrg",
+   "confidence": "high",
+   "flags": [
+    "anonymous"
+   ],
+   "notes": "«Новини міста Львів та Львівщини». Контакт @dgtladmn."
+  },
+  {
+   "handle": "zahid_golovne",
+   "title": "Захід Головне",
+   "type": "news",
+   "subscribers": 2620,
+   "language": "uk",
+   "evidence_url": "https://t.me/zahid_golovne",
+   "confidence": "auto",
+   "flags": [
+    "auto_verified"
+   ],
+   "notes": "Знайдено за пам'яттю консиліуму й перевірено автоматично: назва «Захід Головне» збігається"
+  }
+ ],
+ "official": [
+  {
+   "name": "Львівська обласна військова адміністрація (офіційний канал)",
+   "kind": "ova_telegram",
+   "telegram": "people_of_action",
+   "url": "https://loda.gov.ua/",
+   "registered_media": false,
+   "evidence_url": "https://loda.gov.ua/news/112400",
+   "confidence": "high"
+  },
+  {
+   "name": "Максим Козицький — голова Львівської ОВА (131 943 підп., t.me, 25.11.2026)",
+   "kind": "ova_telegram",
+   "telegram": "kozytskyy_maksym_official",
+   "url": null,
+   "registered_media": false,
+   "evidence_url": "https://t.me/kozytskyy_maksym_official",
+   "confidence": "high"
+  },
+  {
+   "name": "Суспільне Львів (71,7K підп., t.me, 25.11.2026; верифікований)",
+   "kind": "public_broadcaster",
+   "telegram": "suspilnelviv",
+   "url": "https://suspilne.media/lviv/",
+   "registered_media": true,
+   "evidence_url": "https://t.me/s/suspilnelviv?before=14519",
+   "confidence": "high"
+  },
+  {
+   "name": "ZAXID.NET (14,1K підп.; ідентифікатор медіа R40-07267)",
+   "kind": "media_telegram",
+   "telegram": "zaxidnet",
+   "url": "https://zaxid.net/",
+   "registered_media": true,
+   "evidence_url": "https://t.me/s/zaxidnet?before=30967",
+   "confidence": "high"
+  },
+  {
+   "name": "LVIV.MEDIA (14,1K підп.)",
+   "kind": "media_telegram",
+   "telegram": "lvivmedia",
+   "url": null,
+   "registered_media": false,
+   "evidence_url": "https://t.me/s/lvivmedia?before=23659",
+   "confidence": "medium"
+  },
+  {
+   "name": "ПравдаТУТ NEWS (телеканал ПравдаТУТ Львів; підписників на сторінці не видно)",
+   "kind": "media_telegram",
+   "telegram": "PravdaTUTLV",
+   "url": "https://pravdatutnews.com/",
+   "registered_media": true,
+   "evidence_url": "https://t.me/s/PravdaTUTLV?before=29836",
+   "confidence": "medium"
+  },
+  {
+   "name": "Львівський портал (3 014 підп.; «перша відкрита інформагенція Львова з 2003 р.»)",
+   "kind": "media_telegram",
+   "telegram": "portallviv",
+   "url": null,
+   "registered_media": false,
+   "evidence_url": "https://t.me/portallviv",
+   "confidence": "high"
+  },
+  {
+   "name": "Телеканал НТА (сайт; Telegram не знайдено)",
+   "kind": "media_site",
+   "telegram": null,
+   "url": "https://nta.ua/",
+   "registered_media": true,
+   "evidence_url": "https://detector.media/regionalni-telenovini/article/215075/2023-08-03-telekanal-nta-lvivska-oblast-pid-chas-viyny-rodynnyy-biznes-dmytra-dobrodomova/",
+   "confidence": "medium"
+  },
+  {
+   "name": "ДСНС Львів (1 483 підп.; офіційність не підтверджено — мала аудиторія)",
+   "kind": "emergency_service",
+   "telegram": "dsns_lviv",
+   "url": null,
+   "registered_media": false,
+   "evidence_url": "https://t.me/dsns_lviv",
+   "confidence": "medium"
+  },
+  {
+   "name": "Патрульна поліція Львівської області (3,5K підп.)",
+   "kind": "emergency_service",
+   "telegram": "lvivpatrolpolice",
+   "url": null,
+   "registered_media": false,
+   "evidence_url": "https://t.me/s/lvivpatrolpolice/10978",
+   "confidence": "high"
+  },
+  {
+   "name": "«Оповіщення ЦЗ» — управління цивільного захисту Львівської ОДА (згадка 2019 р., чинність не перевірено)",
+   "kind": "emergency_service",
+   "telegram": "dczloda",
+   "url": null,
+   "registered_media": false,
+   "evidence_url": "https://tvoemisto.tv/uk/news/103906-lvivyany-mozhut-otrymuvaty-spovishchennya-pro-nadzvychayni-sytuatsii-v-misti-ta-oblasti-cherez-telegram",
+   "confidence": "low"
+  },
+  {
+   "name": "Львівобленерго💡Новини (≈185 тис. підп.) — енергокомпанія, відключення світла",
+   "kind": "emergency_service",
+   "telegram": "lvivoblenergo",
+   "url": "https://loe.lviv.ua",
+   "registered_media": false,
+   "evidence_url": "https://t.me/s/lvivoblenergo?before=2665",
+   "confidence": "high",
+   "notes": "Не орган влади й не ДСНС — обласний оператор розподілу електроенергії (kind обрано найближчий; за потреби завести окремий kind «utility»). Аварійні відключення по населених пунктах; міські канали (Ехо 80100) пересилають звідси."
+  }
+ ],
+ "cities": [
+  {
+   "name": "Львів",
+   "kind": "oblast_center",
+   "hromada": "Львівська міська громада",
+   "raion": "Львівський район",
+   "population_approx": 717000,
+   "occupied": false,
+   "channels": [
+    {
+     "handle": "lvivych_news",
+     "title": "Львівич | Новини",
+     "type": "news",
+     "subscribers": 464200,
+     "subscribers_source": "telemetr.me, 19–25.11.2026",
+     "language": "uk",
+     "evidence_url": "https://telemetr.me/content/lvivych_news",
+     "confidence": "high",
+     "flags": [],
+     "notes": "Дубль з oblast_channels."
+    },
+    {
+     "handle": "lvivtp",
+     "title": "Типовий Львів",
+     "type": "news",
+     "subscribers": 242661,
+     "subscribers_source": "telemetr.me, 19–25.11.2026",
+     "language": "uk",
+     "evidence_url": "https://t.me/lvivtp",
+     "confidence": "high",
+     "flags": [],
+     "notes": "Дубль з oblast_channels."
+    },
+    {
+     "handle": "Lv1256",
+     "title": "Так люблю той Львів",
+     "type": "city_life",
+     "subscribers": 135007,
+     "subscribers_source": "t.me/lv1256, 25.11.2026",
+     "language": "uk",
+     "evidence_url": "https://t.me/lv1256",
+     "confidence": "high",
+     "flags": [],
+     "notes": "Дубль з oblast_channels."
+    },
+    {
+     "handle": "lvivVScoronavirus",
+     "title": "Львів. Оперативно",
+     "type": "monitoring",
+     "subscribers": 27050,
+     "subscribers_source": "t.me/lvivVScoronavirus, 25.11.2026",
+     "language": "uk",
+     "evidence_url": "https://t.me/lvivVScoronavirus",
+     "confidence": "high",
+     "flags": [
+      "anonymous"
+     ],
+     "notes": "«Оперативна інформація про ситуацію у Львові». Хендл історичний (з часів ковіду)."
+    }
+   ],
+   "official": [
+    {
+     "name": "Андрій Садовий — міський голова Львова (86K підп., верифікований)",
+     "kind": "mayor_telegram",
+     "telegram": "andriysadovyi",
+     "url": null,
+     "registered_media": false,
+     "evidence_url": "https://t.me/s/andriysadovyi",
+     "confidence": "high"
+    },
+    {
+     "name": "Львівська міська рада (7 037 підп.)",
+     "kind": "city_council_telegram",
+     "telegram": "lviv_adm",
+     "url": "https://city-adm.lviv.ua/",
+     "registered_media": false,
+     "evidence_url": "https://t.me/lviv_adm",
+     "confidence": "high"
+    },
+    {
+     "name": "Твоє місто (міське медіа; Telegram-каналу не знайдено; реєстрацію в Нацраді не перевірено)",
+     "kind": "media_site",
+     "telegram": null,
+     "url": "https://tvoemisto.tv/",
+     "registered_media": false,
+     "evidence_url": "https://tvoemisto.tv/uk/news/128256-tvoemistotv-zapustylo-telegramkanal-dlya-lvivyan-yak-diyaty-v-umovah-viyny",
+     "confidence": "medium"
+    },
+    {
+     "name": "VARTA1 Львів Львівщина",
+     "kind": "media_telegram",
+     "telegram": "varta1",
+     "url": null,
+     "evidence_url": "https://t.me/varta1",
+     "confidence": "auto",
+     "notes": "Знайдено за пам'яттю консиліуму й перевірено автоматично: назва «VARTA1 Львів Львівщина» збігається"
+    },
+    {
+     "name": "Work Zone Lviv | Робота Львів",
+     "kind": "media_telegram",
+     "telegram": "wzlviv",
+     "url": null,
+     "evidence_url": "https://t.me/wzlviv",
+     "confidence": "auto",
+     "notes": "Знайдено за пам'яттю консиліуму й перевірено автоматично: назва «Work Zone Lviv | Робота Львів» збігається"
+    }
+   ],
+   "notes": "Не додано: «Доброго вечора, ми зі Львова» і «Львів БЕЗ цензури» (19 542 підп., telemetr, 24.11.2026) — лише інвайт-посилання, публічного хендла немає; «ЛС: новини Львів» (58 129 підп., telemetr, жовтень 2026) — хендл неоднозначний (у заголовку telemetr @lviv_nw, а @lviv24x7 зараз має лише ~340 підп.); «Львів Повістки» (127,4K) — канал про ТЦК, не новини; «Хлопці ППО | ЛЬВІВ» — лише інвайт і тематика ППО (ризик ст. 114-2). «Вова зі Львова» (@vovalvova, 10 551) — особистий блог без опису, не новини. Офіційний бот міста: @Lviv1580bot (гаряча лінія 1580)."
+  },
+  {
+   "name": "Дрогобич",
+   "kind": "city",
+   "hromada": "Дрогобицька міська громада",
+   "raion": "Дрогобицький район",
+   "population_approx": 73000,
+   "occupied": false,
+   "channels": [
+    {
+     "handle": "drohobych_nez",
+     "title": "Дрогобич⚡️Незламний",
+     "type": "news",
+     "subscribers": 3970,
+     "subscribers_source": "uk.telegram-store.com (блок «Схожі Новини канали»), 25.11.2026",
+     "language": "uk",
+     "evidence_url": "https://uk.telegram-store.com/catalog/channels/typical_novoyavorivsk",
+     "confidence": "medium",
+     "flags": [],
+     "notes": "Бачили лише в переліку схожих каналів telegram-store; сторінку каналу не відкривали."
+    },
+    {
+     "handle": "drogmedia",
+     "title": "Медіа Дрогобиччина",
+     "type": "media",
+     "subscribers": 385,
+     "subscribers_source": "t.me/s/drogmedia, 25.11.2026",
+     "language": "uk",
+     "evidence_url": "https://t.me/s/drogmedia",
+     "confidence": "high",
+     "flags": [],
+     "notes": "Газета «Твоя правдива газета!», сайт drogmedia.net.ua. Малий канал."
+    },
+    {
+     "handle": "Vartonews",
+     "title": "Варто — Галицькі Новини",
+     "type": "media",
+     "subscribers": 2360,
+     "subscribers_source": "t.me/s/Vartonews, 25.11.2026",
+     "language": "uk",
+     "evidence_url": "https://t.me/s/Vartonews?before=7345",
+     "confidence": "high",
+     "flags": [],
+     "notes": "Сайт vartonews.com.ua; новини Галичини, часто Дрогобич, Борислав, Трускавець. Можна показувати і в Бориславі/Трускавці."
+    }
+   ],
+   "official": [
+    {
+     "name": "Медіа Дрогобиччина (сайт)",
+     "kind": "media_site",
+     "telegram": "drogmedia",
+     "url": "https://drogmedia.net.ua",
+     "registered_media": false,
+     "evidence_url": "https://t.me/s/drogmedia",
+     "confidence": "high"
+    },
+    {
+     "name": "Варто — Галицькі Новини (сайт)",
+     "kind": "media_site",
+     "telegram": "Vartonews",
+     "url": "https://vartonews.com.ua",
+     "registered_media": false,
+     "evidence_url": "https://t.me/s/Vartonews?before=7345",
+     "confidence": "high"
+    },
+    {
+     "name": "Дрогобицька міська рада (8,81 тис. підп.; раніше «📣 Рупор Дрогобицької ратуші»)",
+     "kind": "city_council_telegram",
+     "telegram": "DCSpeaker",
+     "url": null,
+     "registered_media": false,
+     "evidence_url": "https://t.me/s/DCSpeaker/32214",
+     "confidence": "high",
+     "notes": "«Офіційні новини Дрогобицької міської ради». Міський голова Тарас Кучма — окремого каналу не знайдено."
+    }
+   ],
+   "notes": "Друга хвиля: 3 неофіційні/медійні канали (малі) + міськрада DCSpeaker. Переселенці: @drogobuch_vpo_info (tgstat, не додано — тематичний)."
+  },
+  {
+   "name": "Шептицький (до 2024 р. Червоноград)",
+   "kind": "city",
+   "hromada": "Шептицька міська громада",
+   "raion": "Шептицький район",
+   "population_approx": 64000,
+   "occupied": false,
+   "channels": [
+    {
+     "handle": "echo80100",
+     "title": "Ехо 80100 (раніше «Ехо Червонограда»)",
+     "type": "news",
+     "subscribers": 37100,
+     "subscribers_source": "t.me/s/echo80100, 25.11.2026",
+     "language": "uk",
+     "evidence_url": "https://t.me/s/echo80100",
+     "confidence": "high",
+     "flags": [],
+     "notes": "«Новини Шептицького (Червонограда)»; 80100 — поштовий індекс міста. Пересилає @lvivoblenergo."
+    },
+    {
+     "handle": "chervonograd_news",
+     "title": "Мій Червоноград TrP",
+     "type": "news",
+     "subscribers": 3,
+     "language": null,
+     "evidence_url": "https://t.me/chervonograd_news",
+     "confidence": "auto",
+     "flags": [
+      "auto_verified"
+     ],
+     "notes": "Знайдено за пам'яттю консиліуму й перевірено автоматично: назва «Мій Червоноград TrP» збігається"
+    }
+   ],
+   "official": [],
+   "notes": "Друга хвиля: 1 великий канал. Міськради не знайдено."
+  },
+  {
+   "name": "Стрий",
+   "kind": "city",
+   "hromada": "Стрийська міська громада",
+   "raion": "Стрийський район",
+   "population_approx": 59000,
+   "occupied": false,
+   "channels": [
+    {
+     "handle": "stryi_info",
+     "title": "Стрий Інфо | Новини Стрийщини",
+     "type": "news",
+     "subscribers": 26200,
+     "subscribers_source": "t.me/s/stryi_info, 25.11.2026",
+     "language": "uk",
+     "evidence_url": "https://t.me/s/stryi_info?before=5886",
+     "confidence": "high",
+     "flags": [],
+     "notes": "«Найсвіжіші та найактуальніші новини Стрийщини»."
+    },
+    {
+     "handle": "stryi_news",
+     "title": "Stryi News || Стрий Новини🇺🇦",
+     "type": "news",
+     "subscribers": 565,
+     "language": "uk",
+     "evidence_url": "https://t.me/stryi_news",
+     "confidence": "auto",
+     "flags": [
+      "auto_verified"
+     ],
+     "notes": "Знайдено за пам'яттю консиліуму й перевірено автоматично: назва «Stryi News || Стрий Новини🇺🇦» збігається"
+    },
+    {
+     "handle": "stryi_online",
+     "title": "Мій Стрий. Оголошення",
+     "type": "news",
+     "subscribers": 4800,
+     "language": "uk",
+     "evidence_url": "https://t.me/stryi_online",
+     "confidence": "auto",
+     "flags": [
+      "auto_verified"
+     ],
+     "notes": "Знайдено за пам'яттю консиліуму й перевірено автоматично: назва «Мій Стрий. Оголошення» збігається"
+    }
+   ],
+   "official": [
+    {
+     "name": "Стрийська міська рада — пресслужба (11 824 підп.)",
+     "kind": "city_council_telegram",
+     "telegram": "stryi_rada",
+     "url": null,
+     "registered_media": false,
+     "evidence_url": "https://t.me/stryi_rada",
+     "confidence": "high",
+     "notes": "Опис: офіційний канал пресслужби Стрийської міської ради."
+    }
+   ],
+   "notes": "Друга хвиля: 1 неофіційний канал + міськрада."
+  },
+  {
+   "name": "Самбір",
+   "kind": "city",
+   "hromada": "Самбірська міська громада",
+   "raion": "Самбірський район",
+   "population_approx": 34000,
+   "occupied": false,
+   "channels": [
+    {
+     "handle": "sambir_news",
+     "title": "Sambir_news",
+     "type": "news",
+     "subscribers": 2,
+     "language": null,
+     "evidence_url": "https://t.me/sambir_news",
+     "confidence": "auto",
+     "flags": [
+      "auto_verified"
+     ],
+     "notes": "Знайдено за пам'яттю консиліуму й перевірено автоматично: назва «Sambir_news» збігається"
+    }
+   ],
+   "official": [
+    {
+     "name": "Самбірська міська рада (254 підп.)",
+     "kind": "city_council_telegram",
+     "telegram": "sambirrada",
+     "url": null,
+     "registered_media": false,
+     "evidence_url": "https://t.me/s/sambirrada?before=1257",
+     "confidence": "medium",
+     "notes": "«Офіційні новини самбірської громади»; цитує міського голову Юрія Гамара. Без верифікації й посилання на сайт."
+    }
+   ],
+   "notes": "Друга хвиля: лише канал міськради (малий). Неофіційних не знайдено."
+  },
+  {
+   "name": "Борислав",
+   "kind": "city",
+   "hromada": "Бориславська міська громада",
+   "raion": "Дрогобицький район",
+   "population_approx": 32000,
+   "occupied": false,
+   "channels": [],
+   "official": [
+    {
+     "name": "Бориславська міська рада (8,15 тис. підп.)",
+     "kind": "city_council_telegram",
+     "telegram": "boryslavrada",
+     "url": "https://boryslavrada.gov.ua",
+     "registered_media": false,
+     "evidence_url": "https://t.me/s/boryslavrada",
+     "confidence": "high",
+     "notes": "«Офіційний канал Бориславської міської ради»."
+    }
+   ],
+   "notes": "Друга хвиля: міськрада; неофіційного каналу не знайдено (Vartonews у Дрогобичі пише й про Борислав)."
+  },
+  {
+   "name": "Новояворівськ",
+   "kind": "city",
+   "hromada": "Новояворівська міська громада",
+   "raion": "Яворівський район",
+   "population_approx": 31000,
+   "occupied": false,
+   "channels": [
+    {
+     "handle": "novrek",
+     "title": "Новояворівськ щодня",
+     "type": "city_life",
+     "subscribers": 657,
+     "subscribers_source": "t.me/s/novrek, 25.11.2026",
+     "language": "uk",
+     "evidence_url": "https://t.me/s/novrek?after=193",
+     "confidence": "high",
+     "flags": [],
+     "notes": "Оголошення + місцеві новини; малий."
+    },
+    {
+     "handle": "typical_novoyavorivsk",
+     "title": "Новояворівськ Дошка оголошень",
+     "type": "city_life",
+     "subscribers": 1790,
+     "subscribers_source": "uk.telegram-store.com, 30.10.2026",
+     "language": "uk",
+     "evidence_url": "https://uk.telegram-store.com/catalog/channels/typical_novoyavorivsk",
+     "confidence": "medium",
+     "flags": [],
+     "notes": "Дошка оголошень; останній видимий у каталозі допис — 12.2021, активність сумнівна. Низький пріоритет."
+    }
+   ],
+   "official": [],
+   "notes": "Друга хвиля: 2 малі канали оголошень. Новинного каналу не знайдено."
+  },
+  {
+   "name": "Трускавець",
+   "kind": "city",
+   "hromada": "Трускавецька міська громада",
+   "raion": "Дрогобицький район",
+   "population_approx": 28000,
+   "occupied": false,
+   "channels": [
+    {
+     "handle": "truskavetsofficial",
+     "title": "Трускавець Офіційно",
+     "type": "official",
+     "subscribers": 13000,
+     "subscribers_source": "t.me/s/truskavetsofficial, 25.11.2026",
+     "language": "uk",
+     "evidence_url": "https://t.me/s/truskavetsofficial/5006",
+     "confidence": "medium",
+     "flags": [],
+     "notes": "Новини, події, волонтерство; дописи посилаються на tmr.gov.ua (сайт міськради) і висвітлюють сесії ради — схоже на канал міськради, але прямо це не вказано."
+    }
+   ],
+   "official": [],
+   "notes": "Друга хвиля: 1 канал (ймовірно, міськрада). truskavets_live — лише контакт, не канал, не додано."
+  },
+  {
+   "name": "Новий Розділ",
+   "kind": "city",
+   "hromada": "Новороздільська міська громада",
+   "raion": "Стрийський район",
+   "population_approx": 28000,
+   "occupied": false,
+   "channels": [
+    {
+     "handle": "novyirozdil2022",
+     "title": "Новий Розділ. Вісник Розділля",
+     "type": "news",
+     "subscribers": null,
+     "subscribers_source": null,
+     "language": "uk",
+     "evidence_url": "https://uk.tgstat.com/channel/@novyirozdil2022",
+     "confidence": "medium",
+     "flags": [],
+     "notes": "Хендл лише із заголовка tgstat у видачі; підписників не з'ясовано."
+    }
+   ],
+   "official": [],
+   "notes": "Друга хвиля: 1 канал (низька певність)."
+  },
+  {
+   "name": "Золочів",
+   "kind": "city",
+   "hromada": "Золочівська міська громада",
+   "raion": "Золочівський район",
+   "population_approx": 24000,
+   "occupied": false,
+   "channels": [
+    {
+     "handle": "zolochivt",
+     "title": "ТЕМНИЙ ЗОЛОЧІВ | НОВИНИ ✙",
+     "type": "news",
+     "subscribers": 25280,
+     "subscribers_source": "uk.telegram-store.com, 22.11.2026",
+     "language": "uk",
+     "evidence_url": "https://uk.telegram-store.com/catalog/channels/zolochivt",
+     "confidence": "high",
+     "flags": [],
+     "notes": "«Створений для поширення інформації у м. Золочів, Буськ, Броди» — отже Золочів Львівської області (не Харківської). Підходить і для Бродів."
+    }
+   ],
+   "official": [],
+   "notes": "Друга хвиля: 1 канал."
+  },
+  {
+   "name": "Броди",
+   "kind": "city",
+   "hromada": "Бродівська міська громада",
+   "raion": "Золочівський район",
+   "population_approx": 23000,
+   "occupied": false,
+   "channels": [],
+   "official": [],
+   "notes": "Друга хвиля: окремого каналу не знайдено; zolochivt (див. Золочів) охоплює Броди й Буськ."
+  },
+  {
+   "name": "Сокаль",
+   "kind": "city",
+   "hromada": "Сокальська міська громада",
+   "raion": "Шептицький район",
+   "population_approx": 21000,
+   "occupied": false,
+   "channels": [],
+   "official": [
+    {
+     "name": "Сокальська міська рада (6,38 тис. підп.)",
+     "kind": "city_council_telegram",
+     "telegram": "miskradasokal",
+     "url": null,
+     "registered_media": false,
+     "evidence_url": "https://t.me/s/miskradasokal?after=3510",
+     "confidence": "medium",
+     "notes": "«Усі важливі повідомлення та новини Сокальської ОТГ»; дописи від імені ради й виконкому. Без верифікації."
+    }
+   ],
+   "notes": "Друга хвиля: міськрада."
+  },
+  {
+   "name": "Яворів",
+   "kind": "city",
+   "hromada": "Яворівська міська громада",
+   "raion": "Яворівський район",
+   "population_approx": 13000,
+   "occupied": false,
+   "channels": [],
+   "official": [],
+   "notes": "Не досліджено (ліміт пошуку). Менше 20 тис., але районний центр."
+  },
+  {
+   "name": "Моршин",
+   "kind": "city",
+   "hromada": "Моршинська міська громада",
+   "raion": "Стрийський район",
+   "population_approx": 6000,
+   "occupied": false,
+   "channels": [],
+   "official": [],
+   "notes": "Не досліджено (ліміт пошуку). Колишнє місто обласного значення (курорт)."
+  }
+ ],
+ "researched_at": "2026-11-25",
+ "coverage_notes": "Знайдено й підтверджено сторінками t.me / telemetr.me / tglist.com.ua: 9 унікальних неофіційних каналів (8 обласних, 3 з них продубльовано в місті Львів, + 1 суто міський), ОВА й голова ОВА, міськрада й міський голова Львова, Суспільне Львів, 4 медіа з Telegram, патрульна поліція, ДСНС (офіційність під питанням). tgstat.com/uk.tgstat.com WebFetch не відкриває (client_error) — хендли з tgstat видно лише в заголовках пошукової видачі; ratelist.top, city-adm.lviv.ua, nta.ua теж не відкрилися. Головна прогалина: міста області (Дрогобич, Шептицький, Стрий, Самбір, Борислав, Трускавець та ін.) не досліджено — спільний ліміт вебпошуку (200 запитів на всіх агентів) вичерпався після ~34 запитів цього агента. Не знайдено: обласна поліція (ГУНП), офіційний ДСНС Львівщини з великою аудиторією, Telegram НТА й «Твого міста». Згадано без хендла: «Захід Головне» (619 тис., telemetr, листопад 2026) — великий канал Західної України, хендл варто знайти. Чисельність населення — приблизна довоєнна оцінка (Держстат на 01.01.2022) з загальних знань, у цій сесії не перевірялась; назви громад і районів — з app/assets/geo/hromadas/27.json. ДРУГА ХВИЛЯ (25.11.2026): міста області — Дрогобич (3 малі канали + міськрада DCSpeaker), Стрий (stryi_info 26,2 тис. + міськрада stryi_rada), Шептицький (echo80100, 37,1 тис.), Золочів (zolochivt, 25,3 тис.; охоплює Броди й Буськ), Трускавець (truskavetsofficial, ймовірно міськрада), Новояворівськ (2 малі дошки оголошень), Новий Розділ (1, tgstat), міськради Борислава, Самбора, Сокаля; обласне — Львівобленерго (185 тис.). Не знайдено: Яворів, Жовква, Моршин; неофіційні канали Самбора й Борислава."
+}
