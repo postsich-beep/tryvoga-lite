@@ -7,6 +7,7 @@ import 'package:url_launcher/url_launcher.dart';
 import '../api/client.dart';
 import '../api/models.dart';
 import '../geo/oblast_geo.dart';
+import '../news/news_source.dart';
 import '../state/hromada_place.dart';
 import '../state/place_status.dart';
 import '../state/region_controller.dart';
@@ -14,6 +15,7 @@ import '../state/settings_controller.dart';
 import 'channel_feed.dart';
 import 'location_dot.dart';
 import 'map_palette.dart';
+import 'news_card.dart';
 import 'oblast_map.dart';
 import 'oblast_map_page.dart';
 import 'place_screen.dart';
@@ -46,6 +48,7 @@ class RegionScreen extends StatefulWidget {
     this.oblastGeoLoader = OblastGeo.load,
     this.initialPlaceId,
     this.myPoint,
+    this.news,
   });
 
   final RegionApi api;
@@ -69,6 +72,10 @@ class RegionScreen extends StatefulWidget {
 
   /// Де телефон, якщо екран відкрито кнопкою «Де я». Лише для позначки на карті.
   final LatLng? myPoint;
+
+  /// Звідки брати топ новин області. Без нього — сторінки Telegram, які
+  /// завантажує сам телефон.
+  final NewsSource? news;
 
   @override
   State<RegionScreen> createState() => _RegionScreenState();
@@ -114,6 +121,8 @@ class _RegionScreenState extends State<RegionScreen> with WidgetsBindingObserver
   }
 
   bool _initialPlaceOpened = false;
+
+  final _newsKey = GlobalKey<NewsCardState>();
 
   /// Відкриває місто чи громаду з «Моїх міст», щойно готові база міст і карта.
   /// Лише один раз.
@@ -172,7 +181,12 @@ class _RegionScreenState extends State<RegionScreen> with WidgetsBindingObserver
         listenable: Listenable.merge([_controller, widget.settings]),
         builder: (context, _) {
           return RefreshIndicator(
-            onRefresh: _controller.refresh,
+            onRefresh: () async {
+              await Future.wait([
+                _controller.refresh(),
+                _newsKey.currentState?.refresh() ?? Future<void>.value(),
+              ]);
+            },
             child: ListView(
               physics: const AlwaysScrollableScrollPhysics(),
               padding: const EdgeInsets.fromLTRB(16, 8, 16, 24),
@@ -235,6 +249,17 @@ class _RegionScreenState extends State<RegionScreen> with WidgetsBindingObserver
           places: places,
           status: status,
           onOpen: (place) => _openPlace(places, place),
+        ),
+        gap,
+      ],
+      if (places != null && unofficial.isNotEmpty) ...[
+        // Головне про область — свіжі новини її каналів, лише заголовки.
+        NewsCard(
+          key: _newsKey,
+          channels: unofficial.take(regionChannelLimit).toList(),
+          source: widget.news ?? TelegramNews.shared,
+          onOpenChannel: _openChannel,
+          now: widget.clock ?? DateTime.now,
         ),
         gap,
       ],

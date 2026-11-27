@@ -11,6 +11,7 @@ import 'package:chutky/api/models.dart';
 import 'package:chutky/geo/geo_data.dart';
 import 'package:chutky/geo/oblast_geo.dart';
 import 'package:chutky/location/locator.dart';
+import 'package:chutky/news/telegram_posts.dart';
 import 'package:chutky/state/region_controller.dart';
 import 'package:chutky/state/settings_controller.dart';
 import 'package:chutky/ui/channel_feed.dart';
@@ -93,6 +94,27 @@ void main() {
     );
   }
 
+  // Топ новин для знімків: тестові дописи вигаданих каналів, не справжні новини.
+  List<TelegramPost> sampleNews() {
+    const a = 'Тестовий канал А';
+    const b = 'Тестовий канал Б';
+    return [
+      newsPost('test_a', '5', 'Графік вивезення сміття на свята змінено\n\n'
+          'У неділю машини не працюють, у понеділок вивозять за подвійним графіком. '
+          'Деталі — на сайті міської ради.', title: a, hasPhoto: true),
+      newsPost('test_b', '9', 'На Городоцькій до вечора ремонтують трамвайну колію\n'
+          'Трамваї №2 і №7 їздять зміненим маршрутом.', title: b, ago: const Duration(minutes: 12)),
+      newsPost('test_a', '4', 'Відкрили ще один пункт незламності біля залізничного вокзалу\n'
+          'Працює цілодобово, є генератор і Wi-Fi.', title: a, ago: const Duration(minutes: 31)),
+      newsPost('test_b', '8', 'Завтра в області до +4 і мокрий сніг\n'
+          'Водіїв просять не поспішати на трасі Київ — Чоп.', title: b, ago: const Duration(minutes: 55)),
+      newsPost('test_a', '3', 'Черги на кордоні: найбільша — у пункті пропуску Шегині\n'
+          'Очікування — близько трьох годин.', title: a, ago: const Duration(hours: 1, minutes: 20)),
+      newsPost('test_b', '7', 'У середмісті перекриють рух через ярмарок\n'
+          'З п\'ятниці до неділі.', title: b, ago: const Duration(hours: 2)),
+    ];
+  }
+
   Future<void> shoot(
     WidgetTester tester, {
     required String name,
@@ -112,6 +134,7 @@ void main() {
         clock: () => testNow,
         openLink: (_) async {},
         oblastGeoLoader: realOblastGeo,
+        news: FakeNews(sampleNews()),
       ),
     );
   }
@@ -351,6 +374,7 @@ void main() {
         clock: () => testNow,
         openLink: (_) async {},
         oblastGeoLoader: realOblastGeo,
+        news: FakeNews(sampleNews()),
       ),
       prepare: () async {
         // Прокрутити до переліку каналів.
@@ -361,6 +385,35 @@ void main() {
       },
     );
   });
+
+  for (final brightness in Brightness.values) {
+    testWidgets('топ новин області, ${brightness.name}', skip: skip != null, (tester) async {
+      await capture(
+        tester,
+        name: 'region_news_${brightness.name}',
+        brightness: brightness,
+        screen: (settings) => RegionScreen(
+          api: FakeApi(status: hromadaAlerts(), channels: channels, places: lvivPlaces()),
+          settings: settings,
+          regionUid: '27',
+          clock: () => testNow,
+          openLink: (_) async {},
+          oblastGeoLoader: realOblastGeo,
+          news: FakeNews(sampleNews()),
+        ),
+        prepare: () async {
+          // Прокрутити до новин і розгорнути першу.
+          final first = find.text('Графік вивезення сміття на свята змінено');
+          await tester.scrollUntilVisible(first, 300, scrollable: find.byType(Scrollable).last);
+          await tester.drag(find.byType(Scrollable).last, const Offset(0, -40));
+          await tester.pump();
+          await tester.tap(first);
+          await tester.pump();
+          await tester.pump(const Duration(milliseconds: 300));
+        },
+      );
+    });
+  }
 
   for (final brightness in Brightness.values) {
     testWidgets('стрічка каналу на весь екран, ${brightness.name}', skip: skip != null, (

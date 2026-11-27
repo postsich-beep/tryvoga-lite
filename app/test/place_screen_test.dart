@@ -1,10 +1,14 @@
 import 'package:chutky/api/models.dart';
 import 'package:chutky/geo/oblast_geo.dart';
+import 'package:chutky/news/news_source.dart';
 import 'package:chutky/state/settings_controller.dart';
+import 'package:chutky/ui/channel_feed.dart';
+import 'package:chutky/ui/news_card.dart';
 import 'package:chutky/ui/oblast_map.dart';
 import 'package:chutky/ui/oblast_map_page.dart';
 import 'package:chutky/ui/place_screen.dart';
 import 'package:chutky/ui/region_screen.dart';
+import 'package:chutky/ui/texts.dart';
 import 'package:chutky/ui/theme.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
@@ -27,6 +31,7 @@ void main() {
     FakeApi api, {
     String? initialPlaceId,
     OblastGeoLoader oblastGeoLoader = loadTestOblastGeo,
+    NewsSource? news,
   }) async {
     tester.view.physicalSize = const Size(1080, 5000);
     tester.view.devicePixelRatio = 1.0;
@@ -43,6 +48,7 @@ void main() {
           openLink: (url) async => opened.add(url),
           feedBuilder: (channel) => Text('стрічка ${channel.id}'),
           oblastGeoLoader: oblastGeoLoader,
+          news: news ?? FakeNews(),
           initialPlaceId: initialPlaceId,
         ),
       ),
@@ -299,6 +305,78 @@ void main() {
     await tester.tap(find.descendant(of: inPicker, matching: find.text('Стрий')));
     await tester.pumpAndSettle();
     expect(find.text('Що кажуть у місті'), findsOneWidget);
+  });
+
+  testWidgets('топ новин області: заголовки, текст по натиску, перехід у всю стрічку', (
+    tester,
+  ) async {
+    final news = FakeNews([
+      newsPost(
+        'lvivych_news',
+        '12',
+        'У Львові відкрили ще один пункт незламності\n\nПрацює цілодобово на Городоцькій.',
+        title: 'Львівич',
+        hasPhoto: true,
+      ),
+      newsPost(
+        'lvivych_news',
+        '11',
+        'Графік вивезення сміття на свята\nУ неділю машини не працюють.',
+        title: 'Львівич',
+        ago: const Duration(minutes: 40),
+      ),
+    ]);
+    await show(tester, apiWith(), news: news);
+
+    // Новини беруться з каналів топу області — тут це Львівич.
+    expect(news.calls, 1);
+    final card = find.byType(NewsCard);
+    expect(find.descendant(of: card, matching: find.text('Топ новин області')), findsOneWidget);
+    expect(
+      find.descendant(of: card, matching: find.textContaining('2 найсвіжіші дописи з 1 каналу')),
+      findsOneWidget,
+    );
+    // Новини стоять вище за перелік каналів.
+    expect(
+      tester.getTopLeft(card).dy,
+      lessThan(tester.getTopLeft(find.byKey(const Key('region-unofficial'))).dy),
+    );
+    // Згорнута новина — лише час, канал і заголовок.
+    expect(find.text('У Львові відкрили ще один пункт незламності'), findsOneWidget);
+    // Час — у поясі телефона.
+    expect(find.text('${formatMoment(testNow, testNow)} · Львівич'), findsOneWidget);
+    expect(find.text('Працює цілодобово на Городоцькій.'), findsNothing);
+
+    await tester.tap(find.text('У Львові відкрили ще один пункт незламності'));
+    await tester.pumpAndSettle();
+    expect(find.text('Працює цілодобово на Городоцькій.'), findsOneWidget);
+    expect(find.textContaining('У дописі є фото'), findsOneWidget);
+    // Друга новина лишається згорнутою.
+    expect(find.text('У неділю машини не працюють.'), findsNothing);
+
+    await tester.tap(find.byKey(const ValueKey('news-open-lvivych_news/12')));
+    await tester.pumpAndSettle();
+    expect(find.byType(ChannelFeedPage), findsOneWidget);
+    expect(find.text('стрічка lvivych_news'), findsOneWidget);
+    expect(find.text('Telegram-канал @lvivych_news · уся стрічка'), findsOneWidget);
+
+    await tester.tap(find.text('Повернутись'));
+    await tester.pumpAndSettle();
+
+    // Оновлення новин — завжди свіже завантаження.
+    await tester.tap(find.byKey(const Key('news-refresh')));
+    await tester.pumpAndSettle();
+    expect(news.forced, [false, true]);
+  });
+
+  testWidgets('канали не відповіли — новин немає, але є «Спробувати ще раз»', (tester) async {
+    final news = FakeNews()..fail = true;
+    await show(tester, apiWith(), news: news);
+
+    expect(find.text('Не вдалося завантажити новини. Перевірте інтернет.'), findsOneWidget);
+    await tester.tap(find.text('Спробувати ще раз'));
+    await tester.pumpAndSettle();
+    expect(news.calls, 2);
   });
 
   testWidgets('топ-10 області — пронумерований компактний перелік', (tester) async {

@@ -12,6 +12,10 @@ on:
         description: "Канал"
         required: false
         default: "dczloda"
+      news_channels:
+        description: "Канали для перевірки топу новин (через пробіл)"
+        required: false
+        default: "lvivych_news lvivtp Lv1256 truexakyiv kharkivlife zaporozhye_insider"
 
 permissions:
   contents: read
@@ -41,3 +45,25 @@ jobs:
           echo "=====BEGIN feed.png====="
           base64 -w 160 "$RUNNER_TEMP/feed.png"
           echo "=====END feed.png====="
+
+  news:
+    name: Топ новин — розбір сторінок
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: app
+    steps:
+      - uses: actions/checkout@v7
+      - uses: subosito/flutter-action@v2
+        with:
+          flutter-version: "3.50.1"
+          channel: stable
+          cache: true
+      - name: Залежності
+        run: flutter pub get
+      # Друкує лише лічильники: скільки дописів розібрано, час найновішого й
+      # найстарішого, довжину заголовків. Тексти не друкуються й не зберігаються.
+      - name: Розбір справжніх сторінок
+        env:
+          NEWS_LIVE_CHANNELS: ${{ inputs.news_channels }}
+        run: flutter test test/news_live_test.dart --reporter expanded

@@ -1,6 +1,7 @@
 import 'package:chutky/api/client.dart';
 import 'package:chutky/api/models.dart';
 import 'package:chutky/geo/oblast_geo.dart';
+import 'package:chutky/news/news_source.dart';
 import 'package:chutky/state/settings_controller.dart';
 import 'package:chutky/ui/app.dart';
 import 'package:chutky/ui/channel_feed.dart';
@@ -29,6 +30,7 @@ void main() {
     WidgetTester tester,
     FakeApi api, {
     OblastGeoLoader oblastGeoLoader = loadTestOblastGeo,
+    NewsSource? news,
   }) async {
     // Високий екран, щоб уся сторінка була побудована одразу.
     tester.view.physicalSize = const Size(1080, 5000);
@@ -46,6 +48,7 @@ void main() {
           openLink: (url) async => opened.add(url),
           feedBuilder: (channel) => Text('стрічка ${channel.id}'),
           oblastGeoLoader: oblastGeoLoader,
+          news: news ?? FakeNews(),
         ),
       ),
     );
@@ -237,7 +240,7 @@ void main() {
 
     expect(find.text('стрічка vanek_nikolaev'), findsOneWidget);
     // Видно, чий це канал: людина лишається в застосунку, але знає, хто пише.
-    expect(find.text('Telegram-канал @vanek_nikolaev · останні 10 дописів'), findsOneWidget);
+    expect(find.text('Telegram-канал @vanek_nikolaev · уся стрічка'), findsOneWidget);
     // Під стрічкою названо джерело: це дописи каналу, а не застосунку.
     expect(
       find.textContaining('Джерело: Telegram-канал «Николаевский Ванёк» (t.me/vanek_nikolaev)'),

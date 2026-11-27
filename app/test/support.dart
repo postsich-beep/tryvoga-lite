@@ -3,6 +3,8 @@ import 'package:chutky/api/models.dart';
 import 'package:chutky/geo/geo_data.dart';
 import 'package:chutky/geo/oblast_geo.dart';
 import 'package:chutky/location/locator.dart';
+import 'package:chutky/news/news_source.dart';
+import 'package:chutky/news/telegram_posts.dart';
 import 'package:chutky/ui/oblast_map.dart';
 import 'package:flutter/foundation.dart';
 import 'package:flutter_test/flutter_test.dart';
@@ -496,4 +498,49 @@ Offset hromadaCenter(WidgetTester tester, String title) {
   final lon = ring.map((p) => p.longitude).reduce((a, b) => a + b) / ring.length;
   final projection = OblastProjection.fit(geo, tester.getSize(map));
   return tester.getTopLeft(map) + projection.point(LatLng(lat, lon));
+}
+
+
+/// Топ новин без Telegram: заздалегідь задані дописи.
+class FakeNews implements NewsSource {
+  FakeNews([this.posts = const []]);
+
+  final List<TelegramPost> posts;
+
+  /// Жоден канал «не відповідає».
+  bool fail = false;
+
+  int calls = 0;
+  final forced = <bool>[];
+
+  @override
+  Future<NewsDigest> latest(List<Channel> channels, {bool force = false}) async {
+    calls++;
+    forced.add(force);
+    return NewsDigest(
+      posts: fail ? const [] : posts,
+      channels: channels.length,
+      failed: fail ? channels : const [],
+      loadedAt: testNow,
+    );
+  }
+}
+
+/// Допис каналу для топу новин.
+TelegramPost newsPost(
+  String channelId,
+  String number,
+  String text, {
+  String? title,
+  Duration ago = Duration.zero,
+  bool hasPhoto = false,
+}) {
+  return TelegramPost(
+    channel: Channel.fromJson(channelJson(channelId, scope: 'region', title: title ?? channelId)),
+    id: '$channelId/$number',
+    date: testNow.subtract(ago),
+    text: text,
+    url: 'https://t.me/$channelId/$number',
+    hasPhoto: hasPhoto,
+  );
 }

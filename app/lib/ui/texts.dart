@@ -53,6 +53,11 @@ const channelsNote =
     'Канали неофіційні. Це їхні повідомлення, а не інформація застосунку: '
     'застосунок їх не перевіряє, і це не статус тривоги.';
 
+/// Примітка під топом новин: звідки заголовки.
+const newsNote =
+    'Заголовок — перший рядок допису неофіційного каналу, текст — без змін. '
+    'Під кожною новиною — канал і час. Це не інформація застосунку й не статус тривоги.';
+
 /// Примітка під стрічкою: чиї це дописи.
 String feedNote(Channel channel) {
   return 'Джерело: Telegram-канал «${channel.title}» (t.me/${channel.id}). '
@@ -193,6 +198,13 @@ String subscribersLabel(int count) {
 /// «1 канал», «3 канали», «12 каналів».
 String channelCountLabel(int count) {
   return '$count ${_plural(count, 'канал', 'канали', 'каналів')}';
+}
+
+/// Рядок під заголовком топу новин: «20 найсвіжіших дописів · 10 каналів · 13:05».
+String newsSummaryLabel(int posts, int channels, String time) {
+  final noun = _plural(posts, 'найсвіжіший допис', 'найсвіжіші дописи', 'найсвіжіших дописів');
+  final from = channels == 1 ? 'з 1 каналу' : 'з $channels каналів';
+  return '$posts $noun $from · оновлено $time';
 }
 
 String _plural(int count, String one, String few, String many) {

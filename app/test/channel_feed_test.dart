@@ -30,11 +30,11 @@ void main() {
     }
   });
 
-  test('скрипт лишає задану кількість дописів і ховає кнопки переходу', () {
-    expect(feedScript, contains('posts.length - $feedPostCount'));
-    expect(feedScript, contains('.tgme_widget_message_wrap'));
+  test('скрипт ховає шапку й кнопки переходу, а стрічку лишає всю', () {
     expect(feedScript, contains('.tgme_channel_download_telegram'));
     expect(feedScript, contains('.tgme_header'));
-    expect(feedPostCount, 10);
+    // Старіші дописи підвантажує сама сторінка Telegram: її кнопку не ховаємо.
+    expect(feedScript, isNot(contains('js-messages_more')));
+    expect(feedScript, isNot(contains('.remove()')));
   });
 }

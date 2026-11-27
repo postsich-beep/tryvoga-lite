@@ -5,9 +5,6 @@ import '../api/models.dart';
 import 'return_button.dart';
 import 'texts.dart';
 
-/// Скільки останніх дописів каналу показувати.
-const feedPostCount = 10;
-
 typedef FeedBuilder = Widget Function(Channel channel);
 
 /// Чи можна відкрити адресу у вікні стрічки: лише сторінку вебперегляду цього каналу.
@@ -23,30 +20,17 @@ bool isFeedUrl(String url, Channel channel) {
       uri.path.toLowerCase() == feed.path.toLowerCase();
 }
 
-/// Лишає на сторінці вебперегляду Telegram останні дописи, найновіший угорі,
-/// і прибирає шапку, пошук та кнопки, що ведуть за межі сторінки.
-/// Назви класів перевіряє workflow telegram-markup.
-const feedScript =
-    '''
+/// Прибирає зі сторінки вебперегляду Telegram шапку, пошук і кнопки, що ведуть
+/// за межі сторінки. Стрічка лишається вся, як у Telegram: найновіший допис унизу,
+/// гортання вгору підвантажує старіші. Назви класів перевіряє workflow telegram-markup.
+const feedScript = '''
 (function () {
   var style = document.createElement('style');
   style.textContent =
     '.tgme_header,.tgme_channel_info,.tgme_right_column,.tgme_footer,' +
-    '.tgme_channel_download_telegram,.tgme_channel_join_telegram,' +
-    '.js-messages_more_wrap{display:none!important}' +
-    'body,.tgme_main,.tgme_container{padding-top:0!important;margin-top:0!important}' +
-    '.tgme_channel_history{display:flex!important;flex-direction:column-reverse!important}';
+    '.tgme_channel_download_telegram,.tgme_channel_join_telegram{display:none!important}' +
+    'body,.tgme_main,.tgme_container{padding-top:0!important;margin-top:0!important}';
   document.head.appendChild(style);
-  var more = document.querySelectorAll('.js-messages_more_wrap');
-  for (var m = 0; m < more.length; m++) { more[m].remove(); }
-  var posts = document.querySelectorAll('.tgme_widget_message_wrap');
-  for (var i = 0; i < posts.length - $feedPostCount; i++) { posts[i].remove(); }
-  // Найновіший допис угорі. Сторінка Telegram сама прокручується до кінця,
-  // тому повертаємо її на початок ще кілька разів.
-  var toTop = function () { window.scrollTo(0, 0); };
-  toTop();
-  setTimeout(toTop, 300);
-  setTimeout(toTop, 1200);
 })();
 ''';
 
@@ -102,7 +86,7 @@ class ChannelFeedPage extends StatelessWidget {
                     [
                       channel.official ? 'Офіційний канал' : 'Telegram-канал @${channel.id}',
                       if (channel.subscribers case final count?) subscribersLabel(count),
-                      'останні $feedPostCount дописів',
+                      'уся стрічка',
                     ].join(' · '),
                     style: muted,
                   ),
