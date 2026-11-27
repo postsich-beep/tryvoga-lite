@@ -402,12 +402,14 @@ void main() {
           news: FakeNews(sampleNews()),
         ),
         prepare: () async {
-          // Прокрутити до новин і розгорнути першу.
-          final first = find.text('Графік вивезення сміття на свята змінено');
-          await tester.scrollUntilVisible(first, 300, scrollable: find.byType(Scrollable).last);
-          await tester.drag(find.byType(Scrollable).last, const Offset(0, -40));
+          // Прокрутити так, щоб новини були вгорі екрана, і розгорнути першу.
+          final header = find.text('Топ новин області');
+          await tester.scrollUntilVisible(header, 300, scrollable: find.byType(Scrollable).last);
           await tester.pump();
-          await tester.tap(first);
+          final top = tester.getTopLeft(header).dy;
+          await tester.drag(find.byType(Scrollable).last, Offset(0, -(top - 60)));
+          await tester.pump();
+          await tester.tap(find.text('Графік вивезення сміття на свята змінено'));
           await tester.pump();
           await tester.pump(const Duration(milliseconds: 300));
         },
