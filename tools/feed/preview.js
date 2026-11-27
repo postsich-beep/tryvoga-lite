@@ -9,10 +9,7 @@ const source = fs.readFileSync(
   path.join(__dirname, '../../app/lib/ui/channel_feed.dart'),
   'utf8'
 );
-const count = source.match(/const feedPostCount = (\d+);/)[1];
-const script = source
-  .match(/const feedScript =\s*'''([\s\S]*?)''';/)[1]
-  .replace('$feedPostCount', count);
+const script = source.match(/const feedScript =\s*'''([\s\S]*?)''';/)[1];
 
 (async () => {
   const [, , channel, output] = process.argv;
@@ -31,7 +28,18 @@ const script = source
   const visibleLinks = await page
     .locator('.tgme_channel_download_telegram, .tgme_header, .tgme_footer')
     .evaluateAll((nodes) => nodes.filter((n) => n.offsetParent !== null).length);
-  console.log(`дописів до: ${before}, після: ${after}, видимих кнопок переходу: ${visibleLinks}`);
+  // Як у Telegram: найновіший допис унизу; гортання вгору підвантажує старіші.
+  await page.evaluate(() => window.scrollTo(0, document.body.scrollHeight));
+  await page.waitForTimeout(500);
   await page.screenshot({ path: output });
+  for (let i = 0; i < 3; i++) {
+    await page.evaluate(() => window.scrollTo(0, 0));
+    await page.waitForTimeout(1500);
+  }
+  const older = await page.locator('.tgme_widget_message_wrap').count();
+  console.log(
+    `дописів до: ${before}, після: ${after}, після гортання вгору: ${older}, ` +
+      `видимих кнопок переходу: ${visibleLinks}`
+  );
   await browser.close();
 })();
