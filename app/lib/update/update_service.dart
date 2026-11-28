@@ -48,6 +48,13 @@ abstract interface class UpdatePlatform {
 
   /// Відкриває встановлення. Повертає `permission`, якщо спершу потрібен дозвіл.
   Future<String> install();
+
+  /// Чи відкрили застосунок натиском на повідомлення «Вийшла нова версія».
+  /// Позначка знімається: вдруге поверне false.
+  Future<bool> takeUpdateRequest();
+
+  /// Повідомлення натиснули, коли застосунок уже був відкритий.
+  void listenForRequests(void Function() onRequest);
 }
 
 class MethodChannelUpdatePlatform implements UpdatePlatform {
@@ -67,6 +74,19 @@ class MethodChannelUpdatePlatform implements UpdatePlatform {
 
   @override
   Future<String> install() async => await _channel.invokeMethod<String>('install') ?? '';
+
+  @override
+  Future<bool> takeUpdateRequest() async =>
+      await _channel.invokeMethod<bool>('takeUpdateRequest') ?? false;
+
+  @override
+  void listenForRequests(void Function() onRequest) {
+    _channel.setMethodCallHandler((call) async {
+      if (call.method == 'updateRequested') {
+        onRequest();
+      }
+    });
+  }
 }
 
 /// Самооновлення тестових збірок: знаходить нову версію, завантажує її
@@ -114,6 +134,30 @@ class UpdateService extends ChangeNotifier {
     _stage = stage;
     if (!_disposed) {
       notifyListeners();
+    }
+  }
+
+  /// Перша перевірка після запуску. Якщо застосунок відкрили з повідомлення
+  /// «Вийшла нова версія», оновлення починається одразу, без зайвого натиску.
+  Future<void> start() async {
+    platform.listenForRequests(() => unawaited(_updateRequested()));
+    var requested = false;
+    try {
+      requested = await platform.takeUpdateRequest();
+    } on Exception {
+      requested = false;
+    }
+    if (requested) {
+      await _updateRequested();
+    } else {
+      await check();
+    }
+  }
+
+  Future<void> _updateRequested() async {
+    await check(force: true);
+    if (_stage == UpdateStage.available) {
+      await update();
     }
   }
 

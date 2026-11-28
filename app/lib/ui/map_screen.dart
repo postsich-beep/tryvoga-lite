@@ -86,7 +86,7 @@ class _MapScreenState extends State<MapScreen> with WidgetsBindingObserver {
     _live.addListener(_loadHromadaShapes);
     _live.start();
     widget.updates?.addListener(_offerUpdate);
-    widget.updates?.check();
+    widget.updates?.start();
     _geo = widget.geo;
     _hasFavorites = widget.settings.favorites.isNotEmpty;
     if (_geo == null) {

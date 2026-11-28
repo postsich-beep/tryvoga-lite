@@ -39,6 +39,20 @@ class FakePlatform implements UpdatePlatform {
     installCalls++;
     return allowed ? 'started' : 'permission';
   }
+
+  /// Застосунок відкрили з повідомлення «Вийшла нова версія».
+  bool requested = false;
+  void Function()? onRequest;
+
+  @override
+  Future<bool> takeUpdateRequest() async {
+    final value = requested;
+    requested = false;
+    return value;
+  }
+
+  @override
+  void listenForRequests(void Function() onRequest) => this.onRequest = onRequest;
 }
 
 void main() {
@@ -87,6 +101,29 @@ void main() {
     expect(updates.newCode, 13);
     expect(updates.newName, '0.1.0+13');
     expect(requests, ['$base/version.json']);
+  });
+
+  test('відкрили з повідомлення «Вийшла нова версія» — оновлення одразу', () async {
+    platform.requested = true;
+    final updates = service();
+
+    await updates.start();
+
+    expect(platform.installCalls, 1);
+    expect(updates.stage, UpdateStage.installing);
+    expect(requests, ['$base/version.json', '$base/${UpdateService.fileName}']);
+  });
+
+  test('звичайний запуск — лише перевірка; повідомлення натиснули пізніше — оновлення', () async {
+    final updates = service();
+
+    await updates.start();
+    expect(updates.stage, UpdateStage.available);
+    expect(platform.installCalls, 0);
+
+    platform.onRequest!();
+    await Future<void>.delayed(const Duration(milliseconds: 100));
+    expect(platform.installCalls, 1);
   });
 
   test('та сама або старіша збірка не пропонується', () async {

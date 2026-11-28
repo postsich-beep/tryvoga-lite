@@ -37,3 +37,24 @@ jobs:
         run: flutter analyze
       - name: Тести
         run: flutter test
+
+  # Код Android (Kotlin, маніфест) перевіряється лише збиранням. Ця збірка нікуди
+  # не публікується: тестові збірки для телефонів виходять тільки з main (app.yml).
+  android:
+    name: Збирання для Android (перевірка)
+    needs: test
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: app
+    steps:
+      - uses: actions/checkout@v7
+      - uses: subosito/flutter-action@v2
+        with:
+          flutter-version: "3.50.1"
+          channel: stable
+          cache: true
+      - name: Залежності
+        run: flutter pub get
+      - name: Зібрати APK
+        run: flutter build apk --debug --target-platform android-arm64

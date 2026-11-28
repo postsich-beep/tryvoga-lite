@@ -1,72 +1,106 @@
 package io.github.postsichbeep.chutky
 
 import android.content.Intent
+import android.content.pm.PackageManager
 import android.net.Uri
 import android.os.Build
+import android.os.Bundle
 import android.provider.Settings
 import io.flutter.embedding.android.FlutterActivity
 import io.flutter.embedding.engine.FlutterEngine
 import io.flutter.plugin.common.MethodChannel
-import java.io.File
 
 /**
- * Крім запуску застосунку, дає йому встановити власне оновлення: повідомляє номер
- * встановленої збірки, перевіряє завантажений файл і відкриває системне встановлення.
- * Завантажує файл сам застосунок (lib/update).
+ * Крім запуску застосунку, дає йому оновлюватися: повідомляє номер встановленої
+ * збірки, перевіряє завантажений файл і передає його встановлювачу Android
+ * (див. [Updater]). Завантажує файл сам застосунок (lib/update); у фоні — [UpdateJob].
  */
 class MainActivity : FlutterActivity() {
+    private var channel: MethodChannel? = null
+
+    /** Застосунок відкрили з повідомлення «Вийшла нова версія». */
+    private var updateRequested = false
+
+    override fun onCreate(savedInstanceState: Bundle?) {
+        super.onCreate(savedInstanceState)
+        updateRequested = intent?.getBooleanExtra(Updater.EXTRA_UPDATE, false) == true
+        try {
+            Updater.schedule(this)
+        } catch (e: Exception) {
+            // Без фонової перевірки оновлення все одно знайдеться, коли застосунок відкрито.
+        }
+        askNotificationsOnce()
+    }
+
+    override fun onNewIntent(intent: Intent) {
+        super.onNewIntent(intent)
+        if (intent.getBooleanExtra(Updater.EXTRA_UPDATE, false)) {
+            updateRequested = true
+            channel?.invokeMethod("updateRequested", null)
+        }
+    }
+
+    /** Android 13+: повідомлення про оновлення потребують дозволу. Питаємо один раз. */
+    private fun askNotificationsOnce() {
+        if (Build.VERSION.SDK_INT < 33) return
+        if (checkSelfPermission(android.Manifest.permission.POST_NOTIFICATIONS) ==
+            PackageManager.PERMISSION_GRANTED
+        ) {
+            return
+        }
+        val prefs = getSharedPreferences("chutky_update", MODE_PRIVATE)
+        if (prefs.getBoolean("asked_notifications", false)) return
+        prefs.edit().putBoolean("asked_notifications", true).apply()
+        requestPermissions(arrayOf(android.Manifest.permission.POST_NOTIFICATIONS), 29)
+    }
+
     override fun configureFlutterEngine(flutterEngine: FlutterEngine) {
         super.configureFlutterEngine(flutterEngine)
-        MethodChannel(flutterEngine.dartExecutor.binaryMessenger, "chutky/update")
-            .setMethodCallHandler { call, result ->
+        channel = MethodChannel(flutterEngine.dartExecutor.binaryMessenger, "chutky/update").apply {
+            setMethodCallHandler { call, result ->
                 try {
                     when (call.method) {
-                        "versionCode" -> result.success(installedCode())
-                        "updateDir" -> result.success(updateDir().path)
-                        "apkVersionCode" -> result.success(downloadedCode())
-                        "install" -> result.success(install())
+                        "versionCode" -> result.success(Updater.installedCode(this@MainActivity))
+                        "updateDir" -> result.success(Updater.dir(this@MainActivity).path)
+                        "apkVersionCode" -> result.success(Updater.downloadedCode(this@MainActivity))
+                        "install" -> install(result)
+                        "silent" -> result.success(Updater.silentPossible(this@MainActivity))
+                        "takeUpdateRequest" -> {
+                            result.success(updateRequested)
+                            updateRequested = false
+                        }
                         else -> result.notImplemented()
                     }
                 } catch (e: Exception) {
                     result.error("update", e.message ?: e.javaClass.simpleName, null)
                 }
             }
-    }
-
-    private fun updateDir(): File = File(cacheDir, "upd").apply { mkdirs() }
-
-    @Suppress("DEPRECATION")
-    private fun installedCode(): Long {
-        val info = packageManager.getPackageInfo(packageName, 0)
-        return if (Build.VERSION.SDK_INT >= 28) info.longVersionCode else info.versionCode.toLong()
-    }
-
-    /** Номер збірки завантаженого файла, якщо це справді наш застосунок; інакше -1. */
-    @Suppress("DEPRECATION")
-    private fun downloadedCode(): Long {
-        val file = File(updateDir(), ApkProvider.FILE_NAME)
-        if (!file.exists() || file.length() < 100_000) return -1
-        val info = packageManager.getPackageArchiveInfo(file.path, 0) ?: return -1
-        if (info.packageName != packageName) return -1
-        return if (Build.VERSION.SDK_INT >= 28) info.longVersionCode else info.versionCode.toLong()
+        }
     }
 
     /**
-     * Відкриває системне встановлення завантаженого файла. Якщо Android ще не дозволив
-     * цьому застосунку встановлювати оновлення, відкриває перемикач дозволу.
+     * Передає завантажений файл встановлювачу. Якщо Android ще не дозволив цьому
+     * застосунку встановлювати оновлення, відкриває перемикач дозволу.
      */
-    private fun install(): String {
-        if (Build.VERSION.SDK_INT >= 26 && !packageManager.canRequestPackageInstalls()) {
+    private fun install(result: MethodChannel.Result) {
+        if (!Updater.mayInstall(this)) {
             startActivity(
                 Intent(Settings.ACTION_MANAGE_UNKNOWN_APP_SOURCES, Uri.parse("package:$packageName")),
             )
-            return "permission"
+            result.success("permission")
+            return
         }
-        val uri = Uri.parse("content://$packageName.apk/${ApkProvider.FILE_NAME}")
-        val intent = Intent(Intent.ACTION_VIEW)
-            .setDataAndType(uri, ApkProvider.MIME)
-            .addFlags(Intent.FLAG_GRANT_READ_URI_PERMISSION or Intent.FLAG_ACTIVITY_NEW_TASK)
-        startActivity(intent)
-        return "started"
+        // Копіювання 36 МБ у сесію — не в головному потоці, щоб екран не завмирав.
+        Thread {
+            val outcome = try {
+                Updater.install(this, fromBackground = false)
+                null
+            } catch (e: Exception) {
+                e.message ?: e.javaClass.simpleName
+            }
+            runOnUiThread {
+                if (outcome == null) result.success("started") else result.error("update", outcome, null)
+            }
+        }.start()
     }
 }
