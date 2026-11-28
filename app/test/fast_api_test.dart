@@ -108,7 +108,7 @@ void main() {
       expect(map.source.name, MirrorApi.sourceName);
       expect(map.oblasts, hasLength(27));
       final kharkiv = map.oblasts.firstWhere((o) => o.uid == '22');
-      expect(kharkiv.status, 'active');
+      expect(kharkiv.coverage, Coverage.active);
     });
 
     test('область з дзеркала, поки сервер прокидається', () async {
@@ -118,7 +118,7 @@ void main() {
         hedgeAfter: const Duration(milliseconds: 50),
       );
       final region = await api.fetchRegion('22');
-      expect(region.status, 'active');
+      expect(region.coverage, Coverage.active);
       expect(region.source.name, MirrorApi.sourceName);
     });
 

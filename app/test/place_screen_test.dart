@@ -332,10 +332,16 @@ void main() {
     expect(news.calls, 1);
     final card = find.byType(NewsCard);
     expect(find.descendant(of: card, matching: find.text('Топ новин області')), findsOneWidget);
+    // Типово — найобговорюваніше за сьогоднішню добу.
     expect(
-      find.descendant(of: card, matching: find.textContaining('2 найсвіжіші дописи з 1 каналу')),
+      find.descendant(
+        of: card,
+        matching: find.textContaining('2 дописи з 1 каналу · найобговорюваніше сьогодні'),
+      ),
       findsOneWidget,
     );
+    expect(news.periods.single.$1, DateTime(testNow.toLocal().year, testNow.toLocal().month,
+        testNow.toLocal().day));
     // Новини стоять вище за перелік каналів.
     expect(
       tester.getTopLeft(card).dy,

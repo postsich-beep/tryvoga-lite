@@ -4,6 +4,7 @@ import 'dart:convert';
 import 'package:http/http.dart' as http;
 
 import '../api/models.dart';
+import 'news_rank.dart';
 import 'telegram_posts.dart';
 
 /// Скільки новин у топі області.
@@ -20,9 +21,19 @@ class NewsDigest {
     required this.channels,
     required this.failed,
     required this.loadedAt,
+    this.scores = const {},
+    this.complete = true,
   });
 
   final List<TelegramPost> posts;
+
+  /// Оцінка «наскільки зачепило» для кожного допису (ідентифікатор → оцінка):
+  /// 1 — як звичайний допис свого каналу. Порожньо — новини просто за часом.
+  final Map<String, double> scores;
+
+  /// Чи вдалося дійти до початку періоду в кожному каналі. Ні — Telegram віддав
+  /// не всі давні дописи, і показано лише ті, що є.
+  final bool complete;
 
   /// Скільки каналів опитано.
   final int channels;
@@ -40,6 +51,17 @@ class NewsDigest {
 abstract interface class NewsSource {
   /// Найсвіжіші новини каналів. [force] — оминути збережене й завантажити знову.
   Future<NewsDigest> latest(List<Channel> channels, {bool force = false});
+
+  /// Найобговорюваніші дописи за період [from]–[to]: перегляди й реакції порівняно
+  /// зі звичними для свого каналу. Старіші сторінки підвантажуються, але не більше
+  /// [maxPages] на канал.
+  Future<NewsDigest> period(
+    List<Channel> channels, {
+    required DateTime from,
+    required DateTime to,
+    int maxPages = 5,
+    bool force = false,
+  });
 }
 
 /// Новини зі сторінок вебперегляду Telegram (t.me/s/канал). Сторінки завантажує
@@ -91,11 +113,98 @@ class TelegramNews implements NewsSource {
     return digest;
   }
 
-  Future<List<TelegramPost>?> _load(Channel channel) async {
+  Future<List<TelegramPost>?> _load(Channel channel) async => (await _page(channel))?.posts;
+
+  /// Збережені дописи кожного каналу для періодів: нові сторінки додаються до старих.
+  final Map<String, _Feed> _feeds = {};
+
+  /// Скільки каналів читати одночасно, коли підвантажуються давні сторінки.
+  static const parallelChannels = 4;
+
+  @override
+  Future<NewsDigest> period(
+    List<Channel> channels, {
+    required DateTime from,
+    required DateTime to,
+    int maxPages = 5,
+    bool force = false,
+  }) async {
+    final failed = <Channel>[];
+    var complete = true;
+    final queue = [...channels];
+    Future<void> worker() async {
+      while (queue.isNotEmpty) {
+        final channel = queue.removeAt(0);
+        final feed = await _fill(channel, from: from, maxPages: maxPages, force: force);
+        if (feed == null) {
+          failed.add(channel);
+        } else if (!feed.reaches(from)) {
+          complete = false;
+        }
+      }
+    }
+
+    await Future.wait([for (var i = 0; i < parallelChannels; i++) worker()]);
+    final now = _clock();
+    final byChannel = <String, List<TelegramPost>>{
+      for (final channel in channels)
+        if (_feeds[channel.id] case final feed?) channel.id: feed.posts.values.toList(),
+    };
+    final rated = rankByEngagement(
+      byChannel,
+      now,
+      include: (post) => !post.date.isBefore(from) && post.date.isBefore(to),
+    );
+    final top = pickTop([for (final r in rated) r.post], limit: periodTopSize);
+    return NewsDigest(
+      posts: top,
+      channels: channels.length,
+      failed: failed,
+      loadedAt: now,
+      scores: {for (final r in rated) r.post.id: r.score},
+      complete: complete,
+    );
+  }
+
+  /// Дописи каналу від найновіших назад до [from], не більше [maxPages] сторінок.
+  Future<_Feed?> _fill(
+    Channel channel, {
+    required DateTime from,
+    required int maxPages,
+    required bool force,
+  }) async {
+    final feed = _feeds[channel.id] ??= _Feed();
+    final loadedAt = feed.loadedAt;
+    if (force || loadedAt == null || _clock().difference(loadedAt) >= keep) {
+      final newest = await _page(channel);
+      if (newest == null) {
+        return feed.posts.isEmpty ? null : feed;
+      }
+      feed.add(newest, older: false);
+      feed.loadedAt = _clock();
+    }
+    var pages = 0;
+    while (!feed.exhausted && !feed.reaches(from) && pages < maxPages) {
+      final before = feed.before;
+      if (before == null) {
+        break;
+      }
+      final page = await _page(channel, before: before);
+      if (page == null) {
+        break;
+      }
+      feed.add(page, older: true);
+      pages++;
+    }
+    return feed;
+  }
+
+  Future<TelegramPage?> _page(Channel channel, {int? before}) async {
     try {
+      final url = before == null ? channel.previewUrl : '${channel.previewUrl}?before=$before';
       final response = await _client
           .get(
-            Uri.parse(channel.previewUrl),
+            Uri.parse(url),
             headers: const {
               'accept': 'text/html',
               'accept-language': 'uk,en;q=0.5',
@@ -106,9 +215,60 @@ class TelegramNews implements NewsSource {
         return null;
       }
       // Сторінки Telegram — завжди UTF-8, навіть якщо заголовок відповіді мовчить.
-      return parseTelegramPage(utf8.decode(response.bodyBytes, allowMalformed: true), channel);
+      return TelegramPage.parse(utf8.decode(response.bodyBytes, allowMalformed: true), channel);
     } on Exception {
       return null;
+    }
+  }
+}
+
+/// Скільки найобговорюваніших новин показувати за період.
+const periodTopSize = 25;
+
+/// Дописи одного каналу, зібрані з кількох сторінок.
+class _Feed {
+  final Map<String, TelegramPost> posts = {};
+
+  /// Найменший номер допису, до якого дійшли: звідси — наступна старіша сторінка.
+  int? before;
+
+  /// Найдавніший момент, до якого дійшли (з усіх дописів, і службових теж).
+  DateTime? oldest;
+
+  /// Старіших дописів немає.
+  bool exhausted = false;
+
+  DateTime? loadedAt;
+
+  bool reaches(DateTime from) {
+    final oldest = this.oldest;
+    return exhausted || (oldest != null && !oldest.isAfter(from));
+  }
+
+  /// [older] — сторінка `?before=`; інакше — найновіша сторінка каналу.
+  void add(TelegramPage page, {required bool older}) {
+    for (final post in page.posts) {
+      // Свіжіша копія допису має свіжіші перегляди й реакції.
+      posts[post.id] = post;
+    }
+    final pageBefore = page.before;
+    final known = before;
+    if (!older) {
+      if (known == null) {
+        before = pageBefore;
+        exhausted = pageBefore == null;
+      }
+    } else if (pageBefore == null) {
+      exhausted = true;
+    } else if (known == null || pageBefore < known) {
+      before = pageBefore;
+    } else {
+      // Сторінка не просунулася назад: далі йти нікуди.
+      exhausted = true;
+    }
+    final pageOldest = page.oldest;
+    if (pageOldest != null && (oldest == null || pageOldest.isBefore(oldest!))) {
+      oldest = pageOldest;
     }
   }
 }
@@ -124,11 +284,18 @@ final _advert = RegExp(
 /// без реклами й без повторів (той самий заголовок у кількох каналах — одна новина).
 List<TelegramPost> mergeNews(List<List<TelegramPost>> pages) {
   final all = [for (final page in pages) ...page]..sort((a, b) => b.date.compareTo(a.date));
+  return pickTop(all, limit: newsTopSize);
+}
+
+/// Перші [limit] дописів у заданому порядку: без реклами, без службових повідомлень
+/// про тривогу й відбій (їх видно на карті), без повторів, не більше [newsPerChannel]
+/// від каналу.
+List<TelegramPost> pickTop(List<TelegramPost> ordered, {required int limit}) {
   final perChannel = <String, int>{};
   final seen = <String>{};
   final top = <TelegramPost>[];
-  for (final post in all) {
-    if (_advert.hasMatch(post.text)) {
+  for (final post in ordered) {
+    if (_advert.hasMatch(post.text) || isAlertNotice(post)) {
       continue;
     }
     final key = post.headline.toLowerCase().replaceAll(RegExp(r'[^\p{L}\p{N}]', unicode: true), '');
@@ -141,7 +308,7 @@ List<TelegramPost> mergeNews(List<List<TelegramPost>> pages) {
     }
     perChannel[post.channel.id] = count + 1;
     top.add(post);
-    if (top.length == newsTopSize) {
+    if (top.length == limit) {
       break;
     }
   }

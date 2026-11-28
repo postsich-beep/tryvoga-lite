@@ -227,9 +227,8 @@ class _Alert {
   };
 }
 
-const _testRegionId = '0';
-const _stateUids = {'9999': '29'};
-const _cityParents = {'564': '12', '1293': '22'};
+// Тестовий регіон «0», Крим (9999 → 29) і міста Запоріжжя й Харків у складі своїх
+// областей уже враховано в дереві (tools/alerts/build_app_data.py, код сервера).
 const _locationKinds = {'State': 'oblast', 'District': 'raion', 'Community': 'hromada'};
 const _alertTypes = {
   'AIR': 'air_raid',

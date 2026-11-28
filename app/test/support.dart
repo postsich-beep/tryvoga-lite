@@ -513,6 +513,9 @@ class FakeNews implements NewsSource {
   int calls = 0;
   final forced = <bool>[];
 
+  /// Періоди, за які просили найобговорюваніше: (від, до).
+  final periods = <(DateTime, DateTime)>[];
+
   @override
   Future<NewsDigest> latest(List<Channel> channels, {bool force = false}) async {
     calls++;
@@ -522,6 +525,26 @@ class FakeNews implements NewsSource {
       channels: channels.length,
       failed: fail ? channels : const [],
       loadedAt: testNow,
+    );
+  }
+
+  @override
+  Future<NewsDigest> period(
+    List<Channel> channels, {
+    required DateTime from,
+    required DateTime to,
+    int maxPages = 5,
+    bool force = false,
+  }) async {
+    calls++;
+    forced.add(force);
+    periods.add((from, to));
+    return NewsDigest(
+      posts: fail ? const [] : posts,
+      channels: channels.length,
+      failed: fail ? channels : const [],
+      loadedAt: testNow,
+      scores: {for (final p in posts) p.id: 1.5},
     );
   }
 }
@@ -534,6 +557,8 @@ TelegramPost newsPost(
   String? title,
   Duration ago = Duration.zero,
   bool hasPhoto = false,
+  int? views,
+  int reactions = 0,
 }) {
   return TelegramPost(
     channel: Channel.fromJson(channelJson(channelId, scope: 'region', title: title ?? channelId)),
@@ -542,5 +567,7 @@ TelegramPost newsPost(
     text: text,
     url: 'https://t.me/$channelId/$number',
     hasPhoto: hasPhoto,
+    views: views,
+    reactions: reactions,
   );
 }

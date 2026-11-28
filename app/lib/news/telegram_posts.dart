@@ -15,6 +15,8 @@ class TelegramPost {
     required this.url,
     this.hasPhoto = false,
     this.hasVideo = false,
+    this.views,
+    this.reactions = 0,
   });
 
   final Channel channel;
@@ -30,6 +32,15 @@ class TelegramPost {
 
   final bool hasPhoto;
   final bool hasVideo;
+
+  /// Перегляди допису, як їх показує Telegram («126K» → 126000). null — не показано.
+  final int? views;
+
+  /// Сума всіх реакцій під дописом (❤, 👍, 🤬…).
+  final int reactions;
+
+  /// Номер допису в каналі: за ним сторінка підвантажує старіші (`?before=`).
+  int? get number => int.tryParse(id.split('/').last);
 
   /// Заголовок новини — перший змістовний рядок допису, без змін.
   String get headline => headlineOf(text);
@@ -72,10 +83,55 @@ String headlineOf(String text) {
   return '${(space > headlineLimit ~/ 2 ? cut.substring(0, space) : cut).trimRight()}…';
 }
 
+/// Сторінка t.me/s/канал: дописи з текстом і куди йти по старіші.
+class TelegramPage {
+  const TelegramPage({required this.posts, required this.before, required this.oldest});
+
+  factory TelegramPage.parse(String page, Channel channel) {
+    final document = html.parse(page);
+    final numbers = <int>[];
+    DateTime? oldest;
+    for (final message in document.querySelectorAll('.tgme_widget_message[data-post]')) {
+      final number = int.tryParse(message.attributes['data-post']!.split('/').last);
+      if (number != null) {
+        numbers.add(number);
+      }
+      final time = DateTime.tryParse(
+        message.querySelector('.tgme_widget_message_date time[datetime]')?.attributes['datetime'] ??
+            '',
+      );
+      if (time != null && (oldest == null || time.isBefore(oldest))) {
+        oldest = time;
+      }
+    }
+    // Посилання «старіші» є, лише поки старіші дописи існують.
+    final more = document.querySelector('.tme_messages_more[data-before]');
+    final before = more == null
+        ? null
+        : int.tryParse(more.attributes['data-before']!) ??
+              (numbers.isEmpty ? null : numbers.reduce((a, b) => a < b ? a : b));
+    return TelegramPage(
+      posts: parseTelegramDocument(document, channel),
+      before: before,
+      oldest: oldest,
+    );
+  }
+
+  final List<TelegramPost> posts;
+
+  /// Номер для `?before=` — найстаріший допис сторінки. null — старіших немає.
+  final int? before;
+
+  /// Час найстарішого допису на сторінці, службові теж.
+  final DateTime? oldest;
+}
+
 /// Дописи зі сторінки t.me/s/канал, від старіших до новіших, як на сторінці.
 /// Службові повідомлення й дописи без тексту пропускаються: заголовка в них немає.
-List<TelegramPost> parseTelegramPage(String page, Channel channel) {
-  final document = html.parse(page);
+List<TelegramPost> parseTelegramPage(String page, Channel channel) =>
+    parseTelegramDocument(html.parse(page), channel);
+
+List<TelegramPost> parseTelegramDocument(dom.Document document, Channel channel) {
   final posts = <TelegramPost>[];
   for (final message in document.querySelectorAll('.tgme_widget_message[data-post]')) {
     if (message.classes.contains('service_message')) {
@@ -110,10 +166,37 @@ List<TelegramPost> parseTelegramPage(String page, Channel channel) {
               '.tgme_widget_message_video_player, .tgme_widget_message_roundvideo_player',
             ) !=
             null,
+        views: parseCount(message.querySelector('.tgme_widget_message_views')?.text),
+        reactions: _reactions(message),
       ),
     );
   }
   return posts;
+}
+
+/// Сума реакцій: у кожній — емодзі й число після нього («❤ 207», «🙏 6.81K»).
+int _reactions(dom.Element message) {
+  var total = 0;
+  for (final reaction in message.querySelectorAll('.tgme_widget_message_reactions .tgme_reaction')) {
+    final digits = reaction.nodes.whereType<dom.Text>().map((t) => t.data).join();
+    total += parseCount(digits) ?? 0;
+  }
+  return total;
+}
+
+/// Число так, як його пише Telegram: «207», «5.87K», «1.32M».
+int? parseCount(String? text) {
+  final match = RegExp(r'(\d+(?:[.,]\d+)?)\s*([KMkm])?').firstMatch(text?.trim() ?? '');
+  if (match == null) {
+    return null;
+  }
+  final number = double.parse(match.group(1)!.replaceAll(',', '.'));
+  final scale = switch (match.group(2)?.toUpperCase()) {
+    'K' => 1000,
+    'M' => 1000000,
+    _ => 1,
+  };
+  return (number * scale).round();
 }
 
 bool _insideReply(dom.Element element, dom.Element message) {

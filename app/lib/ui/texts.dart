@@ -207,6 +207,50 @@ String newsSummaryLabel(int posts, int channels, String time) {
   return '$posts $noun $from · оновлено $time';
 }
 
+/// «5 дописів з 3 каналів · найобговорюваніше сьогодні · оновлено 17:43».
+String newsTopLabel(int posts, int channels, String period, String time) {
+  final noun = _plural(posts, 'допис', 'дописи', 'дописів');
+  final from = channels == 1 ? 'з 1 каналу' : 'з $channels каналів';
+  return '$posts $noun $from · найобговорюваніше $period · оновлено $time';
+}
+
+/// Число переглядів чи реакцій коротко: «412», «5,9 тис», «126 тис», «1,3 млн».
+String compactCount(int count) {
+  String trim(double value) {
+    final text = value.toStringAsFixed(1);
+    return (text.endsWith('.0') ? text.substring(0, text.length - 2) : text).replaceAll('.', ',');
+  }
+
+  if (count >= 1000000) {
+    return '${trim(count / 1000000)} млн';
+  }
+  if (count >= 10000) {
+    return '${(count / 1000).round()} тис';
+  }
+  if (count >= 1000) {
+    return '${trim(count / 1000)} тис';
+  }
+  return '$count';
+}
+
+const _weekdays = ['пн', 'вт', 'ср', 'чт', 'пт', 'сб', 'нд'];
+
+/// Назва дня для вибору: «Сьогодні», «Вчора», «чт, 26.11».
+String dayLabel(DateTime day, DateTime now) {
+  final local = now.toLocal();
+  // Дні рахуються за календарем, без годин: перехід на літній час не зсуває «вчора».
+  final today = DateTime.utc(local.year, local.month, local.day);
+  final target = DateTime.utc(day.year, day.month, day.day);
+  final ago = today.difference(target).inDays;
+  if (ago == 0) {
+    return 'Сьогодні';
+  }
+  if (ago == 1) {
+    return 'Вчора';
+  }
+  return '${_weekdays[target.weekday - 1]}, ${_two(target.day)}.${_two(target.month)}';
+}
+
 String _plural(int count, String one, String few, String many) {
   final tens = count % 100;
   final units = count % 10;

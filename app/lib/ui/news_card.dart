@@ -26,10 +26,37 @@ class NewsCard extends StatefulWidget {
   State<NewsCard> createState() => NewsCardState();
 }
 
+/// Які новини показувати.
+enum NewsMode {
+  /// Найобговорюваніше за сьогоднішню календарну добу.
+  today,
+
+  /// Просто найсвіжіші дописи.
+  fresh,
+
+  /// Найобговорюваніше за 7 днів.
+  week,
+
+  /// Найобговорюваніше за 30 днів.
+  month,
+
+  /// Найобговорюваніше за вибраний день.
+  day,
+}
+
 class NewsCardState extends State<NewsCard> {
   NewsDigest? _digest;
   bool _loading = false;
   final _expanded = <String>{};
+  NewsMode _mode = NewsMode.today;
+
+  /// Вибраний день для [NewsMode.day], опівніч за часом телефона.
+  DateTime? _day;
+
+  /// Номер запиту: відповідь на старий запит (після зміни режиму) не показується.
+  int _request = 0;
+
+  NewsMode get mode => _mode;
 
   @override
   void initState() {
@@ -55,19 +82,82 @@ class NewsCardState extends State<NewsCard> {
     await _fetch(force: true);
   }
 
+  /// Перемкнути режим: свіже, сьогодні, тиждень, місяць або день.
+  Future<void> select(NewsMode mode, {DateTime? day}) async {
+    setState(() {
+      _mode = mode;
+      _day = day;
+      _digest = null;
+      _expanded.clear();
+    });
+    await _fetch();
+  }
+
+  static DateTime _midnight(DateTime moment) {
+    final local = moment.toLocal();
+    return DateTime(local.year, local.month, local.day);
+  }
+
+  Future<NewsDigest> _load(bool force) {
+    final source = widget.source;
+    final channels = widget.channels;
+    final now = widget.now();
+    final today = _midnight(now);
+    switch (_mode) {
+      case NewsMode.fresh:
+        return source.latest(channels, force: force);
+      case NewsMode.today:
+        return source.period(
+          channels,
+          from: today,
+          to: now.add(const Duration(minutes: 1)),
+          force: force,
+        );
+      case NewsMode.week:
+        return source.period(
+          channels,
+          from: now.subtract(const Duration(days: 7)),
+          to: now.add(const Duration(minutes: 1)),
+          maxPages: 12,
+          force: force,
+        );
+      case NewsMode.month:
+        return source.period(
+          channels,
+          from: now.subtract(const Duration(days: 30)),
+          to: now.add(const Duration(minutes: 1)),
+          maxPages: 25,
+          force: force,
+        );
+      case NewsMode.day:
+        final day = _day ?? today;
+        final daysAgo = DateTime.utc(today.year, today.month, today.day)
+            .difference(DateTime.utc(day.year, day.month, day.day))
+            .inDays;
+        return source.period(
+          channels,
+          from: day,
+          to: DateTime(day.year, day.month, day.day + 1),
+          maxPages: (5 + daysAgo * 3).clamp(5, 30),
+          force: force,
+        );
+    }
+  }
+
   Future<void> _fetch({bool force = false}) async {
     if (widget.channels.isEmpty) {
       return;
     }
     // Без setState: перший виклик — ще з initState.
     _loading = true;
+    final request = ++_request;
     NewsDigest? digest;
     try {
-      digest = await widget.source.latest(widget.channels, force: force);
+      digest = await _load(force);
     } on Exception {
       digest = null;
     }
-    if (!mounted) {
+    if (!mounted || request != _request) {
       return;
     }
     setState(() {
@@ -86,6 +176,15 @@ class NewsCardState extends State<NewsCard> {
     });
   }
 
+  String _periodLabel(DateTime now) {
+    return switch (_mode) {
+      NewsMode.today || NewsMode.fresh => 'сьогодні',
+      NewsMode.week => 'за тиждень',
+      NewsMode.month => 'за місяць',
+      NewsMode.day => 'за ${dayLabel(_day ?? now, now).toLowerCase()}',
+    };
+  }
+
   @override
   Widget build(BuildContext context) {
     final theme = Theme.of(context);
@@ -102,7 +201,14 @@ class NewsCardState extends State<NewsCard> {
           children: [
             const SizedBox.square(dimension: 18, child: CircularProgressIndicator(strokeWidth: 2)),
             const SizedBox(width: 12),
-            Expanded(child: Text('Збираю новини з каналів області…', style: muted)),
+            Expanded(
+              child: Text(
+                _mode == NewsMode.fresh || _mode == NewsMode.today
+                    ? 'Збираю новини з каналів області…'
+                    : 'Гортаю давні дописи каналів області…',
+                style: muted,
+              ),
+            ),
           ],
         ),
       );
@@ -123,7 +229,13 @@ class NewsCardState extends State<NewsCard> {
     } else if (digest.posts.isEmpty) {
       content = Padding(
         padding: const EdgeInsets.symmetric(vertical: 8),
-        child: Text('Свіжих дописів із текстом у каналах області немає.', style: muted),
+        child: Text(
+          _mode == NewsMode.fresh
+              ? 'Свіжих дописів із текстом у каналах області немає.'
+              : 'За цей час немає дописів, які помітно зачепили читачів. '
+                    'Найновіші — у «Свіже».',
+          style: muted,
+        ),
       );
     } else {
       content = Column(
@@ -180,15 +292,37 @@ class NewsCardState extends State<NewsCard> {
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.stretch,
                 children: [
+                  NewsModeBar(
+                    mode: _mode,
+                    day: _day,
+                    now: now,
+                    enabled: true,
+                    onSelect: (mode, day) => select(mode, day: day),
+                  ),
                   if (digest != null && digest.posts.isNotEmpty)
                     Padding(
                       padding: const EdgeInsets.only(bottom: 4),
                       child: Text(
-                        newsSummaryLabel(
-                          digest.posts.length,
-                          digest.channels,
-                          formatMoment(digest.loadedAt, now),
-                        ),
+                        _mode == NewsMode.fresh
+                            ? newsSummaryLabel(
+                                digest.posts.length,
+                                digest.channels,
+                                formatMoment(digest.loadedAt, now),
+                              )
+                            : newsTopLabel(
+                                digest.posts.length,
+                                digest.channels,
+                                _periodLabel(now),
+                                formatMoment(digest.loadedAt, now),
+                              ),
+                        style: muted,
+                      ),
+                    ),
+                  if (digest != null && !digest.complete)
+                    Padding(
+                      padding: const EdgeInsets.only(bottom: 4),
+                      child: Text(
+                        'Telegram віддав не всі давні дописи — оцінено ті, що вдалося завантажити.',
                         style: muted,
                       ),
                     ),
@@ -207,6 +341,129 @@ class NewsCardState extends State<NewsCard> {
                   ),
                 ],
               ),
+            ),
+          ],
+        ),
+      ),
+    );
+  }
+}
+
+/// Перегляди й реакції допису для рядка над заголовком: «· 👁 126 тис · ♡ 412».
+List<InlineSpan> _metrics(TelegramPost post, TextStyle? style) {
+  final views = post.views;
+  final icon = (style?.fontSize ?? 12) + 1;
+  InlineSpan glyph(IconData data) => WidgetSpan(
+    alignment: PlaceholderAlignment.middle,
+    child: Padding(
+      padding: const EdgeInsets.only(right: 2),
+      child: Icon(data, size: icon, color: style?.color),
+    ),
+  );
+  return [
+    if (views != null) ...[
+      const TextSpan(text: ' · '),
+      glyph(Icons.visibility_outlined),
+      TextSpan(text: compactCount(views)),
+    ],
+    if (post.reactions > 0) ...[
+      const TextSpan(text: ' · '),
+      glyph(Icons.favorite_border),
+      TextSpan(text: compactCount(post.reactions)),
+    ],
+  ];
+}
+
+/// Перемикач над новинами: найобговорюваніше сьогодні, свіже, тиждень, місяць, день.
+class NewsModeBar extends StatelessWidget {
+  const NewsModeBar({
+    super.key,
+    required this.mode,
+    required this.day,
+    required this.now,
+    required this.enabled,
+    required this.onSelect,
+  });
+
+  final NewsMode mode;
+  final DateTime? day;
+  final DateTime now;
+  final bool enabled;
+  final void Function(NewsMode mode, DateTime? day) onSelect;
+
+  Future<void> _pickDay(BuildContext context) async {
+    final today = DateTime(now.toLocal().year, now.toLocal().month, now.toLocal().day);
+    final picked = await showModalBottomSheet<DateTime>(
+      context: context,
+      showDragHandle: true,
+      useSafeArea: true,
+      isScrollControlled: true,
+      builder: (context) => ConstrainedBox(
+        constraints: BoxConstraints(maxHeight: MediaQuery.sizeOf(context).height * 0.7),
+        child: ListView(
+          shrinkWrap: true,
+          padding: const EdgeInsets.only(bottom: 16),
+          children: [
+            Padding(
+              padding: const EdgeInsets.fromLTRB(20, 0, 20, 8),
+              child: Text(
+                'Найобговорюваніше за день',
+                style: Theme.of(context).textTheme.titleMedium,
+              ),
+            ),
+            for (var i = 0; i <= 30; i++)
+              ListTile(
+                key: ValueKey('news-day-$i'),
+                dense: true,
+                title: Text(dayLabel(DateTime(today.year, today.month, today.day - i), now)),
+                selected: day != null && dayLabel(day!, now) == dayLabel(
+                  DateTime(today.year, today.month, today.day - i),
+                  now,
+                ),
+                onTap: () =>
+                    Navigator.of(context).pop(DateTime(today.year, today.month, today.day - i)),
+              ),
+          ],
+        ),
+      ),
+    );
+    if (picked != null) {
+      onSelect(NewsMode.day, picked);
+    }
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    Widget chip(NewsMode value, String label, {Key? key}) => Padding(
+      padding: const EdgeInsets.only(right: 6),
+      child: ChoiceChip(
+        key: key ?? ValueKey('news-mode-${value.name}'),
+        label: Text(label),
+        selected: mode == value,
+        visualDensity: VisualDensity.compact,
+        onSelected: enabled ? (_) => onSelect(value, null) : null,
+      ),
+    );
+    final picked = day;
+    return Padding(
+      padding: const EdgeInsets.only(bottom: 6),
+      child: SingleChildScrollView(
+        scrollDirection: Axis.horizontal,
+        child: Row(
+          children: [
+            chip(NewsMode.today, 'Головне сьогодні'),
+            chip(NewsMode.fresh, 'Свіже'),
+            chip(NewsMode.week, 'Тиждень'),
+            chip(NewsMode.month, 'Місяць'),
+            ChoiceChip(
+              key: const ValueKey('news-mode-day'),
+              avatar: const Icon(Icons.calendar_month_outlined, size: 18),
+              label: Text(
+                mode == NewsMode.day && picked != null ? dayLabel(picked, now) : 'День',
+              ),
+              selected: mode == NewsMode.day,
+              visualDensity: VisualDensity.compact,
+              onSelected: enabled ? (_) => _pickDay(context) : null,
             ),
           ],
         ),
@@ -255,8 +512,13 @@ class NewsTile extends StatelessWidget {
                   child: Column(
                     crossAxisAlignment: CrossAxisAlignment.start,
                     children: [
-                      Text(
-                        '${formatMoment(post.date, now)} · ${post.channel.title}',
+                      Text.rich(
+                        TextSpan(
+                          children: [
+                            TextSpan(text: '${formatMoment(post.date, now)} · ${post.channel.title}'),
+                            ..._metrics(post, muted),
+                          ],
+                        ),
                         maxLines: 1,
                         overflow: TextOverflow.ellipsis,
                         style: muted,
