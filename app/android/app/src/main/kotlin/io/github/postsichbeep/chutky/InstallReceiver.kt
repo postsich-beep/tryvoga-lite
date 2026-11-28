@@ -25,7 +25,7 @@ class InstallReceiver : BroadcastReceiver() {
                     intent.getParcelableExtra(Intent.EXTRA_INTENT, Intent::class.java)
                 } else {
                     @Suppress("DEPRECATION")
-                    intent.getParcelableExtra(Intent.EXTRA_INTENT)
+                    intent.getParcelableExtra<Intent>(Intent.EXTRA_INTENT)
                 } ?: return
                 confirm.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)
                 if (intent.getBooleanExtra(EXTRA_BACKGROUND, false)) {
