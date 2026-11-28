@@ -109,19 +109,14 @@ class MirrorRegion {
 
 /// Стисле дерево регіонів (assets/alerts/regions.json, tools/alerts/build_app_data.py).
 class MirrorTree {
-  MirrorTree._({
-    required this.oblasts,
-    required Map<String, MirrorRegion> regions,
-    required Set<String> ignored,
-  }) : _regions = regions,
-       _ignored = ignored {
+  MirrorTree._(this.oblasts, this._regions, this._ignored) {
     final covered = {
-      for (final r in regions.values)
+      for (final r in _regions.values)
         if (r.oblastUid != null && r.oblastUid == r.uid) r.uid,
     };
     uncovered = {for (final uid in oblasts.keys) if (!covered.contains(uid)) uid};
     final byOblast = <String, Set<String>>{};
-    for (final r in regions.values) {
+    for (final r in _regions.values) {
       final oblast = r.oblastUid;
       if (r.kind == 'raion' && oblast != null) {
         (byOblast[oblast] ??= <String>{}).add(r.uid);
@@ -152,11 +147,9 @@ class MirrorTree {
         raion: row[4] as String?,
       );
     }
-    return MirrorTree._(
-      oblasts: oblasts,
-      regions: regions,
-      ignored: {for (final id in data['ignored'] as List<dynamic>) id as String},
-    );
+    return MirrorTree._(oblasts, regions, {
+      for (final id in data['ignored'] as List<dynamic>) id as String,
+    });
   }
 
   /// Області в порядку сервера: uid → назва.
@@ -383,7 +376,7 @@ class MirrorSnapshot {
     return {'oblasts': oblasts, 'areas': areas, 'source': _source, 'disclaimer': null};
   }
 
-  /// Те саме, що відповідає сервер на /v1/regions/<uid>.
+  /// Те саме, що відповідає сервер на `/v1/regions/{uid}`.
   Map<String, dynamic> regionJson(String uid) {
     final title = _tree.oblasts[uid];
     if (title == null) {

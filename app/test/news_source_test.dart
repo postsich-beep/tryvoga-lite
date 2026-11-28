@@ -186,7 +186,7 @@ void main() {
     DateTime at(int hoursAgo) => now.subtract(Duration(hours: hoursAgo));
     final pages = {
       null: ratedPage('alpha', [
-        for (var n = 30; n < 40; n++) (n, at(40 - n), 'Новина $n', '${1000 + n}', ['${n}']),
+        for (var n = 30; n < 40; n++) (n, at(40 - n), 'Новина $n', '${1000 + n}', ['$n']),
       ], before: 30),
       30: ratedPage('alpha', [
         for (var n = 20; n < 30; n++) (n, at(40 - n + 5), 'Давня новина $n', '1000', ['10']),

@@ -38,10 +38,9 @@ class FastApi implements RegionApi {
 
   @override
   Future<MapStatus> fetchMap() {
-    final mirror = this.mirror;
     return hedge(
       () => server.fetchMap().then((v) => _remember(v, v.source)),
-      mirror == null ? null : mirror.fetchMap,
+      mirror?.fetchMap,
       after: hedgeAfter,
     );
   }
