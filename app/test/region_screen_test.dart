@@ -256,7 +256,9 @@ void main() {
   testWidgets('застарілі дані позначено', (tester) async {
     await show(tester, FakeApi(status: RegionStatus.fromJson(quietJson(stale: true))));
 
-    expect(find.text('Тривог немає'), findsOneWidget);
+    // Сервер позначив дані застарілими: «тривог немає» вже не підтверджено.
+    expect(find.text('Тривог немає'), findsNothing);
+    expect(find.text('Статус невідомий'), findsOneWidget);
     expect(find.textContaining('Дані можуть бути застарілими'), findsOneWidget);
   });
 

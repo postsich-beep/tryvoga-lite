@@ -297,7 +297,7 @@ void main() {
           if (request.headers['If-None-Match'] == '"v2"') {
             return http.Response('', 304);
           }
-          return http.Response('{"зламано": true}', 200, headers: {'etag': '"v2"'});
+          return http.Response('{"broken": true}', 200, headers: {'etag': '"v2"'});
         }),
         clock: () => testNow,
         reuseFor: Duration.zero,
