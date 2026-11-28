@@ -173,6 +173,104 @@ void main() {
       expect(places.places.first.name, 'Львів');
     });
 
+    test('швидкий сервер: наступного разу дзеркало не потрібне', () async {
+      var mirrorCalls = 0;
+      final mirrored = MirrorApi(
+        baseUrl: 'https://mirror.test/api/v3',
+        tree: () async => tree,
+        httpClient: MockClient((request) async {
+          mirrorCalls++;
+          return http.Response(alerts, 200, headers: {'content-type': 'application/json'});
+        }),
+        clock: () => testNow,
+        reuseFor: Duration.zero,
+      );
+      final server = FakeApi(status: RegionStatus.fromJson(partialJson()));
+      final api = FastApi(server: server, mirror: mirrored, hedgeAfter: const Duration(seconds: 1));
+      // Перший запит — до обох одразу (ще невідомо, чи сервер не спить).
+      await api.fetchRegion('27');
+      final afterFirst = mirrorCalls;
+      // Сервер відповів швидко: далі дзеркало чекає своєї черги й не знадобиться.
+      await api.fetchRegion('27');
+      await Future<void>.delayed(const Duration(milliseconds: 50));
+      expect(mirrorCalls, afterFirst);
+      expect(server.regionCalls, 2);
+    });
+
+    test('сервер повільний: наступний запит одразу питає й дзеркало', () async {
+      var mirrorCalls = 0;
+      final mirrored = MirrorApi(
+        baseUrl: 'https://mirror.test/api/v3',
+        tree: () async => tree,
+        httpClient: MockClient((request) async {
+          mirrorCalls++;
+          return http.Response(alerts, 200, headers: {'content-type': 'application/json'});
+        }),
+        clock: () => testNow,
+        reuseFor: Duration.zero,
+      );
+      final api = FastApi(
+        server: _SlowApi(failAfter: const Duration(milliseconds: 30)),
+        mirror: mirrored,
+        hedgeAfter: const Duration(seconds: 5),
+        mirrorStickiness: Duration.zero,
+      );
+      await api.fetchRegion('22');
+      await Future<void>.delayed(const Duration(milliseconds: 60));
+      final watch = Stopwatch()..start();
+      await api.fetchRegion('22');
+      // Не чекали 5 с на сервер, що щойно не відповів.
+      expect(watch.elapsed, lessThan(const Duration(seconds: 1)));
+      expect(mirrorCalls, 2);
+    });
+
+    test('після відповіді дзеркала 20 с першим питається дзеркало', () async {
+      var now = testNow;
+      final json = partialJson();
+      (json['source'] as Map<String, dynamic>)['name'] = 'Сервер';
+      final server = _DelayedApi(RegionStatus.fromJson(json));
+      final api = FastApi(
+        server: server,
+        mirror: mirror(),
+        hedgeAfter: const Duration(milliseconds: 300),
+        clock: () => now,
+      );
+      // Сервер спить: першою відповідає дзеркало.
+      server.delay = const Duration(milliseconds: 200);
+      expect((await api.fetchRegion('27')).source.name, MirrorApi.sourceName);
+      // Сервер прокинувся й відповідає миттєво, але його знімок може бути старшим:
+      // 20 с лишаємося на дзеркалі.
+      server.delay = Duration.zero;
+      now = now.add(const Duration(seconds: 10));
+      expect((await api.fetchRegion('27')).source.name, MirrorApi.sourceName);
+      now = now.add(const Duration(seconds: 25));
+      expect((await api.fetchRegion('27')).source.name, 'Сервер');
+    });
+
+    test('дзеркало без змін відповідає 304 — знімок той самий, час новий', () async {
+      final etags = <String?>[];
+      var now = testNow;
+      final mirrored = MirrorApi(
+        baseUrl: 'https://mirror.test/api/v3',
+        tree: () async => tree,
+        httpClient: MockClient((request) async {
+          etags.add(request.headers['If-None-Match']);
+          if (request.headers['If-None-Match'] == '"v1"') {
+            return http.Response('', 304);
+          }
+          return http.Response(alerts, 200, headers: {'etag': '"v1"', 'content-type': 'application/json'});
+        }),
+        clock: () => now,
+        reuseFor: Duration.zero,
+      );
+      final first = await mirrored.fetchMap();
+      now = now.add(const Duration(seconds: 15));
+      final second = await mirrored.fetchMap();
+      expect(etags, [null, '"v1"']);
+      expect(second.oblasts.map((o) => o.coverage), first.oblasts.map((o) => o.coverage));
+      expect(second.source.checkedAt, now.toUtc());
+    });
+
     test('вбудована база є для кожної області', () {
       final dir = Directory('assets/places');
       final uids = {
@@ -188,6 +286,19 @@ void main() {
       }
     });
   });
+}
+
+/// Сервер, що відповідає областю із заданою затримкою.
+class _DelayedApi extends _SlowApi {
+  _DelayedApi(RegionStatus status) : super(region: status);
+
+  Duration delay = Duration.zero;
+
+  @override
+  Future<RegionStatus> fetchRegion(String uid) async {
+    await Future<void>.delayed(delay);
+    return region!;
+  }
 }
 
 /// Сервер, що прокидається: статус і міста не приходять, область — одразу, якщо задана.

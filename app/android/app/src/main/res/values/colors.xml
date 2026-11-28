@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Тло карти (ui/map_palette.dart): екран запуску того самого кольору, без спалаху. -->
+    <color name="launch_bg">#FFECEEF2</color>
+</resources>

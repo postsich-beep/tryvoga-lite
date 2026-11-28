@@ -1,3 +1,5 @@
+import 'dart:async';
+
 import 'package:chutky/api/client.dart';
 import 'package:chutky/api/models.dart';
 import 'package:chutky/state/region_controller.dart';
@@ -141,6 +143,21 @@ void main() {
     expect(api.placesCalls, 1);
   });
 
+  test('міста й канали з\'являються, поки статус ще в дорозі', () async {
+    final hanging = _HangingStatusApi(RegionPlaces.fromJson(placesJson()));
+    final c = RegionController(api: hanging, regionUid: '27', clock: () => now);
+    addTearDown(c.dispose);
+    var notified = 0;
+    c.addListener(() => notified++);
+
+    unawaited(c.refresh());
+    await Future<void>.delayed(Duration.zero);
+
+    expect(c.status, isNull);
+    expect(c.places?.places, isNotEmpty);
+    expect(notified, 1);
+  });
+
   test('старий сервер без бази міст: лишається перелік каналів, після кількох відмов повторів немає', () async {
     final c = RegionController(api: api, regionUid: '27', clock: () => now);
     addTearDown(c.dispose);
@@ -205,4 +222,12 @@ class _FlakyChannelsApi implements RegionApi {
     }
     return _inner.fetchChannels(uid);
   }
+}
+
+/// Статус не приходить (погана мережа), а вбудована база міст — одразу.
+class _HangingStatusApi extends FakeApi {
+  _HangingStatusApi(RegionPlaces places) : super(places: places);
+
+  @override
+  Future<RegionStatus> fetchRegion(String uid) => Completer<RegionStatus>().future;
 }

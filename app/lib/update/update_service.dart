@@ -98,8 +98,13 @@ class UpdateService extends ChangeNotifier {
     http.Client? client,
     this.baseUrl = defaultUpdateBaseUrl,
     DateTime Function()? clock,
+    this.startDelay = Duration.zero,
   }) : _client = client ?? http.Client(),
        _clock = clock ?? DateTime.now;
+
+  /// Затримка першої перевірки після запуску: перші секунди мережа потрібна
+  /// статусу тривог, а не файлу версії.
+  final Duration startDelay;
 
   static const fileName = 'chutky.apk';
 
@@ -154,6 +159,9 @@ class UpdateService extends ChangeNotifier {
     if (requested) {
       await _updateRequested();
     } else {
+      if (startDelay > Duration.zero) {
+        await Future<void>.delayed(startDelay);
+      }
       await check();
     }
   }

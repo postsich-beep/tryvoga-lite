@@ -99,6 +99,15 @@ class RegionController extends ChangeNotifier {
     }
     _refreshing = true;
     _timer?.cancel();
+    // Міста й канали (вони вбудовані в застосунок) вантажаться паралельно зі статусом:
+    // новини області не чекають на мережу.
+    final places = _placesLoaded
+        ? null
+        : _loadPlaces().then((_) {
+            if (!_disposed && _places != null) {
+              notifyListeners();
+            }
+          });
     try {
       final fresh = await api.fetchRegion(regionUid);
       _status = fresh;
@@ -114,8 +123,8 @@ class RegionController extends ChangeNotifier {
     if (!_placesLoaded || (_places == null && !_channelsLoaded)) {
       notifyListeners();
     }
-    if (!_placesLoaded) {
-      await _loadPlaces();
+    if (places != null) {
+      await places;
     }
     if (_places == null && !_channelsLoaded) {
       await _loadChannels();

@@ -58,22 +58,40 @@ class MirrorApi {
     return _pending ??= _load().whenComplete(() => _pending = null);
   }
 
+  /// ETag останньої відповіді: дзеркало відповідає 304 без тіла, якщо нічого
+  /// не змінилося (перевірено 28.11) — 0 байт замість 24 КБ.
+  String? _etag;
+
   Future<MirrorSnapshot> _load() async {
+    // Запит іде в мережу одразу, дерево регіонів розбирається тим часом.
+    final last = _last;
+    final etag = last == null ? null : _etag;
+    // Помилка мережі перетворюється на null одразу, щоб не лишитися без обробника,
+    // поки розбирається дерево.
+    final request = _http
+        .get(
+          Uri.parse('$baseUrl/alerts'),
+          headers: {'Accept': 'application/json', 'If-None-Match': ?etag},
+        )
+        .timeout(timeout)
+        .then<http.Response?>((response) => response, onError: (Object _) => null);
     final tree = await (_tree ??= _loadTree().catchError((Object error) {
       _tree = null;
       throw error;
     }));
-    final http.Response response;
-    try {
-      response = await _http
-          .get(Uri.parse('$baseUrl/alerts'), headers: {'Accept': 'application/json'})
-          .timeout(timeout);
-    } on Exception {
+    final response = await request;
+    if (response == null) {
       throw const ApiException(ApiErrorKind.offline);
+    }
+    if (response.statusCode == 304 && last != null) {
+      final confirmed = last.confirmed(_clock().toUtc());
+      _last = confirmed;
+      return confirmed;
     }
     if (response.statusCode != 200) {
       throw const ApiException(ApiErrorKind.server);
     }
+    _etag = response.headers['etag'];
     final Object? payload;
     try {
       payload = jsonDecode(utf8.decode(response.bodyBytes));
@@ -313,6 +331,9 @@ class MirrorSnapshot {
   final MirrorTree _tree;
   final List<_Alert> _alerts;
   final DateTime checkedAt;
+
+  /// Той самий знімок, підтверджений джерелом знову (відповідь 304) у мить [at].
+  MirrorSnapshot confirmed(DateTime at) => MirrorSnapshot._(_tree, _alerts, at);
 
   Map<String, dynamic> get _source => {
     'name': MirrorApi.sourceName,

@@ -23,27 +23,67 @@ class FastApi implements RegionApi {
     this.places,
     this.hedgeAfter = const Duration(milliseconds: 1200),
     this.placesHedgeAfter = Duration.zero,
-  });
+    this.mirrorStickiness = const Duration(seconds: 20),
+    DateTime Function()? clock,
+  }) : _clock = clock ?? DateTime.now;
+
+  final DateTime Function() _clock;
+
+  /// Скільки після відповіді дзеркала першим питати знову дзеркало. Сервер опитує
+  /// джерело раз на 10 с і може відставати від дзеркала: якби наступну відповідь дав
+  /// сервер, тривога, яку вже показало дзеркало, на мить «зникла» б. За 20 с сервер
+  /// гарантовано наздоганяє.
+  final Duration mirrorStickiness;
 
   final RegionApi server;
   final MirrorApi? mirror;
   final Future<RegionPlaces> Function(String uid)? places;
-  /// Скільки чекати на сервер, перш ніж спитати дзеркало. Під час першого запиту
-  /// після запуску не чекаємо зовсім: ще невідомо, чи сервер не спить, а карта
-  /// має з'явитися якнайшвидше. Один зайвий запит до дзеркала на запуск — дрібниця.
+  /// Скільки чекати на швидкий сервер, перш ніж спитати дзеркало. Поки невідомо,
+  /// чи сервер не спить (перший запит), і поки він повільний чи недоступний, — не чекати.
   final Duration hedgeAfter;
 
   /// Міста й канали: вбудована база та сама, що на сервері, тож типово — одразу з неї.
   final Duration placesHedgeAfter;
 
-  bool _started = false;
+  /// Чи сервер зараз відповідає швидко. null — ще невідомо (перший запит після
+  /// запуску): тоді, як і поки сервер спить чи падає, обидва джерела питаються одразу.
+  bool? _serverFast;
 
-  Duration get _statusHedge {
-    if (_started) {
-      return hedgeAfter;
+  /// Коли востаннє показано відповідь дзеркала.
+  DateTime? _mirrorShownAt;
+
+  Duration get _statusHedge => _serverFast == true ? hedgeAfter : Duration.zero;
+
+  bool get _preferMirror {
+    final at = _mirrorShownAt;
+    return at != null && _clock().difference(at) < mirrorStickiness;
+  }
+
+  /// Статус із двох джерел: див. опис класу, [mirrorStickiness] і [_serverFast].
+  Future<T> _status<T>(Future<T> Function() fromServer, Future<T> Function()? fromMirror) async {
+    if (fromMirror == null) {
+      return fromServer();
     }
-    _started = true;
-    return Duration.zero;
+    final watch = Stopwatch()..start();
+    Future<T> askServer() => fromServer().then(
+      (value) {
+        _serverFast = watch.elapsed < hedgeAfter;
+        return value;
+      },
+      onError: (Object error, StackTrace stack) {
+        _serverFast = false;
+        Error.throwWithStackTrace(error, stack);
+      },
+    );
+    Object? mirrorValue;
+    Future<T> askMirror() => fromMirror().then((value) => mirrorValue = value);
+    final value = _preferMirror
+        ? await hedge(askMirror, askServer, after: hedgeAfter)
+        : await hedge(askServer, askMirror, after: _statusHedge);
+    if (identical(value, mirrorValue)) {
+      _mirrorShownAt = _clock();
+    }
+    return value;
   }
 
   /// Джерело, з яким останній раз відповів сервер. Ідентифікатори громад і районів
@@ -52,21 +92,17 @@ class FastApi implements RegionApi {
   String? _serverSource;
 
   @override
-  Future<MapStatus> fetchMap() {
-    return hedge(
-      () => server.fetchMap().then((v) => _remember(v, v.source)),
-      mirror?.fetchMap,
-      after: _statusHedge,
-    );
-  }
+  Future<MapStatus> fetchMap() => _status(
+    () => server.fetchMap().then((v) => _remember(v, v.source)),
+    mirror?.fetchMap,
+  );
 
   @override
   Future<RegionStatus> fetchRegion(String uid) {
     final mirror = this.mirror;
-    return hedge(
+    return _status(
       () => server.fetchRegion(uid).then((v) => _remember(v, v.source)),
       mirror == null ? null : () => mirror.fetchRegion(uid),
-      after: _statusHedge,
     );
   }
 
