@@ -105,8 +105,17 @@ jobs:
           cp build/app/outputs/flutter-apk/app-release.apk "$RUNNER_TEMP/chutky.apk"
           ls -l "$RUNNER_TEMP/chutky.apk"
           # Файл версії: за ним встановлений застосунок дізнається про нову збірку.
+          # «Що нового» — з app/whats_new.txt; застосунок показує це у вікні оновлення.
           name=$(sed -n 's/^version: *\([0-9.]*\).*/\1/p' pubspec.yaml)
-          printf '{"code": %s, "name": "%s+%s"}\n' "$BUILD_NUMBER" "$name" "$BUILD_NUMBER" > "$RUNNER_TEMP/version.json"
+          python3 - "$BUILD_NUMBER" "$name" > "$RUNNER_TEMP/version.json" <<'PY'
+          import json, pathlib, sys
+          code, name = int(sys.argv[1]), sys.argv[2]
+          notes = pathlib.Path("whats_new.txt")
+          data = {"code": code, "name": f"{name}+{code}"}
+          if notes.exists() and notes.read_text(encoding="utf-8").strip():
+              data["notes"] = notes.read_text(encoding="utf-8").strip()[:600]
+          print(json.dumps(data, ensure_ascii=False))
+          PY
           cat "$RUNNER_TEMP/version.json"
       - uses: actions/upload-artifact@v7
         with:

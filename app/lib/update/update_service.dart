@@ -114,6 +114,7 @@ class UpdateService extends ChangeNotifier {
   UpdateStage _stage = UpdateStage.none;
   int? _newCode;
   String? _newName;
+  String? _newNotes;
   double? _progress;
   DateTime? _checkedAt;
   bool _busy = false;
@@ -126,6 +127,9 @@ class UpdateService extends ChangeNotifier {
 
   /// Назва нової версії, якщо її вказано.
   String? get newName => _newName;
+
+  /// «Що нового» в новій збірці (app/whats_new.txt), якщо є.
+  String? get newNotes => _newNotes;
 
   /// Частка завантаженого від 0 до 1 або null, якщо розмір файла невідомий.
   double? get progress => _progress;
@@ -193,10 +197,13 @@ class UpdateService extends ChangeNotifier {
       if (code > current) {
         _newCode = code;
         _newName = data['name'] is String ? data['name'] as String : null;
+        final notes = data['notes'];
+        _newNotes = notes is String && notes.trim().isNotEmpty ? notes.trim() : null;
         _set(UpdateStage.available);
       } else if (_stage != UpdateStage.none) {
         _newCode = null;
         _newName = null;
+        _newNotes = null;
         _set(UpdateStage.none);
       }
     } on Exception {

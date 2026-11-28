@@ -103,6 +103,18 @@ void main() {
     expect(requests, ['$base/version.json']);
   });
 
+  test('«Що нового» з файла версії', () async {
+    final updates = service(
+      version: const {'code': 13, 'name': '0.1.0+13', 'notes': '  • Швидше.\n• Новини.  '},
+    );
+    await updates.check();
+    expect(updates.newNotes, '• Швидше.\n• Новини.');
+
+    final plain = service(version: const {'code': 14, 'notes': '   '});
+    await plain.check();
+    expect(plain.newNotes, isNull);
+  });
+
   test('відкрили з повідомлення «Вийшла нова версія» — оновлення одразу', () async {
     platform.requested = true;
     final updates = service();

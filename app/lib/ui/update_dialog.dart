@@ -119,13 +119,25 @@ class _UpdateDialogState extends State<UpdateDialog> {
       ),
       _ => (
         'Є нова версія «Відбій»',
-        Text(
-          '${code == null ? 'Вийшла нова збірка' : 'Вийшла збірка $code'}. '
-          'Вона завантажиться тут, у застосунку, і встановиться поверх. '
-          'На Android 12 і новіших — без зайвих вікон: застосунок закриється на мить, '
-          'а повідомлення «Оновлено» відкриє його знову. На старіших Android лишиться '
-          'підтвердити встановлення. Видаляти застосунок і завантажувати файл '
-          'заново не потрібно.',
+        Column(
+          mainAxisSize: MainAxisSize.min,
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            if (updates.newNotes case final notes?) ...[
+              Text('Що нового', style: Theme.of(context).textTheme.titleSmall),
+              const SizedBox(height: 4),
+              Text(notes, key: const Key('update-notes')),
+              const SizedBox(height: 12),
+            ],
+            Text(
+              '${code == null ? 'Вийшла нова збірка' : 'Вийшла збірка $code'}. '
+              'Вона завантажиться тут, у застосунку, і встановиться поверх. '
+              'На Android 12 і новіших — без зайвих вікон: застосунок закриється на мить, '
+              'а повідомлення «Оновлено» відкриє його знову. На старіших Android лишиться '
+              'підтвердити встановлення. Видаляти застосунок і завантажувати файл '
+              'заново не потрібно.',
+            ),
+          ],
         ),
         [
           TextButton(

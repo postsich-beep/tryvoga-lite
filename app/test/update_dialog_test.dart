@@ -27,13 +27,16 @@ void main() {
     platform = FakePlatform(installed: 12, dir: dir);
   });
 
-  UpdateService service({int code = 13, int apkStatus = 200}) {
+  UpdateService service({int code = 13, int apkStatus = 200, String? notes}) {
     final created = UpdateService(
       platform: platform,
       baseUrl: 'https://example.test/releases',
       client: MockClient((request) async {
         if (request.url.path.endsWith('version.json')) {
-          return http.Response.bytes(utf8.encode(jsonEncode({'code': code})), 200);
+          return http.Response.bytes(
+            utf8.encode(jsonEncode({'code': code, 'notes': ?notes})),
+            200,
+          );
         }
         return http.Response.bytes(const [1, 2, 3], apkStatus);
       }),
@@ -82,6 +85,24 @@ void main() {
     expect(platform.installCalls, 1);
     expect(updates.stage, UpdateStage.installing);
     expect(find.byType(UpdateDialog), findsNothing);
+  });
+
+  testWidgets('вікно показує «Що нового», якщо воно є у файлі версії', (tester) async {
+    final updates = service(notes: '• Тривоги з\'являються одразу.');
+    await tester.runAsync(updates.check);
+    await open(tester, updates);
+
+    expect(find.text('Що нового'), findsOneWidget);
+    expect(find.byKey(const Key('update-notes')), findsOneWidget);
+    expect(find.text('• Тривоги з\'являються одразу.'), findsOneWidget);
+  });
+
+  testWidgets('без «Що нового» — лише про збірку', (tester) async {
+    final updates = service();
+    await tester.runAsync(updates.check);
+    await open(tester, updates);
+
+    expect(find.text('Що нового'), findsNothing);
   });
 
   testWidgets('«Пізніше» закриває вікно, а оновлення лишається доступним', (tester) async {
