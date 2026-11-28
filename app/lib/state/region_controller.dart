@@ -65,6 +65,15 @@ class RegionController extends ChangeNotifier {
     return shown.source.stale || _error != null || _age! > staleAfter;
   }
 
+  /// Чи можна показувати «тривог немає»: те саме правило, що в LiveData.calmTrusted.
+  bool get calmTrusted {
+    final shown = status;
+    if (shown == null) {
+      return false;
+    }
+    return !shown.source.stale && _age! <= staleAfter;
+  }
+
   /// Канали регіону: з бази місць, а якщо сервер її не має — зі старого переліку.
   List<Channel> get channels => _places?.regionChannels ?? _channels;
 

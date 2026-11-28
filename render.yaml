@@ -10,3 +10,10 @@ services:
     dockerContext: ./backend
     healthCheckPath: /health
     autoDeployTrigger: commit
+    # Перезбирати й перезапускати сервер лише тоді, коли змінився сам сервер:
+    # коміти в застосунок і документи не будять «холодний старт» для всіх
+    # (консиліум 28.11, 12-opponent §8.5).
+    buildFilter:
+      paths:
+        - backend/**
+        - render.yaml

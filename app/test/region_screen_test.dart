@@ -32,6 +32,7 @@ void main() {
     OblastGeoLoader oblastGeoLoader = loadTestOblastGeo,
     NewsSource? news,
     double width = 411,
+    DateTime Function()? clock,
   }) async {
     // Телефон завширшки 411 і дуже високий екран, щоб уся сторінка була побудована одразу.
     tester.view.physicalSize = Size(width, 5000);
@@ -45,7 +46,7 @@ void main() {
           api: api,
           settings: settings,
           regionUid: '27',
-          clock: () => testNow,
+          clock: clock ?? () => testNow,
           openLink: (url) async => opened.add(url),
           feedBuilder: (channel) => Text('стрічка ${channel.id}'),
           oblastGeoLoader: oblastGeoLoader,
@@ -176,6 +177,23 @@ void main() {
     expect(news.top, lessThan(box.bottom));
     // Плашка тривоги — на всю ширину над обома колонками.
     expect(tester.getRect(find.text('Повітряна тривога · жовта')).bottom, lessThan(box.top));
+  });
+
+  testWidgets('застарілі дані: замість «тривог немає» — «статус невідомий»', (tester) async {
+    var now = testNow;
+    final api = FakeApi(status: RegionStatus.fromJson(quietJson()));
+    await show(tester, api, clock: () => now);
+    final card = find.byKey(const Key('region-status'));
+    expect(find.descendant(of: card, matching: find.text('Тривог немає')), findsOneWidget);
+
+    // Телефон пролежав у кишені: дані старші за 45 с, а нове оновлення не вдалося.
+    api.error = const ApiException(ApiErrorKind.offline);
+    now = testNow.add(const Duration(minutes: 3));
+    await tester.pump(const Duration(seconds: 16));
+    await tester.pump();
+
+    expect(find.descendant(of: card, matching: find.text('Тривог немає')), findsNothing);
+    expect(find.descendant(of: card, matching: find.text('Статус невідомий')), findsOneWidget);
   });
 
   testWidgets('на телефоні карта на всю ширину під плашкою', (tester) async {

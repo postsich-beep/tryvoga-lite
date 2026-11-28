@@ -107,7 +107,11 @@ class OblastMap extends StatelessWidget {
     this.myPoint,
     this.onHromadaTap,
     this.selectedUid,
+    this.trustCalm = true,
   });
+
+  /// false — дані застаріли: громади без тривоги лишаються без кольору («невідомо»).
+  final bool trustCalm;
 
   /// Натискання на громаду. null — карта лише показує.
   final ValueChanged<Hromada>? onHromadaTap;
@@ -179,6 +183,7 @@ class OblastMap extends StatelessWidget {
                     projection: projection,
                     palette: palette,
                     selectedUid: selectedUid,
+                    trustCalm: trustCalm,
                   ),
                 ),
               ),
@@ -262,6 +267,7 @@ class OblastPainter extends CustomPainter {
     required this.projection,
     required this.palette,
     this.selectedUid,
+    this.trustCalm = true,
   });
 
   final OblastGeo geo;
@@ -269,11 +275,12 @@ class OblastPainter extends CustomPainter {
   final OblastProjection projection;
   final MapPalette palette;
   final String? selectedUid;
+  final bool trustCalm;
 
   /// Колір заливки громади.
   Color fill(Hromada hromada) {
     return switch (alerts.hromada(hromada)) {
-      AlertPaint.calm => palette.calm,
+      AlertPaint.calm => trustCalm ? palette.calm : palette.noData,
       AlertPaint.yellow => palette.yellow,
       AlertPaint.red => palette.red,
     };

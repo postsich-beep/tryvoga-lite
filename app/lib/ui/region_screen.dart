@@ -224,6 +224,7 @@ class _RegionScreenState extends State<RegionScreen> with WidgetsBindingObserver
             onHromadaTap: _openHromada,
             onExpand: _openMap,
             inSideColumn: side,
+            trustCalm: _controller.calmTrusted,
           );
 
     final List<Widget> main;
@@ -233,7 +234,7 @@ class _RegionScreenState extends State<RegionScreen> with WidgetsBindingObserver
           _StaleBanner(receivedAt: receivedAt),
           gap,
         ],
-        _StatusCard(status: status, now: now),
+        _StatusCard(status: status, now: now, trustCalm: _controller.calmTrusted),
         if (!side) where!,
         if (status.threats.isNotEmpty || status.notes.isNotEmpty) ...[
           gap,
@@ -690,12 +691,20 @@ class _StaleBanner extends StatelessWidget {
 
 /// Головна картка: чи є тривога, де, якого рівня й відколи.
 class _StatusCard extends StatelessWidget {
-  const _StatusCard({required this.status, required this.now});
+  const _StatusCard({required this.status, required this.now, this.trustCalm = true});
 
   final RegionStatus status;
   final DateTime now;
 
+  /// false — дані застаріли: «тривог немає» не показується, лише «статус невідомий».
+  final bool trustCalm;
+
+  bool get _unknown => status.coverage == Coverage.none && !trustCalm;
+
   String get _headline {
+    if (_unknown) {
+      return 'Статус невідомий';
+    }
     if (status.coverage == Coverage.none) {
       return coverageLabel(Coverage.none);
     }
@@ -714,7 +723,7 @@ class _StatusCard extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final palette = statusPalette(context, status);
+    final palette = _unknown ? unknownPalette(context) : statusPalette(context, status);
     final text = Theme.of(context).textTheme;
     final quiet = status.coverage == Coverage.none;
     final level = _level;
@@ -726,7 +735,9 @@ class _StatusCard extends StatelessWidget {
     final details = [
       status.title,
       if (!quiet) coverageLabel(status.coverage).toLowerCase(),
-      if (quiet)
+      if (_unknown)
+        'дані застаріли, оновлюю'
+      else if (quiet)
         'станом на ${formatClock(status.source.checkedAt)}'
       else if (startedAt != null)
         sinceLine(startedAt, now),
@@ -741,7 +752,9 @@ class _StatusCard extends StatelessWidget {
         child: Row(
           children: [
             Icon(
-              quiet ? Icons.check_circle_outline : Icons.warning_amber_rounded,
+              _unknown
+                  ? Icons.help_outline
+                  : (quiet ? Icons.check_circle_outline : Icons.warning_amber_rounded),
               size: 26,
               color: palette.foreground,
             ),
@@ -793,10 +806,14 @@ class _Where extends StatelessWidget {
     required this.onExpand,
     this.myPoint,
     this.inSideColumn = false,
+    this.trustCalm = true,
   });
 
   /// Карта в правій колонці планшета: менша й без відступу зверху.
   final bool inSideColumn;
+
+  /// false — дані застаріли: громади без тривоги без кольору.
+  final bool trustCalm;
 
   final Future<OblastGeo> geo;
   final List<AlertItem> alerts;
@@ -823,6 +840,7 @@ class _Where extends StatelessWidget {
             myPoint: myPoint,
             onHromadaTap: onHromadaTap,
             onExpand: onExpand,
+            trustCalm: trustCalm,
           );
         } else if (snapshot.hasError && alerts.isNotEmpty) {
           // Карти громад для цього регіону немає (місто, Крим).
@@ -847,8 +865,10 @@ class _OblastMapCard extends StatelessWidget {
     required this.onHromadaTap,
     required this.onExpand,
     this.myPoint,
+    this.trustCalm = true,
   });
 
+  final bool trustCalm;
   final OblastGeo geo;
   final List<AlertItem> alerts;
   final DateTime now;
@@ -929,6 +949,7 @@ class _OblastMapCard extends StatelessWidget {
                         myPoint: myPoint,
                         maxHeight: mapHeight,
                         onHromadaTap: onHromadaTap,
+                        trustCalm: trustCalm,
                       ),
                     ),
                   );

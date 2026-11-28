@@ -55,6 +55,18 @@ class LiveData<T> extends ChangeNotifier {
     return markedStale(shown) || _error != null || _age! > staleAfter;
   }
 
+  /// Чи можна показувати «тривог немає». Застарілі дані (позначені сервером
+  /// чи старші за [staleAfter], наприклад після повернення з фону) показують лише
+  /// тривоги, а спокій — як «невідомо»: застарілий «відбій» небезпечніший за помилку.
+  /// Одна невдала спроба оновлення спокою не скасовує, лише вік і позначка сервера.
+  bool get calmTrusted {
+    final shown = value;
+    if (shown == null) {
+      return false;
+    }
+    return !markedStale(shown) && _age! <= staleAfter;
+  }
+
   Duration? get _age {
     final receivedAt = _receivedAt;
     return receivedAt == null ? null : _clock().difference(receivedAt);

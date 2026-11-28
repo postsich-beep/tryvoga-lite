@@ -213,7 +213,6 @@ void main() {
         server: _SlowApi(failAfter: const Duration(milliseconds: 30)),
         mirror: mirrored,
         hedgeAfter: const Duration(seconds: 5),
-        mirrorStickiness: Duration.zero,
       );
       await api.fetchRegion('22');
       await Future<void>.delayed(const Duration(milliseconds: 60));
@@ -224,27 +223,39 @@ void main() {
       expect(mirrorCalls, 2);
     });
 
-    test('після відповіді дзеркала 20 с першим питається дзеркало', () async {
-      var now = testNow;
-      final json = partialJson();
-      (json['source'] as Map<String, dynamic>)['name'] = 'Сервер';
-      final server = _DelayedApi(RegionStatus.fromJson(json));
-      final api = FastApi(
-        server: server,
-        mirror: mirror(),
-        hedgeAfter: const Duration(milliseconds: 300),
-        clock: () => now,
+    test('Р-1: тривогу з дзеркала не «гасить» одна відповідь сервера, друга — так', () async {
+      final calm = MapStatus.fromJson(
+        MirrorSnapshot.parse(const <Object>[], tree, checkedAt: testNow).mapJson(),
       );
-      // Сервер спить: першою відповідає дзеркало.
-      server.delay = const Duration(milliseconds: 200);
-      expect((await api.fetchRegion('27')).source.name, MirrorApi.sourceName);
-      // Сервер прокинувся й відповідає миттєво, але його знімок може бути старшим:
-      // 20 с лишаємося на дзеркалі.
+      final server = _MapApi(calm)..delay = const Duration(milliseconds: 200);
+      final api = FastApi(server: server, mirror: mirror(), hedgeAfter: const Duration(seconds: 1));
+      Coverage? kharkiv(MapStatus map) => map.oblasts.firstWhere((o) => o.uid == '22').coverage;
+
+      // Сервер спить: першою відповідає дзеркало — у Харківській тривога.
+      expect(kharkiv(await api.fetchMap()), Coverage.active);
+      // Сервер прокинувся, але його знімок старший: тривоги «немає». Не віримо одразу.
       server.delay = Duration.zero;
-      now = now.add(const Duration(seconds: 10));
-      expect((await api.fetchRegion('27')).source.name, MirrorApi.sourceName);
-      now = now.add(const Duration(seconds: 25));
-      expect((await api.fetchRegion('27')).source.name, 'Сервер');
+      expect(kharkiv(await api.fetchMap()), Coverage.active);
+      // Друга така відповідь поспіль — приймається.
+      expect(kharkiv(await api.fetchMap()), Coverage.none);
+    });
+
+    test('Р-1: те саме джерело знімає тривогу одразу, нова тривога — одразу від будь-кого', () async {
+      final alerting = MapStatus.fromJson(
+        MirrorSnapshot.parse(jsonDecode(alerts), tree, checkedAt: testNow).mapJson(),
+      );
+      final calm = MapStatus.fromJson(
+        MirrorSnapshot.parse(const <Object>[], tree, checkedAt: testNow).mapJson(),
+      );
+      final server = _MapApi(alerting);
+      final api = FastApi(server: server, hedgeAfter: const Duration(seconds: 1));
+      Coverage? kharkiv(MapStatus map) => map.oblasts.firstWhere((o) => o.uid == '22').coverage;
+
+      expect(kharkiv(await api.fetchMap()), Coverage.active);
+      server.map = calm;
+      expect(kharkiv(await api.fetchMap()), Coverage.none);
+      server.map = alerting;
+      expect(kharkiv(await api.fetchMap()), Coverage.active);
     });
 
     test('дзеркало без змін відповідає 304 — знімок той самий, час новий', () async {
@@ -271,6 +282,33 @@ void main() {
       expect(second.source.checkedAt, now.toUtc());
     });
 
+    test('нерозібрана відповідь не дає 304 «підтвердити» старий знімок (O-01)', () async {
+      var call = 0;
+      final sent = <String?>[];
+      final mirrored = MirrorApi(
+        baseUrl: 'https://mirror.test/api/v3',
+        tree: () async => tree,
+        httpClient: MockClient((request) async {
+          call++;
+          sent.add(request.headers['If-None-Match']);
+          if (call == 1) {
+            return http.Response(alerts, 200, headers: {'etag': '"v1"', 'content-type': 'application/json'});
+          }
+          if (request.headers['If-None-Match'] == '"v2"') {
+            return http.Response('', 304);
+          }
+          return http.Response('{"зламано": true}', 200, headers: {'etag': '"v2"'});
+        }),
+        clock: () => testNow,
+        reuseFor: Duration.zero,
+      );
+      await mirrored.fetchMap();
+      await expectLater(mirrored.fetchMap(), throwsA(isA<ApiException>()));
+      // Третій запит не посилає ETag нерозібраної відповіді, тож 304 не прийде.
+      await expectLater(mirrored.fetchMap(), throwsA(isA<ApiException>()));
+      expect(sent, [null, '"v1"', null]);
+    });
+
     test('вбудована база є для кожної області', () {
       final dir = Directory('assets/places');
       final uids = {
@@ -288,16 +326,17 @@ void main() {
   });
 }
 
-/// Сервер, що відповідає областю із заданою затримкою.
-class _DelayedApi extends _SlowApi {
-  _DelayedApi(RegionStatus status) : super(region: status);
+/// Сервер, що віддає задану карту із заданою затримкою.
+class _MapApi extends _SlowApi {
+  _MapApi(this.map);
 
+  MapStatus map;
   Duration delay = Duration.zero;
 
   @override
-  Future<RegionStatus> fetchRegion(String uid) async {
+  Future<MapStatus> fetchMap() async {
     await Future<void>.delayed(delay);
-    return region!;
+    return map;
   }
 }
 

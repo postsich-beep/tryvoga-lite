@@ -36,10 +36,13 @@ void main() {
     group('знімок $scenario', () {
       final expected = read('test/fixtures/mirror/expected_$scenario.json')! as Map<String, dynamic>;
       final now = DateTime.parse(expected['now'] as String);
+      // Синтетичний знімок містить регіон, якого немає в дереві: у застосунку така
+      // відповідь — помилка (див. тест нижче), а тут звіряється решта розбору.
       final snapshot = MirrorSnapshot.parse(
         read('test/fixtures/mirror/alerts_$scenario.json'),
         tree,
         checkedAt: now,
+        strictRegions: false,
       );
 
       test('карта України така сама, як у сервера', () {
@@ -88,6 +91,17 @@ void main() {
         reason: '$payload',
       );
     }
+  });
+
+  test('регіон, якого немає в дереві, — помилка, а не «тривог немає» в області', () {
+    final now = DateTime.utc(2026, 11, 24);
+    final payload = read('test/fixtures/mirror/alerts_synthetic.json');
+    expect(
+      () => MirrorSnapshot.parse(payload, tree, checkedAt: now),
+      throwsA(isA<ApiException>().having((e) => e.kind, 'kind', ApiErrorKind.badResponse)),
+    );
+    // Справжній знімок — лише відомі регіони: розбирається.
+    MirrorSnapshot.parse(read('test/fixtures/mirror/alerts_real.json'), tree, checkedAt: now);
   });
 
   test('згадки про ППО не показуються', () {

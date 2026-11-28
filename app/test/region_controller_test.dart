@@ -101,6 +101,33 @@ void main() {
     expect(c.isStale, isFalse);
   });
 
+  test('«тривог немає» показується лише зі свіжих даних', () async {
+    api.status = RegionStatus.fromJson(quietJson());
+    final c = controller();
+    expect(c.calmTrusted, isFalse);
+
+    await c.refresh();
+    expect(c.calmTrusted, isTrue);
+
+    // Одна невдала спроба спокою не скасовує.
+    api.error = const ApiException(ApiErrorKind.offline);
+    now = now.add(const Duration(seconds: 15));
+    await c.refresh();
+    expect(c.calmTrusted, isTrue);
+
+    // Але дані, старші за 45 с (наприклад, після повернення з фону), — так.
+    now = testNow.add(const Duration(seconds: 46));
+    expect(c.status, isNotNull);
+    expect(c.calmTrusted, isFalse);
+  });
+
+  test('позначка сервера «застаріло» — спокою не показувати', () async {
+    api.status = RegionStatus.fromJson(quietJson(stale: true));
+    final c = controller();
+    await c.refresh();
+    expect(c.calmTrusted, isFalse);
+  });
+
   test('позначка сервера про застарілі дані передається далі', () async {
     api.status = RegionStatus.fromJson(quietJson(stale: true));
     final c = controller();

@@ -103,7 +103,8 @@ jobs:
         run: |
           set -eu
           # Телефони на Android мають процесори ARM; збірка для x86 лише збільшує файл.
-          args=(--release --build-number="$BUILD_NUMBER" --target-platform android-arm,android-arm64)
+          args=(--release --build-number="$BUILD_NUMBER" --target-platform android-arm,android-arm64
+                --dart-define=BUILD_NUMBER="$BUILD_NUMBER")
           if [ -n "${API_BASE_URL:-}" ]; then
             args+=(--dart-define=API_BASE_URL="$API_BASE_URL")
           fi

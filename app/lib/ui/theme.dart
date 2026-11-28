@@ -54,3 +54,9 @@ AlertPalette statusPalette(BuildContext context, RegionStatus status) {
     level: status.alertLevel,
   );
 }
+
+/// Статус невідомий (дані застаріли): не тривога, але й не «спокійно».
+AlertPalette unknownPalette(BuildContext context) {
+  final scheme = Theme.of(context).colorScheme;
+  return AlertPalette(background: scheme.surfaceContainerHighest, foreground: scheme.onSurfaceVariant);
+}

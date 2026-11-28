@@ -23,17 +23,7 @@ class FastApi implements RegionApi {
     this.places,
     this.hedgeAfter = const Duration(milliseconds: 1200),
     this.placesHedgeAfter = Duration.zero,
-    this.mirrorStickiness = const Duration(seconds: 20),
-    DateTime Function()? clock,
-  }) : _clock = clock ?? DateTime.now;
-
-  final DateTime Function() _clock;
-
-  /// Скільки після відповіді дзеркала першим питати знову дзеркало. Сервер опитує
-  /// джерело раз на 10 с і може відставати від дзеркала: якби наступну відповідь дав
-  /// сервер, тривога, яку вже показало дзеркало, на мить «зникла» б. За 20 с сервер
-  /// гарантовано наздоганяє.
-  final Duration mirrorStickiness;
+  });
 
   final RegionApi server;
   final MirrorApi? mirror;
@@ -49,21 +39,24 @@ class FastApi implements RegionApi {
   /// запуску): тоді, як і поки сервер спить чи падає, обидва джерела питаються одразу.
   bool? _serverFast;
 
-  /// Коли востаннє показано відповідь дзеркала.
-  DateTime? _mirrorShownAt;
-
   Duration get _statusHedge => _serverFast == true ? hedgeAfter : Duration.zero;
 
-  bool get _preferMirror {
-    final at = _mirrorShownAt;
-    return at != null && _clock().difference(at) < mirrorStickiness;
-  }
+  /// Що показано востаннє для кожного запиту (карта, кожна область) і звідки.
+  final Map<String, _Shown> _shown = {};
 
-  /// Статус із двох джерел: див. опис класу, [mirrorStickiness] і [_serverFast].
-  Future<T> _status<T>(Future<T> Function() fromServer, Future<T> Function()? fromMirror) async {
-    if (fromMirror == null) {
-      return fromServer();
-    }
+  /// Статус із двох джерел: див. опис класу і [_serverFast].
+  ///
+  /// Правило Р-1 (консиліум 28.11, 12-opponent §7): поява тривоги приймається одразу
+  /// від будь-якого джерела; зникнення — лише від того самого джерела, що її показало,
+  /// або другою відповіддю поспіль. Сервер опитує дзеркало раз на 10 с і може
+  /// відставати: без правила тривога, яку вже показало дзеркало, на мить «зникала» б,
+  /// коли наступну відповідь дає сервер. Затримується лише заспокоєння, на одне опитування.
+  Future<T> _status<T extends Object>(
+    String key,
+    Set<String> Function(T value) alertsOf,
+    Future<T> Function() fromServer,
+    Future<T> Function()? fromMirror,
+  ) async {
     final watch = Stopwatch()..start();
     Future<T> askServer() => fromServer().then(
       (value) {
@@ -76,13 +69,25 @@ class FastApi implements RegionApi {
       },
     );
     Object? mirrorValue;
-    Future<T> askMirror() => fromMirror().then((value) => mirrorValue = value);
-    final value = _preferMirror
-        ? await hedge(askMirror, askServer, after: hedgeAfter)
-        : await hedge(askServer, askMirror, after: _statusHedge);
-    if (identical(value, mirrorValue)) {
-      _mirrorShownAt = _clock();
+    final T value;
+    if (fromMirror == null) {
+      value = await askServer();
+    } else {
+      Future<T> askMirror() => fromMirror().then((value) => mirrorValue = value);
+      value = await hedge(askServer, askMirror, after: _statusHedge);
     }
+    final origin = identical(value, mirrorValue) ? _Origin.mirror : _Origin.server;
+    final alerts = alertsOf(value);
+    final shown = _shown[key];
+    if (shown != null &&
+        shown.origin != origin &&
+        !shown.calmPending &&
+        !alerts.containsAll(shown.alerts)) {
+      // Інше джерело каже, що частини тривог уже немає: чекаємо підтвердження.
+      shown.calmPending = true;
+      return shown.value as T;
+    }
+    _shown[key] = _Shown(value, origin, alerts);
     return value;
   }
 
@@ -93,6 +98,8 @@ class FastApi implements RegionApi {
 
   @override
   Future<MapStatus> fetchMap() => _status(
+    'map',
+    mapAlerts,
     () => server.fetchMap().then((v) => _remember(v, v.source)),
     mirror?.fetchMap,
   );
@@ -101,6 +108,8 @@ class FastApi implements RegionApi {
   Future<RegionStatus> fetchRegion(String uid) {
     final mirror = this.mirror;
     return _status(
+      'region:$uid',
+      regionAlerts,
       () => server.fetchRegion(uid).then((v) => _remember(v, v.source)),
       mirror == null ? null : () => mirror.fetchRegion(uid),
     );
@@ -132,6 +141,35 @@ class FastApi implements RegionApi {
     return places.withoutAreaIds();
   }
 }
+
+enum _Origin { server, mirror }
+
+class _Shown {
+  _Shown(this.value, this.origin, this.alerts);
+
+  final Object value;
+  final _Origin origin;
+  final Set<String> alerts;
+
+  /// Інше джерело вже раз сказало, що частини тривог немає: друга така відповідь
+  /// поспіль приймається.
+  bool calmPending = false;
+}
+
+/// Тривоги на карті: області з тривогою та місця з типами тривог.
+Set<String> mapAlerts(MapStatus map) => {
+  for (final oblast in map.oblasts)
+    if (oblast.coverage != null && oblast.coverage != Coverage.none) 'o:${oblast.uid}',
+  for (final area in map.areas)
+    for (final type in area.alertTypes.isEmpty ? const ['?'] : area.alertTypes)
+      'a:${area.uid}:$type',
+};
+
+/// Тривоги області: сама область і кожна тривога з її типом.
+Set<String> regionAlerts(RegionStatus region) => {
+  if (region.coverage != Coverage.none) 'r:${region.uid}',
+  for (final alert in region.alerts) 'l:${alert.locationUid}:${alert.alertType}',
+};
 
 /// Перший успішний результат з двох джерел: [primary] одразу, [fallback] — через [after]
 /// або щойно [primary] відповів помилкою. Якщо не вдалося обом — помилка [primary].

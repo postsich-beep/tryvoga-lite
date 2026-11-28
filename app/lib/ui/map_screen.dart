@@ -331,6 +331,7 @@ class _MapScreenState extends State<MapScreen> with WidgetsBindingObserver {
                               onOblastTap: _openRegion,
                               myPoint: _myPoint,
                               oblastGeos: _oblastGeos,
+                              trustCalm: _live.calmTrusted,
                             ),
                     ),
                     Positioned(
@@ -358,6 +359,7 @@ class _MapScreenState extends State<MapScreen> with WidgetsBindingObserver {
                                   : FavoritesBar(
                                       favorites: widget.settings.favorites,
                                       status: status,
+                                      trustCalm: _live.calmTrusted,
                                       onOpen: (f) => _openRegion(f.oblastUid, placeId: f.placeId),
                                     ),
                             ),
@@ -476,10 +478,14 @@ class FavoritesBar extends StatelessWidget {
     required this.favorites,
     required this.status,
     required this.onOpen,
+    this.trustCalm = true,
   });
 
   final List<FavoritePlace> favorites;
   final MapStatus? status;
+
+  /// false — дані застаріли: місто без тривоги — «статус невідомий», не ✓.
+  final bool trustCalm;
   final ValueChanged<FavoritePlace> onOpen;
 
   @override
@@ -498,7 +504,8 @@ class FavoritesBar extends StatelessWidget {
               child: Builder(
                 builder: (context) {
                   final status = this.status;
-                  final level = status == null ? 'unknown' : favoriteLevel(status, place);
+                  final found = status == null ? 'unknown' : favoriteLevel(status, place);
+                  final level = found == null && !trustCalm ? 'unknown' : found;
                   final (Color? dot, String words) = switch (level) {
                     'red' => (palette.red, 'тривога'),
                     'yellow' => (palette.yellow, 'тривога, жовтий рівень'),
@@ -695,10 +702,14 @@ class _UkraineMap extends StatelessWidget {
     required this.onOblastTap,
     this.myPoint,
     this.oblastGeos = const {},
+    this.trustCalm = true,
   });
 
   final GeoData geo;
   final MapStatus? status;
+
+  /// false — дані застаріли: місця без тривоги лишаються без кольору («невідомо»).
+  final bool trustCalm;
   final MapFit fit;
   final MapController controller;
   final ValueChanged<String> onOblastTap;
@@ -776,7 +787,7 @@ class _UkraineMap extends StatelessWidget {
     // Тривога на всю область поширюється на кожен її район.
     final area = (uid == null ? null : status.area(uid)) ?? status.area(shape.oblastUid);
     if (area == null) {
-      return _Paint.calm;
+      return trustCalm ? _Paint.calm : _Paint.noData;
     }
     return _levelPaint(area);
   }

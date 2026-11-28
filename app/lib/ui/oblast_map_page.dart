@@ -66,6 +66,7 @@ class _OblastMapPageState extends State<OblastMapPage> {
                           myPoint: widget.myPoint,
                           maxHeight: box.maxHeight,
                           selectedUid: _selected?.uid,
+                          trustCalm: widget.controller.calmTrusted,
                           onHromadaTap: (hromada) => setState(() => _selected = hromada),
                         ),
                       ),

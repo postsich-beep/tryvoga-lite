@@ -249,6 +249,10 @@ class _PlaceStatusCard extends StatelessWidget {
         PlaceAlertScope.raion => 'У районі $of: ${place.raion}',
         PlaceAlertScope.hromada => 'У громаді $of',
       };
+    } else if (result.reliable && !controller.calmTrusted) {
+      // Дані застаріли: «тривоги немає» вже не підтверджено.
+      headline = 'Статус невідомий';
+      details = 'Дані застаріли — оновлюю.';
     } else if (result.reliable) {
       headline = place.hromadaUid != null
           ? (place.kind == 'hromada' ? 'У громаді тривоги немає' : 'У громаді міста тривоги немає')
@@ -262,7 +266,7 @@ class _PlaceStatusCard extends StatelessWidget {
     final palette = alertPalette(context, alert: result.alert, level: result.level);
     final startedAt = result.startedAt;
     // «Не знаю» не має виглядати як «спокійно»: інший значок і рамка.
-    final unknown = !result.alert && !result.reliable;
+    final unknown = !result.alert && (!result.reliable || !controller.calmTrusted);
     final body = text.bodyMedium?.copyWith(color: palette.foreground);
     final level = levelLabel(result.level);
 

@@ -91,7 +91,9 @@ class MirrorApi {
     if (response.statusCode != 200) {
       throw const ApiException(ApiErrorKind.server);
     }
-    _etag = response.headers['etag'];
+    // ETag запам'ятовується лише разом зі знімком, який вдалося розібрати. Інакше
+    // наступна відповідь 304 «підтвердила» б старий знімок як свіжий (консиліум, O-01).
+    _etag = null;
     final Object? payload;
     try {
       payload = jsonDecode(utf8.decode(response.bodyBytes));
@@ -100,6 +102,7 @@ class MirrorApi {
     }
     final snapshot = MirrorSnapshot.parse(payload, tree, checkedAt: _clock().toUtc());
     _last = snapshot;
+    _etag = response.headers['etag'];
     return snapshot;
   }
 
@@ -256,7 +259,18 @@ class MirrorSnapshot {
 
   /// Неочікуваний формат — помилка, а не «тривог немає»: інакше збій джерела
   /// виглядав би як відбій.
-  factory MirrorSnapshot.parse(Object? payload, MirrorTree tree, {required DateTime checkedAt}) {
+  ///
+  /// [strictRegions]: регіон, якого немає у вбудованому дереві (дерево застаріло разом
+  /// із застосунком), робить відповідь помилкою. Сервер у такому разі перечитує дерево,
+  /// застосунок — не може; без цього тривога в новому регіоні не потрапила б у жодну
+  /// область, і область показала б «тривог немає» (консиліум, 12-opponent §8.1).
+  /// Вимикається лише в контрактному тесті, щоб звірити решту розбору з сервером.
+  factory MirrorSnapshot.parse(
+    Object? payload,
+    MirrorTree tree, {
+    required DateTime checkedAt,
+    bool strictRegions = true,
+  }) {
     if (payload is! List<dynamic>) {
       throw const ApiException(ApiErrorKind.badResponse);
     }
@@ -280,8 +294,12 @@ class MirrorSnapshot {
         if (!seen.add('$regionId\u0000$rawType') || tree.isIgnored(regionId)) {
           continue;
         }
+        final known = tree[regionId];
+        if (known == null && strictRegions) {
+          throw const ApiException(ApiErrorKind.badResponse);
+        }
         final region =
-            tree[regionId] ??
+            known ??
             // Регіону немає в дереві: область невідома, тож тривога до неї не потрапить.
             MirrorRegion(
               uid: regionId,
