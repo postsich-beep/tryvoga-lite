@@ -139,13 +139,16 @@ object Updater {
     }
 
     fun unmetered(context: Context): Boolean {
-        val connectivity = context.getSystemService(ConnectivityManager::class.java) ?: return false
+        val connectivity =
+            context.getSystemService(Context.CONNECTIVITY_SERVICE) as? ConnectivityManager ?: return false
         return !connectivity.isActiveNetworkMetered
     }
 
     /** Фонова перевірка раз на кілька годин, коли є інтернет. */
     fun schedule(context: Context) {
-        val scheduler = context.getSystemService(JobScheduler::class.java) ?: return
+        // getPendingJob з'явився в Android 7; на старіших оновлення шукається, коли застосунок відкрито.
+        if (Build.VERSION.SDK_INT < 24) return
+        val scheduler = context.getSystemService(Context.JOB_SCHEDULER_SERVICE) as? JobScheduler ?: return
         if (scheduler.getPendingJob(JOB_ID) != null) return
         val job = JobInfo.Builder(JOB_ID, ComponentName(context, UpdateJob::class.java))
             .setRequiredNetworkType(JobInfo.NETWORK_TYPE_ANY)
@@ -157,7 +160,7 @@ object Updater {
 
     /** Повідомлення про оновлення. [action] — що відкрити натиском; null — сам застосунок. */
     fun notify(context: Context, title: String, text: String, action: Intent? = null) {
-        val manager = context.getSystemService(NotificationManager::class.java) ?: return
+        val manager = context.getSystemService(Context.NOTIFICATION_SERVICE) as? NotificationManager ?: return
         if (Build.VERSION.SDK_INT >= 33 &&
             context.checkSelfPermission(android.Manifest.permission.POST_NOTIFICATIONS) !=
             PackageManager.PERMISSION_GRANTED
