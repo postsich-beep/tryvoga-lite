@@ -31,9 +31,10 @@ void main() {
     FakeApi api, {
     OblastGeoLoader oblastGeoLoader = loadTestOblastGeo,
     NewsSource? news,
+    double width = 411,
   }) async {
-    // Високий екран, щоб уся сторінка була побудована одразу.
-    tester.view.physicalSize = const Size(1080, 5000);
+    // Телефон завширшки 411 і дуже високий екран, щоб уся сторінка була побудована одразу.
+    tester.view.physicalSize = Size(width, 5000);
     tester.view.devicePixelRatio = 1.0;
     addTearDown(tester.view.reset);
 
@@ -103,8 +104,8 @@ void main() {
     expect(fillOf(tester, 'Бориславська міська громада'), palette.calm);
     expect(find.text('Львівський'), findsOneWidget);
     expect(find.text('Дрогобицький'), findsOneWidget);
-    // Поруч із картою — назва локації з тривогою, без подробиць.
-    expect(find.text('Львівський район'), findsOneWidget);
+    // Поруч із картою назв немає: вони — у переліку за кнопкою.
+    expect(find.text('Львівський район'), findsNothing);
     expect(find.textContaining('Повітряна тривога · жовтий рівень'), findsNothing);
     expect(find.textContaining('Не позначено на карті'), findsNothing);
   });
@@ -116,8 +117,8 @@ void main() {
     await tester.pumpAndSettle();
 
     expect(find.text('Де саме'), findsOneWidget);
-    // Назва є біля карти й у переліку; подробиці — лише в переліку.
-    expect(find.text('Львівський район'), findsNWidgets(2));
+    // Назва й подробиці — лише в переліку.
+    expect(find.text('Львівський район'), findsOneWidget);
     expect(find.textContaining('Повітряна тривога · жовтий рівень'), findsOneWidget);
   });
 
@@ -131,10 +132,10 @@ void main() {
     expect(fillOf(tester, 'Бориславська міська громада'), palette.red);
     expect(fillOf(tester, 'Східницька селищна громада'), palette.calm);
     expect(fillOf(tester, 'Бібрська міська громада'), palette.calm);
-    expect(find.text('Бориславська громада'), findsOneWidget);
+    expect(find.text('Бориславська громада'), findsNothing);
   });
 
-  testWidgets('біля карти вміщається кілька назв, решта — у переліку', (tester) async {
+  testWidgets('біля карти назв немає, усі локації — у переліку', (tester) async {
     final json = partialJson()
       ..['alerts'] = [
         for (var i = 1; i <= 12; i++)
@@ -142,16 +143,46 @@ void main() {
       ];
     await show(tester, FakeApi(status: RegionStatus.fromJson(json)));
 
-    // Карта вища, ніж раніше (260): поруч уміщається десять назв.
-    expect(find.text('Громада 1'), findsOneWidget);
-    expect(find.text('Громада 10'), findsOneWidget);
-    expect(find.text('Громада 11'), findsNothing);
-    expect(find.text('ще 2'), findsOneWidget);
+    expect(find.text('Громада 1'), findsNothing);
 
     await tester.tap(find.byTooltip('Перелік локацій'));
     await tester.pumpAndSettle();
 
+    expect(find.text('Громада 1'), findsOneWidget);
     expect(find.text('Громада 12'), findsOneWidget);
+  });
+
+  testWidgets('на планшеті карта менша й праворуч, новини ліворуч', (tester) async {
+    await show(
+      tester,
+      FakeApi(
+        status: RegionStatus.fromJson(partialJson()),
+        places: RegionPlaces.fromJson(placesJson()),
+      ),
+      news: FakeNews([newsPost('lvivych_news', '1', 'Свіжа новина області')]),
+      width: 1280,
+    );
+
+    final side = find.byKey(const Key('region-side-map'));
+    expect(side, findsOneWidget);
+    expect(find.descendant(of: side, matching: find.byType(OblastMap)), findsOneWidget);
+    // Колонка з картою праворуч і вужча за третину екрана.
+    final box = tester.getRect(side);
+    expect(box.right, greaterThan(1200));
+    expect(box.width, lessThanOrEqualTo(360));
+    // Новини — ліворуч від карти, на тій самій висоті.
+    final news = tester.getRect(find.text('Топ новин області'));
+    expect(news.right, lessThan(box.left));
+    expect(news.top, lessThan(box.bottom));
+    // Плашка тривоги — на всю ширину над обома колонками.
+    expect(tester.getRect(find.text('Повітряна тривога · жовта')).bottom, lessThan(box.top));
+  });
+
+  testWidgets('на телефоні карта на всю ширину під плашкою', (tester) async {
+    await show(tester, FakeApi(status: RegionStatus.fromJson(partialJson())));
+
+    expect(find.byKey(const Key('region-side-map')), findsNothing);
+    expect(find.byType(OblastMap), findsOneWidget);
   });
 
   testWidgets('локацію, якої немає на карті, названо під картою', (tester) async {

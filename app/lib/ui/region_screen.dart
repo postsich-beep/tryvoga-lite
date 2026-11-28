@@ -187,10 +187,12 @@ class _RegionScreenState extends State<RegionScreen> with WidgetsBindingObserver
                 _newsKey.currentState?.refresh() ?? Future<void>.value(),
               ]);
             },
-            child: ListView(
-              physics: const AlwaysScrollableScrollPhysics(),
-              padding: const EdgeInsets.fromLTRB(16, 8, 16, 24),
-              children: _sections(),
+            child: LayoutBuilder(
+              builder: (context, constraints) => ListView(
+                physics: const AlwaysScrollableScrollPhysics(),
+                padding: const EdgeInsets.fromLTRB(16, 8, 16, 24),
+                children: _sections(wide: constraints.maxWidth >= wideLayoutWidth),
+              ),
             ),
           );
         },
@@ -198,12 +200,30 @@ class _RegionScreenState extends State<RegionScreen> with WidgetsBindingObserver
     );
   }
 
-  List<Widget> _sections() {
+  /// З такої ширини (планшет, телефон боком) екран ділиться на дві колонки:
+  /// ліворуч новини й канали, праворуч менша карта області.
+  static const wideLayoutWidth = 720.0;
+
+  List<Widget> _sections({bool wide = false}) {
     const gap = SizedBox(height: 12);
     final now = (widget.clock ?? DateTime.now)();
     final status = _controller.status;
     final error = _controller.error;
     final receivedAt = _controller.receivedAt;
+
+    // Карта праворуч — лише коли вона є: для Києва й Криму лишається одна колонка.
+    final side = wide && status != null && !_geoFailed;
+    final where = status == null
+        ? null
+        : _Where(
+            geo: _oblastGeo,
+            alerts: status.alerts,
+            now: now,
+            myPoint: widget.myPoint,
+            onHromadaTap: _openHromada,
+            onExpand: _openMap,
+            inSideColumn: side,
+          );
 
     final List<Widget> main;
     if (status != null) {
@@ -213,14 +233,7 @@ class _RegionScreenState extends State<RegionScreen> with WidgetsBindingObserver
           gap,
         ],
         _StatusCard(status: status, now: now),
-        _Where(
-          geo: _oblastGeo,
-          alerts: status.alerts,
-          now: now,
-          myPoint: widget.myPoint,
-          onHromadaTap: _openHromada,
-          onExpand: _openMap,
-        ),
+        if (!side) where!,
         if (status.threats.isNotEmpty || status.notes.isNotEmpty) ...[
           gap,
           _ThreatsCard(status: status),
@@ -240,9 +253,7 @@ class _RegionScreenState extends State<RegionScreen> with WidgetsBindingObserver
     // Канал із топу області (Ванёк на Миколаївщині) у «Вся Україна» не повторюється.
     final inTop = {for (final c in unofficial) c.id.toLowerCase()};
     final national = [...?places?.national.where((c) => !inTop.contains(c.id.toLowerCase()))];
-    return [
-      ...main,
-      gap,
+    final rest = <Widget>[
       // Перелік міст — лише коли карти громад для регіону немає (Київ, Крим).
       if (places != null && places.places.isNotEmpty && _geoFailed) ...[
         PlacesCard(
@@ -297,7 +308,32 @@ class _RegionScreenState extends State<RegionScreen> with WidgetsBindingObserver
         _ChannelsCard(channels: _controller.channels, onOpen: _openChannel),
         gap,
       ],
-      _Footer(status: status, openLink: widget.openLink),
+    ];
+    final footer = _Footer(status: status, openLink: widget.openLink);
+    if (!side) {
+      return [...main, gap, ...rest, footer];
+    }
+    // Планшет: плашка тривоги на всю ширину, під нею новини ліворуч і карта праворуч.
+    return [
+      ...main,
+      gap,
+      LayoutBuilder(
+        builder: (context, constraints) {
+          // Карта менша, ніж на телефоні: головне на планшеті — новини.
+          final sideWidth = (constraints.maxWidth * 0.3).clamp(280.0, 360.0);
+          return Row(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              Expanded(
+                child: Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: rest),
+              ),
+              const SizedBox(width: 12),
+              SizedBox(key: const Key('region-side-map'), width: sideWidth, child: where),
+            ],
+          );
+        },
+      ),
+      footer,
     ];
   }
 
@@ -755,7 +791,11 @@ class _Where extends StatelessWidget {
     required this.onHromadaTap,
     required this.onExpand,
     this.myPoint,
+    this.inSideColumn = false,
   });
+
+  /// Карта в правій колонці планшета: менша й без відступу зверху.
+  final bool inSideColumn;
 
   final Future<OblastGeo> geo;
   final List<AlertItem> alerts;
@@ -774,6 +814,9 @@ class _Where extends StatelessWidget {
         if (data != null) {
           child = _OblastMapCard(
             geo: data,
+            mapHeight: inSideColumn
+                ? _OblastMapCard.sideMapHeight
+                : _OblastMapCard.phoneMapHeight,
             alerts: alerts,
             now: now,
             myPoint: myPoint,
@@ -786,7 +829,7 @@ class _Where extends StatelessWidget {
         } else {
           return const SizedBox.shrink();
         }
-        return Padding(padding: const EdgeInsets.only(top: 12), child: child);
+        return Padding(padding: EdgeInsets.only(top: inSideColumn ? 0 : 12), child: child);
       },
     );
   }
@@ -797,6 +840,7 @@ class _Where extends StatelessWidget {
 class _OblastMapCard extends StatelessWidget {
   const _OblastMapCard({
     required this.geo,
+    required this.mapHeight,
     required this.alerts,
     required this.now,
     required this.onHromadaTap,
@@ -811,8 +855,13 @@ class _OblastMapCard extends StatelessWidget {
   final ValueChanged<Hromada> onHromadaTap;
   final VoidCallback onExpand;
 
-  /// Висота карти: більша, ніж раніше, — громаду легко влучити пальцем.
-  static const mapHeight = 260.0;
+  /// Висота карти на телефоні: громаду легко влучити пальцем.
+  static const phoneMapHeight = 260.0;
+
+  /// Висота карти в правій колонці планшета.
+  static const sideMapHeight = 220.0;
+
+  final double mapHeight;
 
   static String _title(AlertItem alert) => alert.locationTitle ?? 'локацію не вказано';
 
@@ -863,15 +912,15 @@ class _OblastMapCard extends StatelessWidget {
                 builder: (context, constraints) {
                   final full = constraints.maxWidth;
                   final size = OblastMap.sizeFor(geo, full, maxHeight: mapHeight);
-                  // Назви вміщаються поруч із картою, якщо область вузька.
-                  final beside = hasAlerts && full - size.width >= _LocationNames.minWidth;
+                  // Лише карта: назви локацій — у переліку за кнопкою в куті.
+                  // Вузька область стоїть по центру картки.
                   final map = Semantics(
                     image: true,
                     label: hasAlerts
                         ? 'Карта області. Тривога: ${alerts.map(_title).join(', ')}'
                         : 'Карта області',
                     child: SizedBox(
-                      width: beside ? size.width : full,
+                      width: size.width,
                       height: size.height,
                       child: OblastMap(
                         geo: geo,
@@ -884,21 +933,7 @@ class _OblastMapCard extends StatelessWidget {
                   );
                   return Stack(
                     children: [
-                      if (beside)
-                        Row(
-                          crossAxisAlignment: CrossAxisAlignment.start,
-                          children: [
-                            map,
-                            Expanded(
-                              child: SizedBox(
-                                height: size.height,
-                                child: _LocationNames(alerts: alerts),
-                              ),
-                            ),
-                          ],
-                        )
-                      else
-                        map,
+                      SizedBox(width: full, child: Center(child: map)),
                       Positioned(
                         top: 0,
                         right: 0,
@@ -958,85 +993,6 @@ class _OblastMapCard extends StatelessWidget {
           ),
         ),
       ),
-    );
-  }
-}
-
-/// Назви локацій із тривогою поруч із картою області: кілька перших, решта — у переліку.
-class _LocationNames extends StatelessWidget {
-  const _LocationNames({required this.alerts});
-
-  final List<AlertItem> alerts;
-
-  /// Найменша ширина, за якої назви ще читаються.
-  static const minWidth = 112.0;
-  static const _lineHeight = 20.0;
-
-  /// Місце під кнопкою переліку у верхньому куті картки.
-  static const _top = 36.0;
-
-  @override
-  Widget build(BuildContext context) {
-    final theme = Theme.of(context);
-    final palette = MapPalette.of(context);
-    final style = theme.textTheme.bodySmall;
-    final muted = style?.copyWith(color: theme.colorScheme.onSurfaceVariant);
-
-    // Одна локація — один рядок, з найвищим рівнем серед її тривог.
-    final levels = <String, bool>{};
-    for (final alert in alerts) {
-      final title = shortLocation(alert.locationTitle ?? 'Локацію не вказано');
-      final yellow = alert.alertLevel == 'yellow';
-      levels[title] = (levels[title] ?? true) && yellow;
-    }
-    final titles = levels.keys.toList();
-
-    return LayoutBuilder(
-      builder: (context, constraints) {
-        final lines = ((constraints.maxHeight - _top) / _lineHeight).floor();
-        final shown = titles.length <= lines ? titles.length : lines - 1;
-        return Padding(
-          padding: const EdgeInsets.only(left: 8, top: _top),
-          child: Column(
-            crossAxisAlignment: CrossAxisAlignment.start,
-            children: [
-              for (final title in titles.take(shown))
-                SizedBox(
-                  height: _lineHeight,
-                  child: Row(
-                    children: [
-                      Container(
-                        width: 8,
-                        height: 8,
-                        margin: const EdgeInsets.only(right: 6),
-                        decoration: BoxDecoration(
-                          color: levels[title]! ? palette.yellow : palette.red,
-                          shape: BoxShape.circle,
-                        ),
-                      ),
-                      Expanded(
-                        child: Text(
-                          title,
-                          maxLines: 1,
-                          overflow: TextOverflow.ellipsis,
-                          style: style,
-                        ),
-                      ),
-                    ],
-                  ),
-                ),
-              if (shown < titles.length)
-                SizedBox(
-                  height: _lineHeight,
-                  child: Align(
-                    alignment: Alignment.centerLeft,
-                    child: Text('ще ${titles.length - shown}', style: muted),
-                  ),
-                ),
-            ],
-          ),
-        );
-      },
     );
   }
 }

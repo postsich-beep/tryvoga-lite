@@ -59,14 +59,16 @@ void main() {
     required Widget Function(SettingsController settings) screen,
     Map<String, Object> prefs = const {},
     Future<void> Function()? prepare,
+    Size physicalSize = const Size(1080, 2340),
+    double pixelRatio = 2.75,
   }) async {
     SharedPreferences.setMockInitialValues(prefs);
     final settings = SettingsController();
     await settings.load();
 
-    // Екран типового телефона: 393 × 851 умовних пікселів.
-    tester.view.physicalSize = const Size(1080, 2340);
-    tester.view.devicePixelRatio = 2.75;
+    // Типово — екран телефона: 393 × 851 умовних пікселів.
+    tester.view.physicalSize = physicalSize;
+    tester.view.devicePixelRatio = pixelRatio;
     addTearDown(tester.view.reset);
 
     const key = ValueKey('screen');
@@ -385,6 +387,28 @@ void main() {
       },
     );
   });
+
+  // Планшет боком, як у власника: 1280 × 800 умовних пікселів.
+  for (final brightness in Brightness.values) {
+    testWidgets('область на планшеті, ${brightness.name}', skip: skip != null, (tester) async {
+      await capture(
+        tester,
+        name: 'region_tablet_${brightness.name}',
+        brightness: brightness,
+        physicalSize: const Size(2560, 1600),
+        pixelRatio: 2,
+        screen: (settings) => RegionScreen(
+          api: FakeApi(status: hromadaAlerts(), channels: channels, places: lvivPlaces()),
+          settings: settings,
+          regionUid: '27',
+          clock: () => testNow,
+          openLink: (_) async {},
+          oblastGeoLoader: realOblastGeo,
+          news: FakeNews(sampleNews()),
+        ),
+      );
+    });
+  }
 
   for (final brightness in Brightness.values) {
     testWidgets('топ новин області, ${brightness.name}', skip: skip != null, (tester) async {
