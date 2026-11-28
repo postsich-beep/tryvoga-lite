@@ -1,0 +1,38 @@
+name: diag-speed
+
+# Тимчасові заміри для консиліуму 28.11. Лише на гілці night-diag.
+on:
+  push:
+    branches: [night-diag]
+
+permissions:
+  contents: read
+
+jobs:
+  measure:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - name: Чи всі регіони з дзеркала є у вбудованому дереві застосунку
+        run: |
+          curl -s -H 'Accept: application/json' https://siren.pp.ua/api/v3/alerts -o /tmp/alerts.json
+          python3 - <<'PY'
+          import json
+          tree = json.load(open("app/assets/alerts/regions.json", encoding="utf-8"))
+          known = set(tree["regions"]) | set(tree["ignored"])
+          alerts = json.load(open("/tmp/alerts.json", encoding="utf-8"))
+          ids = set()
+          for record in alerts:
+              for item in record.get("activeAlerts", []):
+                  ids.add(str(item.get("regionId") or record.get("regionId")))
+          missing = sorted(ids - known)
+          print(f"регіонів із тривогою: {len(ids)}; немає в дереві: {missing}")
+          PY
+      - name: Стабільність ETag і заголовки часу
+        run: |
+          U=https://siren.pp.ua/api/v3/alerts
+          curl -s -D /tmp/h1 -o /dev/null $U; sleep 15; curl -s -D /tmp/h2 -o /dev/null $U
+          grep -iE '^(etag|date|x-snapshot-age|last-modified):' /tmp/h1; echo ---; grep -iE '^(etag|date|x-snapshot-age|last-modified):' /tmp/h2
+          e1=$(grep -i '^etag:' /tmp/h1 | cut -d' ' -f2- | tr -d '\r')
+          curl -s -D /tmp/h3 -o /dev/null -H "If-None-Match: $e1" $U; echo "--- 304 через 15 с?"; head -1 /tmp/h3; grep -iE '^(etag|date|x-snapshot-age):' /tmp/h3
+          curl -s https://siren.pp.ua/api/v3/alerts/status; echo
