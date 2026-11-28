@@ -189,6 +189,7 @@ class _RegionScreenState extends State<RegionScreen> with WidgetsBindingObserver
             },
             child: LayoutBuilder(
               builder: (context, constraints) => ListView(
+                key: const Key('region-list'),
                 physics: const AlwaysScrollableScrollPhysics(),
                 padding: const EdgeInsets.fromLTRB(16, 8, 16, 24),
                 children: _sections(wide: constraints.maxWidth >= wideLayoutWidth),

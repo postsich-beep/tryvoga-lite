@@ -89,6 +89,12 @@ void main() {
     await expectLater(find.byKey(key), matchesGoldenFile('screenshots/$name.png'));
   }
 
+  // Вертикальний перелік екрана області (у картці новин є ще й горизонтальний перемикач).
+  final regionScroll = find.descendant(
+    of: find.byKey(const Key('region-list')),
+    matching: find.byType(Scrollable),
+  ).first;
+
   // Справжня карта області з ресурсів застосунку.
   Future<OblastGeo> realOblastGeo(String uid) {
     return SynchronousFuture(
@@ -103,9 +109,10 @@ void main() {
     return [
       newsPost('test_a', '5', 'Графік вивезення сміття на свята змінено\n\n'
           'У неділю машини не працюють, у понеділок вивозять за подвійним графіком. '
-          'Деталі — на сайті міської ради.', title: a, hasPhoto: true),
+          'Деталі — на сайті міської ради.', title: a, hasPhoto: true, views: 48200, reactions: 1310),
       newsPost('test_b', '9', 'На Городоцькій до вечора ремонтують трамвайну колію\n'
-          'Трамваї №2 і №7 їздять зміненим маршрутом.', title: b, ago: const Duration(minutes: 12)),
+          'Трамваї №2 і №7 їздять зміненим маршрутом.', title: b, ago: const Duration(minutes: 12),
+          views: 9300, reactions: 214),
       newsPost('test_a', '4', 'Відкрили ще один пункт незламності біля залізничного вокзалу\n'
           'Працює цілодобово, є генератор і Wi-Fi.', title: a, ago: const Duration(minutes: 31)),
       newsPost('test_b', '8', 'Завтра в області до +4 і мокрий сніг\n'
@@ -381,8 +388,8 @@ void main() {
       prepare: () async {
         // Прокрутити до переліку каналів.
         final list = find.byKey(const Key('region-unofficial'));
-        await tester.scrollUntilVisible(list, 300, scrollable: find.byType(Scrollable).last);
-        await tester.drag(find.byType(Scrollable).last, const Offset(0, -160));
+        await tester.scrollUntilVisible(list, 300, scrollable: regionScroll);
+        await tester.drag(regionScroll, const Offset(0, -160));
         await tester.pump();
       },
     );
@@ -428,10 +435,10 @@ void main() {
         prepare: () async {
           // Прокрутити так, щоб новини були вгорі екрана, і розгорнути першу.
           final header = find.text('Топ новин області');
-          await tester.scrollUntilVisible(header, 300, scrollable: find.byType(Scrollable).last);
+          await tester.scrollUntilVisible(header, 300, scrollable: regionScroll);
           await tester.pump();
           final top = tester.getTopLeft(header).dy;
-          await tester.drag(find.byType(Scrollable).last, Offset(0, -(top - 60)));
+          await tester.drag(regionScroll, Offset(0, -(top - 60)));
           await tester.pump();
           await tester.tap(find.text('Графік вивезення сміття на свята змінено'));
           await tester.pump();
