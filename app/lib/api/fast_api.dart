@@ -22,14 +22,29 @@ class FastApi implements RegionApi {
     this.mirror,
     this.places,
     this.hedgeAfter = const Duration(milliseconds: 1200),
-    this.placesHedgeAfter = const Duration(milliseconds: 400),
+    this.placesHedgeAfter = Duration.zero,
   });
 
   final RegionApi server;
   final MirrorApi? mirror;
   final Future<RegionPlaces> Function(String uid)? places;
+  /// Скільки чекати на сервер, перш ніж спитати дзеркало. Під час першого запиту
+  /// після запуску не чекаємо зовсім: ще невідомо, чи сервер не спить, а карта
+  /// має з'явитися якнайшвидше. Один зайвий запит до дзеркала на запуск — дрібниця.
   final Duration hedgeAfter;
+
+  /// Міста й канали: вбудована база та сама, що на сервері, тож типово — одразу з неї.
   final Duration placesHedgeAfter;
+
+  bool _started = false;
+
+  Duration get _statusHedge {
+    if (_started) {
+      return hedgeAfter;
+    }
+    _started = true;
+    return Duration.zero;
+  }
 
   /// Джерело, з яким останній раз відповів сервер. Ідентифікатори громад і районів
   /// у вбудованій базі — від дзеркала; якщо сервер перейде на інше джерело,
@@ -41,7 +56,7 @@ class FastApi implements RegionApi {
     return hedge(
       () => server.fetchMap().then((v) => _remember(v, v.source)),
       mirror?.fetchMap,
-      after: hedgeAfter,
+      after: _statusHedge,
     );
   }
 
@@ -51,7 +66,7 @@ class FastApi implements RegionApi {
     return hedge(
       () => server.fetchRegion(uid).then((v) => _remember(v, v.source)),
       mirror == null ? null : () => mirror.fetchRegion(uid),
-      after: hedgeAfter,
+      after: _statusHedge,
     );
   }
 
