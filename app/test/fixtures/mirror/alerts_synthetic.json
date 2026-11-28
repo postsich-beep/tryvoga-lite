@@ -1,0 +1,227 @@
+[
+ {
+  "regionId": "88",
+  "regionType": "District",
+  "regionName": "Самбірський район",
+  "lastUpdate": "2026-11-24T17:10:00Z",
+  "activeAlerts": [
+   {
+    "regionId": "88",
+    "regionType": "District",
+    "type": "AIR",
+    "lastUpdate": "2026-11-24T17:10:00Z",
+    "activeAlertLevels": [
+     {
+      "alertLevel": "Red",
+      "reason": "",
+      "createdAt": "2026-11-24T17:10:30Z"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "regionId": "89",
+  "regionType": "District",
+  "regionName": "Стрийський район",
+  "lastUpdate": "2026-11-24T17:13:00Z",
+  "activeAlerts": [
+   {
+    "regionId": "89",
+    "regionType": "District",
+    "type": "AIR",
+    "lastUpdate": "2026-11-24T17:13:00Z",
+    "activeAlertLevels": [
+     {
+      "alertLevel": "Yellow",
+      "reason": "",
+      "createdAt": "2026-11-24T17:13:30Z"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "regionId": "90",
+  "regionType": "District",
+  "regionName": "Львівський район",
+  "lastUpdate": "2026-11-24T17:16:00Z",
+  "activeAlerts": [
+   {
+    "regionId": "90",
+    "regionType": "District",
+    "type": "AIR",
+    "lastUpdate": "2026-11-24T17:16:00Z",
+    "activeAlertLevels": [
+     {
+      "alertLevel": "Red",
+      "reason": "",
+      "createdAt": "2026-11-24T17:16:30Z"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "regionId": "91",
+  "regionType": "District",
+  "regionName": "Дрогобицький район",
+  "lastUpdate": "2026-11-24T17:19:00Z",
+  "activeAlerts": [
+   {
+    "regionId": "91",
+    "regionType": "District",
+    "type": "AIR",
+    "lastUpdate": "2026-11-24T17:19:00Z",
+    "activeAlertLevels": [
+     {
+      "alertLevel": "Yellow",
+      "reason": "",
+      "createdAt": "2026-11-24T17:19:30Z"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "regionId": "92",
+  "regionType": "District",
+  "regionName": "Шептицький район",
+  "lastUpdate": "2026-11-24T17:22:00Z",
+  "activeAlerts": [
+   {
+    "regionId": "92",
+    "regionType": "District",
+    "type": "AIR",
+    "lastUpdate": "2026-11-24T17:22:00Z",
+    "activeAlertLevels": [
+     {
+      "alertLevel": "Red",
+      "reason": "",
+      "createdAt": "2026-11-24T17:22:30Z"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "regionId": "93",
+  "regionType": "District",
+  "regionName": "Яворівський район",
+  "lastUpdate": "2026-11-24T17:25:00Z",
+  "activeAlerts": [
+   {
+    "regionId": "93",
+    "regionType": "District",
+    "type": "AIR",
+    "lastUpdate": "2026-11-24T17:25:00Z",
+    "activeAlertLevels": [
+     {
+      "alertLevel": "Yellow",
+      "reason": "",
+      "createdAt": "2026-11-24T17:25:30Z"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "regionId": "94",
+  "regionType": "District",
+  "regionName": "Золочівський район",
+  "lastUpdate": "2026-11-24T17:28:00Z",
+  "activeAlerts": [
+   {
+    "regionId": "94",
+    "regionType": "District",
+    "type": "AIR",
+    "lastUpdate": "2026-11-24T17:28:00Z",
+    "activeAlertLevels": [
+     {
+      "alertLevel": "Red",
+      "reason": "",
+      "createdAt": "2026-11-24T17:28:30Z"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "regionId": "0",
+  "regionType": "State",
+  "regionName": "Тестовий регіон",
+  "activeAlerts": [
+   {
+    "regionId": "0",
+    "type": "AIR",
+    "activeAlertLevels": []
+   }
+  ]
+ },
+ {
+  "regionId": "999999",
+  "regionType": "Community",
+  "regionName": "Громада, якої немає в дереві",
+  "activeAlerts": [
+   {
+    "regionId": "999999",
+    "regionType": "Community",
+    "type": "AIR",
+    "lastUpdate": "2026-11-24T17:00:00Z",
+    "activeAlertLevels": []
+   }
+  ]
+ },
+ {
+  "regionId": "564",
+  "regionType": "State",
+  "regionName": "м. Запоріжжя",
+  "activeAlerts": [
+   {
+    "regionId": "564",
+    "type": "SOMETHING_NEW",
+    "lastUpdate": "2026-11-24T16:00:00.1234567Z",
+    "activeAlertLevels": [
+     {
+      "alertLevel": "Orange",
+      "reason": "Працює ППО",
+      "createdAt": "2026-11-24T15:59:00Z"
+     }
+    ]
+   },
+   {
+    "regionId": "564",
+    "type": "ARTILLERY",
+    "lastUpdate": "2026-11-24T16:01:00Z",
+    "activeAlertLevels": [
+     {
+      "alertLevel": "Red",
+      "reason": "Обстріл",
+      "createdAt": "2026-11-24T16:01:00Z"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "regionId": "88",
+  "regionType": "District",
+  "regionName": "Самбірський район",
+  "lastUpdate": "2026-11-24T17:10:00Z",
+  "activeAlerts": [
+   {
+    "regionId": "88",
+    "regionType": "District",
+    "type": "AIR",
+    "lastUpdate": "2026-11-24T17:10:00Z",
+    "activeAlertLevels": [
+     {
+      "alertLevel": "Red",
+      "reason": "",
+      "createdAt": "2026-11-24T17:10:30Z"
+     }
+    ]
+   }
+  ]
+ }
+]

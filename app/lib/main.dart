@@ -2,6 +2,8 @@ import 'package:flutter/foundation.dart';
 import 'package:material_ui/material_ui.dart';
 
 import 'api/client.dart';
+import 'api/fast_api.dart';
+import 'api/mirror.dart';
 import 'config.dart';
 import 'location/locator.dart';
 import 'state/settings_controller.dart';
@@ -12,9 +14,21 @@ Future<void> main() async {
   WidgetsFlutterBinding.ensureInitialized();
   final settings = SettingsController();
   await settings.load();
-  final api = AppConfig.apiBaseUrl.isEmpty
+  final server = AppConfig.apiBaseUrl.isEmpty
       ? null
       : ApiClient(baseUrl: AppConfig.apiBaseUrl, timeout: AppConfig.requestTimeout);
+  // Дерево регіонів для дзеркала читається одразу, поки будується перший кадр.
+  final tree = loadMirrorTree()..ignore();
+  final api = server == null
+      ? null
+      : FastApi(
+          server: server,
+          mirror: AppConfig.mirrorBaseUrl.isEmpty
+              ? null
+              : MirrorApi(baseUrl: AppConfig.mirrorBaseUrl, tree: () => tree),
+          places: loadBundledPlaces,
+          hedgeAfter: AppConfig.hedgeAfter,
+        );
   // Сам себе оновлює лише застосунок для Android, встановлений не з магазину.
   final updates = selfUpdateEnabled && defaultTargetPlatform == TargetPlatform.android
       ? UpdateService(platform: const MethodChannelUpdatePlatform())

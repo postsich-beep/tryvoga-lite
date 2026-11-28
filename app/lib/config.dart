@@ -11,6 +11,17 @@ abstract final class AppConfig {
   /// Сервер на Render, розгорнутий 24 листопада 2026 року: docs/hosting.md.
   static const String defaultApiBaseUrl = 'https://chutky.onrender.com';
 
+  /// Відкрите дзеркало API «Повітряна тривога»: з нього застосунок бере статус сам,
+  /// поки сервер прокидається. Порожнє значення вимикає запасний шлях:
+  /// `--dart-define=MIRROR_BASE_URL=`.
+  static const String mirrorBaseUrl = String.fromEnvironment(
+    'MIRROR_BASE_URL',
+    defaultValue: 'https://siren.pp.ua/api/v3',
+  );
+
+  /// Скільки чекати на сервер, перш ніж паралельно спитати дзеркало.
+  static const Duration hedgeAfter = Duration(milliseconds: 1200);
+
   /// Як часто застосунок запитує статус, поки його відкрито.
   static const Duration pollInterval = Duration(seconds: 15);
 

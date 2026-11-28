@@ -71,6 +71,9 @@ flutter:
   assets:
     - assets/geo/ukraine.json
     - assets/geo/hromadas/
+    # Швидкий старт, поки сервер прокидається: tools/alerts/build_app_data.py.
+    - assets/alerts/
+    - assets/places/
 
   # To add assets to your application, add an assets section, like this:
   # assets:

@@ -406,6 +406,19 @@ class Place {
   final List<PlaceLink> links;
 
   bool get isOblastCenter => kind == 'oblast_center';
+
+  /// Те саме місто без ідентифікаторів району й громади: статус лише за областю.
+  Place withoutAreaIds() => Place(
+    id: id,
+    name: name,
+    kind: kind,
+    raion: raion,
+    raionUid: null,
+    hromadaUid: null,
+    occupied: occupied,
+    channels: channels,
+    links: links,
+  );
 }
 
 /// База джерел області: канали всієї області, її міста й загальнонаціональні канали.
@@ -452,6 +465,18 @@ class RegionPlaces {
 
   /// Канали для картки області: спершу обласні, далі загальнонаціональні.
   List<Channel> get regionChannels => [...oblastChannels, ...national];
+
+  /// База без ідентифікаторів районів і громад (вони від іншого джерела тривог).
+  RegionPlaces withoutAreaIds() => RegionPlaces(
+    uid: uid,
+    title: title,
+    checkedAt: checkedAt,
+    oblastChannels: oblastChannels,
+    oblastLinks: oblastLinks,
+    places: [for (final p in places) p.withoutAreaIds()],
+    national: national,
+    note: note,
+  );
 }
 
 /// Стан області на карті України.
