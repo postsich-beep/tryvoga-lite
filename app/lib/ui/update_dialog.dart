@@ -3,10 +3,10 @@ import 'package:material_ui/material_ui.dart';
 import '../update/update_service.dart';
 
 /// Вікно оновлення, як у «Рейсі»: щойно з'являється нова збірка, застосунок
-/// сам пропонує оновитися. «Оновити» завантажує файл тут же, з поступом,
-/// і відкриває системне встановлення Android — лишається натиснути «Встановити».
-/// Нічого видаляти чи шукати в браузері не треба. Вікно закривається саме,
-/// коли Android показав своє.
+/// сам пропонує оновитися. «Оновити» завантажує файл тут же, з поступом.
+/// Android 12+: оновлення стане без вікон, щойно застосунок згорнуто, — роботу
+/// воно не перериває; «Перезапустити зараз» ставить негайно. Старіші Android:
+/// відкривається системне встановлення, вікно закривається саме.
 class UpdateDialog extends StatefulWidget {
   const UpdateDialog({super.key, required this.updates});
 
@@ -42,9 +42,10 @@ class _UpdateDialogState extends State<UpdateDialog> {
   }
 
   void _onChange() {
-    final stage = widget.updates.stage;
+    final updates = widget.updates;
+    final stage = updates.stage;
     // Відкрито системне встановлення або оновлення вже не потрібне.
-    if (stage == UpdateStage.installing || stage == UpdateStage.none) {
+    if ((stage == UpdateStage.installing && !updates.silent) || stage == UpdateStage.none) {
       _close();
       return;
     }
@@ -66,7 +67,9 @@ class _UpdateDialogState extends State<UpdateDialog> {
     final updates = widget.updates;
     final code = updates.newCode;
     final progress = updates.progress;
+    final size = updates.newSize;
     final theme = Theme.of(context);
+    final megabytes = size == null ? '' : ' (${(size / 1000000).round()} МБ)';
 
     final (String title, Widget content, List<Widget> actions) = switch (updates.stage) {
       UpdateStage.downloading => (
@@ -105,9 +108,34 @@ class _UpdateDialogState extends State<UpdateDialog> {
           ),
         ],
       ),
+      UpdateStage.ready => (
+        'Оновлення готове',
+        const Text(
+          'Воно встановиться саме, щойно ви згорнете «Відбій» або вимкнете екран, — '
+          'нічого натискати не треба, і роботі воно не завадить.\n\n'
+          'Можна й зараз: застосунок закриється на кілька секунд, потім відкрийте '
+          'його знову зі значка.',
+        ),
+        [
+          TextButton(key: const Key('update-later'), onPressed: _close, child: const Text('Добре')),
+          FilledButton(
+            key: const Key('update-now'),
+            onPressed: updates.restartNow,
+            child: const Text('Перезапустити зараз'),
+          ),
+        ],
+      ),
+      UpdateStage.installing => (
+        'Встановлюю оновлення',
+        const Text(
+          '«Відбій» закриється на кілька секунд. Потім відкрийте його знову зі значка '
+          'або з повідомлення «Відбій оновлено».',
+        ),
+        const <Widget>[],
+      ),
       UpdateStage.failed => (
         'Не вдалося оновити',
-        const Text('Файл оновлення не завантажився. Перевірте інтернет і спробуйте ще раз.'),
+        Text(updates.failureText),
         [
           TextButton(onPressed: _close, child: const Text('Закрити')),
           FilledButton(
@@ -130,11 +158,11 @@ class _UpdateDialogState extends State<UpdateDialog> {
               const SizedBox(height: 12),
             ],
             Text(
-              '${code == null ? 'Вийшла нова збірка' : 'Вийшла збірка $code'}. '
+              '${code == null ? 'Вийшла нова збірка' : 'Вийшла збірка $code'}$megabytes. '
               'Вона завантажиться тут, у застосунку, і встановиться поверх. '
-              'На Android 12 і новіших — без зайвих вікон: застосунок закриється на мить, '
-              'а повідомлення «Оновлено» відкриє його знову. На старіших Android лишиться '
-              'підтвердити встановлення. Видаляти застосунок і завантажувати файл '
+              'На Android 12 і новіших — без вікон і без перерви: оновлення стане, '
+              'щойно ви згорнете застосунок. На старіших Android лишиться підтвердити '
+              'встановлення. Видаляти застосунок і завантажувати файл '
               'заново не потрібно.',
             ),
           ],

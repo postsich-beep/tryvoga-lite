@@ -28,17 +28,44 @@ class FakePlatform implements UpdatePlatform {
   @override
   Future<String> updateDir() async => dir.path;
 
+  /// Якщо задано — номер збірки «читається» з вмісту файла (щоб відрізнити старий файл від нового).
+  int Function(List<int> bytes)? codeOf;
+
   @override
   Future<int> apkVersionCode() async {
     final file = File('${dir.path}/${UpdateService.fileName}');
-    return file.existsSync() ? downloadedCode : -1;
+    if (!file.existsSync()) {
+      return -1;
+    }
+    return codeOf?.call(file.readAsBytesSync()) ?? downloadedCode;
+  }
+
+  /// Android 12+: оновлення стає без вікон, після згортання застосунку.
+  bool silentMode = false;
+  int onLeaveCalls = 0;
+  String? lastSha;
+
+  @override
+  Future<String> install({int? code, String? sha256, String? notes}) async {
+    installCalls++;
+    lastSha = sha256;
+    return allowed ? 'started' : 'permission';
   }
 
   @override
-  Future<String> install() async {
-    installCalls++;
-    return allowed ? 'started' : 'permission';
+  Future<bool> silent() async => silentMode && allowed;
+
+  @override
+  Future<void> installOnLeave({int? code, String? sha256, String? notes}) async {
+    onLeaveCalls++;
+    lastSha = sha256;
   }
+
+  /// Події Android-частини (фон знайшов версію, встановлення не вдалося).
+  void Function(String event)? onEvent;
+
+  @override
+  void listenForEvents(void Function(String event) onEvent) => this.onEvent = onEvent;
 
   /// Застосунок відкрили з повідомлення «Вийшла нова версія».
   bool requested = false;
@@ -282,5 +309,121 @@ void main() {
 
     expect(updates.stage, UpdateStage.none);
     expect(platform.installCalls, 0);
+  });
+
+  test('Android 12+: файл готовий, оновлення стане після згортання; «Зараз» — одразу', () async {
+    platform.silentMode = true;
+    final updates = service();
+    await updates.check();
+
+    await updates.update();
+
+    expect(updates.stage, UpdateStage.ready);
+    expect(updates.silent, isTrue);
+    expect(platform.onLeaveCalls, 1);
+    expect(platform.installCalls, 0);
+
+    // Повернення в застосунок не скасовує готовності й не перевіряє вдруге.
+    await updates.onResumed();
+    expect(updates.stage, UpdateStage.ready);
+
+    await updates.restartNow();
+    expect(platform.installCalls, 1);
+    expect(updates.stage, UpdateStage.installing);
+  });
+
+  test('SHA-256 і розмір з файла версії передаються на перевірку', () async {
+    final sha = 'ab' * 32;
+    final updates = service(
+      version: {'code': 13, 'sha256': sha.toUpperCase(), 'size': 5},
+    );
+    await updates.check();
+    expect(updates.newSize, 5);
+
+    await updates.update();
+
+    expect(platform.lastSha, sha);
+  });
+
+  test('обірване завантаження — помилка, файл не лишається', () async {
+    final updates = UpdateService(
+      platform: platform,
+      baseUrl: base,
+      client: MockClient.streaming((request, _) async {
+        if (request.url.path.endsWith('version.json')) {
+          return http.StreamedResponse(
+            Stream.value(utf8.encode(jsonEncode({'code': 13}))),
+            200,
+          );
+        }
+        // Сервер обіцяв 10 000 байтів, а віддав 4 000.
+        return http.StreamedResponse(Stream.value(List<int>.filled(4000, 7)), 200, contentLength: 10000);
+      }),
+    );
+    addTearDown(updates.dispose);
+    await updates.check();
+
+    await updates.update();
+
+    expect(updates.stage, UpdateStage.failed);
+    expect(platform.installCalls, 0);
+    expect(File('${dir.path}/chutky.apk').existsSync(), isFalse);
+    expect(File('${dir.path}/chutky.apk.ui.part').existsSync(), isFalse);
+  });
+
+  test('файл старішої збірки з минулої спроби завантажується заново', () async {
+    // Лишився файл збірки 13 (3 байти), а вийшла 14 (сервер віддає 5 байтів).
+    platform.codeOf = (bytes) => bytes.length == 3 ? 13 : 14;
+    File('${dir.path}/chutky.apk').writeAsBytesSync([1, 2, 3]);
+    final updates = service(version: const {'code': 14});
+    await updates.check();
+
+    await updates.update();
+
+    expect(requests.where((url) => url.endsWith('chutky.apk')), hasLength(1));
+    expect(File('${dir.path}/chutky.apk').lengthSync(), 5);
+    expect(updates.stage, UpdateStage.installing);
+  });
+
+  test('фон знайшов нову версію, поки застосунок відкрито, — перевірка одразу', () async {
+    final updates = service();
+    await updates.start();
+    expect(requests, hasLength(1));
+
+    platform.onEvent!('found');
+    await Future<void>.delayed(const Duration(milliseconds: 50));
+
+    expect(requests, hasLength(2));
+  });
+
+  test('Android не встановив (інший ключ) — видно причину; скасування — знову пропозиція', () async {
+    final updates = service();
+    await updates.start();
+    await updates.update();
+
+    platform.onEvent!('failed:conflict');
+    expect(updates.stage, UpdateStage.failed);
+    expect(updates.failure, 'conflict');
+    expect(updates.failureText, contains('іншим ключем'));
+
+    platform.onEvent!('failed:aborted');
+    expect(updates.stage, UpdateStage.available);
+  });
+
+  test('оновлення статусу карти перевіряє версію не частіше ніж раз на 30 хв', () async {
+    final updates = service();
+    updates.tick();
+    await Future<void>.delayed(Duration.zero);
+    expect(requests, isEmpty, reason: 'до першої перевірки після запуску tick нічого не робить');
+
+    await updates.start();
+    updates.tick();
+    await Future<void>.delayed(Duration.zero);
+    expect(requests, hasLength(1));
+
+    now = now.add(const Duration(minutes: 31));
+    updates.tick();
+    await Future<void>.delayed(const Duration(milliseconds: 50));
+    expect(requests, hasLength(2));
   });
 }

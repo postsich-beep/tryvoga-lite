@@ -98,4 +98,24 @@ void main() {
     expect(find.text('Не вдалося завантажити оновлення'), findsOneWidget);
     expect(find.text('Повторити'), findsOneWidget);
   });
+
+  testWidgets('Android 12+: готове оновлення чекає згортання, «Зараз» ставить одразу', (tester) async {
+    platform.silentMode = true;
+    final updates = service();
+    await tester.runAsync(updates.check);
+    await show(tester, updates);
+
+    await tester.runAsync(updates.update);
+    await tester.pump();
+
+    expect(find.text('Оновлення готове: встановиться, щойно ви згорнете застосунок'), findsOneWidget);
+    expect(platform.onLeaveCalls, 1);
+
+    await tester.tap(find.text('Зараз'));
+    await tester.pump();
+    await tester.pump();
+
+    expect(platform.installCalls, 1);
+    expect(find.text('Встановлюю оновлення: «Відбій» закриється на кілька секунд'), findsOneWidget);
+  });
 }

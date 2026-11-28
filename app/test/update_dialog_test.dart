@@ -87,6 +87,28 @@ void main() {
     expect(find.byType(UpdateDialog), findsNothing);
   });
 
+  testWidgets('Android 12+: «Оновити» — вікно «готове», роботу не перериває', (tester) async {
+    platform.silentMode = true;
+    final updates = service();
+    await tester.runAsync(updates.check);
+    downloaded();
+    await open(tester, updates);
+
+    await tester.tap(find.byKey(const Key('update-go')));
+    await tester.pumpAndSettle();
+
+    expect(find.text('Оновлення готове'), findsOneWidget);
+    expect(find.textContaining('щойно ви згорнете «Відбій»'), findsOneWidget);
+    expect(platform.onLeaveCalls, 1);
+    expect(platform.installCalls, 0);
+
+    await tester.tap(find.byKey(const Key('update-now')));
+    await tester.pumpAndSettle();
+
+    expect(platform.installCalls, 1);
+    expect(find.text('Встановлюю оновлення'), findsOneWidget);
+  });
+
   testWidgets('вікно показує «Що нового», якщо воно є у файлі версії', (tester) async {
     final updates = service(notes: '• Тривоги з\'являються одразу.');
     await tester.runAsync(updates.check);

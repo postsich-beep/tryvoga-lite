@@ -84,6 +84,9 @@ class _MapScreenState extends State<MapScreen> with WidgetsBindingObserver {
     WidgetsBinding.instance.addObserver(this);
     widget.settings.addListener(_onSettings);
     _live.addListener(_loadHromadaShapes);
+    // Кожне оновлення статусу — привід перевірити нову версію (не частіше ніж раз на 30 хв):
+    // так її знайде й планшет, на якому застосунок відкритий цілодобово.
+    _live.addListener(_tickUpdates);
     _live.start();
     widget.updates?.addListener(_offerUpdate);
     widget.updates?.start();
@@ -153,6 +156,8 @@ class _MapScreenState extends State<MapScreen> with WidgetsBindingObserver {
     }
   }
 
+  void _tickUpdates() => widget.updates?.tick();
+
   /// Збірка, про яку вже питали в цьому запуску: «Пізніше» не повторюється
   /// щоразу, а смужка з кнопкою «Оновити» лишається на карті.
   int? _offeredCode;
@@ -181,6 +186,7 @@ class _MapScreenState extends State<MapScreen> with WidgetsBindingObserver {
     widget.settings.removeListener(_onSettings);
     WidgetsBinding.instance.removeObserver(this);
     _live.removeListener(_loadHromadaShapes);
+    _live.removeListener(_tickUpdates);
     _live.dispose();
     _mapController.dispose();
     super.dispose();

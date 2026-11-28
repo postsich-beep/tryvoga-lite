@@ -21,6 +21,11 @@ on:
         description: "Адреса сервера для цієї збірки (порожньо — та, що записана в коді)"
         required: false
         default: ""
+      auto_update:
+        description: "Чи ставлять телефони цю збірку самі у фоні (false — лише повідомлення)"
+        type: boolean
+        required: false
+        default: true
 
 permissions:
   contents: read
@@ -93,6 +98,7 @@ jobs:
       - name: Зібрати APK
         env:
           API_BASE_URL: ${{ inputs.api_base_url }}
+          AUTO_UPDATE: ${{ inputs.auto_update }}
           BUILD_NUMBER: ${{ github.run_number }}
         run: |
           set -eu
@@ -107,16 +113,37 @@ jobs:
           # Файл версії: за ним встановлений застосунок дізнається про нову збірку.
           # «Що нового» — з app/whats_new.txt; застосунок показує це у вікні оновлення.
           name=$(sed -n 's/^version: *\([0-9.]*\).*/\1/p' pubspec.yaml)
-          python3 - "$BUILD_NUMBER" "$name" > "$RUNNER_TEMP/version.json" <<'PY'
-          import json, pathlib, sys
-          code, name = int(sys.argv[1]), sys.argv[2]
+          # size і sha256 — щоб телефон відкинув обірваний чи зіпсований файл ще до встановлення;
+          # auto=false — аварійний вимикач: телефони лише повідомляють, самі не ставлять.
+          python3 - "$BUILD_NUMBER" "$name" "$RUNNER_TEMP/chutky.apk" > "$RUNNER_TEMP/version.json" <<'PY'
+          import hashlib, json, os, pathlib, sys
+          code, name, apk = int(sys.argv[1]), sys.argv[2], pathlib.Path(sys.argv[3])
+          data = {
+              "code": code,
+              "name": f"{name}+{code}",
+              "size": apk.stat().st_size,
+              "sha256": hashlib.sha256(apk.read_bytes()).hexdigest(),
+          }
           notes = pathlib.Path("whats_new.txt")
-          data = {"code": code, "name": f"{name}+{code}"}
           if notes.exists() and notes.read_text(encoding="utf-8").strip():
               data["notes"] = notes.read_text(encoding="utf-8").strip()[:600]
+          if os.environ.get("AUTO_UPDATE", "true") == "false":
+              data["auto"] = False
           print(json.dumps(data, ensure_ascii=False))
           PY
           cat "$RUNNER_TEMP/version.json"
+      # Сертифікат тестових збірок (збірка 29: CN=Android Debug, дійсний до 2056).
+      # Інший ключ — Android не поставить оновлення поверх, тож така збірка не публікується.
+      - name: Підпис той самий, що в установлених збірках
+        if: "!contains(github.event.head_commit.message, '[новий ключ підпису]')"
+        run: |
+          set -eu
+          apksigner=$(ls "$ANDROID_HOME"/build-tools/*/apksigner | sort -V | tail -n 1)
+          "$apksigner" verify --print-certs "$RUNNER_TEMP/chutky.apk" | tee "$RUNNER_TEMP/certs.txt"
+          grep -qi 'SHA-256 digest: 22149e84817f6f8b59e07da08d81536d6221e02007bab4ae97f7e4b6ee8294bf' "$RUNNER_TEMP/certs.txt" || {
+            echo "::error::APK підписано не тим ключем, що встановлені збірки: оновлення не стане поверх."
+            exit 1
+          }
       - uses: actions/upload-artifact@v7
         with:
           name: chutky-apk

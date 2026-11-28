@@ -30,13 +30,21 @@ class UpdateBanner extends StatelessWidget {
                 : 'Завантажую оновлення… ${(progress * 100).round()} %',
           UpdateStage.permission =>
             'Дозвольте цьому застосунку встановлювати оновлення й поверніться сюди',
-          UpdateStage.installing => 'Підтвердьте встановлення у вікні Android',
-          UpdateStage.failed => 'Не вдалося завантажити оновлення',
+          UpdateStage.ready => 'Оновлення готове: встановиться, щойно ви згорнете застосунок',
+          UpdateStage.installing =>
+            updates.silent
+                ? 'Встановлюю оновлення: «Відбій» закриється на кілька секунд'
+                : 'Підтвердьте встановлення у вікні Android',
+          UpdateStage.failed =>
+            updates.failure == null
+                ? 'Не вдалося завантажити оновлення'
+                : 'Не вдалося встановити оновлення',
           UpdateStage.none => '',
         };
-        final String? action = switch (stage) {
-          UpdateStage.available || UpdateStage.permission => 'Оновити',
-          UpdateStage.failed => 'Повторити',
+        final (String, VoidCallback)? action = switch (stage) {
+          UpdateStage.available || UpdateStage.permission => ('Оновити', updates.update),
+          UpdateStage.ready => ('Зараз', updates.restartNow),
+          UpdateStage.failed => ('Повторити', updates.update),
           _ => null,
         };
 
@@ -56,8 +64,8 @@ class UpdateBanner extends StatelessWidget {
                       Expanded(
                         child: Text(text, style: TextStyle(color: scheme.onSecondaryContainer)),
                       ),
-                      if (action != null)
-                        TextButton(onPressed: updates.update, child: Text(action)),
+                      if (action case (final label, final onPressed))
+                        TextButton(onPressed: onPressed, child: Text(label)),
                     ],
                   ),
                 ),
