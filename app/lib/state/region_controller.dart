@@ -99,6 +99,8 @@ class RegionController extends ChangeNotifier {
     }
     _refreshing = true;
     _timer?.cancel();
+    // Чи буде після статусу ще довантаження: тоді статус показується окремо, одразу.
+    final more = !_placesLoaded || (_places == null && !_channelsLoaded);
     // Міста й канали (вони вбудовані в застосунок) вантажаться паралельно зі статусом:
     // новини області не чекають на мережу.
     final places = _placesLoaded
@@ -120,7 +122,7 @@ class RegionController extends ChangeNotifier {
       return;
     }
     // Статус показується одразу, не чекаючи переліку міст і каналів.
-    if (!_placesLoaded || (_places == null && !_channelsLoaded)) {
+    if (more) {
       notifyListeners();
     }
     if (places != null) {
